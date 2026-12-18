@@ -494,9 +494,9 @@ theorem exercise221 :
     (27-0.5 < machDegrees 4.3 ∧ machDegrees 4.3 < 27+0.5) := by
   have p := Real.pi_gt_d6
   have q := Real.pi_lt_d6
-  refine ⟨roundMach _ _ 0.08801 0.08879 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_,
-    roundMach _ _ 0.04019 0.04097 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_,
-    roundMach _ _ 0.02569 0.02647 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;>
+  refine ⟨roundMach _ _ 0.08801 0.0886 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_,
+    roundMach _ _ 0.0403 0.04097 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_,
+    roundMach _ _ 0.02579 0.02647 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;>
     norm_num [upperSin, lowerSin, lo, hi] <;> linarith
 
 def machNumber (θ : ℝ) := 1/Real.sin (θ/2)
@@ -547,7 +547,7 @@ theorem exercise225 :
   · intro t ht h
     have hl := (lt_div_iff₀ hp).mp h
     have he := Real.strictAntiOn_cos (show π*t/2 ∈ Set.Icc 0 π from
-      ⟨by positivity, by linarith [Real.arccos_le_pi 0.25]⟩) (Real.arccos_mem_Icc 0.25) (by linarith)
+      ⟨by positivity, by linarith [Real.arccos_le_pi 0.25]⟩) (show Real.arccos 0.25 ∈ Set.Icc 0 π from ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩) (by linarith)
     unfold travel
     linarith
 
@@ -622,6 +622,66 @@ theorem projectTable (a b : ℝ) (hb : 0 < b) :
 
 theorem projectSine : signal 1 0 (π/2) = 1 ∧ ∀ x, signal 1 0 x ≤ 1 := by
   simp [signal, Real.sin_le_one]
+
+/- An interval certificate for the dates in problem 223. The extra
+triple-angle step gives enough precision to locate the day. -/
+set_option maxHeartbeats 1500000 in
+theorem exercise223Interval :
+    2.087 < 6*Real.arcsin (8/9)/π ∧ 6*Real.arcsin (8/9)/π < 2.095 := by
+  have hp := Real.pi_gt_d6
+  have hq := Real.pi_lt_d6
+  have hs := Real.sin_arcsin (by norm_num : (-1:ℝ) ≤ 8/9) (by norm_num)
+  have ha := tripleBounds (nineBounds 0.04049 (by norm_num))
+  have hb := tripleBounds (nineBounds 0.04060 (by norm_num))
+  have hl : Real.sin (3*(9*0.04049)) < 8/9 := by
+    refine lt_of_le_of_lt ha.2 ?_
+    norm_num [hi,lo,upperSin,lowerSin]
+  have hr : 8/9 < Real.sin (3*(9*0.04060)) := by
+    refine lt_of_lt_of_le ?_ hb.1
+    norm_num [hi,lo,upperSin,lowerSin]
+  have h := Real.arcsin_mem_Icc (8/9)
+  constructor
+  · rw [lt_div_iff₀ Real.pi_pos]
+    by_contra! h'
+    have hle := Real.strictMonoOn_sin.monotoneOn h
+      (show 3*(9*0.04049) ∈ Set.Icc (-(π/2)) (π/2) from ⟨by linarith, by linarith⟩) (by linarith)
+    linarith
+  · rw [div_lt_iff₀ Real.pi_pos]
+    by_contra! h'
+    have hle := Real.strictMonoOn_sin.monotoneOn
+      (show 3*(9*0.04060) ∈ Set.Icc (-(π/2)) (π/2) from ⟨by linarith, by linarith⟩) h (by linarith)
+    linarith
+
+/-- The integer part of each fractional-month day offset counts completed
+days since the first day of that month. June 21 and August 16 result. -/
+theorem exercise223Dates :
+    let a := 6*Real.arcsin (8/9)/π
+    20 ≤ 30*(4.6+a-6) ∧ 30*(4.6+a-6) < 21 ∧
+    15 ≤ 31*(10.6-a-8) ∧ 31*(10.6-a-8) < 16 := by
+  obtain ⟨l,r⟩ := exercise223Interval
+  dsimp only
+  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+theorem exercise224First (t : ℝ) (ht : 0 ≤ t) (h : t < 7+6*Real.arcsin 0.75/π) :
+    tide t < 11.75 := by
+  have hp := Real.pi_pos
+  unfold tide
+  by_cases low : t ≤ 4
+  · rw [show π/6*t-7*π/6 = -(π/6-π/6*t)-π by ring, Real.sin_sub_pi, Real.sin_neg, neg_neg]
+    have hle := Real.strictMonoOn_sin.monotoneOn
+      (show π/6-π/6*t ∈ Set.Icc (-(π/2)) (π/2) from ⟨by nlinarith, by nlinarith⟩)
+      (show π/6 ∈ Set.Icc (-(π/2)) (π/2) from ⟨by linarith,by linarith⟩)
+      (by nlinarith)
+    rw [Real.sin_pi_div_six] at hle
+    linarith
+  · have lt := (lt_div_iff₀ hp).mp (show t-7 < 6*Real.arcsin 0.75/π by linarith)
+    have hlt : π/6*t-7*π/6 < Real.arcsin 0.75 := by linarith
+    have hle := Real.strictMonoOn_sin
+      (show π/6*t-7*π/6 ∈ Set.Icc (-(π/2)) (π/2) from
+        ⟨by nlinarith, hlt.le.trans (Real.arcsin_le_pi_div_two _)⟩)
+      (Real.arcsin_mem_Icc 0.75) hlt
+    rw [Real.sin_arcsin (by norm_num : (-1:ℝ) ≤ 0.75) (by norm_num)] at hle
+    linarith
 
 end PhysicsDegree.Calculus.Inverse
 end

@@ -40,7 +40,7 @@ The [companion Lean package](RealAnalysis/RealAnalysis.lean) pins Lean and Mathl
 ```sh
 cd RealAnalysis
 lake update
-lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.Real.Pi.Bounds Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan Mathlib.Tactic.Positivity Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
+lake exe cache get Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.Real.Pi.Bounds Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan Mathlib.Tactic.Positivity Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
 lake build
 lake env lean Audit.lean > audit.log
 python3 verify.py

@@ -113,7 +113,7 @@ The last clause gives an explicit error threshold for asymptote d. -/
 def exponentialGraph (f : ℝ → ℝ) (a b c d : ℝ) : Prop :=
   b ≠ 0 ∧ a ≠ 0 ∧ (∀ x, f x = a*exp (b*x+c)+d) ∧
   (∀ y, (∃ x, f x = y) ↔ 0 < (y-d)/a) ∧
-  (∀ ε : ℝ, 0 < ε → ∀ x, b*x+c < log ε → |f x-d| < |a|*ε)
+  (∀ ε : ℝ, 0 < ε → ∀ x, b*x+c < log ε → |f x-d| < |a| * ε)
 
 theorem graphExp {f : ℝ → ℝ} {a b c d : ℝ}
     (ha : a ≠ 0) (hb : b ≠ 0) (form : ∀ x, f x = a*exp (b*x+c)+d) :
@@ -174,7 +174,7 @@ theorem exercise243 :
     exponentialGraph (fun x : ℝ => 1-(2 : ℝ)^(-x)) (-1) (-log 2) (0) (1) := by
   apply graphExp
   · norm_num
-  · exact neg_ne_zero (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne'
+  · exact neg_ne_zero.mpr (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne'
   · intro x
     rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]
     ring_nf
@@ -260,7 +260,7 @@ theorem exercise259 : logb (64) (4) = 1/3 := by
     (by norm_num : (0 : ℝ) < 4)).mpr
   have eq := powerCertificate (b := 64) (y := 4) (by norm_num) (by norm_num)
     1 3 (by norm_num) (by norm_num)
-  norm_num at eq
+  simp only [Nat.cast_one, Nat.cast_ofNat] at eq
   exact eq
 
 theorem exercise260 (x y : ℝ) (hy : 0 < y) : exp x = y ↔ log y = x :=
@@ -278,7 +278,7 @@ theorem exercise263 : logb 4 0.125 = -3/2 := by
     (by norm_num) (by norm_num : (0 : ℝ) < 0.125)).mpr
   have eq := powerCertificate (b := 4) (y := 8) (by norm_num) (by norm_num)
     3 2 (by norm_num) (by norm_num)
-  norm_num at eq
+  simp only [Nat.cast_one, Nat.cast_ofNat] at eq
   rw [neg_div, rpow_neg (by norm_num : (0 : ℝ) ≤ 4), eq]
   norm_num
 
@@ -411,14 +411,14 @@ theorem exercise277 (x : ℝ) : exp (3*x)-15 = 0 ↔ x = log 15/3 := by
 theorem exercise278 (x : ℝ) : (8 : ℝ)^x = 4 ↔ x = 2/3 := by
   have h := powerCertificate (b := 8) (y := 4) (by norm_num) (by norm_num)
     2 3 (by norm_num) (by norm_num)
-  norm_num at h
+  simp only [Nat.cast_one, Nat.cast_ofNat] at h
   have eq := (solvePower (by norm_num) (by norm_num) (by norm_num)).mp h
   rw [solvePower (by norm_num) (by norm_num) (by norm_num), ← eq]
 
 theorem exercise279 (x : ℝ) : (4 : ℝ)^(x+1)-32 = 0 ↔ x = 3/2 := by
   have h := powerCertificate (b := 4) (y := 32) (by norm_num) (by norm_num)
     5 2 (by norm_num) (by norm_num)
-  norm_num at h
+  simp only [Nat.cast_one, Nat.cast_ofNat] at h
   have eq := (solvePower (by norm_num) (by norm_num) (by norm_num)).mp h
   rw [sub_eq_zero, solvePower (by norm_num) (by norm_num) (by norm_num), ← eq]
   constructor <;> intro hyp <;> linarith
@@ -645,6 +645,7 @@ theorem exercise303 :
 theorem exercise304 (t : ℝ) :
     exp (-0.08664*t) = 0.05 ↔ t = log 20/0.08664 := by
   rw [inverseExp (by norm_num), show (0.05 : ℝ) = (20 : ℝ)⁻¹ by norm_num, log_inv]
+  rw [eq_div_iff (by norm_num : (0.08664:ℝ) ≠ 0)]
   constructor <;> intro h <;> linarith
 
 /-- The model yields about 332.8 million in 2020 and doubles after 93.67 years. -/
@@ -656,6 +657,7 @@ theorem exercise305 (t : ℝ) :
   · have eq : 316*exp (0.0074*t) = 632 ↔ exp (0.0074*t) = 2 := by
       constructor <;> intro h <;> linarith
     rw [eq, inverseExp (by norm_num)]
+    rw [eq_div_iff (by norm_num : (0.0074:ℝ) ≠ 0)]
     constructor <;> intro h <;> linarith
 
 /-- Exact account balances and time in years to triple (about 28.01). -/

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Polynomial.Degree.Operations
+import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -394,6 +396,124 @@ theorem exercise336 (t y : ℝ) (hy : 0 < y) :
     · intro h; rw [mul_comm,h,Real.exp_log hq]
   refine ⟨inverse y hy, ?_⟩
   rw [inverse _ (by norm_num), one_div, Real.log_inv, neg_div_neg_eq]
+
+/-! ## Polynomial degree certificates, inverse domains and numerical error bounds -/
+
+open Polynomial in
+theorem exercise318Degree :
+    (C (2 : ℝ) * X^2 + C 9 * X - C 5).natDegree = 2 := by
+  have ha := natDegree_C_mul_X_pow 2 (2 : ℝ) (by norm_num)
+  have hb := natDegree_C_mul_X (9 : ℝ) (by norm_num)
+  have hc : (C (2 : ℝ) * X^2 + C 9 * X).natDegree = 2 := by
+    rw [natDegree_add_eq_left_of_natDegree_lt,ha]
+    rw [ha,hb]; norm_num
+  rw [natDegree_sub_eq_left_of_natDegree_lt,hc]
+  rw [hc,natDegree_C]; norm_num
+
+open Polynomial in
+theorem exercise319Degree :
+    ((X : Polynomial ℝ)^3 + C 2 * X^2 - C 2 * X).natDegree = 3 := by
+  have ha : ((X : Polynomial ℝ)^3).natDegree = 3 := natDegree_X_pow 3
+  have hb := natDegree_C_mul_X_pow 2 (2 : ℝ) (by norm_num)
+  have hc := natDegree_C_mul_X (2 : ℝ) (by norm_num)
+  have hd : ((X : Polynomial ℝ)^3 + C 2 * X^2).natDegree = 3 := by
+    rw [natDegree_add_eq_left_of_natDegree_lt,ha]
+    rw [ha,hb]; norm_num
+  rw [natDegree_sub_eq_left_of_natDegree_lt,hd]
+  rw [hd,hc]; norm_num
+
+/-- 328. The full natural domain works. Any domain on which every
+radicand is real-admissible is contained in this one. -/
+theorem exercise328Maximal :
+    Set.InjOn (fun x : ℝ => Real.sqrt (9-x)) (Set.Iic 9) ∧
+    (∀ D : Set ℝ, (∀ t ∈ D, 0 ≤ 9-t) → D ⊆ Set.Iic 9) ∧
+    (∀ y : ℝ, (∃ x : ℝ, x ≤ 9 ∧ Real.sqrt (9-x)=y) ↔ 0 ≤ y) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro a ha b hb he
+    have e₁ := (exercise328 a 0).2.1 ha
+    have e₂ := (exercise328 b 0).2.1 hb
+    rw [he] at e₁
+    exact e₁.symm.trans e₂
+  · intro D h x hx
+    exact sub_nonneg.mp (h x hx)
+  · intro y
+    constructor
+    · rintro ⟨x,_,rfl⟩
+      exact Real.sqrt_nonneg _
+    · intro hy
+      exact ⟨9-y^2, (exercise328 0 y).2.2 hy⟩
+
+/-- 329. The two branches are maximal even among arbitrary sets.
+Adding a single point on the opposite side repeats a value. -/
+theorem exercise329Maximal :
+    Set.InjOn parabola (Set.Ici (-3/2)) ∧
+    Set.InjOn parabola (Set.Iic (-3/2)) ∧
+    (∀ D : Set ℝ, Set.Ici (-3/2) ⊆ D → Set.InjOn parabola D →
+      D = Set.Ici (-3/2)) ∧
+    (∀ D : Set ℝ, Set.Iic (-3/2) ⊆ D → Set.InjOn parabola D →
+      D = Set.Iic (-3/2)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro a ha b hb he
+    have e₁ := (exercise329 a 0).1 ha
+    have e₂ := (exercise329 b 0).1 hb
+    rw [he] at e₁
+    exact e₁.symm.trans e₂
+  · intro a ha b hb he
+    have e₁ := (exercise329 a 0).2.1 ha
+    have e₂ := (exercise329 b 0).2.1 hb
+    rw [he] at e₁
+    exact e₁.symm.trans e₂
+  · intro D sub inj
+    refine Set.Subset.antisymm ?_ sub
+    intro x hx
+    change -3/2 ≤ x
+    by_contra! h
+    obtain ⟨he,hne⟩ := (exercise329 x 0).2.2.2 h.ne
+    have hr : -3-x ∈ D := sub (show -3/2 ≤ -3-x by linarith)
+    exact hne (inj hr hx he)
+  · intro D sub inj
+    refine Set.Subset.antisymm ?_ sub
+    intro x hx
+    change x ≤ -3/2
+    by_contra! h
+    obtain ⟨he,hne⟩ := (exercise329 x 0).2.2.2 h.ne'
+    have hr : -3-x ∈ D := sub (show -3-x ≤ -3/2 by linarith)
+    exact hne (inj hr hx he)
+
+/-- 329. The common output interval and the location of each inverse. -/
+theorem exercise329Range (y : ℝ) :
+    ((∃ t, parabola t=y) ↔ 7/4 ≤ y) ∧
+    (7/4 ≤ y → (∃ t, -3/2 ≤ t ∧ parabola t=y) ∧
+      (∃ t, t ≤ -3/2 ∧ parabola t=y)) := by
+  have hboth (h : 7/4 ≤ y) := (exercise329 0 y).2.2.1 h
+  have hn := Real.sqrt_nonneg (y-7/4)
+  constructor
+  · constructor
+    · rintro ⟨t,rfl⟩
+      unfold parabola
+      nlinarith [sq_nonneg (t+3/2)]
+    · intro h
+      exact ⟨_,(hboth h).1⟩
+  · intro h
+    exact ⟨⟨-3/2+Real.sqrt (y-7/4),by linarith,(hboth h).1⟩,
+      ⟨-3/2-Real.sqrt (y-7/4),by linarith,(hboth h).2⟩⟩
+
+/-- 335. Six terms of the exponential series with a certified remainder
+put the percentage strictly inside the rounding bin for 78.51 percent. -/
+theorem exercise335Rounded :
+    |100*Real.exp (-0.0001210*2000)-78.51| < 0.005 := by
+  rw [exercise335]
+  have h := Real.exp_bound (x := -0.242) (n := 6) (by norm_num) (by norm_num)
+  norm_num [Finset.sum_range_succ, Nat.factorial] at h
+  obtain ⟨hl,hu⟩ := abs_le.mp h
+  exact abs_lt.mpr ⟨by linarith, by linarith⟩
+
+/-- 336. For 25 percent remaining, the recovered age rounds to 11,457 years. -/
+theorem exercise336Rounded (t : ℝ) (ht : Real.exp (-0.0001210*t) = 1/4) :
+    |t-11457| < 1/2 := by
+  have he := (exercise336 t 1 (by norm_num)).2.mp ht
+  rw [he,Real.log_four_eq]
+  exact abs_lt.mpr ⟨by linarith [Real.log_two_gt_d9], by linarith [Real.log_two_lt_d9]⟩
 
 end PhysicsDegree.Calculus.Summary
 end

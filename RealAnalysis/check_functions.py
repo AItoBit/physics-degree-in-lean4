@@ -15,6 +15,43 @@ for path in modules:
     if not local or len(local) != len(set(local)):
         raise ValueError(path)
     names.extend("PhysicsDegree.Calculus." + path.stem + "." + n for n in local)
+from collections import defaultdict
+import csv
+
+index = Path("../docs/coverage/FunctionsAndGraphs.csv")
+with index.open(encoding="utf8") as handle:
+    reader = csv.DictReader(handle)
+    columns = reader.fieldnames
+    records = list(reader)
+expected = {(kind, i) for kind, last in
+            [("exercise", 336), ("example", 41), ("checkpoint", 35)]
+            for i in range(1, last + 1)}
+if len(records) != len(expected) or {(r["Kind"], int(r["Number"])) for r in records} != expected:
+    raise ValueError("Missing or repeated source items")
+by_number = defaultdict(list)
+for name in names:
+    module, short = name.split(".")[-2:]
+    match = re.match(r"(exercise|checkpoint|example)([0-9]+)", short)
+    if match:
+        by_number[(module, *match.groups())].append(short)
+for row in records:
+    key = (row["Module"], row["Kind"], row["Number"])
+    targets = by_number.pop(key, [])
+    if not targets or not 1 <= int(row["PDF page"]) <= 116:
+        raise ValueError(f"Unmapped item or invalid page {key}")
+    if sys.argv[1] == "generate":
+        row["Related declarations"] = " ".join(targets)
+    elif row["Related declarations"].split() != targets:
+        raise ValueError(f"Stale mapping for {key}")
+if by_number:
+    raise ValueError(f"Unknown source numbers {list(by_number)}")
+if sys.argv[1] == "generate":
+    with index.open("w", encoding="utf8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records)
+print(f"Checked {len(records)} numbered chapter items")
+
 if sys.argv[1] == "generate":
     Path("FunctionsAndGraphs.lean").write_text("\n".join(imports)+"\n", encoding="utf8")
     Path("FunctionsAudit.lean").write_text("import FunctionsAndGraphs\n" +

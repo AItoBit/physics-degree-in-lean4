@@ -165,7 +165,8 @@ theorem checkpoint28 (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) :
 at the origin, PDF p. 94. -/
 theorem slopeAtOrigin (b : ℝ) : HasDerivAt (growth b) (Real.log b) 0 := by
   have h := ((hasDerivAt_id' (0 : ℝ)).const_mul (Real.log b)).exp
-  simpa [growth] using h
+  unfold growth
+  simpa using h
 
 theorem uniqueNaturalBase (b : ℝ) (hb : 0 < b) :
     HasDerivAt (growth b) 1 0 ↔ b = Real.exp 1 := by
@@ -462,6 +463,187 @@ theorem example41 :
 theorem checkpoint35 : inverseTh (1/2) = Real.log 3/2 := by
   unfold inverseTh
   rw [show (1+(1 : ℝ)/2)/(1-1/2) = 3 by norm_num]
+
+/-! ### Compounding limit, Table 1.12, PDF p. 94 -/
+
+open Filter Topology
+
+/-- Two-sided bounds for the effective annual logarithmic rate. -/
+theorem effectiveRateBounds (r n : ℝ) (hr : 0 ≤ r) (hn : 0 < n) :
+    r/(1+r/n) ≤ Real.log (1+r/n)*n ∧ Real.log (1+r/n)*n ≤ r := by
+  have hp : 0 < 1+r/n := by positivity
+  constructor
+  · calc
+      _ = (1-(1+r/n)⁻¹)*n := by field_simp <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right (Real.one_sub_inv_le_log_of_pos hp) hn.le
+  · calc
+      _ ≤ (1+r/n-1)*n := mul_le_mul_of_nonneg_right (Real.log_le_sub_one_of_pos hp) hn.le
+      _ = r := by field_simp <;> ring
+
+theorem effectiveRateLimit (r : ℝ) (hr : 0 ≤ r) :
+    Tendsto (fun n : ℕ => Real.log (1+r/(n : ℝ))*(n : ℝ)) atTop (𝓝 r) := by
+  have h : Tendsto (fun n : ℕ => 1+r/(n : ℝ)) atTop (𝓝 (1 : ℝ)) := by
+    simpa using (tendsto_const_div_atTop_nhds_zero_nat r).const_add (1 : ℝ)
+  have lower : Tendsto (fun n : ℕ => r/(1+r/(n : ℝ))) atTop (𝓝 r) := by
+    have c : Tendsto (fun _ : ℕ => r) atTop (𝓝 r) := tendsto_const_nhds
+    simpa using c.div h (by norm_num : (1 : ℝ) ≠ 0)
+  have bounds : ∀ᶠ n : ℕ in atTop,
+      r/(1+r/(n : ℝ)) ≤ Real.log (1+r/(n : ℝ))*(n : ℝ) ∧
+        Real.log (1+r/(n : ℝ))*(n : ℝ) ≤ r := by
+    apply (eventually_gt_atTop (0 : ℕ)).mono
+    intro n hn
+    exact effectiveRateBounds r n hr (by exact_mod_cast hn)
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' lower tendsto_const_nhds
+    (bounds.mono fun _ h => h.1) (bounds.mono fun _ h => h.2)
+
+/-- The discrete account with n compounding periods per year converges
+to the continuous model for any real time and nonnegative nominal rate. -/
+theorem continuousCompoundingLimit (P r t : ℝ) (hr : 0 ≤ r) :
+    Tendsto (fun n : ℕ => P*(1+r/(n : ℝ))^((n : ℝ)*t))
+      atTop (𝓝 (compounded P r t)) := by
+  have h := (((effectiveRateLimit r hr).mul_const t).rexp).const_mul P
+  apply h.congr'
+  exact Eventually.of_forall fun n => by
+    rw [Real.rpow_def_of_pos (by positivity : 0 < 1+r/(n : ℝ)), mul_assoc]
+
+/-- The special case defining Euler's number in Table 1.12. -/
+theorem eulerLimit :
+    Tendsto (fun n : ℕ => (1+1/(n : ℝ))^n) atTop (𝓝 (Real.exp 1)) := by
+  apply (effectiveRateLimit 1 (by norm_num)).rexp.congr'
+  exact Eventually.of_forall fun n => by
+    change growth (1+1/(n : ℝ)) (n : ℝ) = _
+    exact wholeExponent _ (by positivity) n
+
+/-! ### Hyperbolic ranges and reverse compositions, PDF pp. 103–106 -/
+
+theorem shNonnegative (x : ℝ) (hx : 0 ≤ x) : 0 ≤ sh x := by
+  have h : Real.exp (-x) ≤ Real.exp x := Real.exp_le_exp.mpr (by linarith)
+  unfold sh
+  linarith
+
+theorem inverseChUnique (x : ℝ) (hx : 0 ≤ x) : inverseCh (ch x) = x := by
+  have eq : ch x^2-1 = sh x^2 := by linarith [hyperbola x]
+  rw [inverseCh, eq, Real.sqrt_sq (shNonnegative x hx), recoverExp, Real.log_exp]
+
+theorem inverseChNonnegative (x : ℝ) (hx : 1 ≤ x) : 0 ≤ inverseCh x := by
+  apply Real.log_nonneg
+  linarith [Real.sqrt_nonneg (x^2-1)]
+
+theorem chRange (y : ℝ) : (∃ x, 0 ≤ x ∧ ch x = y) ↔ 1 ≤ y := by
+  constructor
+  · rintro ⟨x, _, rfl⟩
+    nlinarith [hyperbola x, sq_nonneg (sh x), chPositive x]
+  · intro h
+    exact ⟨inverseCh y, inverseChNonnegative y h, inverseChCorrect y h⟩
+
+theorem shRange (y : ℝ) : ∃! x, sh x = y := by
+  refine ⟨inverseSh y, inverseShCorrect y, ?_⟩
+  intro z hz
+  rw [← hz, inverseShUnique]
+
+theorem inverseThUnique (x : ℝ) : inverseTh (th x) = x := by
+  have hp := (chPositive x).ne'
+  have hu := (tangentBounds x).2
+  have hd : 1-th x ≠ 0 := by linarith
+  have e : (1+th x)/(1-th x) = Real.exp x / Real.exp (-x) := by
+    apply (div_eq_div_iff hd (Real.exp_pos (-x)).ne').2
+    rw [← recoverExpNeg, ← recoverExp, th]
+    field_simp <;> ring
+  rw [inverseTh, e, Real.log_div (Real.exp_pos x).ne' (Real.exp_pos (-x)).ne',
+    Real.log_exp, Real.log_exp]
+  ring
+
+theorem thRange (y : ℝ) : (∃ x, th x = y) ↔ -1 < y ∧ y < 1 := by
+  constructor
+  · rintro ⟨x,rfl⟩; exact tangentBounds x
+  · rintro ⟨h,k⟩; exact ⟨_, inverseThCorrect y h k⟩
+
+/-- Reciprocal inverse functions via the three principal inverses.
+The positive branch is chosen for the inverse of sech. -/
+def inverseSech (x : ℝ) := inverseCh (1/x)
+def inverseCsch (x : ℝ) := inverseSh (1/x)
+def inverseCoth (x : ℝ) := inverseTh (1/x)
+
+theorem inverseSechCorrect (y : ℝ) (hy : 0 < y) (hi : y ≤ 1) :
+    sech (inverseSech y) = y := by
+  have h : 1 ≤ 1/y := (le_div_iff₀ hy).2 (by linarith)
+  rw [inverseSech, sech, inverseChCorrect _ h, one_div, one_div, inv_inv]
+
+theorem inverseSechUnique (x : ℝ) (hx : 0 ≤ x) : inverseSech (sech x) = x := by
+  rw [inverseSech, sech, one_div, one_div, inv_inv, inverseChUnique _ hx]
+
+theorem inverseCschCorrect (y : ℝ) (hy : y ≠ 0) :
+    sh (inverseCsch y) ≠ 0 ∧ csch (inverseCsch y) = y := by
+  unfold csch inverseCsch
+  rw [inverseShCorrect]
+  exact ⟨one_div_ne_zero hy, by rw [one_div, one_div, inv_inv]⟩
+
+theorem inverseCschUnique (x : ℝ) (hx : sh x ≠ 0) : inverseCsch (csch x) = x := by
+  rw [inverseCsch, csch, one_div, one_div, inv_inv, inverseShUnique]
+
+theorem reciprocalTangent (x : ℝ) : coth x = 1/th x := by
+  rw [coth, th, one_div, inv_div]
+
+theorem inverseCothCorrect (y : ℝ) (hy : y < -1 ∨ 1 < y) :
+    coth (inverseCoth y) = y := by
+  have bounds : -1 < 1/y ∧ 1/y < 1 := by
+    rcases hy with h | h
+    · have h0 : 0 < -y := by linarith
+      rw [show (1 : ℝ)/y = (-1)/(-y) by simp,
+        lt_div_iff₀ h0, div_lt_iff₀ h0]
+      constructor <;> linarith
+    · have h0 : 0 < y := by linarith
+      rw [lt_div_iff₀ h0, div_lt_iff₀ h0]
+      constructor <;> linarith
+  rw [reciprocalTangent, inverseCoth, inverseThCorrect _ bounds.1 bounds.2,
+    one_div, one_div, inv_inv]
+
+theorem inverseCothUnique (x : ℝ) (hx : sh x ≠ 0) : inverseCoth (coth x) = x := by
+  rw [inverseCoth, reciprocalTangent, one_div, one_div, inv_inv, inverseThUnique]
+
+theorem sechRange (y : ℝ) : (∃ x, 0 ≤ x ∧ sech x = y) ↔ 0 < y ∧ y ≤ 1 := by
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    have hc := (chRange (ch x)).mp ⟨x,hx,rfl⟩
+    exact ⟨div_pos zero_lt_one (chPositive x),
+      (div_le_iff₀ (chPositive x)).2 (by linarith)⟩
+  · rintro ⟨lo,hi⟩
+    have h : 1 ≤ 1/y := (le_div_iff₀ lo).2 (by linarith)
+    exact ⟨inverseSech y, inverseChNonnegative _ h, inverseSechCorrect y lo hi⟩
+
+theorem cschRange (y : ℝ) : (∃ x, sh x ≠ 0 ∧ csch x = y) ↔ y ≠ 0 := by
+  constructor
+  · rintro ⟨x,hx,rfl⟩; exact one_div_ne_zero hx
+  · intro h; exact ⟨_, inverseCschCorrect y h⟩
+
+theorem cothRange (y : ℝ) : (∃ x, sh x ≠ 0 ∧ coth x = y) ↔ y < -1 ∨ 1 < y := by
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    have e := hyperbolicCotangentIdentity x hx
+    have p : 0 < (csch x)^2 := sq_pos_of_ne_zero (one_div_ne_zero hx)
+    by_contra! h
+    nlinarith [mul_nonneg (sub_nonneg.mpr h.1) (sub_nonneg.mpr h.2)]
+  · intro h
+    have he := inverseCothCorrect y h
+    refine ⟨_, ?_, he⟩
+    intro hz
+    rw [coth,hz,div_zero] at he
+    rcases h with k | k <;> linarith
+
+/-- Figure 1.51. The positive-end errors in both asymptotic
+exponential approximations tend to zero. -/
+theorem hyperbolicAsymptotes :
+    Tendsto (fun x : ℝ => ch x-Real.exp x/2) atTop (𝓝 0) ∧
+    Tendsto (fun x : ℝ => sh x-Real.exp x/2) atTop (𝓝 0) := by
+  have h : Tendsto (fun x : ℝ => Real.exp (-x)/2) atTop (𝓝 0) := by
+    simpa using Real.tendsto_exp_neg_atTop_nhds_zero.div_const 2
+  constructor
+  · apply h.congr'
+    exact Eventually.of_forall fun x => by unfold ch; ring
+  · have g : Tendsto (fun x : ℝ => -(Real.exp (-x)/2)) atTop (𝓝 0) := by
+      simpa using h.neg
+    apply g.congr'
+    exact Eventually.of_forall fun x => by unfold sh; ring
 
 end PhysicsDegree.Calculus.Exponential
 end

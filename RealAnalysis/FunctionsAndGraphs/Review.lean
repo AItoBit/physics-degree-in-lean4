@@ -492,7 +492,7 @@ theorem exercise29 (x y : ℝ) :
           Real.sq_sqrt h]⟩
   · rw [show x^2-1=(x-1)*(x-(-1)) by ring]
     simp [mul_eq_zero, sub_eq_zero]
-    exact or_congr_right (fun _ => by constructor <;> intro h <;> linarith)
+    exact or_congr_right (by constructor <;> intro h <;> linarith)
 
 theorem exercise29Intervals :
     StrictAntiOn doubleWell (Set.Iic (-1)) ∧ StrictMonoOn doubleWell (Set.Icc (-1) 0) ∧

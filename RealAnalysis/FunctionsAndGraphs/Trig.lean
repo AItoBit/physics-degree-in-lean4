@@ -852,5 +852,194 @@ theorem exercise182height : 8*sin (π/6*4.5) = 4*√2 := by
   rw [show π/6*4.5 = π-π/4 by ring, sin_pi_sub, sin_pi_div_four]
   ring
 
+/-! ### Numerical and domain certificates for §1.3
+
+For the positive lengths and ratios in exercises 129–134, round a tie
+upwards. In particular 1.05 rounds to 1.1 and 1.45 rounds to 1.5.
+-/
+
+open Real
+
+def nearestTenth (value reported : ℝ) : Prop :=
+  reported-0.05 ≤ value ∧ value < reported+0.05
+
+theorem tenthRatio (u v r : ℝ) (hv : 0 < v) :
+    nearestTenth (u/v) r ↔ (r-0.05)*v ≤ u ∧ u < (r+0.05)*v := by
+  unfold nearestTenth
+  rw [le_div_iff₀ hv, div_lt_iff₀ hv]
+
+/-- The order is sine, cosine, tangent, cotangent, secant, cosecant. -/
+def roundedTriangle (a b c s co t ct se cs : ℝ) : Prop :=
+  nearestTenth (a/c) s ∧ nearestTenth (b/c) co ∧
+  nearestTenth (a/b) t ∧ nearestTenth (b/a) ct ∧
+  nearestTenth (c/b) se ∧ nearestTenth (c/a) cs
+
+theorem exercise129rounded (b : ℝ) (sign : 0 < b)
+    (sides : (4 : ℝ)^2 + (b : ℝ)^2 = (7 : ℝ)^2) :
+    nearestTenth b 5.7 ∧ roundedTriangle 4 b 7 0.6 0.8 0.7 1.4 1.2 1.8 := by
+  have lo : 5.744 < b := by
+    by_contra! h
+    linarith [pow_le_pow_left₀ sign.le h 2]
+  have hi : b < 5.745 := by
+    by_contra! h
+    linarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 5.745) h 2]
+  constructor
+  · exact ⟨by linarith, by linarith⟩
+  · unfold roundedTriangle
+    refine ⟨(tenthRatio 4 7 0.6 (by norm_num)).mpr ?_,
+      (tenthRatio b 7 0.8 (by norm_num)).mpr ?_,
+      (tenthRatio 4 b 0.7 sign).mpr ?_,
+      (tenthRatio b 4 1.4 (by norm_num)).mpr ?_,
+      (tenthRatio 7 b 1.2 sign).mpr ?_,
+      (tenthRatio 7 4 1.8 (by norm_num)).mpr ?_⟩ <;>
+      constructor <;> linarith
+
+theorem exercise130rounded (b : ℝ) (sign : 0 < b)
+    (sides : (21 : ℝ)^2 + (b : ℝ)^2 = (29 : ℝ)^2) :
+    nearestTenth b 20 ∧ roundedTriangle 21 b 29 0.7 0.7 1.1 1.0 1.5 1.4 := by
+  rw [(exercise130 b sign sides).1]
+  norm_num [roundedTriangle, nearestTenth]
+
+theorem exercise131rounded (c : ℝ) (sign : 0 < c)
+    (sides : (85.3 : ℝ)^2 + (125.5 : ℝ)^2 = (c : ℝ)^2) :
+    nearestTenth c 151.7 ∧ roundedTriangle 85.3 125.5 c 0.6 0.8 0.7 1.5 1.2 1.8 := by
+  have lo : 151.744 < c := by
+    by_contra! h
+    linarith [pow_le_pow_left₀ sign.le h 2]
+  have hi : c < 151.745 := by
+    by_contra! h
+    linarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 151.745) h 2]
+  constructor
+  · exact ⟨by linarith, by linarith⟩
+  · unfold roundedTriangle
+    refine ⟨(tenthRatio 85.3 c 0.6 sign).mpr ?_,
+      (tenthRatio 125.5 c 0.8 sign).mpr ?_,
+      (tenthRatio 85.3 125.5 0.7 (by norm_num)).mpr ?_,
+      (tenthRatio 125.5 85.3 1.5 (by norm_num)).mpr ?_,
+      (tenthRatio c 125.5 1.2 (by norm_num)).mpr ?_,
+      (tenthRatio c 85.3 1.8 (by norm_num)).mpr ?_⟩ <;>
+      constructor <;> linarith
+
+theorem exercise132rounded (a : ℝ) (sign : 0 < a)
+    (sides : (a : ℝ)^2 + (40 : ℝ)^2 = (41 : ℝ)^2) :
+    nearestTenth a 9 ∧ roundedTriangle a 40 41 0.2 1.0 0.2 4.4 1.0 4.6 := by
+  rw [(exercise132 a sign sides).1]
+  norm_num [roundedTriangle, nearestTenth]
+
+theorem exercise133rounded (c : ℝ) (sign : 0 < c)
+    (sides : (84 : ℝ)^2 + (13 : ℝ)^2 = (c : ℝ)^2) :
+    nearestTenth c 85 ∧ roundedTriangle 84 13 c 1.0 0.2 6.5 0.2 6.5 1.0 := by
+  rw [(exercise133 c sign sides).1]
+  norm_num [roundedTriangle, nearestTenth]
+
+theorem exercise134rounded (a : ℝ) (sign : 0 < a)
+    (sides : (a : ℝ)^2 + (28 : ℝ)^2 = (35 : ℝ)^2) :
+    nearestTenth a 21 ∧ roundedTriangle a 28 35 0.6 0.8 0.8 1.3 1.3 1.7 := by
+  rw [(exercise134 a sign sides).1]
+  norm_num [roundedTriangle, nearestTenth]
+
+/-! ### Angular solution sets with explicit domains
+
+Each reverse implication below proves that all listed angles belong to
+the domain. This precludes spurious solutions from division by zero.
+-/
+
+/-- Checkpoint 1.20. Both positive-sine families and the negative
+extremum are now parametrized by full turns. -/
+theorem checkpoint20angles (x : ℝ) :
+    cos (2*x) = sin x ↔
+      (∃ n : ℤ, x = π/6+n*(2*π)) ∨
+      (∃ n : ℤ, x = 5*π/6+n*(2*π)) ∨
+      (∃ n : ℤ, x = -(π/2)+n*(2*π)) := by
+  rw [checkpoint20]
+  constructor
+  · intro h
+    rcases h with half | bottom
+    · have eq : cos (x-π/2) = cos (π/3) := by
+        rw [cos_sub_pi_div_two, cos_pi_div_three, half]
+      rcases (cosineClasses _ _).mp eq with ⟨n, hn⟩ | ⟨n, hn⟩
+      · exact Or.inr (Or.inl ⟨n, by linarith⟩)
+      · exact Or.inl ⟨n, by linarith⟩
+    · have eq : cos (x+π/2) = 1 := by rw [cos_add_pi_div_two, bottom]; norm_num
+      obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff _).mp eq
+      exact Or.inr (Or.inr ⟨n, by linarith⟩)
+  · rintro (⟨n, rfl⟩ | ⟨n, rfl⟩ | ⟨n, rfl⟩)
+    · left
+      rw [sin_add_int_mul_two_pi, sin_pi_div_six]
+    · left
+      rw [sin_add_int_mul_two_pi, show 5*π/6 = π-π/6 by ring, sin_pi_sub, sin_pi_div_six]
+    · right
+      rw [sin_add_int_mul_two_pi, sin_neg, sin_pi_div_two]
+
+theorem example25bDomain (x : ℝ) :
+    (cos x ≠ 0 ∧ sin (2*x) = tan x) ↔
+    (∃ n : ℤ, (n : ℝ)*π = x) ∨ (∃ n : ℤ, x = π/4+n*π/2) := by
+  constructor
+  · exact fun h => (example25b x h.1).mp h.2
+  · intro roots
+    have hc : cos x ≠ 0 := by
+      intro zero
+      rcases roots with first | ⟨n, hn⟩
+      · have hz : sin x = 0 := Real.sin_eq_zero_iff.mpr first
+        have unit := Real.sin_sq_add_cos_sq x
+        rw [zero, hz] at unit
+        norm_num at unit
+      · have hz : cos (2*x) = 0 :=
+          (cosineZeros _).mpr ⟨n, by linarith⟩
+        rw [Real.cos_two_mul, zero] at hz
+        norm_num at hz
+    exact ⟨hc, (example25b x hc).mpr roots⟩
+
+theorem exercise157domain (x : ℝ) (hx : 0 ≤ x) (hu : x < 2*π) :
+    (cos x ≠ 0 ∧ 2*(tan x)^2 = 2) ↔
+      (x = π/4 ∨ x = 7*π/4) ∨ (x = 3*π/4 ∨ x = 5*π/4) := by
+  constructor
+  · exact fun h => (exercise157 x hx hu h.1).mp h.2
+  · intro roots
+    have eq := (exercise158 x hx hu).mpr roots
+    have hc : cos x ≠ 0 := by
+      intro zero
+      have unit := Real.sin_sq_add_cos_sq x
+      rw [zero] at unit
+      linarith
+    exact ⟨hc, (exercise157 x hx hu hc).mpr roots⟩
+
+theorem exercise159domain (x : ℝ) (hx : 0 ≤ x) (hu : x < 2*π) :
+    (sin x ≠ 0 ∧ √3*(cos x/sin x)+1 = 0) ↔
+    x = 2*π/3 ∨ x = 5*π/3 := by
+  constructor
+  · exact fun h => (exercise159 x hx hu h.1).mp h.2
+  · intro roots
+    have hs : sin x ≠ 0 := by
+      intro zero
+      have hp := Real.pi_pos
+      rcases (sineZeroTurn hx hu).mp zero with h|h <;>
+        rcases roots with root|root <;> linarith
+    exact ⟨hs, (exercise159 x hx hu hs).mpr roots⟩
+
+theorem exercise160domain (x : ℝ) (hx : 0 ≤ x) (hu : x < 2*π) :
+    (cos x ≠ 0 ∧ 3*(1/cos x)-2*√3 = 0) ↔
+    x = π/6 ∨ x = 11*π/6 := by
+  constructor
+  · exact fun h => (exercise160 x hx hu h.1).mp h.2
+  · intro roots
+    have hc : cos x ≠ 0 := by
+      intro zero
+      have hp := Real.pi_pos
+      have eq : cos x = cos (π/2) := by rw [zero, cos_pi_div_two]
+      have choices := (cosineTurn hx hu (by linarith : 0 ≤ π/2) (by linarith)).mp eq
+      rcases choices with h|h <;> rcases roots with root|root <;> linarith
+    exact ⟨hc, (exercise160 x hx hu hc).mpr roots⟩
+
+theorem exercise162domain (x : ℝ) (hx : 0 ≤ x) (hu : x < 2*π) :
+    (sin x ≠ 0 ∧ (1/sin x)^2 + 2*(1/sin x)+1 = 0) ↔ x = 3*π/2 := by
+  constructor
+  · exact fun h => (exercise162 x hx hu h.1).mp h.2
+  · intro root
+    have hs : sin x ≠ 0 := by
+      rw [root, show 3*π/2 = π/2+π by ring, sin_add_pi, sin_pi_div_two]
+      norm_num
+    exact ⟨hs, (exercise162 x hx hu hs).mpr root⟩
+
 end PhysicsDegree.Calculus.Trig
 end
