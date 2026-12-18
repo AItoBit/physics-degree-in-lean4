@@ -756,6 +756,699 @@ theorem torsionMeasurement (κ : ℝ) (hk : 0 < κ)
   rw [recoverGravity κ (4*0.30^2/12) 0.5 hk (by norm_num) ht]
   ring
 
+/-! ## Chapter 15, conceptual questions 1–20
+
+These results make the assumptions behind the mechanical explanations explicit.
+See the companion discussion for empirical and qualitative aspects.
+-/
+
+/-- Q1. Linear restoring acceleration specifies a solution in phase space. -/
+theorem hookeInitialData (m k : ℝ) (hm : 0 < m) (hk : 0 < k)
+    (x v : ℝ → ℝ) (dx : ∀ t, HasDerivAt x (v t) t)
+    (dv : ∀ t, HasDerivAt v (-(k/m)*x t) t) :
+    x = initialPosition (angularFrequency m k) (x 0) (v 0) := by
+  apply (fun h => (solutionFormula (angularFrequencyPos hm hk).ne' x v h).1)
+  intro t
+  refine ⟨dx t, ?_⟩
+  rw [pendulumLinearFrequency hk hm]
+  exact dv t
+
+/-- Q2–3. Two nonzero-amplitude motions with common frequency have the
+same least positive period regardless of phase. -/
+theorem commonPeriod {A B w φ ψ : ℝ} (ha : A ≠ 0) (hb : B ≠ 0) (hw : 0 < w) :
+    ∀ T > 0, Function.Periodic (displacement A w φ) T ∨
+      Function.Periodic (displacement B w ψ) T → period w ≤ T := by
+  intro T ht h
+  rcases h with h | h
+  · exact leastPositivePeriod ha hw ht h
+  · exact leastPositivePeriod hb hw ht h
+
+/-- Q4. At fixed mass, larger positive stiffness raises angular frequency. -/
+theorem stifferFaster (m k l : ℝ) (hm : 0 < m) (hk : 0 < k) (h : k < l) :
+    angularFrequency m k < angularFrequency m l := by
+  have ha := angularFrequencyPos hm hk
+  have hb := angularFrequencyPos hm (hk.trans h)
+  have he := div_lt_div_of_pos_right h hm
+  rw [← pendulumLinearFrequency hk hm, ← pendulumLinearFrequency (hk.trans h) hm] at he
+  nlinarith
+
+/-- Q5. Frequency falls with increased mass only under fixed stiffness. -/
+theorem heavierSlower (m n k : ℝ) (hm : 0 < m) (hk : 0 < k) (h : m < n) :
+    angularFrequency n k < angularFrequency m k := by
+  have hn := hm.trans h
+  have ha := angularFrequencyPos hm hk
+  have hb := angularFrequencyPos hn hk
+  have he : k/n < k/m := (div_lt_div_iff₀ hn hm).2 (mul_lt_mul_of_pos_left h hk)
+  rw [← pendulumLinearFrequency hk hn, ← pendulumLinearFrequency hk hm] at he
+  nlinarith
+
+/-- Q6. Static deflection decreases under fixed positive load. -/
+theorem reducedSag (F k l : ℝ) (hf : 0 < F) (hk : 0 < k) (h : k < l) :
+    F/l < F/k :=
+  (div_lt_div_iff₀ (hk.trans h) hk).2 (mul_lt_mul_of_pos_left h hf)
+
+/-- Q7. The equilibrium of a positive-stiffness spring is the strict
+minimum of the elastic potential. -/
+theorem springPotentialPositive (k x : ℝ) (hk : 0 < k) (hx : x ≠ 0) :
+    0 < k*x^2/2 := div_pos (mul_pos hk (sq_pos_of_ne_zero hx)) (by norm_num)
+
+/-- Q8. Instantaneous replacement of dissipated power forces zero energy derivative. -/
+theorem compensatedLoss (m b k : ℝ) (F x v : ℝ → ℝ)
+    (h : Driven m b k F x v) (balance : ∀ t, F t*v t = b*(v t)^2) (s t : ℝ) :
+    mechanicalEnergy m k x v s = mechanicalEnergy m k x v t := by
+  apply zeroPowerConservation
+  intro u
+  have hp := powerForDriven _ _ _ _ _ _ h u
+  rw [balance, sub_self] at hp
+  exact hp
+
+/-- Q10. A translated equilibrium changes neither velocity nor restoring displacement. -/
+theorem verticalProjection (A w φ z t : ℝ) :
+    HasDerivAt (fun s => displacement A w φ s + z) (speedComponent A w φ t) t :=
+  (displacementSlope A w φ t).add_const z
+
+/-- Q11. The disk radius sets the speed amplitude at fixed angular frequency. -/
+theorem largerRadiusFaster (A B w : ℝ) (hw : 0 < w) (h : A < B) :
+    A*w < B*w := mul_lt_mul_of_pos_right h hw
+
+/-- Q12. Equal periods require equal ratios of pendulum length to gravity. -/
+theorem retunePendulum (g h l r : ℝ) (hg : 0 < g) (hh : 0 < h) (hl : 0 < l)
+    (hr : 0 < r) (same : period (angularFrequency l g) = period (angularFrequency r h)) :
+    l/g = r/h := by
+  have e := pendulumPeriodSquared hg hl
+  rw [same, pendulumPeriodSquared hh hr] at e
+  have hp := Real.pi_pos
+  apply mul_left_cancel₀ (show 4*Real.pi^2 ≠ 0 from (mul_pos (by norm_num) (sq_pos_of_pos hp)).ne')
+  rw [← mul_div_assoc, ← mul_div_assoc, e]
+
+/-- Q13. A longer pendulum has a larger positive period. -/
+theorem longerPeriod (g l r : ℝ) (hg : 0 < g) (hl : 0 < l) (h : l < r) :
+    period (angularFrequency l g) < period (angularFrequency r g) := by
+  have h₁ := angularFrequencyPos hl hg
+  have h₂ := angularFrequencyPos (hl.trans h) hg
+  exact (div_lt_div_iff₀ h₁ h₂).2
+    (mul_lt_mul_of_pos_left (heavierSlower l r g hl hg h) (mul_pos (by norm_num) Real.pi_pos))
+
+/-- Q14. Zero-phase cosine begins at an extreme and zero-phase sine at the origin. -/
+theorem phaseConventions (A w : ℝ) :
+    displacement A w 0 0 = A ∧ speedComponent A w 0 0 = 0 ∧
+    HasDerivAt (fun t => A*Real.sin (w*t)) (A*w) 0 := by
+  refine ⟨by simp [displacement], by simp [speedComponent], ?_⟩
+  simpa using (oscillatoryDerivative w 0).const_mul A
+
+/-- Q15–17. Positive viscous damping dissipates energy strictly whenever
+the instantaneous velocity is nonzero. -/
+theorem strictDissipation (m b k : ℝ) (hb : 0 < b) (x v : ℝ → ℝ)
+    (h : Driven m b k (fun _ => 0) x v) (t : ℝ) (ht : v t ≠ 0) :
+    deriv (mechanicalEnergy m k x v) t < 0 := by
+  rw [(powerForDriven _ _ _ _ _ _ h t).deriv, zero_mul, zero_sub]
+  exact neg_neg_of_pos (mul_pos hb (sq_pos_of_ne_zero ht))
+
+/-- Q18. Opposite-phase loads cancel exactly, unlike coherent loads. -/
+theorem oppositeLoads (F w t : ℝ) :
+    F*Real.sin (w*t)+F*Real.sin (w*t+Real.pi)=0 := by
+  rw [Real.sin_add_pi]
+  ring
+
+/-- Q20. For fixed mass and drive frequency a change in stiffness detunes
+a previously resonant undamped model. -/
+theorem detune (k l m w : ℝ) (h : k=m*w^2) (hne : l ≠ k) :
+    0 < responseDenominator m 0 l w := by
+  have hd : l-m*w^2 ≠ 0 := sub_ne_zero.mpr (h ▸ hne)
+  simpa [responseDenominator] using sq_pos_of_ne_zero hd
+
+/-! ## University Physics Volume 1, chapter 15, problems 21–39
+PDF pages 41–42 (printed pages 801–802). All quantities below use SI units
+except the explicitly named kilometre and minute conversions. We take
+g = 9.80 m/s² for terrestrial weight calculations and ideal lossless springs.
+-/
+
+/-- 21. The sine trajectory is a phase-shifted cosine and has the same
+    least positive period. With zero phase cosine starts at rest at amplitude. -/
+theorem exercise21 (A w φ : ℝ) (ha : A ≠ 0) (hw : 0 < w) :
+    let x := fun t => A*Real.sin (w*t+φ)
+    Function.Periodic x (period w) ∧
+    (∀ T : ℝ, 0 < T → Function.Periodic x T → period w ≤ T) ∧
+    displacement A w 0 0 = A ∧ speedComponent A w 0 0 = 0 := by
+  have shift : (fun t => A*Real.sin (w*t+φ)) =
+      displacement A w (φ-Real.pi/2) := by
+    funext t
+    rw [displacement, ← add_sub_assoc, Real.cos_sub]
+    simp
+  dsimp only
+  rw [shift]
+  refine ⟨displacementPeriodic _ _ hw, fun T ht h => leastPositivePeriod ha hw ht h,
+    ?_, ?_⟩ <;> simp [displacement, speedComponent]
+
+/-- 22. Electrical period in seconds. -/
+theorem exercise22 : ∀ T : ℝ, 60*T = 1 → T = 1/60 := by intro T h; linarith
+
+/-- 23. Seconds per heartbeat, using 60 seconds per minute. -/
+theorem exercise23 : (60 : ℝ)/150 = 0.4 := by norm_num
+
+/-- 24. Tuning fork frequency in hertz. -/
+theorem exercise24 : 1 / ((2.50 : ℝ)/1000) = 400 := by norm_num
+
+/-- 25. Stroboscope flashes per second. -/
+theorem exercise25 : 1 / ((8.00 : ℝ)/100000) = 12500 := by norm_num
+
+/-- 26. One pulse per tread spacing, frequency in hertz. -/
+theorem exercise26 : (30 : ℝ)/(2/100) = 1500 := by norm_num
+
+/-- 27. Eight evenly staggered cylinders, each firing every two revolutions.
+    The answers are kilometres per hour and revolutions per minute. -/
+theorem exercise27 : (750 : ℝ)/(8/2)/2000*3600 = 337.5 ∧
+    (750 : ℝ)/(8/2)*60 = 11250 := by norm_num
+
+/-- 28. Clock spring stiffness in N/m inferred from the measured period. -/
+theorem exercise28 (k : ℝ) (hk : 0 < k)
+    (ht : 0.500 = period (angularFrequency 0.0150 k)) :
+    k = 6*Real.pi^2/25 := by
+  rw [recoverGravity k 0.0150 0.500 hk (by norm_num) ht]
+  ring
+
+/-- 29. Multiplying the mass by nine divides the frequency by three. -/
+theorem exercise29 (m k : ℝ) (hm : 0 < m) (hk : 0 < k) :
+    frequency (angularFrequency (9*m) k) = frequency (angularFrequency m k)/3 := by
+  have h9 : 0 < 9*m := mul_pos (by norm_num) hm
+  have hsq : 9*(angularFrequency (9*m) k)^2 = (angularFrequency m k)^2 := by
+    apply mul_left_cancel₀ hm.ne'
+    rw [springFrequencyLaw hm hk, ← mul_assoc, mul_comm m 9, springFrequencyLaw h9 hk]
+  have hw : 3*angularFrequency (9*m) k = angularFrequency m k := by
+    nlinarith [angularFrequencyPos h9 hk, angularFrequencyPos hm hk]
+  unfold frequency
+  rw [← hw]
+  ring
+
+/-- 30. The calibrated spring gives total mass in kg as a function of seconds. -/
+theorem exercise30Calibration (k M T : ℝ) (hk : 0 < k) (hm : 0 < M)
+    (h₀ : 1.50 = period (angularFrequency 0.500 k))
+    (h : T = period (angularFrequency M k)) : M = 2*T^2/9 := by
+  have a := springPeriodSquared (m := 0.500) (by norm_num) hk
+  have b := springPeriodSquared hm hk
+  rw [← h₀] at a
+  rw [← h] at b
+  have hc : 4*Real.pi^2/k = 9/2 := by
+    rw [show 4*Real.pi^2*0.500/k = (4*Real.pi^2/k)*0.500 by ring] at a
+    linarith
+  rw [show 4*Real.pi^2*M/k = (4*Real.pi^2/k)*M by ring, hc] at b
+  linarith
+
+/-- 30. Added mass, in kg, for a two-second period. -/
+theorem exercise30 (k M : ℝ) (hk : 0 < k) (hm : 0 < M)
+    (h₀ : 1.50 = period (angularFrequency 0.500 k))
+    (h : 2 = period (angularFrequency M k)) : M-0.500 = 7/18 := by
+  rw [exercise30Calibration k M 2 hk hm h₀ h]
+  norm_num
+
+/-- 31. Exact asymmetric leeway in kg and percent relative to the target
+    total mass of 8/9 kg, with inclusive time limits. -/
+
+theorem exercise31 (k M T : ℝ) (hk : 0 < k) (hm : 0 < M)
+    (h₀ : 1.50 = period (angularFrequency 0.500 k))
+    (h : T = period (angularFrequency M k)) :
+    ((1.99 ≤ T ∧ T ≤ 2.01) ↔
+      (-399/45000 ≤ M-8/9 ∧ M-8/9 ≤ 401/45000)) ∧
+    ((-399/45000 ≤ M-8/9 ∧ M-8/9 ≤ 401/45000) ↔
+      (-0.9975 ≤ 100*(M-8/9)/(8/9) ∧ 100*(M-8/9)/(8/9) ≤ 1.0025)) := by
+  have ht : 0 < T := by rw [h]; exact periodPositive (angularFrequencyPos hm hk)
+  have hc := exercise30Calibration k M T hk hm h₀ h
+  constructor
+  · constructor <;> rintro ⟨hl,hu⟩ <;> constructor <;> nlinarith
+  · constructor <;> rintro ⟨hl,hu⟩ <;> constructor <;> linarith
+
+/-- 32. Fish scale stiffness (N/m), inferred mass (kg), and mark spacing (m). -/
+theorem exercise32 (k m spacing : ℝ)
+    (h₁ : k*0.080 = 10*9.8) (h₂ : k*0.055 = m*9.8) (h₃ : k*spacing = 0.5*9.8) :
+    k = 1225 ∧ m = 6.875 ∧ spacing = 0.004 := by
+  have hk : k = 1225 := by linarith
+  subst k
+  exact ⟨rfl, by linarith, by linarith⟩
+
+/-- 33. Rugby scale stiffness (N/m) and eligibility by the strict mass limit (kg). -/
+theorem exercise33 (k m : ℝ)
+    (h₁ : k*0.0075 = 120*9.8) (h₂ : k*0.0048 = m*9.8) :
+    k = 156800 ∧ m = 76.8 ∧ m < 85 := by
+  exact ⟨by linarith, by linarith, by linarith⟩
+
+/-- 34. Ideal transfer from spring energy to plunger kinetic energy.
+    Results are stiffness in N/m and final compression force in N. -/
+theorem exercise34 (k : ℝ) (h : k*0.150^2/2 = 0.0500*20^2/2) :
+    k = 8000/9 ∧ k*0.150 = 400/3 := by
+  constructor <;> linarith
+
+/-- 35. Static stiffness (N/m). During contact, positive upward acceleration
+    of the rider requires greater compression (m) than at rest. -/
+theorem exercise35 (k : ℝ) (h : k*0.120 = 80*9.8) :
+    k = 19600/3 ∧ ∀ x a : ℝ, 0 < a → k*x-80*9.8=80*a → 0.120 < x := by
+  have hk : k = 19600/3 := by linarith
+  refine ⟨hk, ?_⟩
+  intro x a ha hx
+  rw [hk] at hx
+  linarith
+
+/-- 36. Two loaded lengths determine stiffness (N/m) and unloaded length (m). -/
+theorem exercise36 (k L : ℝ)
+    (ha : k*(0.200-L) = 0.300*9.8) (hb : k*(0.750-L) = 1.95*9.8) :
+    k = 29.4 ∧ L = 0.100 := by
+  have hk : k = 29.4 := by linarith
+  rw [hk] at ha
+  exact ⟨hk, by linarith⟩
+
+/-- 37. Nonnegative turning-point stretch after a two-metre free fall.
+    The gravitational work includes both the free fall and subsequent stretch. -/
+theorem exercise37Stretch (k x : ℝ) (hk : 0 < k) (hx : 0 ≤ x)
+    (he : k*x^2/2 = 90*9.8*(2+x)) :
+    x = (882 + Real.sqrt (882^2 + 3528*k))/k := by
+  have hs : (k*x-882)^2 = 882^2+3528*k := by
+    have hc := congrArg (fun y : ℝ => k*y) he
+    dsimp only at hc
+    linarith
+  have hp : 0 ≤ k*x-882 := by
+    by_contra! h
+    have hn := mul_nonneg hk.le hx
+    nlinarith [mul_nonpos_of_nonneg_of_nonpos hn h.le]
+  rw [← hs, Real.sqrt_sq hp]
+  exact (eq_div_iff hk.ne').mpr (by ring)
+
+/-- 37. Frequency (Hz) and maximum extension (m) at each rope length.
+    Twice the uniform length halves stiffness, with the same initial slack. -/
+theorem exercise37 (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (h₁ : 14000*x^2/2 = 90*9.8*(2+x))
+    (h₂ : 7000*y^2/2 = 90*9.8*(2+y)) :
+    frequency (angularFrequency 90 14000) = Real.sqrt (1400/9)/(2*Real.pi) ∧
+    x = (882 + Real.sqrt (882^2 + 3528*14000))/14000 ∧
+    frequency (angularFrequency 90 7000) = Real.sqrt (700/9)/(2*Real.pi) ∧
+    y = (882 + Real.sqrt (882^2 + 3528*7000))/7000 := by
+  refine ⟨?_, exercise37Stretch 14000 x (by norm_num) hx h₁, ?_,
+    exercise37Stretch 7000 y (by norm_num) hy h₂⟩ <;>
+    norm_num [frequency, angularFrequency]
+
+/-- 38. The rising vertical shadow starts at zero. The oscillator predicate
+    includes both derivatives, so acceleration is minus ω² times position. -/
+theorem exercise38 (A w : ℝ) (ha : 0 < A) (hw : 0 < w) :
+    Oscillator w (fun t => A*Real.sin (w*t)) (fun t => A*w*Real.cos (w*t)) ∧
+    A*Real.sin (w*0) = 0 ∧ 0 < A*w*Real.cos (w*0) := by
+  refine ⟨?_, by simp, by simpa using mul_pos ha hw⟩
+  intro t
+  have h : HasDerivAt (fun s : ℝ => w*s) w t := by
+    simpa only [mul_one] using (hasDerivAt_id' t).const_mul w
+  constructor
+  · convert h.sin.const_mul A using 1 <;> ring
+  · convert h.cos.const_mul (A*w) using 1 <;> ring
+
+/-- 39. Peak speed (m/s) attained in every phase and kinetic energy (J). -/
+theorem exercise39 (φ : ℝ) :
+    let w := angularFrequency 0.0100 1.25
+    (∀ t, |speedComponent 0.030 w φ t| ≤ 0.030*Real.sqrt 125) ∧
+    (∃ t, |speedComponent 0.030 w φ t| = 0.030*Real.sqrt 125) ∧
+    0.0100*(0.030*Real.sqrt 125)^2/2 = 0.0005625 := by
+  have hw : 0 < angularFrequency 0.0100 1.25 :=
+    angularFrequencyPos (by norm_num) (by norm_num)
+  have he : |0.030*angularFrequency 0.0100 1.25| = 0.030*Real.sqrt 125 := by
+    rw [abs_of_pos (mul_pos (by norm_num) hw)]
+    norm_num [angularFrequency]
+  obtain ⟨t, _, ht⟩ := speedAttained 0.030 _ φ hw
+  refine ⟨fun s => (speedBound 0.030 φ _ s).trans_eq he, ⟨t, ht.trans he⟩, ?_⟩
+  rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 125)]
+  norm_num
+
+/-- Problem 40, PDF p. 42. Ideal scotch yoke, radius 0.03 m, frequency
+60 Hz. The sharp upper bound for blade speed is 3.6π m/s. -/
+theorem problem40 (φ : ℝ) :
+    (∀ t, |speedComponent 0.03 (2*Real.pi*60) φ t| ≤ 3.6*Real.pi) ∧
+    ∃ t, |speedComponent 0.03 (2*Real.pi*60) φ t| = 3.6*Real.pi := by
+  have hw : 0 < 2*Real.pi*60 := by positivity
+  have hs : |(0.03 : ℝ)*(2*Real.pi*60)| = 3.6*Real.pi := by
+    rw [abs_of_pos (by positivity)]
+    ring
+  obtain ⟨t, _, ht⟩ := speedAttained 0.03 (2*Real.pi*60) φ hw
+  exact ⟨fun s => (speedBound 0.03 φ (2*Real.pi*60) s).trans_eq hs, t, ht.trans hs⟩
+
+/-- Problem 41, PDF p. 42. Parallel rays and a centered projection.
+At five revolutions per minute the radius-2 m shadow has the indicated
+position in m and velocity in m/s for arbitrary initial phase. -/
+theorem problem41 (φ t : ℝ) :
+    2*Real.pi*(5/60) = Real.pi/6 ∧
+    HasDerivAt (fun s : ℝ => 2*Real.cos (Real.pi/6*s+φ))
+      (-(Real.pi/3)*Real.sin (Real.pi/6*t+φ)) t := by
+  constructor
+  · ring
+  · have h := displacementSlope 2 (Real.pi/6) φ t
+    unfold displacement speedComponent at h
+    rw [show 2*(Real.pi/6) = Real.pi/3 by ring] at h
+    exact h
+
+/-- Problem 42, PDF p. 42. Length in m at 0.500 s, using the small-angle
+model with g = 9.80 m/s². -/
+theorem problem42 (l : ℝ) (hl : 0 < l)
+    (ht : 0.5 = period (angularFrequency l 9.8)) :
+    l = 0.6125 / Real.pi^2 := by
+  have h := recoverGravity 9.8 l 0.5 (by norm_num) hl ht
+  apply (eq_div_iff (by positivity : Real.pi^2 ≠ 0)).2
+  rw [mul_comm l]
+  linarith
+
+/-- Problem 43, PDF p. 43. Length in m for a one-second small-angle
+pendulum at g = 9.80 m/s². -/
+theorem problem43 (l : ℝ) (hl : 0 < l)
+    (ht : 1 = period (angularFrequency l 9.8)) :
+    l = 2.45 / Real.pi^2 := by
+  have h := recoverGravity 9.8 l 1 (by norm_num) hl ht
+  apply (eq_div_iff (by positivity : Real.pi^2 ≠ 0)).2
+  rw [mul_comm l]
+  linarith
+
+/-- Problem 44, PDF p. 43. Small-angle period in s for 1 m and g = 9.80 m/s². -/
+theorem problem44 :
+    period (angularFrequency 1 9.8) = 2*Real.pi / Real.sqrt 9.8 := by
+  simp [period, angularFrequency]
+
+/-- Problem 45, PDF p. 43. Treat the child as a point mass 4 m below
+the pivot. One full small-angle cycle in seconds, g = 9.80 m/s². -/
+theorem problem45 :
+    period (angularFrequency 4 9.8) = 2*Real.pi / Real.sqrt 2.45 := by
+  unfold period angularFrequency
+  rw [show (9.8 : ℝ)/4 = 2.45 by norm_num]
+
+/-- Problem 46, PDF p. 43. Small-angle frequency in Hz for 5 cm
+at g = 9.80 m/s². -/
+theorem problem46 : frequency (angularFrequency 0.05 9.8) = 7/Real.pi := by
+  have h := springFrequencyLaw (m := 0.05) (k := 9.8) (by norm_num) (by norm_num)
+  have hp := angularFrequencyPos (m := 0.05) (k := 9.8) (by norm_num) (by norm_num)
+  have hw : angularFrequency 0.05 9.8 = 14 := by nlinarith
+  rw [frequency, hw]
+  have hpi := Real.pi_pos
+  field_simp <;> ring
+
+/-- Problem 47, PDF p. 43. Replace both birds by a point mass at
+the combined center, 0.1 m from the pivot. Frequency in Hz at g = 9.80 m/s². -/
+theorem problem47 :
+    frequency (angularFrequency 0.1 9.8) = Real.sqrt 98 / (2*Real.pi) := by
+  unfold frequency angularFrequency
+  rw [show (9.8 : ℝ)/0.1 = 98 by norm_num]
+
+/-- Problem 48, PDF p. 43. Same small-angle pendulum, g in m/s².
+The new period in seconds differs by less than five milliseconds,
+illustrating the precision needed to detect the change. -/
+theorem problem48 (l : ℝ) (hl : 0 < l)
+    (ht : 3 = period (angularFrequency l 9.79)) :
+    let T := period (angularFrequency l 9.82)
+    T = Real.sqrt (9*9.79/9.82) ∧ 2.995 < T ∧ T < 2.996 := by
+  let T := period (angularFrequency l 9.82)
+  have hp : 0 < T := periodPositive (angularFrequencyPos hl (by norm_num))
+  have h := pendulumPeriodSquared (g := 9.79) (by norm_num) hl
+  rw [← ht] at h
+  have e : T^2 = 9*9.79/9.82 := by
+    unfold T
+    rw [pendulumPeriodSquared (by norm_num) hl]
+    linarith
+  change T = Real.sqrt (9*9.79/9.82) ∧ 2.995 < T ∧ T < 2.996
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← e, Real.sqrt_sq hp.le]
+  · nlinarith
+  · nlinarith
+
+/-- Problem 49, PDF p. 43. Gravity in m/s² from the two periods in s,
+keeping the small-angle pendulum length fixed. -/
+theorem problem49 (l g : ℝ) (hl : 0 < l) (hg : 0 < g)
+    (first : 2 = period (angularFrequency l 9.8))
+    (second : 1.99796 = period (angularFrequency l g)) :
+    g = 39.2 / 1.99796^2 := by
+  have h := recoverGravity 9.8 l 2 (by norm_num) hl first
+  rw [recoverGravity g l 1.99796 hg hl second]
+  rw [show 4*Real.pi^2*l = 39.2 by linarith]
+
+/-- Problem 50, PDF p. 43. Period multipliers at fixed gravity for
+doubling the length and reducing it by 5%, respectively. -/
+
+theorem problem50 (l g : ℝ) (hl : 0 < l) (hg : 0 < g) :
+    period (angularFrequency (2*l) g) = Real.sqrt 2 * period (angularFrequency l g) ∧
+    period (angularFrequency (0.95*l) g) = Real.sqrt 0.95 * period (angularFrequency l g) := by
+  have scale (r : ℝ) (hr : 0 < r) :
+      period (angularFrequency (r*l) g) = Real.sqrt r * period (angularFrequency l g) := by
+    have a := periodPositive (angularFrequencyPos (mul_pos hr hl) hg)
+    have b := periodPositive (angularFrequencyPos hl hg)
+    have c := mul_pos (Real.sqrt_pos.2 hr) b
+    have eq : period (angularFrequency (r*l) g)^2 =
+        (Real.sqrt r * period (angularFrequency l g))^2 := by
+      rw [mul_pow, Real.sq_sqrt hr.le, pendulumPeriodSquared hg (mul_pos hr hl),
+        pendulumPeriodSquared hg hl]
+      ring
+    exact (Real.sqrt_sq a.le).symm.trans ((congrArg Real.sqrt eq).trans (Real.sqrt_sq c.le))
+  exact ⟨scale 2 (by norm_num), scale 0.95 (by norm_num)⟩
+
+/-- Problem 51, PDF p. 43. Turning-point energies in J for fixed
+stiffness in N/m and amplitude in m. The loss is 5.91% per cycle. -/
+theorem problem51 (k A : ℝ) :
+    k*A^2/2 - k*((1-3/100)*A)^2/2 = (5.91/100)*(k*A^2/2) := by ring
+
+/-- Problem 52, PDF p. 43. Dissipated energy in J for the 1200 kg
+car returning to equilibrium at rest from 0.800 m/s. -/
+theorem problem52 : (1200 : ℝ)*0.800^2/2 = 384 := by norm_num
+
+/-- Problem 53, PDF p. 43. Energy in J removed from a 50000 N/m spring
+initially displaced by 0.075 m, starting and ending at rest. -/
+theorem problem53 : (50000 : ℝ)*0.075^2/2 = 140.625 := by norm_num
+
+/-- Problem 54, PDF p. 43. Equilibrium extension x in m, gravitational
+energy loss and elastic energy in J. Half the lost energy must leave
+the mechanical system during settling, e.g. through damping. -/
+theorem problem54 (x : ℝ) (balance : 40*x = 0.5*9.8) :
+    x = 0.1225 ∧ 0.5*9.8*x = 0.60025 ∧ 40*x^2/2 = 0.300125 ∧
+    0.5*9.8*x - 40*x^2/2 = 40*x^2/2 := by
+  have hx : x = 0.1225 := by linarith
+  rw [hx]
+  norm_num
+
+/-- Problem 55(a), PDF p. 43. Static friction criterion for extensions
+in m at g = 9.80 m/s². -/
+theorem problem55a (x : ℝ) :
+    150*x ≤ 0.1*0.75*9.8 ↔ x ≤ 0.0049 := by constructor <;> intro h <;> linarith
+
+/-- Problem 55(b), PDF p. 43. Start at twice the threshold. For the first
+positive sliding distance d in m ending at rest, work against kinetic
+friction equals the spring energy drop. The residual displacement is
+within the sticking interval, so this is also the total distance. -/
+theorem problem55b (d : ℝ) (hd : 0 < d)
+    (work : 150*(2*0.0049)^2/2 - 150*(2*0.0049-d)^2/2 = 0.085*0.75*9.8*d) :
+    d = 0.01127 ∧ 150*|2*0.0049-d| ≤ 0.1*0.75*9.8 := by
+  have h : d*(d-0.01127) = 0 := by linarith
+  have eq := sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hd.ne')
+  rw [eq]
+  norm_num
+
+/-- Problem 56(a), PDF p. 44. The amplitude equals the static extension
+a in m. At the bottom the upward Hooke force in N is twice the weight. -/
+theorem problem56a (k m g a : ℝ) (balance : k*a = m*g) :
+    k*(a+a) = 2*m*g := by rw [mul_add, balance]; ring
+
+/-- Problem 56(b–d), PDF p. 44. Downward coordinate in m from the unloaded
+end, g = 9.80 m/s². Interpret the printed M/m as N/m and use the vertical
+configuration. Equilibrium extension and amplitude are both 0.245 m.
+The sharp speed bound in m/s holds for any choice of time origin. -/
+theorem problem56bcd (a φ : ℝ) (balance : 10*a = 0.25*9.8) :
+    a = 0.245 ∧
+    (∀ t, |speedComponent a (angularFrequency 0.25 10) φ t| ≤ 0.245*Real.sqrt 40) ∧
+    ∃ t, |speedComponent a (angularFrequency 0.25 10) φ t| = 0.245*Real.sqrt 40 := by
+  have ha : a = 0.245 := by linarith
+  have hw : angularFrequency 0.25 10 = Real.sqrt 40 := by
+    unfold angularFrequency
+    rw [show (10 : ℝ)/0.25 = 40 by norm_num]
+  rw [ha, hw]
+  have hs : |(0.245 : ℝ)*Real.sqrt 40| = 0.245*Real.sqrt 40 := abs_of_pos (by positivity)
+  obtain ⟨t, _, ht⟩ := speedAttained 0.245 (Real.sqrt 40) φ (by positivity)
+  exact ⟨rfl, fun s => (speedBound 0.245 φ (Real.sqrt 40) s).trans_eq hs, t, ht.trans hs⟩
+
+/-- Problem 57, PDF p. 44. With negligible board mass and the same
+positive stiffness, infer the second diver's mass in kg from periods in s. -/
+theorem problem57 (m k : ℝ) (hm : 0 < m) (hk : 0 < k)
+    (first : 0.8 = period (angularFrequency 55 k))
+    (second : 1.05 = period (angularFrequency m k)) : m = 24255/256 := by
+  have h₁ := recoverGravity k 55 0.8 hk (by norm_num) first
+  have h₂ := recoverGravity k m 1.05 hk hm second
+  apply mul_left_cancel₀ (by positivity : Real.pi^2 ≠ 0)
+  linarith
+
+/-! ## University Physics Volume 1, chapter 15, PDF pp. 44–45
+
+Use SI units and the conventional classroom value g = 9.80 m/s² on Earth.
+Pendulum calculations use the small-angle model. -/
+
+/-- Problem 58. The same board stiffness gives a loaded frequency
+of √(32/17) Hz. The diver moves with the board. -/
+theorem problem58 (f : ℝ) (hf : 0 < f)
+    (same : (10+75)*f^2 = 10*4^2) : f = Real.sqrt (32/17) := by
+  have eq : f^2 = 32/17 := by linarith
+  rw [← eq, Real.sqrt_sq hf.le]
+
+/-- Problem 59. Static stiffness in N/m, bounce period in s, and
+peak speed in m/s for a 0.200 m amplitude. -/
+theorem problem59 (k : ℝ) (balance : k*0.250 = 8*9.8) :
+    k = 313.6 ∧ period (angularFrequency 8 k) = 2*Real.pi/Real.sqrt 39.2 ∧
+    0.2 * angularFrequency 8 k = Real.sqrt 39.2/5 := by
+  have hk : k = 313.6 := by linarith
+  have hw : angularFrequency 8 k = Real.sqrt 39.2 := by
+    unfold angularFrequency
+    rw [hk]
+    congr 1
+    norm_num
+  rw [hw, period]
+  exact ⟨hk, rfl, by ring⟩
+
+/-- Problem 60. The cosine trajectory starts from rest at 4 cm.
+At 3 s the displacement, velocity and acceleration are in m, m/s and m/s². -/
+theorem problem60 :
+    let w := angularFrequency 5 100
+    let x := displacement 0.04 w 0
+    let v := speedComponent 0.04 w 0
+    Oscillator w x v ∧ x 0 = 0.04 ∧ v 0 = 0 ∧
+    x 3 = 0.04*Real.cos (w*3) ∧ v 3 = -(0.04*w)*Real.sin (w*3) ∧
+    HasDerivAt v (-0.8*Real.cos (w*3)) 3 := by
+  dsimp only
+  refine ⟨phaseSolution _ _ _, by simp [displacement], by simp [speedComponent],
+    by simp [displacement], by simp [speedComponent], ?_⟩
+  have hw : (angularFrequency 5 100)^2 = 20 := by
+    linarith [springFrequencyLaw (m := 5) (k := 100) (by norm_num) (by norm_num)]
+  have h := velocitySlope 0.04 (angularFrequency 5 100) 0 3
+  rw [hw, displacement, add_zero] at h
+  convert h using 1 <;> ring
+
+/-- Problem 61. At fixed length the squared Moon/Earth period ratio
+is the inverse gravity ratio. The positive root gives the period ratio. -/
+theorem problem61 (ratio : ℝ) (hp : 0 < ratio) (law : 1.63*ratio^2 = 9.8) :
+    ratio = Real.sqrt (980/163) := by
+  have eq : ratio^2 = 980/163 := by linarith
+  rw [← eq, Real.sqrt_sq hp.le]
+
+/-- Problem 62. One revolution takes twelve Earth-clock hours multiplied
+by the period ratio. The result is in elapsed hours on the Moon. -/
+theorem problem62 (ratio hours : ℝ) (hp : 0 < ratio) (law : 1.63*ratio^2 = 9.8)
+    (turn : hours = 12*ratio) : hours = 12*Real.sqrt (980/163) := by
+  rw [turn, problem61 ratio hp law]
+
+/-- Problem 63. The fast clock registers 86405 s during 86400 s.
+The length must increase by the following fraction of its old value. -/
+theorem problem63 (fraction : ℝ)
+    (lengthLaw : 1+fraction = ((86400+5)/86400 : ℝ)^2) :
+    fraction = 34561/298598400 := by linarith
+
+/-- Problem 64. One-dimensional elastic impact at the lowest point,
+using relative speed reversal. The subsequent arc displacement is in m
+for a linearized pendulum of length 1 m. -/
+theorem problem64 (u v : ℝ) (momentum : 0.1*20 = 0.1*u+2*v)
+    (elastic : v-u = 20) (x dx : ℝ → ℝ)
+    (motion : Oscillator (angularFrequency 1 9.8) x dx)
+    (start : x 0 = 0) (launch : dx 0 = v) :
+    v = 40/21 ∧ x = initialPosition (angularFrequency 1 9.8) 0 (40/21) := by
+  have hv : v = 40/21 := by linarith
+  have hw := angularFrequencyPos (m := 1) (k := 9.8) (by norm_num) (by norm_num)
+  exact ⟨hv, by rw [(solutionFormula hw.ne' x dx motion).1, start, launch, hv]⟩
+
+/-- Problem 65. Sticking impact at the lowest point, then the
+small-angle arc displacement in m of the combined mass. -/
+theorem problem65 (v : ℝ) (momentum : 0.1*20 = (0.1+2)*v)
+    (x dx : ℝ → ℝ) (motion : Oscillator (angularFrequency 1 9.8) x dx)
+    (start : x 0 = 0) (launch : dx 0 = v) :
+    v = 20/21 ∧ x = initialPosition (angularFrequency 1 9.8) 0 (20/21) := by
+  have hv : v = 20/21 := by linarith
+  have hw := angularFrequencyPos (m := 1) (k := 9.8) (by norm_num) (by norm_num)
+  exact ⟨hv, by rw [(solutionFormula hw.ne' x dx motion).1, start, launch, hv]⟩
+
+/-- Problem 66. For a uniform rod pivoted at one end, T² scales
+with length. The result is the exact percentage increase for 10 °C. -/
+theorem problem66 (ratio : ℝ) (hp : 0 < ratio)
+    (rod : ratio^2 = 1 + 18/1000000*10) :
+    100*(ratio-1) = 100*(Real.sqrt 1.00018 - 1) := by
+  have eq : ratio^2 = 1.00018 := by linarith
+  rw [← eq, Real.sqrt_sq hp.le]
+
+/-- Problem 67. Period in seconds and sharp static-friction bound
+on a nonnegative amplitude in metres. -/
+theorem problem67 (A : ℝ) :
+    period (angularFrequency (2+0.5) 100) = 2*Real.pi/Real.sqrt 40 ∧
+    (0.5*(100/(2+0.5))*A ≤ 0.45*0.5*9.8 ↔ A ≤ 0.11025) := by
+  constructor
+  · have eq : (100 : ℝ)/(2+0.5) = 40 := by norm_num
+    rw [period, angularFrequency, eq]
+  · constructor <;> intro h <;> linarith
+
+/-- Problem 68. Energy in joules and elapsed time in seconds under
+constant net power input with no losses. -/
+theorem problem68 (t : ℝ)
+    (energy : 10^8*0.1^2/2 + 10^4*t = 10^8*0.5^2/2) :
+    (10 : ℝ)^8*0.1^2/2 = 500000 ∧ t = 1200 := by
+  exact ⟨by norm_num, by linarith⟩
+
+/-- Problem 69. The 2 s tuned absorber has stiffness in N/m and
+stores this energy in J at a 2 m displacement. -/
+theorem problem69 (k : ℝ) (tuning : k = 4*10^5*(2*Real.pi/2)^2) :
+    k = 400000*Real.pi^2 ∧ k*2^2/2 = 800000*Real.pi^2 := by
+  rw [tuning]
+  constructor <;> ring
+
+/-- Problem 70. Real cosine mode of the stable air parcel, with N in
+rad/s and initial displacement in m. This verifies the real mode only,
+rather than the complex exponential representation. -/
+theorem problem70 (N g density gradient z t : ℝ)
+    (stable : g/density*gradient = -(N^2)) :
+    HasDerivAt (displacement z N 0) (speedComponent z N 0 t) t ∧
+    HasDerivAt (speedComponent z N 0)
+      (g/density*gradient*displacement z N 0 t) t := by
+  rw [stable]
+  exact phaseSolution z N 0 t
+
+/-- Problem 71. Molecular force in N, with U in J and lengths in m. -/
+def molecularForce (U R r : ℝ) := 12*U*((R/r)^12-(R/r)^6)/r
+
+/-- Problem 71(a). The force equals the negative potential gradient. -/
+theorem problem71 (U R r : ℝ) (hr : 0 < r) :
+    HasDerivAt (fun x : ℝ => U*((R/x)^12-2*(R/x)^6))
+      (-molecularForce U R r) r := by
+  have h := (hasDerivAt_const r R).div (hasDerivAt_id' r) hr.ne'
+  have d := ((h.pow 12).sub ((h.pow 6).const_mul 2)).const_mul U
+  convert d using 1
+  unfold molecularForce
+  field_simp
+  <;> ring
+
+/-- Problem 71(b). The tangent law at equilibrium has Hooke stiffness
+72 U/R² in N/m. This uses differentiation in place of a series expansion. -/
+theorem problem71Hooke (U R : ℝ) (hR : 0 < R) :
+    molecularForce U R R = 0 ∧
+    HasDerivAt (molecularForce U R) (-(72*U/R^2)) R := by
+  constructor
+  · simp [molecularForce, div_self hR.ne']
+  · have h := (hasDerivAt_const R R).div (hasDerivAt_id' R) hR.ne'
+    have d := (((h.pow 12).sub (h.pow 6)).const_mul (12*U)).div
+      (hasDerivAt_id' R) hR.ne'
+    unfold molecularForce
+    convert d using 1
+    field_simp
+    <;> ring
+
+/-- Problem 72. Hours indicated since noon, with four-significant-digit
+rounding certified for both lengthening (23.88) and shortening (24.12).
+The hypotheses are the squared clock-rate laws for 24 actual hours. -/
+theorem problem72 (slow fast : ℝ) (hs : 0 < slow) (hf : 0 < fast)
+    (longer : 1.01*slow^2 = 24^2) (shorter : 0.99*fast^2 = 24^2) :
+    (23.875 < slow ∧ slow < 23.885) ∧ (24.115 < fast ∧ fast < 24.125) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · by_contra! h
+    nlinarith [mul_nonneg (sub_nonneg.mpr h) hs.le]
+  · by_contra! h
+    nlinarith [sq_nonneg (slow-23.885)]
+  · by_contra! h
+    nlinarith [mul_nonneg (sub_nonneg.mpr h) hf.le]
+  · by_contra! h
+    nlinarith [sq_nonneg (fast-24.125)]
+
+/-- Problem 73. Static compression in metres and the stiffness of each
+identical parallel spring in N/m. -/
+theorem problem73 (x k : ℝ) (balance : 130000*x = 1000*9.8)
+    (parallel : 4*k = 130000) : x = 49/650 ∧ k = 32500 := by
+  constructor <;> linarith
+
 end PhysicsDegree.RealAnalysis
 
 end
