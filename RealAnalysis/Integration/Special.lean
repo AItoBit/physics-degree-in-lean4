@@ -1137,8 +1137,8 @@ theorem exercise416 (x : ℝ) (h : 1 < x^4) :
   rw [abs_of_nonneg (sq_nonneg x), one_pow, ← pow_mul] at hd
   have hs : HasDerivAt (fun t : ℝ => t^2) (2*x) x := by
     simpa using hasDerivAt_pow 2 x
-  have hc : HasDerivAt (fun t : ℝ => arccos (1/t^2)) (1/(x^2*√(x^4-1))*(2*x)) x :=
-    hd.comp x hs
+  have chain := hd.comp x hs
+  have hc : HasDerivAt (fun t : ℝ => arccos (1/t^2)) (1/(x^2*√(x^4-1))*(2*x)) x := chain
   apply ((hc.pow 2).div_const 4).congr_deriv
   norm_num <;> ring
 
