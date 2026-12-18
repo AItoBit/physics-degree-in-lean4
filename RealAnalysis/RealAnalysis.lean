@@ -1415,7 +1415,7 @@ theorem problem71 (U R r : ℝ) (hr : 0 < r) :
   unfold molecularForce
   norm_num [Pi.div_apply]
   field_simp
-  <;> ring
+  ring
 
 /-- Problem 71(b). The tangent law at equilibrium has Hooke stiffness
 72 U/R² in N/m. This uses differentiation in place of a series expansion. -/
@@ -1431,7 +1431,7 @@ theorem problem71Hooke (U R : ℝ) (hR : 0 < R) :
     convert d using 1
     norm_num [Pi.sub_apply, Pi.div_apply, Pi.pow_apply, div_self hR.ne']
     field_simp
-    <;> ring
+    ring
 
 /-- Problem 72. Hours indicated since noon, with four-significant-digit
 rounding certified for both lengthening (23.88) and shortening (24.12).
@@ -1725,7 +1725,7 @@ theorem sineCosineMode (w A B : ℝ) :
     simpa only [mul_one] using (hasDerivAt_id' t).const_mul w
   refine ⟨(ht.cos.const_mul A).add (ht.sin.const_mul B), ?_⟩
   have hv := (ht.sin.neg.mul_const w).const_mul A
-  convert hv.add ((ht.cos.mul_const w).const_mul B) using 1 <;> ring
+  convert hv.add ((ht.cos.mul_const w).const_mul B) using 1; ring
 
 def underPosition (γ w X V t : ℝ) : ℝ :=
   Real.exp (-γ*t)*(X*Real.cos (w*t)+((V+γ*X)/w)*Real.sin (w*t))
@@ -1757,7 +1757,7 @@ theorem criticalInitial (m γ X V : ℝ) :
   have h := exponentialMode m (2*m*γ) (m*γ^2) (-γ) (by ring)
   refine ⟨freeModeCombination h (criticalMode m γ) X (V+γ*X), ?_, ?_⟩
   · simp [criticalPosition]
-  · simp [criticalVelocity] <;> ring
+  · simp [criticalVelocity]; ring
 
 /-- Coefficients of the slow and fast real modes, respectively. -/
 def slowWeight (γ d X V : ℝ) := (V+(γ+d)*X)/(2*d)
@@ -1780,9 +1780,9 @@ theorem overdampedInitial (m γ d X V : ℝ) (hd : 0 < d) :
   have h := exponentialMode m (2*m*γ) (m*(γ^2-d^2)) (-γ-d) (by ring)
   refine ⟨freeModeCombination (overdampedMode m γ d) h
     (slowWeight γ d X V) (fastWeight γ d X V), ?_, ?_⟩
-  · simp [overPosition, fastWeight] <;> ring
+  · simp [overPosition, fastWeight]
   · simp only [overVelocity, fastWeight, slowWeight, mul_zero, Real.exp_zero, one_mul]
-    field_simp <;> ring
+    field_simp; ring
 
 /-- Both quadratures are bounded, so the underdamped position tends to zero
 for arbitrary initial data when damping is positive. -/
@@ -1827,9 +1827,9 @@ theorem dampedInitialExistence (m b k X V : ℝ)
   have hγ : 0 < γ := div_pos hb (mul_pos (by norm_num) hm)
   have hcoef : 2*m*γ = b := by
     unfold γ
-    field_simp <;> ring
+    field_simp
   have hratio : 0 < k/m := div_pos hk hm
-  have hprod : m*(k/m) = k := by field_simp <;> ring
+  have hprod : m*(k/m) = k := by field_simp
   rcases lt_trichotomy (k/m) (γ^2) with h | h | h
   · let d := Real.sqrt (γ^2-k/m)
     have hd : 0 < d := Real.sqrt_pos.mpr (sub_pos.mpr h)
@@ -1971,8 +1971,8 @@ theorem curvedPathSlopes (t : ℝ) :
     HasDerivAt (fun x : ℝ => 0.5*x^2) t t ∧
     HasDerivAt (fun x : ℝ => 0.25*x^3) (0.75*t^2) t := by
   constructor
-  · convert ((hasDerivAt_id' t).pow 2).const_mul (0.5 : ℝ) using 1 <;> norm_num <;> ring
-  · convert ((hasDerivAt_id' t).pow 3).const_mul (0.25 : ℝ) using 1 <;> norm_num <;> ring
+  · convert ((hasDerivAt_id' t).pow 2).const_mul (0.5 : ℝ) using 1; norm_num; ring
+  · convert ((hasDerivAt_id' t).pow 3).const_mul (0.25 : ℝ) using 1; norm_num; ring
 
 /-- Example 7.4, PDF p. 8. Work by F = (5y,10x) along y = x²/2. -/
 theorem parabolicWork :
@@ -2015,7 +2015,7 @@ theorem translationalNonnegative (m v : ℝ) (hm : 0 ≤ m) :
 theorem momentumEnergy (m v p : ℝ) (hm : 0 < m) (hp : p = m*v) :
     translationalEnergy m v = p^2/(2*m) := by
   rw [hp, translationalEnergy]
-  field_simp <;> ring
+  field_simp
 
 /-- Section 7.2. Energy change under a Galilean velocity shift u. -/
 theorem energyFrameShift (m v u : ℝ) :
@@ -2056,7 +2056,7 @@ theorem kineticPower (m : ℝ) (v a F : ℝ → ℝ) (t : ℝ)
     HasDerivAt (fun s => translationalEnergy m (v s)) (F t*v t) t := by
   rw [law]
   unfold translationalEnergy
-  convert ((hv.pow 2).const_mul m).div_const 2 using 1 <;> norm_num <;> ring
+  convert ((hv.pow 2).const_mul m).div_const 2 using 1; norm_num; ring
 
 /-- Section 7.3. Integrating power gives the change in kinetic energy
 even when the force varies. The hypothesis covers the entire closed
@@ -2613,7 +2613,7 @@ energy alone and makes no medical claim about an electrical discharge. -/
 theorem workQuestion19 (power budget : ℝ) (hp : 0 < power) (hb : 0 < budget) :
     ∃ duration : ℝ, 0 < duration ∧ power*duration < budget := by
   refine ⟨(budget/2)/power, div_pos (half_pos hb) hp, ?_⟩
-  have eq : power*((budget/2)/power) = budget/2 := by field_simp <;> ring
+  have eq : power*((budget/2)/power) = budget/2 := by field_simp
   rw [eq]
   linarith
 
@@ -2625,7 +2625,7 @@ theorem workQuestion20 (weight height t : ℝ) (ht : 0 < t) :
     weight*height/(t/2) = 2*(weight*height/t) := by
   constructor
   · simp [planarWork]
-  · field_simp <;> ring
+  · field_simp
 
 /-- Question 21. A braking force has negative instantaneous power
 whenever the vehicle moves forwards and the force points backwards. -/
@@ -2777,7 +2777,7 @@ theorem workProblem84 (F θ D W N₁ N₂ r₁ r₂ : ℝ) :
     planarWork 0 N₂ D 0 = 0 ∧ planarWork (-r₁) 0 D 0 = -r₁*D ∧
     planarWork (-r₂) 0 D 0 = -r₂*D := by
   simp [planarWork]
-  <;> ring
+  ring
 
 /-- Problem 90, PDF p. 31. Workers' energy in J excludes elevator work.
 Route AFE uses 30 m upstairs, ABCDE uses 40 m below and 10 m above. -/
@@ -2819,11 +2819,11 @@ theorem workProblem106 (P m t : ℝ) (hp : 0 ≤ P) (hm : 0 < m) (ht : 0 < t) :
   · have h := ((hasDerivAt_id' t).const_mul C).mul (Real.hasDerivAt_sqrt ht.ne')
     convert h using 1
     field_simp
-    <;> nlinarith [congrArg (fun z : ℝ => C*z) hs]
+    nlinarith [congrArg (fun z : ℝ => C*z) hs]
   · have hc : C^2 = 8*P/(9*m) := Real.sq_sqrt (by positivity)
     change translationalEnergy m (3*C*Real.sqrt t/2) = P*t
     rw [translationalEnergy, div_pow, mul_pow, mul_pow, hc, hs]
-    field_simp <;> ring
+    field_simp; ring
 
 /-- Problem 107, PDF p. 32. Doubling speed doubles wheel power under
 constant drag and quadruples it under linear drag. Fuel energies for
@@ -2842,10 +2842,10 @@ theorem workProblem108 (M L v : ℝ) (hl : 0 < L) :
       (fun x : ℝ => (M*v^2/(2*L^3))*x^2) := by
     funext x
     unfold translationalEnergy
-    field_simp <;> ring
+    field_simp
   rw [eq, intervalIntegral.integral_const_mul, integratePower]
   norm_num
-  field_simp <;> ring
+  field_simp; ring
 
 /-- Problem 45(b). At a common speed and acceleration time a greater
 mass needs more mean mechanical power. Metabolic efficiency is separate. -/
@@ -2899,7 +2899,7 @@ theorem workArcIntegral (a b : ℝ) :
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
     (f := f) (fun u _ => hd u) (hc.intervalIntegrable _ _)]
   simp [f, show 2*(Real.pi/2) = Real.pi by ring]
-  <;> ring
+  ring
 
 theorem workProblem103 :
     (∫ t in (0 : ℝ)..Real.pi/2, 20*Real.cos t+10-30*Real.cos (2*t)) =
@@ -2950,20 +2950,20 @@ theorem arcPrimitiveSlope (u : ℝ) (hu : u^2 ≤ 1) :
   have he := Real.sq_sqrt hp.le
   have h : HasDerivAt (fun x : ℝ => 2-x^2) (-2*u) u := by
     convert ((hasDerivAt_id' u).pow 2).const_sub (2 : ℝ) using 1
-    norm_num <;> ring
+    norm_num
   have d := (Real.hasDerivAt_sqrt hp.ne').comp u h
   have q := (hasDerivAt_id' u).div d hs.ne'
   have r := (Real.hasDerivAt_arctan (u/Real.sqrt (2-u^2))).comp u q
   have eq : 1 + (u/Real.sqrt (2-u^2))^2 = 2/(Real.sqrt (2-u^2))^2 := by
     rw [div_pow, he]
     field_simp
-    <;> ring
+    ring
   unfold arcPrimitive
   refine derivativeValue ((((hasDerivAt_id' u).mul d).div_const 2).add r) ?_
   simp only [Function.comp_apply]
   rw [eq]
   field_simp
-  <;> nlinarith
+  nlinarith
 
 set_option maxHeartbeats 800000 in
 theorem workProblem43Exact :
@@ -2989,7 +2989,7 @@ theorem workProblem43Exact :
   unfold f arcPrimitive
   rw [show 10*Real.pi/10 = Real.pi by ring]
   norm_num [Real.arctan_neg, Real.arctan_one]
-  <;> ring
+  ring
 
 /-- A trajectory continuous at launch is determined by its forward speed.
 No differentiability at the instant of launch is required. -/
@@ -3041,6 +3041,7 @@ theorem workProblem106Distance (P m : ℝ) (hp : 0 ≤ P) (hm : 0 < m)
     exact root
   rw [hv]
   exact hd
+
 
 end PhysicsDegree.RealAnalysis
 

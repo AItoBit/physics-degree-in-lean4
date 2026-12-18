@@ -351,6 +351,7 @@ import RealAnalysis
 #print axioms PhysicsDegree.RealAnalysis.workProblem105
 #print axioms PhysicsDegree.RealAnalysis.workProblem102
 #print axioms PhysicsDegree.RealAnalysis.workProblem104
+#print axioms PhysicsDegree.RealAnalysis.derivativeValue
 #print axioms PhysicsDegree.RealAnalysis.arcPrimitiveSlope
 #print axioms PhysicsDegree.RealAnalysis.workProblem43Exact
 #print axioms PhysicsDegree.RealAnalysis.launchUnique
