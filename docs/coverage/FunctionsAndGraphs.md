@@ -429,11 +429,11 @@ Click a declaration to open the corresponding proof. Suffixes mark additional re
 | 302 | 110 | [exercise302](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L613), [exercise302Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1033) |
 | 303 | 110 | [exercise303](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L639), [exercise303Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L991) |
 | 304 | 110 | [exercise304](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L646), [exercise304Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1001) |
-| 305 | 110 | [exercise305](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L653), [exercise305Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1039) |
-| 306 | 110 | [exercise306](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L665), [exercise306Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1052) |
-| 307 | 110 | [exercise307](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L675), [exercise307Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1067) |
-| 308 | 110 | [exercise308](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L690), [exercise308Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1081) |
-| 309 | 110 | [exercise309](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L709), [exercise309Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1108) |
+| 305 | 110 | [exercise305](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L653), [exercise305Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1051) |
+| 306 | 110 | [exercise306](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L665), [exercise306Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1064) |
+| 307 | 110 | [exercise307](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L675), [exercise307Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1079) |
+| 308 | 110 | [exercise308](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L690), [exercise308Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1093) |
+| 309 | 110 | [exercise309](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L709), [exercise309Rounded](../../RealAnalysis/FunctionsAndGraphs/Logs.lean#L1120) |
 | 310 | 114 | [exercise310](../../RealAnalysis/FunctionsAndGraphs/Summary.lean#L22) |
 | 311 | 114 | [exercise311](../../RealAnalysis/FunctionsAndGraphs/Summary.lean#L27) |
 | 312 | 114 | [exercise312](../../RealAnalysis/FunctionsAndGraphs/Summary.lean#L41) |

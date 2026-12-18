@@ -1034,7 +1034,19 @@ theorem exercise302Rounded :
     |compounded 365-119123.62| < 0.005 ∧ |compounded 12-119094.28| < 0.005 ∧
     |compounded 4-119033.98| < 0.005 ∧ |compounded 1-118768.63| < 0.005 := by
   rw [exercise302.1, exercise302.2.1, exercise302.2.2.1, exercise302.2.2.2]
-  norm_num [abs_lt]
+  constructor
+  · have l : (1.00240002079 : ℝ) ≤ (73007/73000 : ℝ)^25 := by norm_num
+    have r : (73007/73000 : ℝ)^25 ≤ 1.00240002080 := by norm_num
+    have hl := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1.00240002079) l 73
+    have hr := pow_le_pow_left₀ (by positivity) r 73
+    rw [show (1825 : ℕ) = 25*73 by decide, pow_mul]
+    have low : (119123.615 : ℝ) < 100000 * 1.00240002079^73 := by norm_num
+    have high : (100000 : ℝ) * 1.00240002080^73 < 119123.625 := by norm_num
+    apply abs_lt.mpr
+    constructor
+    · linarith only [low,hl]
+    · linarith only [high,hr]
+  · norm_num [abs_lt]
 
 theorem exercise305Rounded :
     |316*Real.exp 0.0518-332.8| < 0.05 ∧ |Real.log 2/0.0074-93.67| < 0.005 := by
