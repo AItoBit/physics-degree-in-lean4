@@ -359,3 +359,6 @@ import RealAnalysis
 #print axioms PhysicsDegree.RealAnalysis.problem71Binomial
 #print axioms PhysicsDegree.RealAnalysis.problem71RemainderContinuous
 #print axioms PhysicsDegree.RealAnalysis.problem71QuadraticError
+#print axioms PhysicsDegree.RealAnalysis.suspensionUnderdampedSigns
+#print axioms PhysicsDegree.RealAnalysis.suspensionCriticalSigns
+#print axioms PhysicsDegree.RealAnalysis.suspensionOverdampedSigns

@@ -1901,6 +1901,63 @@ theorem overdampedInitial (m γ d X V : ℝ) (hd : 0 < d) :
   · simp only [overVelocity, fastWeight, slowWeight, mul_zero, Real.exp_zero, one_mul]
     field_simp; ring
 
+/-- After release from positive displacement and zero velocity, the
+underdamped car model passes beyond equilibrium and then returns past it. -/
+theorem suspensionUnderdampedSigns (γ w X : ℝ) (hw : 0 < w) (hX : 0 < X) :
+    0 < underPosition γ w X 0 ∧
+    underPosition γ w X 0 (Real.pi/w) < 0 ∧
+    0 < underPosition γ w X 0 (2*Real.pi/w) := by
+  have hp : w*(Real.pi/w) = Real.pi := by field_simp
+  have h2p : w*(2*Real.pi/w) = 2*Real.pi := by field_simp
+  have hneg : Real.exp (-γ*(Real.pi/w)) * (X * (-1)) < 0 :=
+    mul_neg_of_pos_of_neg (Real.exp_pos _) (by linarith)
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [underPosition] using hX
+  · simpa [underPosition, hp, Real.cos_pi, Real.sin_pi] using hneg
+  · simpa [underPosition, h2p, Real.cos_two_pi, Real.sin_two_pi] using
+      (mul_pos (Real.exp_pos (-γ*(2*Real.pi/w))) hX)
+
+/-- Critical release from rest stays on the initial side of equilibrium
+and has strictly negative velocity at each positive time. -/
+theorem suspensionCriticalSigns (γ X t : ℝ) (hγ : 0 < γ) (hX : 0 < X)
+    (ht : 0 < t) :
+    0 < criticalPosition γ X 0 t ∧ criticalVelocity γ X 0 t < 0 := by
+  have hpos : criticalPosition γ X 0 t =
+      X * (1 + γ*t) * Real.exp (-γ*t) := by unfold criticalPosition; ring
+  have hvel : criticalVelocity γ X 0 t =
+      -(X*γ^2*t*Real.exp (-γ*t)) := by unfold criticalVelocity; ring
+  rw [hpos, hvel]
+  constructor <;> positivity
+
+/-- Overdamped release from rest also stays on the initial side of
+equilibrium and has strictly negative velocity at each positive time. -/
+theorem suspensionOverdampedSigns (γ d X t : ℝ) (hd : 0 < d)
+    (hγ : d < γ) (hX : 0 < X) (ht : 0 < t) :
+    0 < overPosition γ d X 0 t ∧ overVelocity γ d X 0 t < 0 := by
+  let a := Real.exp ((-γ+d)*t)
+  let b := Real.exp ((-γ-d)*t)
+  have hb : 0 < b := Real.exp_pos _
+  have hab : b < a := Real.exp_lt_exp.mpr (by nlinarith [mul_pos hd ht])
+  have hpos : overPosition γ d X 0 t =
+      (X/(2*d))*((γ+d)*(a-b) + 2*d*b) := by
+    unfold overPosition slowWeight fastWeight
+    change ((0+(γ+d)*X)/(2*d))*a + (X-(0+(γ+d)*X)/(2*d))*b = _
+    field_simp
+    ring
+  have hvel : overVelocity γ d X 0 t =
+      -((X/(2*d)) * (γ^2-d^2) * (a-b)) := by
+    unfold overVelocity slowWeight fastWeight
+    change ((0+(γ+d)*X)/(2*d))*(a*(-γ+d)) +
+      (X-(0+(γ+d)*X)/(2*d))*(b*(-γ-d)) = _
+    field_simp
+    ring
+  have hgap := sub_pos.mpr hab
+  have hrate : 0 < γ+d := by linarith
+  have hk : 0 < γ^2-d^2 := by
+    nlinarith [mul_pos (sub_pos.mpr hγ) hrate]
+  rw [hpos, hvel]
+  constructor <;> positivity
+
 /-- Both quadratures are bounded, so the underdamped position tends to zero
 for arbitrary initial data when damping is positive. -/
 theorem underPositionDecay (γ w X V : ℝ) (hγ : 0 < γ) :
