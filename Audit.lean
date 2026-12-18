@@ -216,6 +216,10 @@ set_option pp.width 240
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.springSymmetry
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.restoringForce
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.restoringForce
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.rotationPreservesEnergy
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.rotationPreservesEnergy
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.midpointCoefficientIdentity
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.midpointCoefficientIdentity
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16.travelingProfile
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16.travelingProfile
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16.waveSuperposition
