@@ -7,6 +7,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 open scoped Real
 noncomputable section
@@ -352,7 +354,10 @@ theorem example32 :
     exact Real.arcsin_sin (by linarith) (by linarith)
 
 theorem exercise207 : Real.arctan (Real.sqrt 3/3) = π/6 := by
-  rw [← Real.tan_pi_div_six]
+  have h : Real.sqrt 3/3 = 1/Real.sqrt 3 := by
+    field_simp
+    <;> nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
+  rw [h, ← Real.tan_pi_div_six]
   exact Real.arctan_tan (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
 
 theorem exercise208 : Real.arccos (-Real.sqrt 2/2) = 3*π/4 := by
@@ -371,7 +376,7 @@ theorem exercise211 : Real.arccos (Real.sqrt 3/2) = π/6 := by
 
 theorem exercise212 : Real.cos (Real.arctan (Real.sqrt 3)) = 1/2 := by
   rw [Real.cos_arctan, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
-  norm_num
+  norm_num [show Real.sqrt 4 = 2 from by rw [show (4:ℝ) = 2^2 by norm_num, Real.sqrt_sq (by norm_num)]]
 
 theorem exercise213 : Real.sin (Real.arccos (Real.sqrt 2/2)) = Real.sqrt 2/2 := by
   rw [← Real.cos_pi_div_four, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]),
@@ -421,6 +426,202 @@ theorem exercise220 :
     InversePair (fun t => 25/4*t+54) (fun v => (v-54)/(25/4)) Set.univ Set.univ ∧
     (25/4*10+54 : ℝ) = 116.5 ∧ ((150-54)/(25/4) : ℝ) = 15.36 :=
   ⟨affinePair _ _ (by norm_num), by norm_num⟩
+
+/-! ### Applications and principal values -/
+
+def machDegrees (m : ℝ) := 360*Real.arcsin (1/m)/π
+
+/-- Rational certificates for sine. Iterate the triple angle formula twice.
+Starting with a small argument limits the cubic remainder. -/
+def lo (a b : ℝ) := 3*a-4*b^3
+def hi (a b : ℝ) := 3*b-4*a^3
+
+theorem cubeMono (a b : ℝ) (h : a ≤ b) : a^3 ≤ b^3 := by
+  have hn : 0 ≤ a^2+a*b+b^2 := by nlinarith [sq_nonneg (a+b),sq_nonneg a,sq_nonneg b]
+  linarith [mul_nonneg (sub_nonneg.mpr h) hn]
+
+theorem tripleBounds {a b t : ℝ} (h : a ≤ Real.sin t ∧ Real.sin t ≤ b) :
+    lo a b ≤ Real.sin (3*t) ∧ Real.sin (3*t) ≤ hi a b := by
+  rw [Real.sin_three_mul]
+  unfold lo hi
+  constructor <;> linarith [h.1,h.2,cubeMono _ _ h.1,cubeMono _ _ h.2]
+
+def lowerSin (t : ℝ) :=
+  let a := t-t^3/6
+  let b := t+t^3/6
+  lo (lo a b) (hi a b)
+
+def upperSin (t : ℝ) :=
+  let a := t-t^3/6
+  let b := t+t^3/6
+  hi (lo a b) (hi a b)
+
+theorem nineBounds (t : ℝ) (ht : 0 ≤ t) :
+    lowerSin t ≤ Real.sin (9*t) ∧ Real.sin (9*t) ≤ upperSin t := by
+  have h := Real.abs_sub_sin_le t
+  rw [abs_of_nonneg ht, abs_le] at h
+  have r : t-t^3/6 ≤ Real.sin t ∧ Real.sin t ≤ t+t^3/6 := by
+    constructor <;> linarith [h.1,h.2]
+  rw [show 9*t = 3*(3*t) by ring]
+  exact tripleBounds (tripleBounds r)
+
+theorem roundMach (m n a b : ℝ) (ha : 0 ≤ a) (hb : a ≤ b) (hc : 9*b ≤ π/2)
+    (hm : -1 ≤ 1/m) (hm' : 1/m ≤ 1)
+    (low : upperSin a < 1/m) (high : 1/m < lowerSin b)
+    (l : (n-0.5)*π < 360*(9*a)) (r : 360*(9*b) < (n+0.5)*π) :
+    n-0.5 < machDegrees m ∧ machDegrees m < n+0.5 := by
+  have hp := Real.pi_pos
+  have left : 9*a < Real.arcsin (1/m) := by
+    by_contra! h
+    have e := Real.strictMonoOn_sin.monotoneOn (Real.arcsin_mem_Icc (1/m))
+      (show 9*a ∈ Set.Icc (-(π/2)) (π/2) from ⟨by linarith, by linarith⟩) h
+    rw [Real.sin_arcsin hm hm'] at e
+    linarith [(nineBounds a ha).2]
+  have right : Real.arcsin (1/m) < 9*b := by
+    by_contra! h
+    have e := Real.strictMonoOn_sin.monotoneOn
+      (show 9*b ∈ Set.Icc (-(π/2)) (π/2) from ⟨by linarith, hc⟩) (Real.arcsin_mem_Icc (1/m)) h
+    rw [Real.sin_arcsin hm hm'] at e
+    linarith [(nineBounds b (ha.trans hb)).1]
+  unfold machDegrees
+  rw [lt_div_iff₀ hp, div_lt_iff₀ hp]
+  constructor <;> linarith
+
+set_option maxHeartbeats 1500000 in
+theorem exercise221 :
+    (91-0.5 < machDegrees 1.4 ∧ machDegrees 1.4 < 91+0.5) ∧
+    (42-0.5 < machDegrees 2.8 ∧ machDegrees 2.8 < 42+0.5) ∧
+    (27-0.5 < machDegrees 4.3 ∧ machDegrees 4.3 < 27+0.5) := by
+  have p := Real.pi_gt_d6
+  have q := Real.pi_lt_d6
+  refine ⟨roundMach _ _ 0.08801 0.08879 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_,
+    roundMach _ _ 0.04019 0.04097 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_,
+    roundMach _ _ 0.02569 0.02647 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;>
+    norm_num [upperSin, lowerSin, lo, hi] <;> linarith
+
+def machNumber (θ : ℝ) := 1/Real.sin (θ/2)
+theorem machInverse (θ : ℝ) (h : 0 ≤ θ) (k : θ ≤ π) :
+    2*Real.arcsin (1/machNumber θ) = θ := by
+  unfold machNumber
+  rw [one_div_one_div, Real.arcsin_sin (by linarith [Real.pi_pos]) (by linarith)]
+  ring
+
+theorem exercise222 :
+    machNumber (π/6) = 1/Real.sin (π/12) ∧ machNumber (2*π/7) = 1/Real.sin (π/7) ∧
+    machNumber (3*π/8) = 1/Real.sin (3*π/16) := by
+  unfold machNumber
+  rw [show π/6/2 = π/12 by ring, show 2*π/7/2 = π/7 by ring, show 3*π/8/2 = 3*π/16 by ring]
+  exact ⟨rfl,rfl,rfl⟩
+
+def city (x : ℝ) := 5+18*Real.sin (π/6*(x-4.6))
+theorem exercise223 :
+    city (4.6+6*Real.arcsin (8/9)/π) = 21 ∧
+    city (4.6+6*(π-Real.arcsin (8/9))/π) = 21 := by
+  have e (u : ℝ) : π/6*(4.6+6*u/π-4.6) = u := by field_simp; ring
+  unfold city
+  rw [e, e, Real.sin_pi_sub, Real.sin_arcsin (by norm_num : (-1:ℝ) ≤ 8/9) (by norm_num)]
+  norm_num
+
+def tide (t : ℝ) := 5*Real.sin (π/6*t-7*π/6)+8
+
+/-- The first rising crossing after midnight occurs after hour seven. -/
+theorem exercise224 :
+    tide (7+6*Real.arcsin 0.75/π) = 11.75 := by
+  unfold tide
+  rw [show π/6*(7+6*Real.arcsin 0.75/π)-7*π/6 = Real.arcsin 0.75 by field_simp; ring,
+    Real.sin_arcsin (by norm_num : (-1:ℝ) ≤ 0.75) (by norm_num)]
+  norm_num
+
+/-- Distance traveled from the initial position −6 before the first turn. -/
+def travel (t : ℝ) := -6*Real.cos (π*t/2)+6
+
+theorem exercise225 :
+    travel (2*Real.arccos 0.25/π) = 4.5 ∧
+    ∀ t : ℝ, 0 ≤ t → t < 2*Real.arccos 0.25/π → travel t < 4.5 := by
+  have hp := Real.pi_pos
+  have eq := Real.cos_arccos (by norm_num : (-1:ℝ) ≤ 0.25) (by norm_num)
+  constructor
+  · unfold travel
+    rw [show π*(2*Real.arccos 0.25/π)/2 = Real.arccos 0.25 by field_simp, eq]
+    norm_num
+  · intro t ht h
+    have hl := (lt_div_iff₀ hp).mp h
+    have he := Real.strictAntiOn_cos (show π*t/2 ∈ Set.Icc 0 π from
+      ⟨by positivity, by linarith [Real.arccos_le_pi 0.25]⟩) (Real.arccos_mem_Icc 0.25) (by linarith)
+    unfold travel
+    linarith
+
+/-- At four feet, the two slopes are exactly 11/8 and 5/8. -/
+theorem exercise226 :
+    Real.arctan (5.5/4)-Real.arctan (2.5/4) =
+      Real.arctan (11/8)-Real.arctan (5/8) := by norm_num
+
+theorem exercise227 :
+    Real.arctan (Real.tan 2.1) = 2.1-π ∧ Real.arccos (Real.cos 2.1) = 2.1 := by
+  have hp := Real.pi_gt_d6
+  have hq := Real.pi_lt_d6
+  constructor
+  · rw [← Real.tan_sub_pi 2.1]
+    exact Real.arctan_tan (by linarith) (by linarith)
+  · exact Real.arccos_cos (by norm_num) (by linarith)
+
+theorem exercise228 : (¬ ∃ x : ℝ, Real.sin x = -2) ∧ Real.tan (Real.arctan (-2)) = -2 := by
+  refine ⟨?_, Real.tan_arctan _⟩
+  rintro ⟨x,h⟩
+  linarith [Real.neg_one_le_sin x]
+
+/-! ### Project, pp. 84–85. The maximum of a linear combination -/
+
+def signal (a b x : ℝ) := a*Real.sin x+b*Real.cos x
+
+theorem signalPeriod (a b : ℝ) : Function.Periodic (signal a b) (2*π) := by
+  intro t
+  unfold signal
+  rw [Real.sin_add_two_pi, Real.cos_add_two_pi]
+
+theorem signalCircle (a b x : ℝ) :
+    signal a b x ^ 2 + (a*Real.cos x-b*Real.sin x)^2 = a^2+b^2 := by
+  unfold signal
+  calc
+    _ = (a^2+b^2)*(Real.sin x^2 + Real.cos x^2) := by ring
+    _ = _ := by rw [Real.sin_sq_add_cos_sq, mul_one]
+
+theorem signalBound (a b x : ℝ) : signal a b x ≤ Real.sqrt (a^2+b^2) := by
+  have he := Real.sq_sqrt (show 0 ≤ a^2+b^2 by positivity)
+  nlinarith [signalCircle a b x, sq_nonneg (a*Real.cos x-b*Real.sin x), Real.sqrt_nonneg (a^2+b^2)]
+
+theorem signalPeak (a b : ℝ) (hb : 0 < b) :
+    signal a b (Real.arctan (a/b)) = Real.sqrt (a^2+b^2) := by
+  let t := Real.arctan (a/b)
+  have hc : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo
+    ⟨Real.neg_pi_div_two_lt_arctan _, Real.arctan_lt_pi_div_two _⟩
+  have ht : Real.tan t = a/b := Real.tan_arctan _
+  rw [Real.tan_eq_sin_div_cos, div_eq_div_iff hc.ne' hb.ne'] at ht
+  have h : a*Real.cos t-b*Real.sin t = 0 := by linarith
+  have he := signalCircle a b t
+  rw [h, zero_pow (by decide : (2:ℕ) ≠ 0), add_zero] at he
+  have hs : 0 ≤ signal a b t := by
+    have e : signal a b t*b = (a^2+b^2)*Real.cos t := by
+      unfold signal
+      linarith [congrArg (fun u : ℝ => a*u) ht]
+    exact nonneg_of_mul_nonneg_left (show 0 ≤ signal a b t*b by rw [e]; positivity) hb
+  change signal a b t = _
+  rw [← he, Real.sqrt_sq hs]
+
+theorem projectFirst :
+    signal 1 1 (π/4) = Real.sqrt 2 ∧ ∀ x, signal 1 1 x ≤ signal 1 1 (π/4) := by
+  have h := signalPeak 1 1 (by norm_num)
+  rw [div_one, Real.arctan_one] at h
+  exact ⟨by rw [h]; norm_num, fun x => (signalBound 1 1 x).trans h.ge⟩
+
+theorem projectTable (a b : ℝ) (hb : 0 < b) :
+    ∀ x, signal a b x ≤ signal a b (Real.arctan (a/b)) := by
+  intro x
+  rw [signalPeak a b hb]
+  exact signalBound _ _ _
+
+theorem projectSine : signal 1 0 (π/2) = 1 ∧ ∀ x, signal 1 0 x ≤ 1 := by
+  simp [signal, Real.sin_le_one]
 
 end PhysicsDegree.Calculus.Inverse
 end

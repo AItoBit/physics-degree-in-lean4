@@ -57,7 +57,7 @@ theorem shiftedReciprocal (c y : ℝ) :
     · have h := div_ne_zero (by norm_num : (3 : ℝ) ≠ 0) hy
       intro hx
       exact h (by linarith)
-    · rw [add_sub_cancel_right]
+    · dsimp only; rw [add_sub_cancel_right]
       field_simp
 
 theorem example2 (x y : ℝ) :
@@ -78,7 +78,7 @@ theorem example2 (x y : ℝ) :
       linarith [Real.sqrt_nonneg (3*t+2)]
     · intro h
       refine ⟨((y+1)^2-2)/3, by nlinarith [sq_nonneg (y+1)], ?_⟩
-      rw [show 3*(((y+1)^2-2)/3)+2 = (y+1)^2 by ring, Real.sqrt_sq (by linarith : 0 ≤ y+1)]
+      dsimp only; rw [show 3*(((y+1)^2-2)/3)+2 = (y+1)^2 by ring, Real.sqrt_sq (by linarith : 0 ≤ y+1)]
       ring
 
 theorem checkpoint2 (x y : ℝ) :
@@ -90,7 +90,7 @@ theorem checkpoint2 (x y : ℝ) :
     linarith [Real.sqrt_nonneg (4-2*t)]
   · intro h
     refine ⟨(4-(y-5)^2)/2, by nlinarith [sq_nonneg (y-5)], ?_⟩
-    rw [show 4-2*((4-(y-5)^2)/2) = (y-5)^2 by ring, Real.sqrt_sq (sub_nonneg.mpr h)]
+    dsimp only; rw [show 4-2*((4-(y-5)^2)/2) = (y-5)^2 by ring, Real.sqrt_sq (sub_nonneg.mpr h)]
     ring
 
 /-- Table 1.1 in chronological order, degrees Fahrenheit. -/
@@ -170,7 +170,7 @@ theorem example7 (y : ℝ) :
     · intro h
       have hp := Real.sqrt_pos.mpr (sub_pos.mpr h)
       refine ⟨1/Real.sqrt (y-1), by positivity, ?_⟩
-      rw [one_div, one_div, inv_inv, Real.sq_sqrt (sub_pos.mpr h).le]
+      dsimp only; rw [one_div, one_div, inv_inv, Real.sq_sqrt (sub_pos.mpr h).le]
       ring
 
 theorem checkpoint5 (x : ℝ) (hx : 0 ≤ x) :
@@ -294,7 +294,7 @@ theorem exercise9 (x a h : ℝ) :
     (¬ (0 : ℝ) ≠ 0) ∧ f 1 = 2 ∧ f 3 = 2/3 ∧
     (x ≠ 0 → f (-x) = -(2/x)) ∧ (a ≠ 0 → f a = 2/a) ∧
     (a+h ≠ 0 → f (a+h) = 2/(a+h)) := by
-  exact ⟨by simp, by norm_num, rfl, fun _ => by simp, fun _ => rfl, fun _ => rfl⟩
+  exact ⟨by simp, by norm_num, rfl, fun _ => by simp [div_neg], fun _ => rfl, fun _ => rfl⟩
 
 theorem exercise10 (x a h : ℝ) :
     let f := fun t : ℝ => |t-7|+8
@@ -365,7 +365,7 @@ theorem exercise15 (x y : ℝ) :
       exact Real.sqrt_nonneg _
     · intro h
       exact ⟨(y^2+1)/8, by nlinarith, by
-        rw [show 8*((y^2+1)/8)-1=y^2 by ring, Real.sqrt_sq h]⟩
+        dsimp only; rw [show 8*((y^2+1)/8)-1=y^2 by ring, Real.sqrt_sq h]⟩
 
 theorem exercise16 (x y : ℝ) :
     0 < 3/(x^2+4) ∧ (3 : ℝ)/(0^2+4) = 3/4 ∧
@@ -396,7 +396,7 @@ theorem exercise17 (x y : ℝ) :
       linarith [Real.sqrt_nonneg (t+2)]
     · intro h
       exact ⟨(y+1)^2-2, by nlinarith [sq_nonneg (y+1)], by
-        rw [sub_add_cancel, Real.sqrt_sq (by linarith : 0 ≤ y+1)]; ring⟩
+        dsimp only; rw [sub_add_cancel, Real.sqrt_sq (by linarith : 0 ≤ y+1)]; ring⟩
 
 theorem exercise18 (x y : ℝ) :
     (0 < Real.sqrt (x-9) ↔ 9 < x) ∧
@@ -408,7 +408,7 @@ theorem exercise18 (x y : ℝ) :
   · intro h
     have hp : 0 < 1/y := by positivity
     refine ⟨(1/y)^2+9, by linarith [sq_pos_of_pos hp], ?_⟩
-    rw [add_sub_cancel_right, Real.sqrt_sq hp.le, one_div, one_div, inv_inv]
+    dsimp only; rw [add_sub_cancel_right, Real.sqrt_sq hp.le, one_div, one_div, inv_inv]
 
 theorem exercise19 (y : ℝ) :
     (Attained (fun t => t ≠ 4) (fun t => 3/(t-4)) y ↔ y ≠ 0) ∧
@@ -443,7 +443,7 @@ theorem exercise21 (x y : ℝ) :
       exact Real.sqrt_pos.mpr (div_pos (by norm_num) (sub_pos.mpr h))
     · intro h
       refine ⟨7/y^2+5, by linarith [show 0 < 7/y^2 by positivity], ?_⟩
-      rw [add_sub_cancel_right, show 7/(7/y^2)=y^2 by field_simp, Real.sqrt_sq h.le]
+      dsimp only; rw [add_sub_cancel_right, show 7/(7/y^2)=y^2 by field_simp, Real.sqrt_sq h.le]
 
 def sample : List ℝ := [-3,-2,-1,0,1,2,3]
 
@@ -492,6 +492,7 @@ theorem exercise29 (x y : ℝ) :
           Real.sq_sqrt h]⟩
   · rw [show x^2-1=(x-1)*(x-(-1)) by ring]
     simp [mul_eq_zero, sub_eq_zero]
+    exact or_congr_right (fun _ => by constructor <;> intro h <;> linarith)
 
 theorem exercise29Intervals :
     StrictAntiOn doubleWell (Set.Iic (-1)) ∧ StrictMonoOn doubleWell (Set.Icc (-1) 0) ∧
@@ -524,7 +525,7 @@ theorem exercise30 (x y : ℝ) :
       exact ⟨Real.sqrt (3-y)+2, by rw [add_sub_cancel_right, Real.sq_sqrt (sub_nonneg.mpr h)]; ring⟩
   · rw [show 3-(x-2)^2=(x-(2-Real.sqrt 3))*((2+Real.sqrt 3)-x) by
         nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)], mul_eq_zero,
-        sub_eq_zero, sub_eq_zero, eq_comm (2+Real.sqrt 3)]
+        sub_eq_zero, sub_eq_zero, show (2+Real.sqrt 3 = x) ↔ (x = 2+Real.sqrt 3) from eq_comm]
   · intro a _ b hb h
     change b ≤ 2 at hb
     nlinarith
@@ -790,7 +791,7 @@ theorem exercise58 (x : ℝ) :
     · rintro ⟨h,k⟩; nlinarith
   · intro h
     rw [Real.sqrt_eq_zero h, show 25-(x-4)^2=(x-(-1))*(9-x) by ring, mul_eq_zero,
-      sub_eq_zero, sub_eq_zero, eq_comm (9:ℝ)]
+      sub_eq_zero, sub_eq_zero, show ((9:ℝ) = x) ↔ (x = (9:ℝ)) from eq_comm]
   · rw [show (25-(0-4)^2 : ℝ)=3^2 by norm_num, Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 3)]
 
 end PhysicsDegree.Calculus.Review

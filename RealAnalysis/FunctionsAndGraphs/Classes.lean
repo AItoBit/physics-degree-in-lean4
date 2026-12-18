@@ -189,8 +189,7 @@ theorem example16b (x y : ℝ) :
     · rintro ⟨h,k⟩; nlinarith
   · constructor
     · rintro ⟨z,h,rfl⟩
-      exact ⟨Real.sqrt_nonneg _, by nlinarith [Real.sq_sqrt h, sq_nonneg z,
-        sq_nonneg (Real.sqrt (4-z^2)-2)]⟩
+      exact ⟨Real.sqrt_nonneg _, by nlinarith [Real.sq_sqrt h, sq_nonneg z, sq_nonneg (Real.sqrt (4-z^2)-2)]⟩
     · rintro ⟨h,k⟩
       have hp : 0 ≤ 4-y^2 := by nlinarith
       refine ⟨Real.sqrt (4-y^2), ?_, ?_⟩
@@ -341,7 +340,7 @@ theorem checkpoint15 (x : ℝ) (lo : 0 < x) (hi : x ≤ 3) :
 and nonzero horizontal scalings, including their compositions. -/
 theorem transformGraph (f : ℝ → ℝ) (a b h k x : ℝ) (ha : a ≠ 0) :
     b*f (((a*x+h)-h)/a)+k = b*f x+k := by
-  rw [add_sub_cancel_right, mul_div_cancel_right₀ _ ha]
+  rw [add_sub_cancel_right, mul_comm a x, mul_div_cancel_right₀ _ ha]
 
 /-- Example 1.21. Images of all points of the two parent graphs. -/
 theorem example21 (x : ℝ) (hx : 0 ≤ x) :

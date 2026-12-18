@@ -1,4 +1,7 @@
 import FunctionsAndGraphs.Classes
+import FunctionsAndGraphs.Exponential
 import FunctionsAndGraphs.Inverse
+import FunctionsAndGraphs.Logs
 import FunctionsAndGraphs.Review
+import FunctionsAndGraphs.Summary
 import FunctionsAndGraphs.Trig
