@@ -1927,7 +1927,7 @@ theorem suspensionCriticalSigns (γ X t : ℝ) (hγ : 0 < γ) (hX : 0 < X)
   have hvel : criticalVelocity γ X 0 t =
       -(X*γ^2*t*Real.exp (-γ*t)) := by unfold criticalVelocity; ring
   rw [hpos, hvel]
-  constructor <;> positivity
+  exact ⟨by positivity, neg_neg_of_pos (by positivity)⟩
 
 /-- Overdamped release from rest also stays on the initial side of
 equilibrium and has strictly negative velocity at each positive time. -/
@@ -1956,7 +1956,7 @@ theorem suspensionOverdampedSigns (γ d X t : ℝ) (hd : 0 < d)
   have hk : 0 < γ^2-d^2 := by
     nlinarith [mul_pos (sub_pos.mpr hγ) hrate]
   rw [hpos, hvel]
-  constructor <;> positivity
+  exact ⟨by positivity, neg_neg_of_pos (by positivity)⟩
 
 /-- Both quadratures are bounded, so the underdamped position tends to zero
 for arbitrary initial data when damping is positive. -/
