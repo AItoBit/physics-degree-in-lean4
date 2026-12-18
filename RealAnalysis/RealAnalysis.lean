@@ -1468,10 +1468,12 @@ theorem problem71Binomial (U R e : ℝ) (hR : 0 < R) (he : -1 < e) :
         -(12*U/R)*((1 + e)^6 - 1)/(1 + e)^13 := by
       unfold molecularForce
       rw [hratio]
-      field_simp [hR.ne', hs] <;> ring
+      field_simp [hR.ne', hs]
+      ring
     _ = -(72*U/R)*e + (12*U/R) *
         (6*e*(1 + e)^13 - ((1 + e)^6 - 1))/(1 + e)^13 := by
-      field_simp [hR.ne', hs] <;> ring
+      field_simp [hR.ne', hs]
+      ring
     _ = _ := by
       rw [hnum]
       unfold molecularHookeRemainder
@@ -1480,8 +1482,16 @@ theorem problem71Binomial (U R e : ℝ) (hR : 0 < R) (he : -1 < e) :
 /-- The factor left after dividing the error by e² is regular at equilibrium. -/
 theorem problem71RemainderContinuous (U R : ℝ) :
     ContinuousAt (molecularHookeRemainder U R) 0 := by
-  unfold molecularHookeRemainder molecularBinomialThirteen molecularBinomialSix
-  fun_prop (disch := norm_num)
+  have hSix : Continuous molecularBinomialSix := by
+    unfold molecularBinomialSix
+    exact continuous_const.add (continuous_id.const_mul 20).add ((continuous_id.pow 2).const_mul 15).add ((continuous_id.pow 3).const_mul 6).add (continuous_id.pow 4)
+  have hThirteen : Continuous molecularBinomialThirteen := by
+    unfold molecularBinomialThirteen
+    exact continuous_const.add (continuous_id.const_mul 78).add ((continuous_id.pow 2).const_mul 286).add ((continuous_id.pow 3).const_mul 715).add ((continuous_id.pow 4).const_mul 1287).add ((continuous_id.pow 5).const_mul 1716).add ((continuous_id.pow 6).const_mul 1716).add ((continuous_id.pow 7).const_mul 1287).add ((continuous_id.pow 8).const_mul 715).add ((continuous_id.pow 9).const_mul 286).add ((continuous_id.pow 10).const_mul 78).add ((continuous_id.pow 11).const_mul 13).add (continuous_id.pow 12)
+  have hDen : Continuous (fun e : ℝ => (1 + e)^13) :=
+    (continuous_const.add continuous_id).pow 13
+  exact (((hThirteen.const_mul 6).sub hSix).const_mul (12*U/R)).continuousAt.div
+    hDen.continuousAt (by norm_num)
 
 /-- A local quadratic error bound in the dimensionless displacement. -/
 theorem problem71QuadraticError (U R : ℝ) (hR : 0 < R) :
