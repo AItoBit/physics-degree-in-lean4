@@ -1,1 +1,4 @@
+import FunctionsAndGraphs.Classes
 import FunctionsAndGraphs.Inverse
+import FunctionsAndGraphs.Review
+import FunctionsAndGraphs.Trig

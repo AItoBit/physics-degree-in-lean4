@@ -66,7 +66,7 @@ theorem example28 :
     (¬ Set.InjOn (fun x : ℝ => ⌊x⌋) (Set.Ici 0)) ∧ Function.Injective (fun x : ℝ => 1/x) := by
   constructor
   · intro h
-    have e := h (show (0 : ℝ) ∈ Set.Ici 0 from le_rfl)
+    have e := h (show (0 : ℝ) ∈ Set.Ici 0 by simp)
       (show (1/2 : ℝ) ∈ Set.Ici 0 by norm_num) (by norm_num)
     norm_num at e
   · intro x y h
@@ -108,6 +108,7 @@ theorem checkpoint24 :
 theorem squareBranch (a b : ℝ) :
     InversePair (fun x => (x-a)^2+b) (fun y => Real.sqrt (y-b)+a)
       (Set.Ici a) (Set.Ici b) := by
+  simp only [InversePair, Set.mem_Ici, Set.mem_Iic, Set.mem_Iio, Set.mem_Ioi, Set.mem_setOf_eq]
   constructor
   · intro x hx
     change a ≤ x at hx
@@ -138,6 +139,7 @@ theorem example31 :
 
 theorem checkpoint26 :
     InversePair (fun x => 1/x^2) (fun y => -Real.sqrt (1/y)) (Set.Iio 0) (Set.Ioi 0) := by
+  simp only [InversePair, Set.mem_Ici, Set.mem_Iic, Set.mem_Iio, Set.mem_Ioi, Set.mem_setOf_eq]
   constructor
   · intro x hx
     change x < 0 at hx
@@ -216,10 +218,11 @@ theorem exercise191 :
 
 theorem exercise192 :
     InversePair (fun x => (x-1)^2) (fun y => 1-Real.sqrt y) (Set.Iic 1) (Set.Ici 0) := by
+  simp only [InversePair, Set.mem_Ici, Set.mem_Iic, Set.mem_Iio, Set.mem_Ioi, Set.mem_setOf_eq]
   constructor
   · intro x hx
     change x ≤ 1 at hx
-    refine ⟨sq_nonneg _, ?_⟩
+    refine ⟨show 0 ≤ (x-1)^2 from sq_nonneg _, ?_⟩
     rw [Real.sqrt_sq_eq_abs, abs_of_nonpos (sub_nonpos.mpr hx)]
     ring
   · intro y hy
@@ -233,15 +236,191 @@ theorem exercise193 :
 
 theorem exercise194 :
     InversePair (fun x => 1/(x+2)) (fun y => 1/y-2) {x | x ≠ -2} {y | y ≠ 0} := by
+  simp only [InversePair, Set.mem_Ici, Set.mem_Iic, Set.mem_Iio, Set.mem_Ioi, Set.mem_setOf_eq]
   constructor
   · intro x hx
     change x ≠ -2 at hx
-    refine ⟨one_div_ne_zero (by linarith : x+2 ≠ 0), ?_⟩
+    refine ⟨one_div_ne_zero (by intro e; apply hx; linarith : x+2 ≠ 0), ?_⟩
     rw [one_div_one_div, add_sub_cancel_right]
   · intro y hy
     change y ≠ 0 at hy
     refine ⟨show 1/y-2 ≠ -2 by have := one_div_ne_zero hy; intro e; apply this; linarith, ?_⟩
     rw [sub_add_cancel, one_div_one_div]
+
+theorem exercise195 :
+    InversePair (fun x => x/2+1) (fun y => 2*y-2) Set.univ Set.univ := by
+  constructor <;> intro t _ <;> refine ⟨Set.mem_univ _, ?_⟩ <;> ring
+
+/-- Decreasing exponential through (0,1), (-1,2), (-2,4). -/
+theorem exercise196 :
+    InversePair (fun x => Real.exp (-x*Real.log 2)) (fun y => -Real.log y/Real.log 2)
+      Set.univ (Set.Ioi 0) := by
+  simp only [InversePair, Set.mem_Ici, Set.mem_Iic, Set.mem_Iio, Set.mem_Ioi, Set.mem_setOf_eq]
+  have hp := Real.log_pos (by norm_num : (1:ℝ) < 2)
+  constructor
+  · intro x _
+    refine ⟨Real.exp_pos _, ?_⟩
+    rw [Real.log_exp]
+    field_simp
+    <;> ring
+  · intro y hy
+    refine ⟨Set.mem_univ _, ?_⟩
+    rw [show -(-Real.log y/Real.log 2)*Real.log 2 = Real.log y by field_simp]
+    exact Real.exp_log hy
+
+/-- Reflection of the two segments through (0,1), (4,6), (8,8). -/
+theorem exercise197 (x y : ℝ) :
+    ((0 ≤ x ∧ x ≤ 4 ∧ y = 1+5*x/4) ∨ (4 ≤ x ∧ x ≤ 8 ∧ y = 4+x/2)) ↔
+    ((1 ≤ y ∧ y ≤ 6 ∧ x = 4*(y-1)/5) ∨ (6 ≤ y ∧ y ≤ 8 ∧ x = 2*(y-4))) := by
+  constructor <;> rintro (⟨a,b,c⟩|⟨a,b,c⟩)
+  · left; exact ⟨by linarith, by linarith, by linarith⟩
+  · right; exact ⟨by linarith, by linarith, by linarith⟩
+  · left; exact ⟨by linarith, by linarith, by linarith⟩
+  · right; exact ⟨by linarith, by linarith, by linarith⟩
+
+theorem exercise198 :
+    InversePair (fun x => Real.sqrt (-x)) (fun y => -y^2) (Set.Iic 0) (Set.Ici 0) := by
+  simp only [InversePair, Set.mem_Ici, Set.mem_Iic, Set.mem_Iio, Set.mem_Ioi, Set.mem_setOf_eq]
+  constructor
+  · intro x hx
+    refine ⟨Real.sqrt_nonneg _, ?_⟩
+    rw [Real.sq_sqrt (neg_nonneg.mpr hx), neg_neg]
+  · intro y hy
+    refine ⟨show -y^2 ≤ 0 from neg_nonpos.mpr (sq_nonneg y), ?_⟩
+    rw [neg_neg, Real.sqrt_sq hy]
+
+theorem exercise199 :
+    InversePair (fun x => 8*x) (fun y => y/8) Set.univ Set.univ := by
+  simpa using affinePair 8 0 (by norm_num)
+
+theorem exercise200 :
+    InversePair (fun x => 8*x+3) (fun y => (y-3)/8) Set.univ Set.univ :=
+  affinePair 8 3 (by norm_num)
+
+theorem exercise201 : ¬ Function.LeftInverse (fun y : ℝ => (y+5)/7) (fun x => 5*x-7) := by
+  intro h
+  have := h 0
+  norm_num at this
+
+theorem exercise202 : ¬ Function.LeftInverse (fun y : ℝ => 3/2*y+3) (fun x => 2/3*x+2) := by
+  intro h
+  have := h 0
+  norm_num at this
+
+theorem exercise203 :
+    InversePair (fun x => 1/(x-1)) (fun y => 1/y+1) {x | x ≠ 1} {y | y ≠ 0} := by
+  simp only [InversePair, Set.mem_Ici, Set.mem_Iic, Set.mem_Iio, Set.mem_Ioi, Set.mem_setOf_eq]
+  constructor
+  · intro x hx
+    refine ⟨one_div_ne_zero (sub_ne_zero.mpr hx), ?_⟩
+    rw [one_div_one_div, sub_add_cancel]
+  · intro y hy
+    change y ≠ 0 at hy
+    refine ⟨show 1/y+1 ≠ 1 by have := one_div_ne_zero hy; intro e; apply this; linarith, ?_⟩
+    rw [add_sub_cancel_right, one_div_one_div]
+
+theorem exercise204 :
+    InversePair (fun x => x^3+1) (fun y => cubeRoot (y-1)) Set.univ Set.univ := exercise191
+
+theorem exercise205 :
+    InversePair (fun x => x^2+2*x+1) (fun y => -1+Real.sqrt y) (Set.Ici (-1)) (Set.Ici 0) := by
+  rw [show (fun x : ℝ => x^2+2*x+1) = (fun x => (x+1)^2) by funext x; ring,
+    show (fun y : ℝ => -1+Real.sqrt y) = (fun y => Real.sqrt y-1) by funext y; ring]
+  exact example31.2
+
+theorem exercise206 :
+    InversePair (fun x => Real.sqrt (4-x^2)) (fun y => Real.sqrt (4-y^2))
+      (Set.Icc 0 2) (Set.Icc 0 2) := by
+  suffices h : ∀ x ∈ Set.Icc (0:ℝ) 2, Real.sqrt (4-x^2) ∈ Set.Icc (0:ℝ) 2 ∧
+      Real.sqrt (4-Real.sqrt (4-x^2)^2) = x from ⟨h,h⟩
+  rintro x ⟨h,k⟩
+  have e := Real.sq_sqrt (by nlinarith : 0 ≤ 4-x^2)
+  refine ⟨⟨Real.sqrt_nonneg _, by nlinarith [sq_nonneg x]⟩, ?_⟩
+  rw [e, sub_sub_cancel, Real.sqrt_sq h]
+
+theorem example32 :
+    Real.arcsin (-Real.sqrt 3/2) = -(π/3) ∧ Real.tan (Real.arctan (-1/3)) = -1/3 ∧
+    Real.arccos (Real.cos (5*π/4)) = 3*π/4 ∧ Real.arcsin (Real.cos (2*π/3)) = -(π/6) := by
+  have hp := Real.pi_pos
+  refine ⟨?_, Real.tan_arctan _, ?_, ?_⟩
+  · rw [show -Real.sqrt 3/2 = Real.sin (-(π/3)) by rw [Real.sin_neg, Real.sin_pi_div_three]; ring]
+    exact Real.arcsin_sin (by linarith) (by linarith)
+  · rw [show 5*π/4 = 2*π-3*π/4 by ring, Real.cos_two_pi_sub]
+    exact Real.arccos_cos (by linarith) (by linarith)
+  · rw [show 2*π/3 = π-π/3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three,
+      show -(1/2 : ℝ) = Real.sin (-(π/6)) by rw [Real.sin_neg, Real.sin_pi_div_six]]
+    exact Real.arcsin_sin (by linarith) (by linarith)
+
+theorem exercise207 : Real.arctan (Real.sqrt 3/3) = π/6 := by
+  rw [← Real.tan_pi_div_six]
+  exact Real.arctan_tan (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+
+theorem exercise208 : Real.arccos (-Real.sqrt 2/2) = 3*π/4 := by
+  rw [show -Real.sqrt 2/2 = Real.cos (3*π/4) by
+    rw [show 3*π/4 = π-π/4 by ring, Real.cos_pi_sub, Real.cos_pi_div_four]; ring]
+  exact Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+
+/-- Principal arccotangent takes values between 0 and π. -/
+theorem exercise209 : π/2 - Real.arctan 1 = π/4 := by rw [Real.arctan_one]; ring
+
+theorem exercise210 : Real.arcsin (-1) = -(π/2) := by rw [Real.arcsin_neg, Real.arcsin_one]
+
+theorem exercise211 : Real.arccos (Real.sqrt 3/2) = π/6 := by
+  rw [← Real.cos_pi_div_six]
+  exact Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+
+theorem exercise212 : Real.cos (Real.arctan (Real.sqrt 3)) = 1/2 := by
+  rw [Real.cos_arctan, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
+  norm_num
+
+theorem exercise213 : Real.sin (Real.arccos (Real.sqrt 2/2)) = Real.sqrt 2/2 := by
+  rw [← Real.cos_pi_div_four, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]),
+    Real.sin_pi_div_four, Real.cos_pi_div_four]
+
+theorem exercise214 : Real.arcsin (Real.sin (π/3)) = π/3 :=
+  Real.arcsin_sin (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+
+theorem exercise215 : Real.arctan (Real.tan (-(π/6))) = -(π/6) :=
+  Real.arctan_tan (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+
+/-- Recover Fahrenheit from Celsius. -/
+theorem exercise216 :
+    InversePair (fun x => 5/9*(x-32)) (fun y => 9/5*y+32) Set.univ Set.univ := by
+  constructor <;> intro t _ <;> refine ⟨Set.mem_univ _, ?_⟩ <;> ring
+
+/-- The nonnegative radial distance in centimetres is recovered from speed. -/
+theorem exercise217 (x v : ℝ) (hx : 0 ≤ x) (hv : v ≤ 20) :
+    (500*(0.04-x^2) = v ↔ x = Real.sqrt (0.04-v/500)) := by
+  constructor
+  · intro h
+    rw [show 0.04-v/500 = x^2 by linarith, Real.sqrt_sq hx]
+  · intro h
+    rw [h, Real.sq_sqrt (by linarith : 0 ≤ 0.04-v/500)]
+    ring
+
+theorem exercise217Values :
+    (0.04-15/500 : ℝ) = 0.1^2 ∧ (0.04-10/500 : ℝ) = 0.02 ∧
+      (0.04-5/500 : ℝ) = 0.03 := by norm_num
+
+theorem exercise218 :
+    InversePair (fun x => 2*x+24) (fun y => (y-24)/2) Set.univ Set.univ ∧
+    (2*6+24 : ℝ) = 36 ∧ (2*8+24 : ℝ) = 40 ∧ (2*10+24 : ℝ) = 44 ∧
+    (2*12+24 : ℝ) = 48 ∧ ((46-24)/2 : ℝ) = 11 ∧ ((52-24)/2 : ℝ) = 14 ∧
+    ((62-24)/2 : ℝ) = 19 ∧ ((70-24)/2 : ℝ) = 23 :=
+  ⟨affinePair 2 24 (by norm_num), by norm_num⟩
+
+theorem exercise219 (p c : ℝ) (hp : p < 85) (hc : 0 ≤ c) :
+    (75*p/(85-p) = c ↔ p = 85*c/(75+c)) ∧
+    (75*25/(85-25) : ℝ) = 125/4 ∧ (75*40/(85-40) : ℝ) = 200/3 ∧
+    (75*50/(85-50) : ℝ) = 750/7 ∧ (85*50/(75+50) : ℝ) = 34 := by
+  refine ⟨?_, by norm_num⟩
+  rw [div_eq_iff (by linarith : 85-p ≠ 0), eq_div_iff (by linarith : 75+c ≠ 0)]
+  constructor <;> intro h <;> linarith
+
+theorem exercise220 :
+    InversePair (fun t => 25/4*t+54) (fun v => (v-54)/(25/4)) Set.univ Set.univ ∧
+    (25/4*10+54 : ℝ) = 116.5 ∧ ((150-54)/(25/4) : ℝ) = 15.36 :=
+  ⟨affinePair _ _ (by norm_num), by norm_num⟩
 
 end PhysicsDegree.Calculus.Inverse
 end
