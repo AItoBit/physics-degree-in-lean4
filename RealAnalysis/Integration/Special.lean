@@ -1129,11 +1129,18 @@ theorem exercise415 (x : ℝ) (h : 4 < x^2) :
   refine (((secantD 2 x (by norm_num) (by nlinarith)).pow 2).div_const 4).congr_deriv ?_
   norm_num <;> ring_nf <;> simp
 
+set_option maxHeartbeats 800000 in
 theorem exercise416 (x : ℝ) (h : 1 < x^4) :
     HasDerivAt (fun t : ℝ => (arccos (1/t^2))^2/4) (x*arccos (1/x^2)/(x^2*√(x^4-1))) x := by
-  refine ((((secantD 1 (x^2) one_pos (by nlinarith)).comp x ((hasDerivAt_id' x).pow 2)).pow 2).div_const 4).congr_deriv ?_
-  rw [abs_of_nonneg (sq_nonneg x)]
-  norm_num [Pi.pow_apply,← pow_mul] <;> ring
+  have hsq : (1:ℝ)^2 < (x^2)^2 := by rw [one_pow,← pow_mul]; exact h
+  have hd := secantD 1 (x^2) one_pos hsq
+  rw [abs_of_nonneg (sq_nonneg x), one_pow, ← pow_mul] at hd
+  have hs : HasDerivAt (fun t : ℝ => t^2) (2*x) x := by
+    simpa using hasDerivAt_pow 2 x
+  have hc : HasDerivAt (fun t : ℝ => arccos (1/t^2)) (1/(x^2*√(x^4-1))*(2*x)) x :=
+    hd.comp x hs
+  apply ((hc.pow 2).div_const 4).congr_deriv
+  norm_num <;> ring
 
 theorem exercise417 (x : ℝ) (hx : 2 ≤ x) :
     (∫ t in (2:ℝ)..x, 1/(t*√(t^2-4)))=arccos (2/x)/2 := by

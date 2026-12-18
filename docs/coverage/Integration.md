@@ -534,7 +534,7 @@ The grids in 57 and the piecewise plots in 160–163 use readings from the illus
 | 374 | 100 | [exercise374](../../RealAnalysis/Integration/Special.lean#L664) |
 | 375 | 100 | [exercise375](../../RealAnalysis/Integration/Special.lean#L668) |
 | 376 | 100 | [exercise376](../../RealAnalysis/Integration/Special.lean#L677) |
-| 377 | 100 | [exercise377](../../RealAnalysis/Integration/Special.lean#L680), [exercise377Bound](../../RealAnalysis/Integration/Special.lean#L686), [exercise377Least](../../RealAnalysis/Integration/Special.lean#L1450) |
+| 377 | 100 | [exercise377](../../RealAnalysis/Integration/Special.lean#L680), [exercise377Bound](../../RealAnalysis/Integration/Special.lean#L686), [exercise377Least](../../RealAnalysis/Integration/Special.lean#L1457) |
 | 378 | 100 | [exercise378](../../RealAnalysis/Integration/Special.lean#L696), [exercise378Moving](../../RealAnalysis/Integration/Special.lean#L701) |
 | 379 | 100 | [exercise379](../../RealAnalysis/Integration/Special.lean#L724) |
 | 380 | 100 | [exercise380](../../RealAnalysis/Integration/Special.lean#L730) |
@@ -545,7 +545,7 @@ The grids in 57 and the piecewise plots in 160–163 use readings from the illus
 | 385 | 101 | [exercise385](../../RealAnalysis/Integration/Special.lean#L782) |
 | 386 | 101 | [exercise386](../../RealAnalysis/Integration/Special.lean#L794) |
 | 387 | 101 | [exercise387](../../RealAnalysis/Integration/Special.lean#L801) |
-| 388 | 101 | [exercise388](../../RealAnalysis/Integration/Special.lean#L811), [exercise388Difference](../../RealAnalysis/Integration/Special.lean#L1415) |
+| 388 | 101 | [exercise388](../../RealAnalysis/Integration/Special.lean#L811), [exercise388Difference](../../RealAnalysis/Integration/Special.lean#L1422) |
 | 389 | 101 | [exercise389](../../RealAnalysis/Integration/Special.lean#L849) |
 | 390 | 101 | [exercise390](../../RealAnalysis/Integration/Special.lean#L858) |
 | 391 | 107 | [exercise391](../../RealAnalysis/Integration/Special.lean#L973) |
@@ -573,29 +573,29 @@ The grids in 57 and the piecewise plots in 160–163 use readings from the illus
 | 413 | 108 | [exercise413](../../RealAnalysis/Integration/Special.lean#L1117) |
 | 414 | 108 | [exercise414](../../RealAnalysis/Integration/Special.lean#L1122) |
 | 415 | 108 | [exercise415](../../RealAnalysis/Integration/Special.lean#L1127) |
-| 416 | 108 | [exercise416](../../RealAnalysis/Integration/Special.lean#L1132) |
-| 417 | 108 | [exercise417](../../RealAnalysis/Integration/Special.lean#L1138) |
-| 418 | 108 | [exercise418](../../RealAnalysis/Integration/Special.lean#L1153) |
-| 419 | 108 | [exercise419](../../RealAnalysis/Integration/Special.lean#L1165) |
-| 420 | 108 | [exercise420](../../RealAnalysis/Integration/Special.lean#L1175) |
-| 421 | 108 | [exercise421](../../RealAnalysis/Integration/Special.lean#L1191) |
-| 422 | 108 | [exercise422](../../RealAnalysis/Integration/Special.lean#L1210) |
-| 423 | 108 | [exercise423](../../RealAnalysis/Integration/Special.lean#L1215) |
+| 416 | 108 | [exercise416](../../RealAnalysis/Integration/Special.lean#L1133) |
+| 417 | 108 | [exercise417](../../RealAnalysis/Integration/Special.lean#L1145) |
+| 418 | 108 | [exercise418](../../RealAnalysis/Integration/Special.lean#L1160) |
+| 419 | 108 | [exercise419](../../RealAnalysis/Integration/Special.lean#L1172) |
+| 420 | 108 | [exercise420](../../RealAnalysis/Integration/Special.lean#L1182) |
+| 421 | 108 | [exercise421](../../RealAnalysis/Integration/Special.lean#L1198) |
+| 422 | 108 | [exercise422](../../RealAnalysis/Integration/Special.lean#L1217) |
+| 423 | 108 | [exercise423](../../RealAnalysis/Integration/Special.lean#L1222) |
 | 424 | 108 | [exercise424](../../RealAnalysis/Integration/Special.lean#L1095) |
-| 425 | 108 | [exercise425](../../RealAnalysis/Integration/Special.lean#L1220) |
-| 426 | 108 | [exercise426](../../RealAnalysis/Integration/Special.lean#L1186) |
-| 427 | 108 | [exercise427](../../RealAnalysis/Integration/Special.lean#L1224) |
-| 428 | 108 | [exercise428](../../RealAnalysis/Integration/Special.lean#L1230) |
-| 429 | 108 | [exercise429](../../RealAnalysis/Integration/Special.lean#L1237) |
-| 430 | 108 | [exercise430](../../RealAnalysis/Integration/Special.lean#L1253) |
-| 431 | 108 | [exercise431](../../RealAnalysis/Integration/Special.lean#L1271) |
-| 432 | 108 | [exercise432](../../RealAnalysis/Integration/Special.lean#L1279) |
-| 433 | 108 | [exercise433](../../RealAnalysis/Integration/Special.lean#L1287) |
-| 434 | 108 | [exercise434](../../RealAnalysis/Integration/Special.lean#L1299), [exercise434Limit](../../RealAnalysis/Integration/Special.lean#L1315) |
-| 435 | 108 | [exercise435](../../RealAnalysis/Integration/Special.lean#L1324) |
-| 436 | 109 | [exercise436](../../RealAnalysis/Integration/Special.lean#L1337), [exercise436Area](../../RealAnalysis/Integration/Special.lean#L1355), [exercise436Bounds](../../RealAnalysis/Integration/Special.lean#L1395) |
-| 437 | 109 | [exercise437](../../RealAnalysis/Integration/Special.lean#L1376) |
-| 438 | 109 | [exercise438](../../RealAnalysis/Integration/Special.lean#L1380) |
+| 425 | 108 | [exercise425](../../RealAnalysis/Integration/Special.lean#L1227) |
+| 426 | 108 | [exercise426](../../RealAnalysis/Integration/Special.lean#L1193) |
+| 427 | 108 | [exercise427](../../RealAnalysis/Integration/Special.lean#L1231) |
+| 428 | 108 | [exercise428](../../RealAnalysis/Integration/Special.lean#L1237) |
+| 429 | 108 | [exercise429](../../RealAnalysis/Integration/Special.lean#L1244) |
+| 430 | 108 | [exercise430](../../RealAnalysis/Integration/Special.lean#L1260) |
+| 431 | 108 | [exercise431](../../RealAnalysis/Integration/Special.lean#L1278) |
+| 432 | 108 | [exercise432](../../RealAnalysis/Integration/Special.lean#L1286) |
+| 433 | 108 | [exercise433](../../RealAnalysis/Integration/Special.lean#L1294) |
+| 434 | 108 | [exercise434](../../RealAnalysis/Integration/Special.lean#L1306), [exercise434Limit](../../RealAnalysis/Integration/Special.lean#L1322) |
+| 435 | 108 | [exercise435](../../RealAnalysis/Integration/Special.lean#L1331) |
+| 436 | 109 | [exercise436](../../RealAnalysis/Integration/Special.lean#L1344), [exercise436Area](../../RealAnalysis/Integration/Special.lean#L1362), [exercise436Bounds](../../RealAnalysis/Integration/Special.lean#L1402) |
+| 437 | 109 | [exercise437](../../RealAnalysis/Integration/Special.lean#L1383) |
+| 438 | 109 | [exercise438](../../RealAnalysis/Integration/Special.lean#L1387) |
 | 439 | 114 | [exercise439](../../RealAnalysis/Integration/Review.lean#L52) |
 | 440 | 114 | [exercise440](../../RealAnalysis/Integration/Review.lean#L61) |
 | 441 | 114 | [exercise441](../../RealAnalysis/Integration/Review.lean#L65) |

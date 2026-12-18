@@ -677,7 +677,7 @@ theorem exercise155 (x : ℝ) :
 theorem exercise156 (x : ℝ) (hx : 0 < x) :
     HasDerivAt (fun u => ∫ t in (1:ℝ)..Real.sqrt u, t^2/(1+t^4))
       ((Real.sqrt x)^2/(1+(Real.sqrt x)^4)*(1/(2*Real.sqrt x))) x := by
-  have hc : Continuous (fun t : ℝ => t^2/(1+t^4)) := by fun_prop (disch := positivity)
+  have hc : Continuous (fun t : ℝ => t^2/(1+t^4)) := by fun_prop (disch := intros; positivity)
   exact upper _ hc 1 (Real.hasDerivAt_sqrt hx.ne')
 
 theorem exercise157 (x : ℝ) :
