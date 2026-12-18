@@ -423,7 +423,7 @@ theorem pendulumTorque (m l g θ a : ℝ) (hm : 0 < m) (hl : 0 < l)
   <;> ring
 
 theorem smallAngleError (g l θ : ℝ) :
-    |-(g/l)*Real.sin θ - (-(g/l)*θ)| ≤ |g/l|*(|θ|^3/6) := by
+    |-(g/l)*Real.sin θ - (-(g/l)*θ)| ≤ |g/l| * (|θ|^3/6) := by
   rw [show -(g/l)*Real.sin θ - (-(g/l)*θ) = (g/l)*(θ-Real.sin θ) by ring, abs_mul]
   exact mul_le_mul_of_nonneg_left (Real.abs_sub_sin_le θ) (abs_nonneg _)
 
@@ -487,6 +487,7 @@ theorem drivenSuperposition (m b k c : ℝ) (F G x v y u : ℝ → ℝ)
   obtain ⟨hx,a,hv,eq⟩ := h t
   obtain ⟨hy,d,hu,eq'⟩ := g t
   refine ⟨hx.add (hy.const_mul c), a+c*d, hv.add (hu.const_mul c), ?_⟩
+  dsimp only
   rw [← eq, ← eq']
   ring
 
@@ -571,6 +572,189 @@ theorem peakMinimum (m b k w r : ℝ) (hr : 2*m^2*r^2=2*m*k-b^2) :
   rw [peakDifference m b k w r hr]
   exact sq_nonneg _
 
+
+theorem phaseAtTime (w φ θ : ℝ) (hw : 0 < w) :
+    w*((θ-φ)/w)+φ=θ := by
+  field_simp
+  <;> ring
+
+theorem amplitudeAttained (A w φ : ℝ) (hw : 0 < w) :
+    ∃ t, displacement A w φ t = A ∧ speedComponent A w φ t = 0 := by
+  refine ⟨(0-φ)/w, ?_⟩
+  simp only [displacement, speedComponent, phaseAtTime w φ 0 hw]
+  simp
+
+theorem speedAttained (A w φ : ℝ) (hw : 0 < w) :
+    ∃ t, displacement A w φ t = 0 ∧ |speedComponent A w φ t| = |A*w| := by
+  refine ⟨(Real.pi/2-φ)/w, ?_⟩
+  simp only [displacement, speedComponent, phaseAtTime w φ (Real.pi/2) hw]
+  simp
+
+theorem leastPositivePeriod {A w φ T : ℝ} (hA : A ≠ 0) (hw : 0 < w)
+    (ht : 0 < T) (h : Function.Periodic (displacement A w φ) T) : period w ≤ T := by
+  have eq := h ((0-φ)/w)
+  unfold displacement at eq
+  have hz := phaseAtTime w φ 0 hw
+  have hs : w*((0-φ)/w+T)+φ=w*T := by linarith
+  rw [hs, hz, Real.cos_zero] at eq
+  have hc : Real.cos (w*T) = 1 := mul_left_cancel₀ hA eq
+  by_contra! hsmall
+  have upper : w*T < 2*Real.pi := by
+    rw [mul_comm]
+    exact (lt_div_iff₀ hw).mp hsmall
+  have lower := mul_pos hw ht
+  have hp := Real.pi_pos
+  exact lower.ne' ((Real.cos_eq_one_iff_of_lt_of_lt (by linarith) upper).mp hc)
+
+theorem equilibriumAllPeriods (w φ T : ℝ) :
+    Function.Periodic (displacement 0 w φ) T := by
+  intro t
+  simp [displacement]
+
+theorem equilibriumHasNoLeastPeriod (w φ T : ℝ) (ht : 0 < T) :
+    ∃ S, 0 < S ∧ S < T ∧ Function.Periodic (displacement 0 w φ) S :=
+  ⟨T/2, by linarith, by linarith, equilibriumAllPeriods w φ _⟩
+
+def circularPoint (A w φ t : ℝ) : ℝ × ℝ :=
+  (A*Real.cos (w*t+φ), A*Real.sin (w*t+φ))
+
+theorem circularRadius (A w φ t : ℝ) :
+    (circularPoint A w φ t).1^2 + (circularPoint A w φ t).2^2 = A^2 := by
+  simp only [circularPoint, mul_pow, ← mul_add, unitCircle, mul_one]
+
+theorem circularProjection (A w φ : ℝ) :
+    Oscillator w (fun t => (circularPoint A w φ t).1) (speedComponent A w φ) :=
+  phaseSolution A w φ
+
+theorem circularTangent (A w φ t : ℝ) :
+    HasDerivAt (fun s => (circularPoint A w φ s).2) (w*(circularPoint A w φ t).1) t := by
+  have h := (slopeAffine w φ t).sin.const_mul A
+  change HasDerivAt (fun s => (circularPoint A w φ s).2)
+    (A*(Real.cos (w*t+φ)*w)) t at h
+  convert h using 1
+  simp only [circularPoint]
+  ring
+
+theorem responsePositive {m b k w : ℝ} (hb : 0 < b) (hw : 0 < w) :
+    0 < responseDenominator m b k w :=
+  add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_pos (mul_pos hb hw))
+
+theorem forcedCoefficients (m b k F w : ℝ) (hb : 0 < b) (hw : 0 < w) :
+    ∃ u v : ℝ, (k-m*w^2)*u-b*w*v=F ∧ (k-m*w^2)*v+b*w*u=0 := by
+  have hd : responseDenominator m b k w ≠ 0 := (responsePositive hb hw).ne'
+  refine ⟨(k-m*w^2)*F/responseDenominator m b k w,
+    -(b*w)*F/responseDenominator m b k w, ?_, ?_⟩
+  · field_simp
+    unfold responseDenominator
+    ring
+  · field_simp
+    <;> ring
+
+theorem undampedResonance (m w F : ℝ) (hf : F ≠ 0) :
+    ¬ ∃ u v : ℝ, (m*w^2-m*w^2)*u-0*w*v=F := by
+  rintro ⟨u,v,h⟩
+  have : F = 0 := by rw [← h]; ring
+  exact hf this
+
+/-- At undamped resonance the particular solution has a secular term.
+    The drive here is written with magnitude 2*m*w*C to avoid division. -/
+theorem secularResponse (m w C : ℝ) :
+    Driven m 0 (m*w^2) (fun t => 2*m*w*C*Real.sin (w*t))
+      (fun t => (-C)*t*Real.cos (w*t))
+      (fun t => (-C)*Real.cos (w*t)+(-C)*t*(-Real.sin (w*t)*w)) := by
+  intro t
+  have h : HasDerivAt (fun s : ℝ => w*s) w t := by
+    simpa only [mul_one] using (hasDerivAt_id' t).const_mul w
+  have g : HasDerivAt (fun s : ℝ => (-C)*s) (-C) t := by
+    simpa only [mul_one] using (hasDerivAt_id' t).const_mul (-C)
+  refine ⟨g.mul h.cos, _, (h.cos.const_mul (-C)).add (g.mul (h.sin.neg.mul_const w)), ?_⟩
+  ring
+
+/-! ## Worked examples, University Physics Volume 1, chapter 15
+
+SI numerical values are exact inputs of the idealized models. Expressions
+in π are kept exact. The source's rounded values are not used as identities.
+-/
+
+/-- Example 15.1, PDF p. 3. Period in seconds and frequency in hertz. -/
+theorem ultrasoundFrequency :
+    1 / ((0.400 : ℝ) * (1/1000000)) = 2500000 := by norm_num
+
+/-- Example 15.2, PDF p. 8. Infer angular frequency from stiffness and mass,
+    without treating the quoted 1.57 seconds as an exact period. -/
+theorem blockFrequency : angularFrequency 2 32 = 4 := by
+  have h := springFrequencyLaw (m := 2) (k := 32) (by norm_num) (by norm_num)
+  have g := angularFrequencyPos (m := 2) (k := 32) (by norm_num) (by norm_num)
+  nlinarith
+
+theorem blockPeriod : period (angularFrequency 2 32) = Real.pi / 2 := by
+  rw [blockFrequency, period]
+  ring
+
+theorem blockInitialState :
+    displacement 0.02 4 0 0 = 0.02 ∧ speedComponent 0.02 4 0 0 = 0 := by
+  simp [displacement, speedComponent]
+
+theorem blockTrajectory (t : ℝ) :
+    HasDerivAt (fun s : ℝ => 0.02 * Real.cos (4*s)) (-0.08*Real.sin (4*t)) t ∧
+    HasDerivAt (fun s : ℝ => -0.08 * Real.sin (4*s)) (-0.32*Real.cos (4*t)) t := by
+  have h : HasDerivAt (fun s : ℝ => 4*s) 4 t := by
+    simpa only [mul_one] using (hasDerivAt_id' t).const_mul 4
+  constructor
+  · convert h.cos.const_mul (0.02 : ℝ) using 1 <;> ring
+  · convert h.sin.const_mul (-0.08 : ℝ) using 1 <;> ring
+
+/-- In SI units the energy for the initial displacement is 0.0064 joule. -/
+theorem blockEnergy (t : ℝ) :
+    mechanicalEnergy 2 32 (displacement 0.02 4 0) (speedComponent 0.02 4 0) t = 0.0064 := by
+  have h := phaseCircle 0.02 0 4 t
+  unfold mechanicalEnergy
+  nlinarith
+
+/-- Inverse period measurement in the linear pendulum model. -/
+theorem recoverGravity (g l T : ℝ) (hg : 0 < g) (hl : 0 < l)
+    (ht : T = period (angularFrequency l g)) : g = 4*Real.pi^2*l/T^2 := by
+  have htpos : 0 < T := by rw [ht]; exact periodPositive (angularFrequencyPos hl hg)
+  have eq := pendulumPeriodSquared hg hl
+  rw [← ht] at eq
+  apply (eq_div_iff (pow_ne_zero 2 htpos.ne')).2
+  rw [eq]
+  field_simp
+
+/-- Example 15.3, PDF pp. 23–24. Length converted from 75 cm to 3/4 m. -/
+theorem pendulumMeasurement (g : ℝ) (hg : 0 < g)
+    (ht : 1.7357 = period (angularFrequency (3/4) g)) :
+    g = 300000000*Real.pi^2/301265449 := by
+  rw [recoverGravity g (3/4) 1.7357 hg (by norm_num) ht]
+  ring
+
+/-- Uniform rod, obtained by integration against the constant mass density. -/
+theorem rodInertia (M L : ℝ) (hl : 0 < L) :
+    (∫ x in (-L/2)..(L/2), (M/L)*x^2) = M*L^2/12 := by
+  rw [intervalIntegral.integral_const_mul, integratePower]
+  norm_num
+  field_simp
+  <;> ring
+
+/-- Example 15.4, PDF pp. 26–27. Shift the pivot from center to end. -/
+theorem rodEndInertia (M L : ℝ) : M*L^2/12 + M*(L/2)^2 = M*L^2/3 := by ring
+
+theorem tunedBeam (M L g : ℝ) (hm : 0 < M) (hl : 0 < L)
+    (h : (M*L^2/3)*(2*Real.pi*0.50)^2 = M*g*(L/2)) :
+    L = 3*g/(2*Real.pi^2) := by
+  have hp := Real.pi_pos
+  apply (eq_div_iff (show 2*Real.pi^2 ≠ 0 from (mul_pos (by norm_num) (sq_pos_of_pos hp)).ne')).2
+  apply mul_left_cancel₀ (mul_ne_zero hm.ne' hl.ne')
+  calc
+    _ = 6*((M*L^2/3)*(2*Real.pi*0.50)^2) := by ring
+    _ = _ := by rw [h]; ring
+
+/-- Example 15.5, PDF p. 28. Torsional stiffness in newton metres per radian. -/
+theorem torsionMeasurement (κ : ℝ) (hk : 0 < κ)
+    (ht : 0.5 = period (angularFrequency (4*0.30^2/12) κ)) :
+    κ = 12*Real.pi^2/25 := by
+  rw [recoverGravity κ (4*0.30^2/12) 0.5 hk (by norm_num) ht]
+  ring
 
 end PhysicsDegree.RealAnalysis
 

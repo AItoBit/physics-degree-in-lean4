@@ -18,6 +18,28 @@ Source: [OpenStax University Physics Volume 1, chapter 15](https://openstax.org/
 | §15.6 | Distinguish natural frequency from the displacement-amplitude peak with damping; treat the undamped resonance separately. | Pending |
 | [Conceptual questions](https://openstax.org/books/university-physics-volume-1/pages/15-conceptual-questions), [problems](https://openstax.org/books/university-physics-volume-1/pages/15-problems), worked examples | Build an item-level concordance. Prove quantitative exercises with units and rounding specified; document the hypotheses of qualitative claims. | Pending |
 
+## Continuous model and worked examples
+
+This pass uses the chapter PDF with the SHA-256 digest recorded in Sources.csv. Page numbers below are local to the chapter. The [real analysis module](../../RealAnalysis/RealAnalysis.lean) contains the declarations in namespace `PhysicsDegree.RealAnalysis`. Use the matching commit's analysis job to check their proof status.
+
+| PDF pages | Book material | Lean declarations and limits |
+| --- | --- | --- |
+| 2–9 | Frequency, period and phase, equations 15.1–15.11 | `frequencyTimesPeriod`, `springFrequencyLaw`, `displacementSlope`, `velocitySlope`, `leastPositivePeriod`, `equilibriumHasNoLeastPeriod`, `amplitudeAttained`, `speedAttained` |
+| 8–11 | Harmonic initial value problem | `initialSolution`, `oscillatorUnique`, `solutionFormula`, `verticalEquilibrium`. Initial data are arbitrary and the frequency is nonzero. |
+| 12–17 | Work and energy | `springWork`, `mechanicalPower`, `conservedEnergy`, `phaseCircle`. The conservation theorem uses unit mass and squared angular frequency as stiffness. |
+| 18–21 | Circular projection | `circularRadius`, `circularProjection`, `circularTangent` |
+| 22–28 | Pendulums | `pendulumTorque`, `smallAngleError`, `pendulumLinearSolution`, `physicalPendulumPeriod`, `torsionPeriod`. The error bound controls acceleration at one angle. The linear periods do not assert exact nonlinear periodicity. |
+| 29–31 | Damping, equations 15.23–15.26 | `dampedNonpositivePower`, `dampedEnvelope`, `criticalMode`, `overdampedMode`. Mode substitution does not yet prove the full asymptotic classification. |
+| 32–36 | Forced response, equations 15.27–15.29 | `forcedCoefficients`, `forcedHarmonic`, `forcedAmplitude`, `peakMinimum`, `secularResponse`. The coefficients specify phase implicitly. |
+| 3 | Example 15.1 | `ultrasoundFrequency` |
+| 8–9 | Example 15.2 | `blockFrequency`, `blockPeriod`, `blockInitialState`, `blockTrajectory`, `blockEnergy` |
+| 23–24 | Example 15.3 | `recoverGravity`, `pendulumMeasurement` |
+| 26–27 | Example 15.4 | `rodInertia`, `rodEndInertia`, `tunedBeam` |
+| 28 | Example 15.5 | `torsionMeasurement` |
+| 40–45 | Questions and problems 1–72 | Pending individual translation and review. |
+
+Quantities here are real numerical values in compatible SI units. The example derivations retain exact expressions involving π. Explicit rounding certificates and a dimensional type system remain pending.
+
 ## Closing a section
 
 The ledger above is an obligation map, not a finished line-by-line concordance. Expand it with equation, definition, example, and exercise identifiers before closing the section. Each substantive claim gets a faithful declaration or a checked reference to an equivalent imported result. Make domains, dimensions, idealizations, and approximations explicit. Formalize derivations and applicable worked examples, not just the final formula. Qualitative or empirical claims get an explicit model or a separately labelled evidence note, not a Lean theorem that pretends to validate a measurement. Compilation is necessary, not sufficient: compare the type and hypotheses to the source, then verify the exact proofs and audit dependencies. Keep a section partial when any substantive item lacks that evidence.
