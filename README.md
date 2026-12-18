@@ -14,6 +14,8 @@ An undergraduate physics curriculum organized by year, book and chapter. Start w
 
 The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines of the three Calculus and three University Physics volumes. In that initial mapping of 401 sections, 100 have a related lemma and 301 have no mapped result. These topic links predate the continuous models. See the [oscillations ledger](docs/coverage/openstax-university-physics-v1-ch15.md) for updated examples, exercises and remaining gaps. The other 22 books and guides currently have chapter-level tracking.
 
+The [University Physics exercise index](docs/coverage/UniversityPhysicsExercises.csv) records 4,647 end-of-chapter item numbers in 44 chapters. Page numbers start at one in each chapter PDF. The 181 nonempty rows in the last column link to related proofs for volume 1 chapters 7 and 15. Empty cells indicate no mapping yet. Subparts are grouped under the printed number. These links do not certify every subpart.
+
 ## Verification status
 
 The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 356 real analysis theorems. The [coverage table](Coverage.csv) lists the core results by module. The [analysis audit](RealAnalysis/Audit.lean) lists the additional theorems. The coverage table’s status column describes how much of the source is represented, independently of compilation.

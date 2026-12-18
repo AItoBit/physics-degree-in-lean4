@@ -3002,14 +3002,16 @@ theorem launchUnique (x y : ℝ → ℝ) (cx : Continuous x) (cy : Continuous y)
   let f := fun u => x u - y u
   have hd : ∀ u ∈ Set.Ioi (0 : ℝ), HasDerivAt f 0 u := by
     intro u hu
-    simpa only [sub_self] using (dx u hu).sub (dy u hu)
+    have h := (dx u hu).sub (dy u hu)
+    rw [sub_self] at h
+    exact h
   have diff : DifferentiableOn ℝ f (Set.Ioi 0) :=
     fun u hu => (hd u hu).differentiableAt.differentiableWithinAt
   have hz : Set.EqOn (deriv f) 0 (Set.Ioi 0) := fun u hu => (hd u hu).deriv
   have eq : Set.EqOn f (fun _ => f t) (Set.Ioi 0) := fun u hu =>
     isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi diff hz hu hp
   have bound : (0 : ℝ) ∈ closure (Set.Ioi (0 : ℝ)) := by
-    rw [closure_Ioi]; exact le_rfl
+    rw [closure_Ioi, Set.mem_Ici]
   have h : f 0 = f t := eq.closure (cx.sub cy) continuous_const bound
   unfold f at h
   exact sub_eq_zero.mp (h.symm.trans (sub_eq_zero.mpr start))
