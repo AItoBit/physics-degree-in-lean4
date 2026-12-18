@@ -78,6 +78,9 @@ import Limits
 #print axioms PhysicsDegree.Limits.Continuity.exercise173
 #print axioms PhysicsDegree.Limits.Continuity.exercise174
 #print axioms PhysicsDegree.Limits.Continuity.exercise175
+#print axioms PhysicsDegree.Limits.Continuity.exercise137Angles
+#print axioms PhysicsDegree.Limits.Continuity.exercise168Error
+#print axioms PhysicsDegree.Limits.Continuity.exercise170SI
 #print axioms PhysicsDegree.Limits.FunctionLimit.law1
 #print axioms PhysicsDegree.Limits.FunctionLimit.law2
 #print axioms PhysicsDegree.Limits.FunctionLimit.jump
@@ -353,6 +356,10 @@ import Limits
 #print axioms PhysicsDegree.Limits.Precision.exercise205
 #print axioms PhysicsDegree.Limits.Precision.exercise206
 #print axioms PhysicsDegree.Limits.Precision.exercise207
+#print axioms PhysicsDegree.Limits.Precision.right_iff
+#print axioms PhysicsDegree.Limits.Precision.left_iff
+#print axioms PhysicsDegree.Limits.Precision.aboveAll_iff
+#print axioms PhysicsDegree.Limits.Precision.belowAll_iff
 #print axioms PhysicsDegree.Limits.Preview.rateOfDerivative
 #print axioms PhysicsDegree.Limits.Preview.example1
 #print axioms PhysicsDegree.Limits.Preview.checkpoint1

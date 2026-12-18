@@ -25,7 +25,7 @@ open scoped Real
 noncomputable section
 namespace PhysicsDegree.Limits.Continuity
 
-/-! ## §2.4 Continuity, Calculus Volume 1, PDF pp. 58–71
+/-! ## §2.4 Continuity, Calculus Volume 1, PDF pp. 57–71
 
 Domain restrictions are separate from continuity of the real-valued
 representative. In particular, division by zero in Lean must never
@@ -316,7 +316,7 @@ theorem exercise133 :
   · intro x hx
     exact (continuousAt_id.div (show ContinuousAt (fun t : ℝ => t^2-t) x by fun_prop) (d x hx.1 hx.2)).continuousWithinAt
   · have c : ContinuousAt (fun x : ℝ => 1/(x-1)) 0 :=
-      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t-1) 0 by fun_prop) (by norm_num)
+      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t-1) 0 by fun_prop) (show (0-1 : ℝ) ≠ 0 by norm_num)
     have same : ∀ᶠ x in 𝓝[≠] (0 : ℝ), 1/(x-1) = x/(x^2-x) := by
       filter_upwards [self_mem_nhdsWithin] with x hx
       change x ≠ 0 at hx
@@ -415,7 +415,7 @@ theorem exercise138 :
     exact ContinuousAt.div (show ContinuousAt (fun t : ℝ => t+3) x by fun_prop)
       (show ContinuousAt (fun t : ℝ => t^2+5*t+6) x by fun_prop) (nz x hx.1 hx.2)
   · have c : ContinuousAt (fun x : ℝ => 1/(x+2)) (-3) :=
-      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t+2) (-3) by fun_prop) (by norm_num)
+      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t+2) (-3) by fun_prop) (show ((-3)+2 : ℝ) ≠ 0 by norm_num)
     have same : ∀ᶠ x in 𝓝[≠] (-3 : ℝ), 1/(x+2) = (x+3)/(x^2+5*x+6) := by
       filter_upwards [self_mem_nhdsWithin] with x hx
       change x ≠ -3 at hx
@@ -822,7 +822,7 @@ theorem exercise158 :
     filter_upwards [Ioo_mem_nhdsLT (by norm_num : (1 : ℝ) < 2)] with x h
     simp [graph158, h.1.ne', h.2.le]
   · have c : ContinuousAt (fun x : ℝ => 1/(x-3)) 2 :=
-      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t-3) 2 by fun_prop) (by norm_num)
+      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t-3) 2 by fun_prop) (show (2-3 : ℝ) ≠ 0 by norm_num)
     have lim := c.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (2 : ℝ)))
     norm_num at lim
     apply lim.congr'
@@ -1036,6 +1036,35 @@ theorem exercise175 (f : ℝ → ℝ) (rat : ∀ q : ℚ, f q = 1)
   rw [rat, Real.dist_eq, abs_lt] at a
   rw [irr y hy, Real.dist_eq, abs_lt] at b
   linarith
+
+
+theorem exercise137Angles (a : ℝ) :
+    cos (2*a) = 0 ↔ ∃ n : ℤ, a = π/4 + n*(π/2) := by
+  rw [← Real.sin_add_pi_div_two, Real.sin_eq_zero_iff]
+  constructor
+  · rintro ⟨n,h⟩
+    refine ⟨n-1, ?_⟩
+    push_cast
+    linarith
+  · rintro ⟨n,h⟩
+    refine ⟨n+1, ?_⟩
+    push_cast
+    linarith
+
+theorem exercise168Error (R : ℝ) (hr : R < 1) :
+    protonFactor/1^2 = 2.307259902192/10^28 ∧
+    |cutoff protonFactor R 0 1 - protonFactor| / protonFactor = 1 := by
+  have hp : 0 < protonFactor := by unfold protonFactor; positivity
+  constructor
+  · norm_num [protonFactor]
+  · rw [cutoff, if_neg (not_lt.mpr hr.le), zero_sub, abs_neg, abs_of_pos hp, div_self hp.ne']
+
+/-- SI units. Surface acceleration times the squared radius has units m³/s². -/
+theorem exercise170SI (k : ℝ)
+    (surface : -(3000000*k)/6378000^2 = -(3000000*9.8)) :
+    k = 398653063200000 := by
+  rw [exercise170 k surface]
+  norm_num
 
 end PhysicsDegree.Limits.Continuity
 end

@@ -13,6 +13,15 @@ Each link points to a formal statement. The audit checks numbering, compilation 
 - Exercise 154 treats the readings of the graph as assumptions and deduces discontinuity. Lean totalizes division and square root, so domain restrictions are significant.
 - For exercise 212(d), the graph ends at 2. The horizontal segment gives a left limit of 1. The drawing supplies no right-hand values for a bilateral limit.
 
+## Selected sketches
+
+Open circles denote missing branch values. Filled dots show assigned values, including the zero assigned by Lean to division by zero in the constructed examples. The shaded regions use independent axis scales. The oscillation plots show a finite range of phases and stop short of zero. See the [plot source](../../RealAnalysis/limits_plots.py) for sampling choices.
+
+![Secants, tangents and areas](LimitsPreview.svg)
+![Piecewise functions and asymptotes](LimitsSketches.svg)
+![Applications and continuity](LimitsApplications.svg)
+![Oscillations and joined curves](LimitsReview.svg)
+
 <!-- generated links -->
 
 ### Examples
@@ -115,6 +124,16 @@ Each link points to a formal statement. The audit checks numbering, compilation 
 | 10 | 66 | [law10](../../RealAnalysis/Limits/Continuity.lean#L246) |
 | 11 | 66 | [law11](../../RealAnalysis/Limits/Continuity.lean#L258) |
 
+### Project steps
+
+| Number | PDF page | Lean declarations |
+| ---: | ---: | --- |
+| 1 | 53 | [project1](../../RealAnalysis/Limits/Laws.lean#L387) |
+| 2 | 53 | [project2](../../RealAnalysis/Limits/Laws.lean#L394) |
+| 3 | 53 | [project3](../../RealAnalysis/Limits/Laws.lean#L400) |
+| 4 | 53 | [project4](../../RealAnalysis/Limits/Laws.lean#L404) |
+| 5 | 53 | [project5](../../RealAnalysis/Limits/Laws.lean#L411) |
+
 ### Exercises
 
 | Number | PDF page | Lean declarations |
@@ -153,17 +172,17 @@ Each link points to a formal statement. The audit checks numbering, compilation 
 | 32 | 32 | [exercise32](../../RealAnalysis/Limits/FunctionLimit.lean#L379) |
 | 33 | 32 | [exercise33](../../RealAnalysis/Limits/FunctionLimit.lean#L387) |
 | 34 | 32 | [exercise34](../../RealAnalysis/Limits/FunctionLimit.lean#L392) |
-| 35 | 32 | [exercise35](../../RealAnalysis/Limits/FunctionLimit.lean#L405), [exercise35Table](../../RealAnalysis/Limits/FunctionLimit.lean#L865) |
-| 36 | 32 | [exercise36](../../RealAnalysis/Limits/FunctionLimit.lean#L408), [exercise36Table](../../RealAnalysis/Limits/FunctionLimit.lean#L869) |
+| 35 | 32 | [exercise35](../../RealAnalysis/Limits/FunctionLimit.lean#L405), [exercise35Table](../../RealAnalysis/Limits/FunctionLimit.lean#L866) |
+| 36 | 32 | [exercise36](../../RealAnalysis/Limits/FunctionLimit.lean#L408), [exercise36Table](../../RealAnalysis/Limits/FunctionLimit.lean#L870) |
 | 37 | 32 | [exercise37](../../RealAnalysis/Limits/FunctionLimit.lean#L398) |
-| 38 | 33 | [exercise38](../../RealAnalysis/Limits/FunctionLimit.lean#L411), [exercise38Table](../../RealAnalysis/Limits/FunctionLimit.lean#L873) |
-| 39 | 33 | [exercise39](../../RealAnalysis/Limits/FunctionLimit.lean#L420), [exercise39Table](../../RealAnalysis/Limits/FunctionLimit.lean#L878) |
-| 40 | 33 | [exercise40](../../RealAnalysis/Limits/FunctionLimit.lean#L427), [exercise40Table](../../RealAnalysis/Limits/FunctionLimit.lean#L883) |
-| 41 | 33 | [exercise41](../../RealAnalysis/Limits/FunctionLimit.lean#L445), [exercise41Table](../../RealAnalysis/Limits/FunctionLimit.lean#L887) |
-| 42 | 33 | [exercise42](../../RealAnalysis/Limits/FunctionLimit.lean#L454), [exercise42Table](../../RealAnalysis/Limits/FunctionLimit.lean#L895) |
-| 43 | 33 | [exercise43](../../RealAnalysis/Limits/FunctionLimit.lean#L460), [exercise43Table](../../RealAnalysis/Limits/FunctionLimit.lean#L898) |
+| 38 | 33 | [exercise38](../../RealAnalysis/Limits/FunctionLimit.lean#L411), [exercise38Table](../../RealAnalysis/Limits/FunctionLimit.lean#L874) |
+| 39 | 33 | [exercise39](../../RealAnalysis/Limits/FunctionLimit.lean#L420), [exercise39Table](../../RealAnalysis/Limits/FunctionLimit.lean#L879) |
+| 40 | 33 | [exercise40](../../RealAnalysis/Limits/FunctionLimit.lean#L427), [exercise40Table](../../RealAnalysis/Limits/FunctionLimit.lean#L884) |
+| 41 | 33 | [exercise41](../../RealAnalysis/Limits/FunctionLimit.lean#L445), [exercise41Table](../../RealAnalysis/Limits/FunctionLimit.lean#L888) |
+| 42 | 33 | [exercise42](../../RealAnalysis/Limits/FunctionLimit.lean#L454), [exercise42Table](../../RealAnalysis/Limits/FunctionLimit.lean#L896) |
+| 43 | 33 | [exercise43](../../RealAnalysis/Limits/FunctionLimit.lean#L460), [exercise43Table](../../RealAnalysis/Limits/FunctionLimit.lean#L899) |
 | 44 | 34 | [exercise44](../../RealAnalysis/Limits/FunctionLimit.lean#L472) |
-| 45 | 34 | [exercise45](../../RealAnalysis/Limits/FunctionLimit.lean#L482), [exercise45Table](../../RealAnalysis/Limits/FunctionLimit.lean#L906) |
+| 45 | 34 | [exercise45](../../RealAnalysis/Limits/FunctionLimit.lean#L482), [exercise45Table](../../RealAnalysis/Limits/FunctionLimit.lean#L907) |
 | 46 | 34 | [exercise46](../../RealAnalysis/Limits/FunctionLimit.lean#L506) |
 | 47 | 34 | [exercise47](../../RealAnalysis/Limits/FunctionLimit.lean#L511) |
 | 48 | 34 | [exercise48](../../RealAnalysis/Limits/FunctionLimit.lean#L517) |
@@ -255,7 +274,7 @@ Each link points to a formal statement. The audit checks numbering, compilation 
 | 134 | 69 | [exercise134](../../RealAnalysis/Limits/Continuity.lean#L331) |
 | 135 | 69 | [exercise135](../../RealAnalysis/Limits/Continuity.lean#L342) |
 | 136 | 69 | [exercise136](../../RealAnalysis/Limits/Continuity.lean#L356) |
-| 137 | 69 | [exercise137](../../RealAnalysis/Limits/Continuity.lean#L382) |
+| 137 | 69 | [exercise137](../../RealAnalysis/Limits/Continuity.lean#L382), [exercise137Angles](../../RealAnalysis/Limits/Continuity.lean#L1041) |
 | 138 | 69 | [exercise138](../../RealAnalysis/Limits/Continuity.lean#L403) |
 | 139 | 69 | [exercise139](../../RealAnalysis/Limits/Continuity.lean#L434) |
 | 140 | 69 | [exercise140](../../RealAnalysis/Limits/Continuity.lean#L444) |
@@ -286,9 +305,9 @@ Each link points to a formal statement. The audit checks numbering, compilation 
 | 165 | 70 | [exercise165](../../RealAnalysis/Limits/Continuity.lean#L932) |
 | 166 | 70 | [exercise166](../../RealAnalysis/Limits/Continuity.lean#L938) |
 | 167 | 71 | [exercise167](../../RealAnalysis/Limits/Continuity.lean#L944) |
-| 168 | 71 | [exercise168](../../RealAnalysis/Limits/Continuity.lean#L975) |
+| 168 | 71 | [exercise168](../../RealAnalysis/Limits/Continuity.lean#L975), [exercise168Error](../../RealAnalysis/Limits/Continuity.lean#L1054) |
 | 169 | 71 | [exercise169](../../RealAnalysis/Limits/Continuity.lean#L985) |
-| 170 | 71 | [exercise170](../../RealAnalysis/Limits/Continuity.lean#L995) |
+| 170 | 71 | [exercise170](../../RealAnalysis/Limits/Continuity.lean#L995), [exercise170SI](../../RealAnalysis/Limits/Continuity.lean#L1063) |
 | 171 | 71 | [exercise171](../../RealAnalysis/Limits/Continuity.lean#L1000) |
 | 172 | 71 | [exercise172](../../RealAnalysis/Limits/Continuity.lean#L1006) |
 | 173 | 71 | [exercise173](../../RealAnalysis/Limits/Continuity.lean#L1020) |

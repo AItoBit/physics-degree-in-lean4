@@ -445,5 +445,87 @@ theorem exercise207 (hf : Precise f a L) (hg : Precise g a M) :
   rw [abs_mul, abs_mul]
   nlinarith [mul_le_mul_of_nonneg_right k (abs_nonneg (g x-M)), abs_nonneg (f x-L)]
 
+
+theorem right_iff (u : ℝ → ℝ) (b y : ℝ) :
+    FromRight u b y ↔ Tendsto u (𝓝[>] b) (𝓝 y) := by
+  rw [Metric.tendsto_nhdsWithin_nhds]
+  constructor
+  · intro h ε he
+    obtain ⟨d,hd,H⟩ := h ε he
+    refine ⟨d,hd,?_⟩
+    intro x hx ht
+    have p : 0 < x-b := sub_pos.mpr hx
+    rw [Real.dist_eq, abs_of_pos p] at ht
+    rw [Real.dist_eq]
+    exact H x p ht
+  · intro h ε he
+    obtain ⟨d,hd,H⟩ := h ε he
+    refine ⟨d,hd,?_⟩
+    intro x hx ht
+    rw [← Real.dist_eq]
+    exact H (show x ∈ Set.Ioi b from sub_pos.mp hx) (by rwa [Real.dist_eq, abs_of_pos hx])
+
+theorem left_iff (u : ℝ → ℝ) (b y : ℝ) :
+    FromLeft u b y ↔ Tendsto u (𝓝[<] b) (𝓝 y) := by
+  rw [Metric.tendsto_nhdsWithin_nhds]
+  constructor
+  · intro h ε he
+    obtain ⟨d,hd,H⟩ := h ε he
+    refine ⟨d,hd,?_⟩
+    intro x hx ht
+    have p : 0 < b-x := sub_pos.mpr hx
+    rw [dist_comm, Real.dist_eq, abs_of_pos p] at ht
+    rw [Real.dist_eq]
+    exact H x p ht
+  · intro h ε he
+    obtain ⟨d,hd,H⟩ := h ε he
+    refine ⟨d,hd,?_⟩
+    intro x hx ht
+    rw [← Real.dist_eq]
+    exact H (show x ∈ Set.Iio b from sub_pos.mp hx)
+      (by rwa [dist_comm, Real.dist_eq, abs_of_pos hx])
+
+theorem aboveAll_iff (u : ℝ → ℝ) (b : ℝ) :
+    AboveAll u b ↔ Tendsto u (𝓝[≠] b) atTop := by
+  constructor
+  · intro h
+    apply tendsto_atTop.mpr
+    intro B
+    obtain ⟨d,hd,H⟩ := h B
+    apply Metric.mem_nhdsWithin_iff.mpr
+    refine ⟨d,hd,?_⟩
+    rintro x ⟨hx,hne⟩
+    have hd' := Metric.mem_ball.mp hx
+    rw [Real.dist_eq] at hd'
+    exact (H x (abs_pos.mpr (sub_ne_zero.mpr hne)) hd').le
+  · intro h B
+    have ev : {x | B < u x} ∈ 𝓝[≠] b := h.eventually (eventually_gt_atTop B)
+    obtain ⟨d,hd,H⟩ := Metric.mem_nhdsWithin_iff.mp ev
+    refine ⟨d,hd,?_⟩
+    intro x hx ht
+    exact H (show x ∈ Metric.ball b d ∩ {b}ᶜ from
+      ⟨Metric.mem_ball.mpr (by rwa [Real.dist_eq]), sub_ne_zero.mp (abs_pos.mp hx)⟩)
+
+theorem belowAll_iff (u : ℝ → ℝ) (b : ℝ) :
+    BelowAll u b ↔ Tendsto u (𝓝[≠] b) atBot := by
+  constructor
+  · intro h
+    apply tendsto_atBot.mpr
+    intro B
+    obtain ⟨d,hd,H⟩ := h B
+    apply Metric.mem_nhdsWithin_iff.mpr
+    refine ⟨d,hd,?_⟩
+    rintro x ⟨hx,hne⟩
+    have hd' := Metric.mem_ball.mp hx
+    rw [Real.dist_eq] at hd'
+    exact (H x (abs_pos.mpr (sub_ne_zero.mpr hne)) hd').le
+  · intro h B
+    have ev : {x | u x < B} ∈ 𝓝[≠] b := h.eventually (eventually_lt_atBot B)
+    obtain ⟨d,hd,H⟩ := Metric.mem_nhdsWithin_iff.mp ev
+    refine ⟨d,hd,?_⟩
+    intro x hx ht
+    exact H (show x ∈ Metric.ball b d ∩ {b}ᶜ from
+      ⟨Metric.mem_ball.mpr (by rwa [Real.dist_eq]), sub_ne_zero.mp (abs_pos.mp hx)⟩)
+
 end PhysicsDegree.Limits.Precision
 end

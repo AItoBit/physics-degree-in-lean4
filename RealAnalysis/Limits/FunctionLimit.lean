@@ -860,7 +860,8 @@ theorem sineTable (k n : ℝ) :
     Real.sin (k*(-1/n))/(-1/n) = n*Real.sin (k/n) ∧
     Real.sin (k*(1/n))/(1/n) = n*Real.sin (k/n) := by
   rw [show k*(-1/n) = -(k/n) by ring, show k*(1/n) = k/n by ring, Real.sin_neg]
-  simp [neg_div, div_div_eq_mul_div, mul_comm]
+  rw [show (-1:ℝ)/n = -(1/n) by ring, neg_div_neg_eq]
+  simp [div_div_eq_mul_div, mul_comm]
 
 theorem exercise35Table (n : ℝ) :
     Real.sin (2*(-1/n))/(-1/n) = n*Real.sin (2/n) ∧

@@ -84,6 +84,11 @@ law,8,61,Continuity,law8
 law,9,65,Continuity,law9
 law,10,66,Continuity,law10
 law,11,66,Continuity,law11
+project,1,53,Laws,project1
+project,2,53,Laws,project2
+project,3,53,Laws,project3
+project,4,53,Laws,project4
+project,5,53,Laws,project5
 exercise,1,10,Preview,exercise1
 exercise,2,10,Preview,exercise2
 exercise,3,10,Preview,exercise3
@@ -220,7 +225,7 @@ exercise,133,69,Continuity,exercise133
 exercise,134,69,Continuity,exercise134
 exercise,135,69,Continuity,exercise135
 exercise,136,69,Continuity,exercise136
-exercise,137,69,Continuity,exercise137
+exercise,137,69,Continuity,exercise137 exercise137Angles
 exercise,138,69,Continuity,exercise138
 exercise,139,69,Continuity,exercise139
 exercise,140,69,Continuity,exercise140
@@ -251,9 +256,9 @@ exercise,164,70,Continuity,exercise164
 exercise,165,70,Continuity,exercise165
 exercise,166,70,Continuity,exercise166
 exercise,167,71,Continuity,exercise167
-exercise,168,71,Continuity,exercise168
+exercise,168,71,Continuity,exercise168 exercise168Error
 exercise,169,71,Continuity,exercise169
-exercise,170,71,Continuity,exercise170
+exercise,170,71,Continuity,exercise170 exercise170SI
 exercise,171,71,Continuity,exercise171
 exercise,172,71,Continuity,exercise172
 exercise,173,71,Continuity,exercise173
