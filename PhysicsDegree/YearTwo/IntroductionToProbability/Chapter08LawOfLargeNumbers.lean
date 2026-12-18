@@ -46,11 +46,11 @@ theorem finiteChebyshev (e : Rat) (xs : List Atom) :
   | cons x rest ih =>
     simp only [tailMass, secondMoment]
     by_cases h : e^2 ≤ x.deviation^2
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hle := Rat.mul_le_mul_of_nonneg_left h x.valid
       rw [Rat.add_mul]
       exact Rat.le_trans (Rat.add_le_add_right.mpr hle) (Rat.add_le_add_left.mpr ih)
-    · rw [if_neg h, Rat.zero_add]
+    · rw [ite_eq_right h, Rat.zero_add]
       have hpos := Rat.mul_nonneg x.valid (squareNonnegative x.deviation)
       grind
 

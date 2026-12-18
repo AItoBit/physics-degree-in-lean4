@@ -55,12 +55,12 @@ theorem incompatibleCorrelation (observed : Int) (n : Nat)
 
 /-- Two independent ensembles may be pooled without exceeding either bound. -/
 theorem pooledCHSH (xs ys : List Assignment) :
-    let total := (xs.map score).sum + (ys.map score).sum
-    let size := (xs.length : Int) + (ys.length : Int)
-    -2*size ≤ total ∧ total ≤ 2*size := by
+    -2*((xs.length : Int) + (ys.length : Int)) ≤
+      (xs.map score).sum + (ys.map score).sum ∧
+    (xs.map score).sum + (ys.map score).sum ≤
+      2*((xs.length : Int) + (ys.length : Int)) := by
   have a := ensembleCHSH xs
   have b := ensembleCHSH ys
-  dsimp only
   omega
 
 end PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05
