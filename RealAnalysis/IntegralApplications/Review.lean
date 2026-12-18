@@ -47,8 +47,8 @@ open Real Set
 /-- A vertical cylinder of unit weight per unit height with outlet at height 2. -/
 theorem exercise435 : (∫ x : ℝ in 0..1, 2-x) ≠ (∫ x : ℝ in 0..2, 2-x)/2 := by
   have e (b : ℝ) : (∫ x : ℝ in 0..b, 2-x) = 2*b-b^2/2 := by
-    rw [intervalIntegral.integral_sub (continuous_const.intervalIntegrable _ _)
-      (continuous_id.intervalIntegrable _ _),intervalIntegral.integral_const,smul_eq_mul,integral_id]
+    rw [intervalIntegral.integral_sub ((show Continuous (fun _ : ℝ => (2:ℝ)) from continuous_const).intervalIntegrable _ _)
+      ((show Continuous (fun x : ℝ => x) from continuous_id).intervalIntegrable _ _),intervalIntegral.integral_const,smul_eq_mul,integral_id]
     ring
   rw [e,e]
   norm_num
@@ -580,7 +580,7 @@ theorem powerUnit (r : ℝ) (h : 0 < r) : (∫ x : ℝ in 0..1, x^r) = 1/(r+1) :
 theorem rootDifference (n : ℕ) :
     (∫ x : ℝ in 0..1, √x-x^n) = 2/3-1/((n:ℝ)+1) := by
   rw [intervalIntegral.integral_sub (Real.continuous_sqrt.intervalIntegrable _ _)
-    ((continuous_id.pow n).intervalIntegrable _ _)]
+    ((show Continuous (fun x : ℝ => x^n) by fun_prop).intervalIntegrable _ _)]
   simp_rw [Real.sqrt_eq_rpow]
   rw [powerUnit _ (by norm_num),integral_pow]
   simp
@@ -593,13 +593,14 @@ theorem rootMoment (n : ℕ) :
       apply intervalIntegral.integral_congr
       rw [uIcc_of_le zero_le_one]
       intro x hx
+      dsimp only
       rw [Real.sqrt_eq_rpow,show (3:ℝ)/2 = 1+1/2 by norm_num,
         Real.rpow_add_of_nonneg hx.1 (by norm_num) (by norm_num),Real.rpow_one]
     rw [e,powerUnit _ (by norm_num)]
     norm_num
   simp_rw [mul_sub,show ∀ x : ℝ, x*x^n = x^(n+1) by intro x; ring]
-  rw [intervalIntegral.integral_sub ((continuous_id.mul Real.continuous_sqrt).intervalIntegrable _ _)
-    ((continuous_id.pow (n+1)).intervalIntegrable _ _),h,integral_pow]
+  rw [intervalIntegral.integral_sub ((show Continuous (fun x : ℝ => x*√x) by fun_prop).intervalIntegrable _ _)
+    ((show Continuous (fun x : ℝ => x^(n+1)) by fun_prop).intervalIntegrable _ _),h,integral_pow]
   simp
   <;> ring
 
@@ -611,9 +612,9 @@ theorem exercise446 : (∫ x : ℝ in 0..1, √x-x^2) = 1/3 ∧
 theorem exercise448Area :
     (∫ x : ℝ in 0..1, √(1-x^2)-(1-x)) = π/4-1/2 := by
   rw [intervalIntegral.integral_sub ((show Continuous (fun x : ℝ => √(1-x^2)) by fun_prop).intervalIntegrable _ _)
-    ((continuous_const.sub continuous_id).intervalIntegrable _ _),
+    ((show Continuous (fun x : ℝ => 1-x) by fun_prop).intervalIntegrable _ _),
     Areas.circleIntegral (by norm_num) (by norm_num) (by norm_num),
-    intervalIntegral.integral_sub (continuous_const.intervalIntegrable _ _) (continuous_id.intervalIntegrable _ _),
+    intervalIntegral.integral_sub ((show Continuous (fun _ : ℝ => (1:ℝ)) from continuous_const).intervalIntegrable _ _) ((show Continuous (fun x : ℝ => x) from continuous_id).intervalIntegrable _ _),
     integral_id,intervalIntegral.integral_const,smul_eq_mul]
   norm_num [Areas.circlePrimitive] <;> ring
 

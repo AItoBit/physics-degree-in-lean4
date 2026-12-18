@@ -228,6 +228,7 @@ import IntegralApplications
 #print axioms PhysicsDegree.IntegralApplications.Hyperbolic.exercise384
 #print axioms PhysicsDegree.IntegralApplications.Hyperbolic.example47A
 #print axioms PhysicsDegree.IntegralApplications.Hyperbolic.example47B
+#print axioms PhysicsDegree.IntegralApplications.Hyperbolic.tanhChain
 #print axioms PhysicsDegree.IntegralApplications.Hyperbolic.checkpoint47A
 #print axioms PhysicsDegree.IntegralApplications.Hyperbolic.checkpoint47B
 #print axioms PhysicsDegree.IntegralApplications.Hyperbolic.example48A

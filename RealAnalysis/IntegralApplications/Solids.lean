@@ -2348,7 +2348,7 @@ theorem exercise217Area (b : ℝ) (hb : 1 ≤ b) :
       (hf.intervalIntegrable_of_Icc hb)
     intro x hx
     apply le_mul_of_one_le_right (by have := hp x hx; positivity)
-    exact Real.one_le_sqrt (by nlinarith [sq_nonneg (-1/x^2)])
+    exact Real.one_le_sqrt.mpr (by nlinarith [sq_nonneg (-1/x^2)])
   rw [integral_one_div_of_pos (by norm_num) (by linarith),div_one] at hi
   rw [law6 _ _ (fun x => -1/x^2) 1 b hb
     (fun x hx => exercise216HyperbolaDerivative x (by linarith [hx.1]))]
@@ -2417,7 +2417,7 @@ theorem convexArc (f g u v w : ℝ → ℝ)
         have hn : (g x-f x)*(w x/(Real.sqrt (1+(u x)^2))^3) ≤ 0 :=
           mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (hfg x hx))
             (div_nonneg (hw' x hx) (by positivity))
-        dsimp only [D]
+        simp only [Pi.add_apply, D]
         apply le_trans (b := Real.sqrt (1+(u x)^2) +
           (v x-u x)*(u x/Real.sqrt (1+(u x)^2))) (by linarith)
         rw [← mul_div_assoc,add_comm,← le_sub_iff_add_le,div_le_iff₀ hp]
@@ -2425,7 +2425,7 @@ theorem convexArc (f g u v w : ℝ → ℝ)
       · refine ⟨1,⟨by norm_num,le_rfl⟩,?_⟩
         have hs := strictSupport (u 1) (v 1) hne
         have hp : 0 < Real.sqrt (1+(u 1)^2) := by positivity
-        dsimp only [D]
+        simp only [Pi.add_apply, D]
         rw [h1,sub_self,zero_mul,add_zero,← mul_div_assoc,
           add_comm,← lt_sub_iff_add_lt,div_lt_iff₀ hp]
         nlinarith [Real.sq_sqrt (by positivity : 0 ≤ 1+(u 1)^2)]

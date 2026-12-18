@@ -267,9 +267,15 @@ theorem exercise357 (t : ℝ) :
     model 8 0.01 t = model 6 0.014 t ↔ t = log (8/6)/0.004 := by
   have h : exp (0.004*t) = 8/6 ↔ t = log (8/6)/0.004 := by
     simpa [model,arrival] using uniqueTime 1 (8/6) 0.004 t one_pos (by norm_num) (by norm_num)
-  rw [← h,model,model,show (0.014:ℝ)*t = 0.004*t+0.01*t by ring,Real.exp_add,← mul_assoc,
-    mul_left_inj (Real.exp_pos (0.01*t)).ne']
-  constructor <;> intro k <;> linarith
+  rw [← h,model,model,show (0.014:ℝ)*t = 0.004*t+0.01*t by ring,Real.exp_add,← mul_assoc]
+  constructor
+  · intro k
+    have e : (8 - 6*exp (0.004*t))*exp (0.01*t) = 0 := by rw [sub_mul, k, sub_self]
+    have z := (mul_eq_zero.mp e).resolve_right (Real.exp_pos _).ne'
+    linarith
+  · intro k
+    rw [k]
+    ring
 
 theorem exercise360 (p k : ℝ) (a : model p k 3 = 1000) (b : model p k 4 = 3000) :
     p = 1000/27 := by

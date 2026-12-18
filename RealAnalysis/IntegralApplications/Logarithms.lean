@@ -545,6 +545,11 @@ theorem exercise334 (x : ℝ) (h : cos x ≠ 0) (k : 1/cos x + tan x ≠ 0) :
     (Real.hasDerivAt_tan h)).log k).congr_deriv
   simp only [Pi.add_apply, Pi.div_apply]
   rw [Real.tan_eq_sin_div_cos] at k ⊢
+  rw [← add_div] at k ⊢
+  have hn : 1+sin x ≠ 0 := by
+    intro he
+    rw [he, zero_div] at k
+    exact k rfl
   field_simp
   <;> ring
 

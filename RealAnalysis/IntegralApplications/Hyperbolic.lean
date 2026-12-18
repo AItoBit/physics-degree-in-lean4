@@ -91,12 +91,20 @@ theorem example47B (x : ℝ) :
   convert (((hasDerivAt_id' x).cosh).pow 2) using 1 <;>
     first | rfl | (norm_num <;> field_simp <;> ring)
 
+theorem tanhChain {f : ℝ → ℝ} {x v : ℝ} (h : HasDerivAt f v x) :
+    HasDerivAt (fun t => tanh (f t)) (1/cosh (f x)^2*v) x :=
+  (tanhD (f x)).comp x h
+
+set_option maxHeartbeats 1000000 in
 theorem checkpoint47A (x : ℝ) :
     HasDerivAt (fun t : ℝ => (tanh ((t ^ 2) + (3 * t))))
       ((2*x+3)/cosh (x^2+3*x)^2) x := by
   have h := ((hasDerivAt_id' x).pow 2).add ((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_id' x))
-  apply ((tanhD (x^2+3*x)).comp x h).congr_deriv
-  norm_num <;> ring
+  have d : HasDerivAt (fun t : ℝ => t^2+3*t) (2*x+3) x := by
+    apply h.congr_deriv
+    norm_num <;> ring
+  apply (tanhChain d).congr_deriv
+  ring
 
 theorem checkpoint47B (x : ℝ) (h1 : ((sinh x) ^ 2) ≠ 0) :
     HasDerivAt (fun t : ℝ => (1 / ((sinh t) ^ 2)))
@@ -166,12 +174,16 @@ theorem exercise390 (x : ℝ) :
   convert ((((hasDerivAt_id' x).cosh).pow 2).sub (((hasDerivAt_id' x).sinh).pow 2)) using 1 <;>
     first | rfl | (norm_num <;> field_simp <;> ring)
 
+set_option maxHeartbeats 1000000 in
 theorem exercise391 (x : ℝ) (h1 : ((x ^ 2) + 1) ≠ 0) :
     HasDerivAt (fun t : ℝ => (tanh (sqrt ((t ^ 2) + 1))))
       (x/(√(x^2+1)*cosh (√(x^2+1))^2)) x := by
   have h := (((hasDerivAt_id' x).pow 2).add (hasDerivAt_const x (1 : ℝ))).sqrt h1
-  apply ((tanhD (sqrt (x^2+1))).comp x h).congr_deriv
-  norm_num <;> ring
+  have d : HasDerivAt (fun t : ℝ => √(t^2+1)) (x/√(x^2+1)) x := by
+    apply h.congr_deriv
+    norm_num <;> ring
+  apply (tanhChain d).congr_deriv
+  ring
 
 theorem exercise392 (x : ℝ) (h1 : (1 - (tanh x)) ≠ 0) :
     HasDerivAt (fun t : ℝ => ((1 + (tanh t)) / (1 - (tanh t))))
@@ -407,7 +419,7 @@ theorem exercise413 (x a : ℝ) (ha : a ≠ 0) (hu : a+x ≠ 0) (hv : a-x ≠ 0)
 theorem exercise412 (x : ℝ) (hu : 2+x ≠ 0) (hv : 2-x ≠ 0) :
     HasDerivAt (fun t : ℝ => log ((2+t)/(2-t))/4) (1/(4-x^2)) x := by
   have d := exercise413 x 2 (by norm_num) hu hv
-  norm_num at d
+  norm_num at d ⊢
   exact d
 
 theorem exercise414 (x : ℝ) : HasDerivAt arsinh (1/√(x^2+1)) x := by
