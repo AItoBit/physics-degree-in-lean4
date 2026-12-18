@@ -16,7 +16,7 @@ The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines o
 
 ## Verification status
 
-The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 213 real analysis theorems. The [coverage table](Coverage.csv) lists the core results by module. The [analysis audit](RealAnalysis/Audit.lean) lists the additional theorems. The coverage table’s status column describes how much of the source is represented, independently of compilation.
+The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 352 real analysis theorems. The [coverage table](Coverage.csv) lists the core results by module. The [analysis audit](RealAnalysis/Audit.lean) lists the additional theorems. The coverage table’s status column describes how much of the source is represented, independently of compilation.
 
 Run `pwsh -File Verify.ps1 -InventoryOnly` to check the inventory separately. This checks names and source structure only.
 

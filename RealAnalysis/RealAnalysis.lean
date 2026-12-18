@@ -1853,6 +1853,1085 @@ theorem dampedInitialExistence (m b k X V : ℝ)
     rw [hcoef, hk'] at sol
     exact ⟨_, _, sol, underPositionDecay γ w X V hγ⟩
 
+/-! ## Uniqueness for the damped and externally driven equation -/
+
+/-- Energy is nonincreasing forward in time for a free oscillator. -/
+theorem freeEnergyAntitone (m b k : ℝ) (hb : 0 ≤ b) (x v : ℝ → ℝ)
+    (h : Driven m b k (fun _ => 0) x v) :
+    Antitone (mechanicalEnergy m k x v) := by
+  apply antitone_of_deriv_nonpos
+  · intro t
+    exact (powerForDriven _ _ _ _ _ _ h t).differentiableAt
+  · exact dampedNonpositivePower m b k hb x v h
+
+/-- An integrating factor gives the reverse estimate needed before the initial time. -/
+theorem weightedEnergyMonotone (m b k : ℝ) (hm : 0 < m) (hb : 0 ≤ b)
+    (hk : 0 < k) (x v : ℝ → ℝ) (h : Driven m b k (fun _ => 0) x v) :
+    Monotone (fun t => Real.exp (2*b/m*t)*mechanicalEnergy m k x v t) := by
+  have hd := fun t => (exponentialGrowth (2*b/m) t).mul (powerForDriven _ _ _ _ _ _ h t)
+  apply monotone_of_deriv_nonneg
+  · intro t
+    exact (hd t).differentiableAt
+  · intro t
+    rw [(hd t).deriv]
+    simp only [mechanicalEnergy, zero_mul, zero_sub]
+    have eq : Real.exp (2*b/m*t)*(2*b/m)*(m*(v t)^2/2+k*(x t)^2/2) +
+        Real.exp (2*b/m*t)*(-(b*(v t)^2)) = Real.exp (2*b/m*t)*b*k*(x t)^2/m := by
+      field_simp
+      ring
+    rw [eq]
+    positivity
+
+theorem freeZeroState (m b k : ℝ) (hm : 0 < m) (hb : 0 ≤ b) (hk : 0 < k)
+    (x v : ℝ → ℝ) (h : FreeInitialState m b k 0 0 x v) (t : ℝ) :
+    x t = 0 ∧ v t = 0 := by
+  obtain ⟨sol,hx,hv⟩ := h
+  have h₀ : mechanicalEnergy m k x v 0 = 0 := by simp [mechanicalEnergy, hx, hv]
+  have he : mechanicalEnergy m k x v t ≤ 0 := by
+    rcases le_total 0 t with ht|ht
+    · exact (freeEnergyAntitone m b k hb x v sol ht).trans h₀.le
+    · have hle := weightedEnergyMonotone m b k hm hb hk x v sol ht
+      simp only [h₀, mul_zero] at hle
+      exact nonpos_of_mul_nonpos_right hle (Real.exp_pos _)
+  unfold mechanicalEnergy at he
+  constructor
+  · by_contra hn
+    linarith [mul_pos hk (sq_pos_of_ne_zero hn), mul_nonneg hm.le (sq_nonneg (v t))]
+  · by_contra hn
+    linarith [mul_pos hm (sq_pos_of_ne_zero hn), mul_nonneg hk.le (sq_nonneg (x t))]
+
+/-- An arbitrary common drive cancels in the difference. Initial position
+and velocity determine the entire trajectory in both time directions. -/
+theorem drivenUnique (m b k : ℝ) (hm : 0 < m) (hb : 0 ≤ b) (hk : 0 < k)
+    (F x v y u : ℝ → ℝ) (h : Driven m b k F x v) (g : Driven m b k F y u)
+    (hx : x 0 = y 0) (hv : v 0 = u 0) : x = y ∧ v = u := by
+  have sol := drivenSuperposition m b k (-1) F F x v y u h g
+  have diff : FreeInitialState m b k 0 0 (fun t => x t-y t) (fun t => v t-u t) := by
+    refine ⟨?_, sub_eq_zero.mpr hx, sub_eq_zero.mpr hv⟩
+    simpa [sub_eq_add_neg] using sol
+  have eq := freeZeroState m b k hm hb hk _ _ diff
+  exact ⟨funext (fun t => sub_eq_zero.mp (eq t).1), funext (fun t => sub_eq_zero.mp (eq t).2)⟩
+
+/-- Every solution, irrespective of how it was obtained, converges in position. -/
+theorem allFreePositionsDecay (m b k : ℝ) (hm : 0 < m) (hb : 0 < b) (hk : 0 < k)
+    (x v : ℝ → ℝ) (h : Driven m b k (fun _ => 0) x v) : Tendsto x atTop (𝓝 0) := by
+  obtain ⟨y,u,⟨g,hx,hv⟩,lim⟩ := dampedInitialExistence m b k (x 0) (v 0) hm hb hk
+  rw [(drivenUnique m b k hm hb.le hk _ x v y u h g hx.symm hv.symm).1]
+  exact lim
+
+/-! ## University Physics Volume 1, chapter 7. Work and kinetic energy
+
+All coordinates, forces, energies and powers are in SI units. Numerical
+examples retain exact values for the stated inputs before rounding.
+-/
+
+/-- Section 7.1, PDF pp. 2–5. Work by a constant planar force in joules. -/
+def planarWork (fx fy dx dy : ℝ) : ℝ := fx*dx + fy*dy
+
+/-- Section 7.1. A constant force gives the same work through any waypoint. -/
+theorem planarWaypoint (fx fy x₀ y₀ x₁ y₁ x₂ y₂ : ℝ) :
+    planarWork fx fy (x₁-x₀) (y₁-y₀) + planarWork fx fy (x₂-x₁) (y₂-y₁) =
+      planarWork fx fy (x₂-x₀) (y₂-y₀) := by
+  unfold planarWork
+  ring
+
+/-- Section 7.1. Work along a parametrized planar path. The functions
+fx and fy are the force components evaluated along that path. -/
+def pathWork (fx fy vx vy : ℝ → ℝ) (a b : ℝ) : ℝ :=
+  ∫ t in a..b, planarWork (fx t) (fy t) (vx t) (vy t)
+
+/-- Example 7.1, PDF p. 5. Lawn mower on level ground, 35 degrees below
+horizontal. The downward component contributes zero work. -/
+theorem mowerWork :
+    planarWork (75*Real.cos (35*Real.pi/180)) (-75*Real.sin (35*Real.pi/180)) 25 0 =
+      1875*Real.cos (7*Real.pi/36) := by
+  rw [show 35*Real.pi/180 = 7*Real.pi/36 by ring]
+  unfold planarWork
+  ring
+
+/-- Example 7.2, PDF p. 6. Work by friction outbound and work against
+friction for the entire trip with a diagonal return. -/
+theorem couchWork :
+    -(0.6 : ℝ)*1000*(3+1) = -2400 ∧
+    0.6*1000*(3+1+Real.sqrt (3^2+1^2)) = 2400+600*Real.sqrt 10 := by
+  rw [show (3 : ℝ)^2+1^2 = 10 by norm_num]
+  constructor <;> ring
+
+/-- Example 7.3, PDF p. 7. Gravity does 20 J on the way down and zero
+net work after returning the book to the shelf. -/
+theorem bookGravityWork :
+    planarWork 0 (-20) 0 (-1) + planarWork 0 (-20) 3 0 = 20 ∧
+    planarWork 0 (-20) 0 (-1) + planarWork 0 (-20) 3 0 +
+      planarWork 0 (-20) (-3) 1 = 0 := by norm_num [planarWork]
+
+/-- Example 7.4, PDF pp. 8–9. Path slopes for the parabola and the
+cubic in the follow-up exercise, both parametrized by x. -/
+theorem curvedPathSlopes (t : ℝ) :
+    HasDerivAt (fun x : ℝ => 0.5*x^2) t t ∧
+    HasDerivAt (fun x : ℝ => 0.25*x^3) (0.75*t^2) t := by
+  constructor
+  · convert ((hasDerivAt_id' t).pow 2).const_mul (0.5 : ℝ) using 1 <;> norm_num <;> ring
+  · convert ((hasDerivAt_id' t).pow 3).const_mul (0.25 : ℝ) using 1 <;> norm_num <;> ring
+
+/-- Example 7.4, PDF p. 8. Work by F = (5y,10x) along y = x²/2. -/
+theorem parabolicWork :
+    pathWork (fun t => 5*(0.5*t^2)) (fun t => 10*t)
+      (fun _ => 1) (fun t => t) 0 2 = 100/3 := by
+  have eq : (fun t : ℝ => planarWork (5*(0.5*t^2)) (10*t) 1 t) =
+      (fun t : ℝ => 12.5*t^2) := by funext t; unfold planarWork; ring
+  unfold pathWork
+  rw [eq, intervalIntegral.integral_const_mul, integratePower]
+  norm_num
+
+/-- Section 7.1, PDF p. 9. The cubic connecting the same endpoints
+gives 35 J, so the work differs by 5/3 J. -/
+theorem cubicWork :
+    pathWork (fun t => 5*(0.25*t^3)) (fun t => 10*t)
+      (fun _ => 1) (fun t => 0.75*t^2) 0 2 = 35 := by
+  have eq : (fun t : ℝ => planarWork (5*(0.25*t^3)) (10*t) 1 (0.75*t^2)) =
+      (fun t : ℝ => 8.75*t^3) := by funext t; unfold planarWork; ring
+  unfold pathWork
+  rw [eq, intervalIntegral.integral_const_mul, integratePower]
+  norm_num
+
+/-- Example 7.5, PDF p. 11. Infer stiffness in N/m from external work
+and integrate the opposing spring force over the second extension. -/
+theorem additionalSpringWork (k : ℝ)
+    (first : -(∫ x in (0 : ℝ)..0.06, (-k)*x) = 0.54) :
+    k = 300 ∧ -(∫ x in (0.06 : ℝ)..0.12, (-k)*x) = 1.62 := by
+  rw [springWork] at first
+  rw [springWork]
+  constructor <;> linarith
+
+/-- Section 7.2, PDF p. 12. Translational kinetic energy in one dimension. -/
+def translationalEnergy (m v : ℝ) : ℝ := m*v^2/2
+
+theorem translationalNonnegative (m v : ℝ) (hm : 0 ≤ m) :
+    0 ≤ translationalEnergy m v := by
+  unfold translationalEnergy
+  positivity
+
+theorem momentumEnergy (m v p : ℝ) (hm : 0 < m) (hp : p = m*v) :
+    translationalEnergy m v = p^2/(2*m) := by
+  rw [hp, translationalEnergy]
+  field_simp <;> ring
+
+/-- Section 7.2. Energy change under a Galilean velocity shift u. -/
+theorem energyFrameShift (m v u : ℝ) :
+    translationalEnergy m (v+u) = translationalEnergy m v + m*v*u +
+      translationalEnergy m u := by unfold translationalEnergy; ring
+
+/-- Example 7.6, PDF pp. 12–13. Athlete energy, inferred asteroid mass
+in kg, and neutron energy using the chapter's approximate neutron mass. -/
+theorem athleteAsteroidNeutron (m : ℝ) (impact : translationalEnergy m 22000 = 4.2*10^23) :
+    translationalEnergy 80 10 = 4000 ∧ m = 210*10^15/121 ∧
+    translationalEnergy (1.68/10^27) 2200 = 4.0656/10^21 := by
+  unfold translationalEnergy at *
+  refine ⟨by norm_num, ?_, by norm_num⟩
+  linarith
+
+/-- Example 7.7, PDF pp. 13–14. Subway passenger in the train frame,
+the two walking directions in the track frame, and the passenger frame. -/
+theorem subwayEnergies :
+    translationalEnergy 75 1.5 = 84.375 ∧
+    translationalEnergy 75 (15-1.5) = 6834.375 ∧
+    translationalEnergy 75 (15+1.5) = 10209.375 ∧
+    translationalEnergy 75 0 = 0 := by norm_num [translationalEnergy]
+
+/-- Example 7.8, PDF pp. 14–15. The chapter's representative-speed
+approximation for the air uses 500 m/s for every molecule. -/
+theorem basketballEnergies :
+    translationalEnergy 0.624 (15/2) = 17.55 ∧
+    (3*10^23)*translationalEnergy (29*1.66/10^27) 500 = 1805.25 ∧
+    translationalEnergy 0.624 (Real.sqrt (2*1805.25/0.624)) = 1805.25 := by
+  unfold translationalEnergy
+  rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2*1805.25/0.624)]
+  norm_num
+
+/-- Section 7.3, PDF pp. 15–16. Local work-energy theorem from Newton's
+law with a possibly time-dependent acceleration. -/
+theorem kineticPower (m : ℝ) (v a F : ℝ → ℝ) (t : ℝ)
+    (hv : HasDerivAt v (a t) t) (law : F t = m*a t) :
+    HasDerivAt (fun s => translationalEnergy m (v s)) (F t*v t) t := by
+  rw [law]
+  unfold translationalEnergy
+  convert ((hv.pow 2).const_mul m).div_const 2 using 1 <;> norm_num <;> ring
+
+/-- Section 7.3. Integrating power gives the change in kinetic energy
+even when the force varies. The hypothesis covers the entire closed
+interval and the integral is oriented. -/
+theorem variableForceWorkEnergy (m : ℝ) (v a F : ℝ → ℝ) (s t : ℝ)
+    (hv : ∀ u, HasDerivAt v (a u) u) (law : ∀ u, F u = m*a u)
+    (hc : Continuous F) :
+    (∫ u in s..t, F u*v u) =
+      translationalEnergy m (v t) - translationalEnergy m (v s) := by
+  have cv : Continuous v := continuous_iff_continuousAt.2 (fun u => (hv u).continuousAt)
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun u => translationalEnergy m (v u))
+    (fun u _ => kineticPower m v a F u (hv u) (law u))
+    ((hc.mul cv).intervalIntegrable s t)
+
+/-- Example 7.9, PDF pp. 17–18. At the top of a frictionless loop
+the minimum contact condition v² ≥ gR is equivalent to release from
+height at least 5R/2. Energy is divided by the positive vehicle mass. -/
+theorem loopContact (g R h v : ℝ) (hg : 0 < g)
+    (balance : g*(h-2*R) = v^2/2) :
+    g*R ≤ v^2 ↔ 5*R/2 ≤ h := by
+  have scale : g*(5*R/2) ≤ g*h ↔ 5*R/2 ≤ h := mul_le_mul_iff_right₀ hg
+  rw [← scale]
+  constructor <;> intro hyp <;> linarith
+
+/-- Example 7.10, PDF pp. 18–19. Magnitude of the average resisting
+force in N using the rounded 0.152 m thickness in the solution. -/
+theorem stoppingForce (F : ℝ) (work : -F*0.152 = -translationalEnergy 0.0026 335) :
+    F = 291785/304 := by
+  unfold translationalEnergy at work
+  linarith
+
+/-- Section 7.4, PDF pp. 19–21. For a constant force the derivative
+of accumulated work is the scalar product of force and velocity. -/
+theorem planarPower (fx fy x₀ y₀ vx vy t : ℝ) (x y : ℝ → ℝ)
+    (hx : HasDerivAt x vx t) (hy : HasDerivAt y vy t) :
+    HasDerivAt (fun s => planarWork fx fy (x s-x₀) (y s-y₀))
+      (planarWork fx fy vx vy) t :=
+  ((hx.sub_const x₀).const_mul fx).add ((hy.sub_const y₀).const_mul fy)
+
+/-- Example 7.11, PDF pp. 20–21. Average power in watts using the
+text's sum of work magnitudes on ascent and descent, moving 90% of
+the mass through 0.60 m each way. Net signed work per cycle is zero. -/
+theorem pullUpPower :
+    (10 : ℝ)*2*(0.9*80)*9.8*0.6/10 = 846.72 ∧
+    (0.9 : ℝ)*80*9.8*0.6 + 0.9*80*9.8*(-0.6) = 0 := by norm_num
+
+/-- Example 7.12, PDF pp. 21–22. For a 15% grade, a rise of 3 m
+per 20 horizontal metres gives slope length √409 m. The car travels
+at 90 km/h with 25% of engine output lost. P is in watts. -/
+theorem uphillPower (P : ℝ)
+    (balance : 0.75*P = 1200*9.8*(90/3.6)*(3/Real.sqrt 409)) :
+    P = 1176000/Real.sqrt 409 := by
+  calc
+    _ = (1200*9.8*(90/3.6)*(3/Real.sqrt 409))/0.75 := by rw [← balance]; ring
+    _ = _ := by ring
+
+/-! ## University Physics Volume 1, Chapter 7, PDF pp. 25–32
+
+Use SI units, g = 9.80 m/s², 746 W per horsepower, and 365 days
+per year. Numerical results are exact for the stated idealizations.
+Forces opposing motion are given as magnitudes unless signed explicitly.
+-/
+
+/-- Problem 23. Horizontal work on the soup can in J. -/
+theorem workProblem23 :
+    (5*0.6 : ℝ) = 3 := by norm_num
+
+/-- Problem 24. Gain of gravitational potential energy in J. -/
+theorem workProblem24 :
+    (75*9.8*2.5 : ℝ) = 3675/2 := by norm_num
+
+/-- Problem 25. Cable, gravity and net work in J for the steady lift. -/
+theorem workProblem25 :
+    ((1500*9.8+100)*40 : ℝ) = 592000 ∧
+    (-1500*9.8*40 : ℝ) = -588000 ∧
+    ((1500*9.8+100)*40-1500*9.8*40-100*40 : ℝ) = 0 := by norm_num
+
+/-- Problem 26. Required force in N and fuel in gallons for the same trip with linear drag. -/
+theorem workProblem26 :
+    (0.30*2*140*10^6/108000 : ℝ) = 7000/9 ∧
+    (2*28/30 : ℝ) = 28/15 := by norm_num
+
+/-- Problem 27. Work in J on the crate and on the climbing man together. -/
+theorem workProblem27 :
+    500*4+85*9.8*4*Real.sin (20*Real.pi/180) = 2000+3332*Real.sin (20*Real.pi/180) := by ring
+
+/-- Problem 29. Friction, gravity, applied and net work in J for steady shopping-cart motion. -/
+theorem workProblem29 (F : ℝ)
+    (steady : F*Real.cos (25*Real.pi/180) = 35) :
+    (-35*20 : ℝ) = -700 ∧ (0*20 : ℝ) = 0 ∧
+    F*Real.cos (25*Real.pi/180)*20 = 700 ∧
+    F*Real.cos (25*Real.pi/180)*20-35*20 = 0 := by
+  rw [steady]
+  norm_num
+
+/-- Problem 30. Signed friction, gravity and rope work in J, with rope parallel to slope. -/
+theorem workProblem30 (rope : ℝ)
+    (balance : rope - 0.1*90*9.8*(1/2)*30 + 90*9.8*(Real.sqrt 3/2)*30 = 0) :
+    (-0.1*90*9.8*(1/2)*30 : ℝ) = -1323 ∧
+    90*9.8*(Real.sqrt 3/2)*30 = 13230*Real.sqrt 3 ∧
+    rope = 1323 - 13230*Real.sqrt 3 := by
+  exact ⟨by norm_num, by ring, by linarith⟩
+
+/-- Problem 31. Collinear work in J. -/
+theorem workProblem31 :
+    (20*5 : ℝ) = 100 := by norm_num
+
+/-- Problem 32. Projected work in J for the 37 degree pull. -/
+theorem workProblem32 :
+    20*Real.cos (37*Real.pi/180)*6 = 120*Real.cos (37*Real.pi/180) := by ring
+
+/-- Problem 33. Applied, frictional and net work in J for 10 cm of sliding. -/
+theorem workProblem33 :
+    (0.5*5*9.8*0.1 : ℝ) = 49/20 ∧
+    (-0.5*5*9.8*0.1 : ℝ) = -49/20 ∧
+    ((0.5*5*9.8-0.5*5*9.8)*0.1 : ℝ) = 0 := by norm_num
+
+/-- Problem 37. Work against gravity on the briefcase in J. -/
+theorem workProblem37 :
+    (5*9.8*380 : ℝ) = 18620 := by norm_num
+
+/-- Problem 38. Spring stiffness in N/m from compression work. -/
+theorem workProblem38 (k : ℝ)
+    (energy : k*0.1^2/2 = 500) : k = 100000 := by linarith
+
+/-- Problem 39. Continuous piecewise linear tension in N and area under its graph in J. -/
+theorem workProblem39 :
+    (204*4.88+111*(16.7-4.88) : ℝ) = 115377/50 ∧
+    (204*4.88^2/2+204*4.88*(16.7-4.88)+111*(16.7-4.88)^2/2 : ℝ) = 109750767/5000 := by norm_num
+
+/-- Problem 40. Nonlinear elastic work in J evaluated from the polynomial primitive. -/
+theorem workProblem40 :
+    (204*16.7^2/2-0.233*16.7^4/4 : ℝ) = 956644657207/40000000 := by norm_num
+
+/-- Problem 41. Force scale in N from the integrated force profile. -/
+theorem workProblem41 :
+    (22000/(((16.7+9)^2-9^2)/18+81/(16.7+9)-9) : ℝ) = 10177200000/12187493 := by norm_num
+
+/-- Problem 42. Work in J from the radial primitive −50/r at radii 5 and 10 m. -/
+theorem workProblem42 :
+    (-50/10+50/5 : ℝ) = 5 := by norm_num
+
+/-- Problem 44. Ratio of orbital astronaut kinetic energy to truck kinetic energy. -/
+theorem workProblem44 :
+    ((80*27500^2)/(20000*110^2) : ℝ) = 250 := by norm_num
+
+/-- Problem 45. Part (a). Elephant speed in m/s at equal energy. -/
+theorem workProblem45 (v : ℝ) (hv : 0 ≤ v)
+    (energy : 3000*v^2/2 = 65*10^2/2) : v = Real.sqrt (13/6) := by
+  have eq : v^2 = 13/6 := by linarith
+  rw [← eq, Real.sqrt_sq hv]
+
+/-- Problem 46. Carrier energy in J assuming metric tonnes and 1852 m per nautical mile. -/
+theorem workProblem46 :
+    (90000*1000*(30*1852/3600)^2/2 : ℝ) = 10718450000 := by norm_num
+
+/-- Problem 47. Classical energies of automobile, runner and electron in J. -/
+theorem workProblem47 :
+    (2000*(100/3.6)^2/2 : ℝ) = 62500000/81 ∧
+    (80*10^2/2 : ℝ) = 4000 ∧
+    ((9.1/10^31)*(2*10^7)^2/2 : ℝ) = 91/500000000000000000 := by norm_num
+
+/-- Problem 48. Speed ratio of the 5 kg body to the 8 kg body. -/
+theorem workProblem48 (v : ℝ) (hv : 0 ≤ v)
+    (energy : 5*v^2 = 3*8) : v = Real.sqrt (24/5) := by
+  have eq : v^2 = 24/5 := by linarith
+  rw [← eq, Real.sqrt_sq hv]
+
+/-- Problem 49. Bullet energies in J before and after halving speed. -/
+theorem workProblem49 :
+    (0.008*800^2/2 : ℝ) = 2560 ∧
+    (0.008*(800/2)^2/2 : ℝ) = 640 := by norm_num
+
+/-- Problem 50. Mean opposing forces in N for braking and impact, then their ratio. -/
+theorem workProblem50 :
+    (950*(90/3.6)^2/(2*120) : ℝ) = 59375/24 ∧
+    (950*(90/3.6)^2/(2*2) : ℝ) = 296875/2 ∧
+    (120/2 : ℝ) = 60 := by norm_num
+
+/-- Problem 51. Average force in N using the supplied rounded speed in m/s. -/
+theorem workProblem51 :
+    (900*1.1^2/(2*0.2) : ℝ) = 5445/2 := by norm_num
+
+/-- Problem 52. Parts (a,b). Mean stopping forces in N with and without gloves. -/
+theorem workProblem52 :
+    (7*10^2/(2*0.075) : ℝ) = 14000/3 ∧
+    (7*10^2/(2*0.02) : ℝ) = 17500 := by norm_num
+
+/-- Problem 53. Mean horizontal force in N including the headwind. -/
+theorem workProblem53 :
+    (60*(8^2-2^2)/(2*25)+30 : ℝ) = 102 := by norm_num
+
+/-- Problem 54. Applied work, frictional work, total work and kinetic energy change in J. -/
+theorem workProblem54 :
+    ((5*2+0.5*5*9.8)*0.1 : ℝ) = 69/20 ∧
+    (-0.5*5*9.8*0.1 : ℝ) = -49/20 ∧
+    (5*2*0.1 : ℝ) = 1 ∧
+    (3.45-2.45 : ℝ) = 1 := by norm_num
+
+/-- Problem 55. Final cart speed in m/s on the frictionless floor. -/
+theorem workProblem55 (v : ℝ) (hv : 0 ≤ v)
+    (energy : 20*v^2/2 = 10*8) : v = Real.sqrt (8) := by
+  have eq : v^2 = 8 := by linarith
+  rw [← eq, Real.sqrt_sq hv]
+
+/-- Problem 56. Cart speed in m/s for the downward 45 degree push. -/
+theorem workProblem56 (v : ℝ) (hv : 0 ≤ v)
+    (energy : 20*v^2/2 = 10*8*(Real.sqrt 2/2)) : v = Real.sqrt (4*Real.sqrt 2) := by
+  have eq : v^2 = 4*Real.sqrt 2 := by linarith
+  rw [← eq, Real.sqrt_sq hv]
+
+/-- Problem 57. Signed stopping work in J for the crate and bullet. -/
+theorem workProblem57 :
+    (-100*1^2/2 : ℝ) = -50 ∧
+    (-0.008*500^2/2 : ℝ) = -1000 := by norm_num
+
+/-- Problem 58. Bottom speed in m/s neglecting the initial push. -/
+theorem workProblem58 (v : ℝ) (hv : 0 ≤ v)
+    (energy : v^2/2 = 9.8*100*Real.sin (10*Real.pi/180)) : v = Real.sqrt (1960*Real.sin (10*Real.pi/180)) := by
+  have eq : v^2 = 1960*Real.sin (10*Real.pi/180) := by linarith
+  rw [← eq, Real.sqrt_sq hv]
+
+/-- Problem 59. Signed mean force of the wood on the bullet in N. -/
+theorem workProblem59 :
+    (-0.008*800^2/(2*0.2) : ℝ) = -12800 := by norm_num
+
+/-- Problem 61. Sliding friction coefficient from dissipation of stored energy. -/
+theorem workProblem61 :
+    (4500*0.08^2/(2*3*9.8*2) : ℝ) = 12/49 := by norm_num
+
+/-- Problem 62. Part (b). Friction coefficient along the horizontal segment. -/
+theorem workProblem62 :
+    (8^2/(2*9.8*10) : ℝ) = 16/49 := by norm_num
+
+/-- Problem 63. Uniform stopping on level ground after a lossless descent.
+Speed in m/s, acceleration in m/s² and starting height in m. -/
+theorem workProblem63 (v a h : ℝ)
+    (distance : v*5/2 = 60) (stop : v+a*5 = 0) (drop : 9.8*h = v^2/2) :
+    v = 24 ∧ a = -4.8 ∧ h = 1440/49 := by
+  have hv : v = 24 := by linarith
+  rw [hv] at drop
+  exact ⟨hv, by linarith, by linarith⟩
+
+/-- Problem 67. Ideal worker counts for dryer and generator at 100 W per person. -/
+theorem workProblem67 :
+    (4000/100 : ℝ) = 40 ∧
+    (800*10^6/100 : ℝ) = 8000000 := by norm_num
+
+/-- Problem 68. Annual electricity charge in dollars before rounding. -/
+theorem workProblem68 :
+    (3/1000*24*365*0.09 : ℝ) = 5913/2500 := by norm_num
+
+/-- Problem 69. Monthly cooling charge in dollars. -/
+theorem workProblem69 :
+    (15*3*30*0.11 : ℝ) = 297/2 := by norm_num
+
+/-- Problem 70. Average power in W and annual energy in J. -/
+theorem workProblem70 :
+    (5*1000/24 : ℝ) = 625/3 ∧
+    (5*1000*3600*365 : ℝ) = 6570000000 := by norm_num
+
+/-- Problem 71. Useful power in W and lifting time in s. -/
+theorem workProblem71 :
+    (6*10^6/(8*3600) : ℝ) = 625/3 ∧
+    (2000*9.8*1.5/(6*10^6/(8*3600)) : ℝ) = 3528/25 := by norm_num
+
+/-- Problem 72. Mean mechanical output in W and hp including friction. -/
+theorem workProblem72 :
+    ((500*110^2/2+1200*400)/7.3 : ℝ) = 35050000/73 ∧
+    ((500*110^2/2+1200*400)/(7.3*746) : ℝ) = 17525000/27229 := by norm_num
+
+/-- Problem 73. Ideal acceleration times in s on the level and with a 3 m climb. -/
+theorem workProblem73 :
+    (850*15^2/(2*40*746) : ℝ) = 19125/5968 ∧
+    ((850*15^2/2+850*9.8*3)/(40*746) : ℝ) = 24123/5968 := by norm_num
+
+/-- Problem 74. Useful power in W and cost in dollars assuming lossless operation. -/
+theorem workProblem74 :
+    ((2500*9.8*35+10000*4^2/2)/12 : ℝ) = 78125 ∧
+    ((2500*9.8*35+10000*4^2/2)*0.09/(1000*3600) : ℝ) = 3/128 := by norm_num
+
+/-- Problem 75. Lossless time in s, useful power in W for 900 s, and mean drag in N
+for a 1200 s run with constant acceleration at that power budget. -/
+theorem workProblem75 :
+    ((150000*250^2/2+150000*9.8*12000)/10^8 : ℝ) = 8931/40 ∧
+    ((150000*250^2/2+150000*9.8*12000)/900 : ℝ) = 74425000/3 ∧
+    (((150000*250^2/2+150000*9.8*12000)/900*1200-(150000*250^2/2+150000*9.8*12000))/(250*1200/2) : ℝ) = 148850/3 := by norm_num
+
+/-- Problem 76. Steady uphill power in W. -/
+theorem workProblem76 :
+    (950*9.8*Real.sin (2*Real.pi/180)+600)*30 = 279300*Real.sin (2*Real.pi/180)+18000 := by ring
+
+/-- Problem 77. Useful and metabolic power in W on the stairs. -/
+theorem workProblem77 :
+    (80*9.8*20/10 : ℝ) = 1568 ∧
+    (80*9.8*20/(10*0.25) : ℝ) = 6272 := by norm_num
+
+/-- Problem 78. Daily mean metabolic power in W and ratio of stair expenditure to mean. -/
+theorem workProblem78 :
+    (1.05*10^7/(24*3600) : ℝ) = 4375/36 ∧
+    (6272/(1.05*10^7/(24*3600)) : ℝ) = 32256/625 := by norm_num
+
+/-- Problem 80. Coal throughput in kg per minute for the lossless lift. -/
+theorem workProblem80 :
+    (500*60/(9.8*50) : ℝ) = 3000/49 := by norm_num
+
+/-- Problem 83. Metabolic power in W at unchanged efficiency and friction. -/
+theorem workProblem83 :
+    (850*0.25+70*9.8*(13/3.6)*Real.sin (5*Real.pi/180))/0.25 = 850+89180/9*Real.sin (5*Real.pi/180) := by ring
+
+/-- Problem 85. Horizontal segment work in J. -/
+theorem workProblem85 :
+    (3*5+4*0 : ℝ) = 15 := by norm_num
+
+/-- Problem 86. Two perpendicular segments give this total work in J. -/
+theorem workProblem86 :
+    ((3*5+4*0)+(3*0+4*6) : ℝ) = 39 := by norm_num
+
+/-- Problem 87. Direct path work in J from the constant-force dot product. -/
+theorem workProblem87 :
+    (3*5+4*6 : ℝ) = 39 := by norm_num
+
+/-- Problem 88. The tangential force vanishes on the x-axis, giving zero work in J. -/
+theorem workProblem88 :
+    (∫ x in (0 : ℝ)..5, (2*0 + 3*x*0)) = 0 := by simp
+
+/-- Problem 89. Work in J from the inclined and horizontal pulls. -/
+theorem workProblem89 :
+    20*12*Real.cos (Real.pi/6) = 120*Real.sqrt 3 ∧ (20*12 : ℝ) = 240 := by
+  rw [Real.cos_pi_div_six]
+  exact ⟨by ring, by norm_num⟩
+
+/-- Problem 91. Signed friction work in J using the exact mean of each affine segment. -/
+theorem workProblem91 :
+    (-0.17*9.8*2*(0.1+0.05*(0+2)/2) : ℝ) = -2499/5000 ∧
+    (-0.17*9.8*2*(0.1+0.05*(2+4)/2) : ℝ) = -833/1000 := by norm_num
+
+/-- Problem 92. Gravity, normal and horizontal applied work in J at constant speed. -/
+theorem workProblem92 :
+    (-5*9.8*3 : ℝ) = -147 ∧
+    (0*3 : ℝ) = 0 ∧
+    (5*9.8*3 : ℝ) = 147 := by norm_num
+
+/-- Problem 93. Initial kinetic energy and spring work in J, then stiffness in N/m. -/
+theorem workProblem93 :
+    (7*1.7^2/2 : ℝ) = 2023/200 ∧
+    (-7*1.7^2/2 : ℝ) = -2023/200 ∧
+    (7*1.7^2/0.23^2 : ℝ) = 202300/529 := by norm_num
+
+/-- Problem 94. In the level-road constant-friction model, speed exceeds 13.4 m/s. -/
+theorem workProblem94 (v : ℝ)
+    (hv : 0 ≤ v) (skid : v^2/2 = 0.55*9.8*30.5) : 13.4 < v := by
+  by_contra! h
+  nlinarith [mul_nonneg (sub_nonneg.mpr h) hv]
+
+/-- Problem 95. Mean energy removal rate in W over the stopping interval. -/
+theorem workProblem95 :
+    (50*8^2/(2*10) : ℝ) = 160 := by norm_num
+
+/-- Problem 96. Applied power and balancing dissipative power in W at steady speed. -/
+theorem workProblem96 :
+    (20*8 : ℝ) = 160 ∧
+    (-20*8 : ℝ) = -160 := by norm_num
+
+/-- Problem 97. Horizontal momentum flux in N and motor power in W. -/
+theorem workProblem97 :
+    (10*2 : ℝ) = 20 ∧
+    (10*2*2 : ℝ) = 40 := by norm_num
+
+/-- Problem 98. Climbing power in W with rolling resistance and drag neglected. -/
+theorem workProblem98 :
+    80*9.8*8*Real.sin (5*Real.pi/180) = 6272*Real.sin (5*Real.pi/180) := by ring
+
+/-- Problem 100. The change in friction work equals the final kinetic energy in J. -/
+theorem workProblem100 (applied old newWork gravity : ℝ)
+    (steady : applied + old + gravity = 0)
+    (accelerated : applied + newWork + gravity = 40*5^2/2) :
+    newWork = old + 500 := by linarith
+
+/-! ## University Physics Volume 1, chapter 7, conceptual questions
+
+PDF pp. 24–25. The statements isolate the mechanical claims in the
+examples. Energy changes are in joules and elapsed times in seconds.
+-/
+
+/-- Question 1. Holding a suitcase fixed transfers no mechanical work to it.
+In a simplified energy budget the holder can still convert chemical energy
+into heat, even with no change in the energy of the load. -/
+theorem workQuestion01 (weight chemicalLoss heat : ℝ)
+    (loss : 0 < chemicalLoss)
+    (budget : chemicalLoss = heat + planarWork 0 weight 0 0) :
+    planarWork 0 weight 0 0 = 0 ∧ heat = chemicalLoss ∧ 0 < heat := by
+  simp [planarWork] at budget
+  exact ⟨by simp [planarWork], budget.symm, budget ▸ loss⟩
+
+/-- Question 2. A nonzero normal force on a cart moving horizontally
+is perpendicular to its nonzero displacement. -/
+theorem workQuestion02 (normal distance : ℝ) (hn : 0 < normal) (hd : 0 < distance) :
+    normal ≠ 0 ∧ distance ≠ 0 ∧ planarWork 0 normal distance 0 = 0 :=
+  ⟨hn.ne', hd.ne', by simp [planarWork]⟩
+
+/-- Question 3. A static support can act for an arbitrary interval.
+Even varying the force on a motionless object gives zero integrated power. -/
+theorem workQuestion03 (support : ℝ → ℝ) (start finish : ℝ) :
+    pathWork (fun _ => 0) support (fun _ => 0) (fun _ => 0) start finish = 0 := by
+  simp [pathWork, planarWork]
+
+/-- Question 4. In uniform circular motion a radial force does zero work
+on every arc. The tangent components are the angular speed times the
+radius vector rotated through a right angle. -/
+theorem workQuestion04 (x y : ℝ → ℝ) (k w a b : ℝ) :
+    pathWork (fun t => -k*x t) (fun t => -k*y t)
+      (fun t => -w*y t) (fun t => w*x t) a b = 0 := by
+  have zero : (fun t => planarWork (-k*x t) (-k*y t) (-w*y t) (w*x t)) =
+      (fun _ : ℝ => (0 : ℝ)) := by
+    funext t
+    unfold planarWork
+    ring
+  unfold pathWork
+  rw [zero]
+  simp
+
+/-- Question 5. Gravity's work on ascent is canceled by its work on
+descent to the release height, even for a horizontal offset. -/
+theorem workQuestion05 (m g h dx dy : ℝ) :
+    planarWork 0 (-(m*g)) dx h + planarWork 0 (-(m*g)) dy (-h) = 0 := by
+  unfold planarWork
+  ring
+
+/-- Question 6. Model a slant-board sit-up with the same final center
+of mass height but a lower starting point. The extra lift costs positive
+work when the upper body's weight is positive. -/
+theorem workQuestion06 (weight start finish extra : ℝ)
+    (hw : 0 < weight) (he : 0 < extra) :
+    planarWork 0 weight 0 (finish-start) <
+      planarWork 0 weight 0 (finish-(start-extra)) := by
+  unfold planarWork
+  linarith [mul_pos hw he]
+
+/-- Question 7. A longer ascent can reduce average tangential effort
+at equal net work. This comparison assumes equal changes of kinetic
+energy and negligible extra losses. -/
+theorem workQuestion07 (weight height distance effort : ℝ)
+    (hw : 0 < weight) (hh : 0 < height) (longer : height < distance)
+    (sameWork : effort*distance = weight*height) :
+    effort < weight := by
+  by_contra! h
+  have more := mul_lt_mul_of_pos_left longer hw
+  have comp := mul_le_mul_of_nonneg_right h (hh.trans longer).le
+  linarith
+
+/-- Question 8. Kinetic energy is a scalar. Its three component
+contributions sum to half the mass times the squared speed. -/
+theorem workQuestion08 (m vx vy vz speed : ℝ)
+    (norm : speed^2 = vx^2 + vy^2 + vz^2) :
+    translationalEnergy m speed =
+      translationalEnergy m vx + translationalEnergy m vy + translationalEnergy m vz := by
+  unfold translationalEnergy
+  rw [norm]
+  ring
+
+/-- Question 9. Doubling speed quadruples energy at fixed mass, so the
+faster particle here has twice the energy of the heavier particle. -/
+theorem workQuestion09 (m v : ℝ) :
+    translationalEnergy m (2*v) = 2*translationalEnergy (2*m) v := by
+  unfold translationalEnergy
+  ring
+
+/-- Question 10. For drops from rest with negligible drag, equal impact
+energies from heights h and 2h imply the first mass is twice the second. -/
+theorem workQuestion10 (m₁ m₂ g h K : ℝ) (hg : 0 < g) (hh : 0 < h)
+    (first : m₁*g*h = K) (second : m₂*g*(2*h) = K) :
+    m₁ = 2*m₂ := by
+  apply mul_right_cancel₀ (mul_pos hg hh).ne'
+  linarith
+
+/-- Question 11. For positive horizontal travel the pusher transfers
+energy to the mower exactly when the horizontal force points forwards.
+Pushing against its travel extracts energy. Other forces can affect net work. -/
+theorem workQuestion11 (fx fy distance : ℝ) (hd : 0 < distance) :
+    (0 < planarWork fx fy distance 0 ↔ 0 < fx) ∧
+    (planarWork fx fy distance 0 < 0 ↔ fx < 0) := by
+  simp only [planarWork, mul_zero, add_zero]
+  constructor
+  · constructor
+    · intro h
+      by_contra! hn
+      exact h.not_ge (mul_nonpos_of_nonpos_of_nonneg hn hd.le)
+    · exact fun h => mul_pos h hd
+  · constructor
+    · intro h
+      by_contra! hn
+      exact h.not_ge (mul_nonneg hn hd.le)
+    · exact fun h => mul_neg_of_neg_of_pos h hd
+
+/-- Question 12. At a shared moving contact, a piston receiving work
+from expanding gas gains the energy transferred out of the gas by work. -/
+theorem workQuestion12 (force travel : ℝ) (hf : 0 < force) (ht : 0 < travel) :
+    0 < planarWork force 0 travel 0 ∧
+    planarWork (-force) 0 travel 0 = -planarWork force 0 travel 0 := by
+  simp only [planarWork, mul_zero, add_zero]
+  exact ⟨mul_pos hf ht, neg_mul _ _⟩
+
+/-- Question 13. Both marbles start at rest and fall without drag.
+The heavier marble gains twice as much kinetic energy. -/
+theorem workQuestion13 (m g h v u : ℝ)
+    (light : translationalEnergy m v = m*g*h)
+    (heavy : translationalEnergy (2*m) u = (2*m)*g*h) :
+    translationalEnergy (2*m) u = 2*translationalEnergy m v := by
+  rw [light, heavy]
+  ring
+
+/-- Question 14. For a 2000 kg car with negligible losses, the later
+10 km/h increase takes 11/7 times the work of the earlier one. -/
+theorem workQuestion14 :
+    translationalEnergy 2000 (60/3.6) - translationalEnergy 2000 (50/3.6) =
+      11/7 * (translationalEnergy 2000 (40/3.6) -
+        translationalEnergy 2000 (30/3.6)) := by
+  norm_num [translationalEnergy]
+
+/-- Question 15. Constant center-of-mass velocity implies no change of
+translational kinetic energy. Air resistance can still remove energy
+while the jogger transfers energy to the air. Model the horizontal
+forces by equal and opposite thrust and drag on a translating particle. -/
+theorem workQuestion15 (drag distance : ℝ) (hf : 0 < drag) (hd : 0 < distance) :
+    planarWork (-drag) 0 distance 0 < 0 ∧
+    planarWork drag 0 distance 0 + planarWork (-drag) 0 distance 0 = 0 := by
+  simp only [planarWork, mul_zero, add_zero]
+  exact ⟨mul_neg_of_neg_of_pos (neg_lt_zero.mpr hf) hd, by ring⟩
+
+/-- Question 16. The increase from 1 J to 4 J requires 3 J in total.
+The other force therefore extracts 1 J. -/
+theorem workQuestion16 (m v other : ℝ) (start : translationalEnergy m v = 1)
+    (balance : 4 + other = translationalEnergy m (2*v) - translationalEnergy m v) :
+    other = -1 := by
+  unfold translationalEnergy at start balance
+  linarith
+
+/-- Question 17. A constant on-state rating P is recovered from energy
+divided by any positive operating duration. Off-state energy is zero. -/
+theorem workQuestion17 (P t : ℝ) (ht : 0 < t) :
+    P*t/t = P ∧ 0*t = 0 := by
+  exact ⟨by field_simp, zero_mul _⟩
+
+/-- Question 18. One kilowatt-hour is the energy delivered at 1000 J/s
+for 3600 s. Multiplying the meter reading by 3600000 gives joules. -/
+theorem workQuestion18 (kilowatts hours : ℝ) :
+    (1000*kilowatts)*(3600*hours) = 3600000*(kilowatts*hours) := by ring
+
+/-- Question 19. A sufficiently brief pulse transfers less than any
+specified positive energy budget even at high mean power. This bounds
+energy alone and makes no medical claim about an electrical discharge. -/
+theorem workQuestion19 (power budget : ℝ) (hp : 0 < power) (hb : 0 < budget) :
+    ∃ duration : ℝ, 0 < duration ∧ power*duration < budget := by
+  refine ⟨(budget/2)/power, div_pos (half_pos hb) hp, ?_⟩
+  have eq : power*((budget/2)/power) = budget/2 := by field_simp <;> ring
+  rw [eq]
+  linarith
+
+/-- Question 20. At equal endpoint speeds and without losses, lifting
+through a fixed height costs weight times height. Halving the time
+doubles the average power for this same work. -/
+theorem workQuestion20 (weight height t : ℝ) (ht : 0 < t) :
+    planarWork 0 weight 0 height = weight*height ∧
+    weight*height/(t/2) = 2*(weight*height/t) := by
+  constructor
+  · simp [planarWork]
+  · field_simp <;> ring
+
+/-- Question 21. A braking force has negative instantaneous power
+whenever the vehicle moves forwards and the force points backwards. -/
+theorem workQuestion21 (resistance speed : ℝ) (hr : 0 < resistance) (hs : 0 < speed) :
+    planarWork (-resistance) 0 speed 0 < 0 := by
+  simp only [planarWork, mul_zero, add_zero]
+  exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr hr) hs
+
+/-- Question 22. In the same time units, a 50 W bulb consumes more
+energy exactly when its operating time exceeds twenty oven runtimes. -/
+theorem workQuestion22 (bulbTime ovenTime : ℝ) :
+    50*bulbTime > 1000*ovenTime ↔ bulbTime > 20*ovenTime := by
+  constructor <;> intro h <;> linarith
+
+/-- Problem 28, PDF p. 26. The horizontal displacement eliminates
+the vertical component of the pictured 50 N pull. -/
+theorem workProblem28 :
+    planarWork (50*Real.cos (Real.pi/6)) (50*Real.sin (Real.pi/6)) 30 0 =
+      750*Real.sqrt 3 := by
+  rw [Real.cos_pi_div_six]
+  unfold planarWork
+  ring
+
+/-- Problem 34, PDF p. 26. For a horizontal effort H in N the upward
+component is H times the slope t = tan(25°). Work values are in J. -/
+theorem workProblem34 (H : ℝ)
+    (t : ℝ) (angle : t = Real.tan (25*Real.pi/180))
+    (nz : 1+0.2*t ≠ 0) (balance : H = 0.2*(50*9.8-H*t)) :
+    H*20 = 1960/(1+0.2*Real.tan (25*Real.pi/180)) ∧
+    -0.2*(50*9.8-H*t)*20 = -(H*20) ∧ H*20-0.2*(50*9.8-H*t)*20 = 0 := by
+  rw [← angle]
+  refine ⟨(eq_div_iff nz).2 ?_, ?_, ?_⟩ <;> linarith
+
+/-- Problem 35, PDF p. 27. Downward push increases normal load.
+The three outputs are applied work, frictional work and net work in J. -/
+theorem workProblem35 (H t : ℝ) (angle : t = Real.tan (Real.pi/6))
+    (nz : 1-0.2*t ≠ 0) (balance : H = 0.2*(50*9.8+H*t)) :
+    H*20 = 1960/(1-0.2*Real.tan (Real.pi/6)) ∧
+    -0.2*(50*9.8+H*t)*20 = -(H*20) ∧ H*20-0.2*(50*9.8+H*t)*20 = 0 := by
+  rw [← angle]
+  refine ⟨(eq_div_iff nz).2 ?_, ?_, ?_⟩ <;> linarith
+
+/-- Problem 36, PDF p. 27. Work in J for the inverse-distance force
+on the positive interval [2,5]. -/
+theorem workProblem36 :
+    (∫ x in (2 : ℝ)..5, (-2 : ℝ)/x) = -2*(Real.log 5 - Real.log 2) := by
+  have pos : ∀ x ∈ Set.uIcc (2 : ℝ) 5, x ≠ 0 := by
+    intro x hx
+    rw [Set.uIcc_of_le (by norm_num : (2 : ℝ) ≤ 5)] at hx
+    exact (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hx.1).ne'
+  have cont : ContinuousOn (fun x : ℝ => (-2 : ℝ)/x) (Set.uIcc 2 5) :=
+    continuousOn_const.div continuousOn_id pos
+  have der : ∀ x ∈ Set.uIcc (2 : ℝ) 5,
+      HasDerivAt (fun y => -2*Real.log y) ((-2 : ℝ)/x) x := by
+    intro x hx
+    simpa only [div_eq_mul_inv] using (Real.hasDerivAt_log (pos x hx)).const_mul (-2 : ℝ)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt der cont.intervalIntegrable]
+  ring
+
+/-- Problem 43, PDF p. 27. Reduced integral after u = cos(x/10).
+The semicircular segment consists of a triangle of area 1 and two
+sectors of angle π/4 and radius √2. Conditional on this area decomposition. -/
+theorem workProblem43 (work : ℝ)
+    (substitution : work = 100*(∫ u in (-1 : ℝ)..1, Real.sqrt (2-u^2)))
+    (geometry : (∫ u in (-1 : ℝ)..1, Real.sqrt (2-u^2)) =
+      1+2*(Real.sqrt 2)^2*(Real.pi/4)/2) :
+    work = 100+50*Real.pi := by
+  rw [substitution, geometry, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  ring
+
+/-- Problem 60, PDF p. 28. Distances in m and return speed in m/s.
+The two energy balances use the 2 kg mass and g = 9.8 m/s². -/
+theorem workProblem60 (d v s c : ℝ)
+    (hs : s = Real.sin (37*Real.pi/180)) (hc : c = Real.cos (37*Real.pi/180))
+    (nz : s+0.3*c ≠ 0) (hv : 0 ≤ v)
+    (up : 2*9.8*d*(s+0.3*c) = translationalEnergy 2 10)
+    (down : translationalEnergy 2 v = 2*9.8*d*(s-0.3*c)) :
+    d = 100/(19.6*(s+0.3*c)) ∧
+    v = Real.sqrt (100*(Real.sin (37*Real.pi/180)-0.3*Real.cos (37*Real.pi/180))/(s+0.3*c)) := by
+  unfold translationalEnergy at *
+  constructor
+  · apply (eq_div_iff (mul_ne_zero (by norm_num : (19.6 : ℝ) ≠ 0) nz)).2
+    linarith
+  · rw [← hs, ← hc]
+    have e : v^2 = 100*(s-0.3*c)/(s+0.3*c) := by
+      apply (eq_div_iff nz).2
+      have u := congrArg (fun z : ℝ => z*(s-0.3*c)) up
+      have w := congrArg (fun z : ℝ => z*(s+0.3*c)) down
+      linarith
+    rw [← e, Real.sqrt_sq hv]
+
+/-- Problem 64, PDF p. 29. Frictional work in J for the pictured 2 m drop. -/
+theorem workProblem64 (W : ℝ)
+    (balance : W+0.1*9.8*2 = translationalEnergy 0.1 4) :
+    W = -1.16 := by unfold translationalEnergy at balance; linarith
+
+/-- Problem 65, PDF p. 29. Assume the same energy loss per identical
+board as the mean over the eight boards in Example 7.10. Speed in m/s. -/
+theorem workProblem65 (v : ℝ) (hv : 0 ≤ v)
+    (balance : translationalEnergy 0.0026 v = (1-1/8)*translationalEnergy 0.0026 335) :
+    v = Real.sqrt (335^2*7/8) := by
+  unfold translationalEnergy at balance
+  rw [show (335 : ℝ)^2*7/8 = v^2 by linarith, Real.sqrt_sq hv]
+
+/-- Problem 66, PDF p. 29. Per-unit-mass balance for the 75 m slide. -/
+theorem workProblem66 (μ : ℝ)
+    (nz : Real.cos (22*Real.pi/180) ≠ 0)
+    (h : 9.8*75*(Real.sin (22*Real.pi/180)-μ*Real.cos (22*Real.pi/180)) = 14^2/2) :
+    μ = (Real.sin (22*Real.pi/180)-2/15)/Real.cos (22*Real.pi/180) := by
+  apply (eq_div_iff nz).2
+  linarith
+
+/-- Problem 79, PDF p. 29. Nonrelativistic model with electron mass
+m in kg as a parameter. Power in W after 0.01 m of uniform acceleration. -/
+theorem workProblem79 (m a v : ℝ) (hv : 0 ≤ v)
+    (finalSpeed : (84000000 : ℝ)^2 = 2*a*0.025)
+    (localSpeed : v^2 = 2*a*0.01) :
+    m*a*v = m*141120000000000000*Real.sqrt (84000000^2*0.4) := by
+  have ha : a = 141120000000000000 := by linarith
+  have hs : (84000000 : ℝ)^2*0.4 = v^2 := by linarith
+  rw [ha, hs, Real.sqrt_sq hv]
+
+/-- Problem 81, PDF p. 30. Constant horizontal acceleration from rest.
+Work in J and instantaneous power in W coincide numerically at 2 s. -/
+theorem workProblem81 (F a : ℝ) (pull : F = 10*Real.cos (37*Real.pi/180))
+    (law : 15*a = F) :
+    F*position 0 0 a 2 = 40/3*Real.cos (37*Real.pi/180)^2 ∧
+    F*velocity 0 a 2 = 40/3*Real.cos (37*Real.pi/180)^2 := by
+  have ha : a = 2/3*Real.cos (37*Real.pi/180) := by linarith
+  rw [ha, pull, position, velocity]
+  constructor <;> ring
+
+/-- Problem 82, PDF p. 30. Slope sine from wheel power at 50 km/h
+with 746 W/hp. The parameter η is 0.25 if the rating is before losses
+and 1 if 140 hp already denotes usable output. Grade is rise over run. -/
+theorem workProblem82 (η s c : ℝ) (positive : 0 < c)
+    (angle : c^2+s^2 = 1)
+    (balance : η*140*746 = (1000*9.8*s+300)*(50/3.6)) :
+    s = (η*140*746*3.6/50-300)/9800 ∧ s/c = s/Real.sqrt (1-s^2) := by
+  constructor
+  · linarith
+  · rw [show 1-s^2 = c^2 by linarith, Real.sqrt_sq positive.le]
+
+/-- Problem 84, PDF p. 30. Applied, gravitational, both normal and
+both rolling resistance contributions in J, with positive drag magnitudes. -/
+theorem workProblem84 (F θ D W N₁ N₂ r₁ r₂ : ℝ) :
+    planarWork (F*Real.cos θ) (F*Real.sin θ) D 0 = F*D*Real.cos θ ∧
+    planarWork 0 (-W) D 0 = 0 ∧ planarWork 0 N₁ D 0 = 0 ∧
+    planarWork 0 N₂ D 0 = 0 ∧ planarWork (-r₁) 0 D 0 = -r₁*D ∧
+    planarWork (-r₂) 0 D 0 = -r₂*D := by
+  simp [planarWork]
+  <;> ring
+
+/-- Problem 90, PDF p. 31. Workers' energy in J excludes elevator work.
+Route AFE uses 30 m upstairs, ABCDE uses 40 m below and 10 m above. -/
+theorem workProblem90 :
+    (0.3 : ℝ)*200*9.8*30 = 17640 ∧
+    (0.1 : ℝ)*200*9.8*(30+10)+0.3*200*9.8*10 = 13720 := by norm_num
+
+/-- Problem 99, PDF p. 32. Horizontal push F in N with c = cos 30°.
+The applied, frictional, gravitational and net work are in J. -/
+theorem workProblem99 (F c : ℝ) (hc : c = Real.cos (Real.pi/6))
+    (nz : c-0.2 ≠ 0) (balance : F*c = 392*0.5+0.4*(392*c+F*0.5)) :
+    F*c*8 = (8*c*(196+156.8*c))/(c-0.2) ∧
+    -0.4*(392*c+F*0.5)*8 = 1568-F*c*8 ∧
+    -(392 : ℝ)*Real.sin (Real.pi/6)*8 = -1568 ∧
+    F*Real.cos (Real.pi/6)*8-0.4*(392*c+F*0.5)*8-1568 = 0 := by
+  rw [← hc, Real.sin_pi_div_six]
+  refine ⟨(eq_div_iff nz).2 ?_, ?_, ?_, ?_⟩
+  · have h := congrArg (fun z : ℝ => z*(8*c)) balance
+    linarith
+  · linarith
+  · norm_num
+  · linarith
+
+/-- Problem 101, PDF p. 32. Signed trapezoid areas for the graph on
+[1,2], [2,4] and [4,5]. The jump at x = 4 contributes no area. -/
+theorem workProblem101 :
+    ((1 : ℝ)+5)/2*(2-1)+(5+1)/2*(4-2)+(0-2)/2*(5-4) = 8 := by norm_num
+
+/-- Problem 106, PDF p. 32. For t > 0 the proposed distance has the
+speed required by the constant-power kinetic energy balance. -/
+theorem workProblem106 (P m t : ℝ) (hp : 0 ≤ P) (hm : 0 < m) (ht : 0 < t) :
+    let C := Real.sqrt (8*P/(9*m))
+    HasDerivAt (fun u : ℝ => C*u*Real.sqrt u) (3*C*Real.sqrt t/2) t ∧
+      translationalEnergy m (3*C*Real.sqrt t/2) = P*t := by
+  let C := Real.sqrt (8*P/(9*m))
+  have hs := Real.sq_sqrt ht.le
+  have hn := Real.sqrt_pos.2 ht
+  constructor
+  · have h := ((hasDerivAt_id' t).const_mul C).mul (Real.hasDerivAt_sqrt ht.ne')
+    convert h using 1
+    field_simp
+    <;> nlinarith [congrArg (fun z : ℝ => C*z) hs]
+  · have hc : C^2 = 8*P/(9*m) := Real.sq_sqrt (by positivity)
+    change translationalEnergy m (3*C*Real.sqrt t/2) = P*t
+    rw [translationalEnergy, div_pow, mul_pow, mul_pow, hc, hs]
+    field_simp <;> ring
+
+/-- Problem 107, PDF p. 32. Doubling speed doubles wheel power under
+constant drag and quadruples it under linear drag. Fuel energies for
+10 km in J use 25% efficiency. Linear drag doubles the energy per trip. -/
+theorem workProblem107 :
+    (20 : ℝ)*30/15 = 40 ∧ (20 : ℝ)*(30/15)^2 = 80 ∧
+    (20 : ℝ)*746*(10000/15)/0.25 = 119360000/3 ∧
+    (40 : ℝ)*746*(10000/30)/0.25 = 119360000/3 ∧
+    (80 : ℝ)*746*(10000/30)/0.25 = 238720000/3 := by norm_num
+
+/-- Problem 108, PDF p. 32. Uniform linear mass density M/L and
+a linear velocity profile from zero to v give effective mass M/3. -/
+theorem workProblem108 (M L v : ℝ) (hl : 0 < L) :
+    (∫ x in (0 : ℝ)..L, translationalEnergy (M/L) (v*x/L)) = M*v^2/6 := by
+  have eq : (fun x : ℝ => translationalEnergy (M/L) (v*x/L)) =
+      (fun x : ℝ => (M*v^2/(2*L^3))*x^2) := by
+    funext x
+    unfold translationalEnergy
+    field_simp <;> ring
+  rw [eq, intervalIntegral.integral_const_mul, integratePower]
+  norm_num
+  field_simp <;> ring
+
+/-- Problem 45(b). At a common speed and acceleration time a greater
+mass needs more mean mechanical power. Metabolic efficiency is separate. -/
+theorem workProblem45Power (m M v t : ℝ) (hm : m < M) (hv : v ≠ 0) (ht : 0 < t) :
+    translationalEnergy m v / t < translationalEnergy M v / t :=
+  div_lt_div_of_pos_right (div_lt_div_of_pos_right
+    (mul_lt_mul_of_pos_right hm (sq_pos_of_ne_zero hv)) (by norm_num)) ht
+
+/-- Problem 52(c). The work model predicts a reduction in mean force,
+without a biological injury threshold. -/
+theorem workProblem52Ratio (E : ℝ) (h : 0 < E) :
+    E/0.075 < E/0.020 ∧ E/0.075 = (4/15)*(E/0.020) := by
+  constructor
+  · exact (div_lt_div_iff₀ (by norm_num) (by norm_num)).mpr (by linarith)
+  · ring
+
+/-- Problem 62(a). The 4 m drop is read from the diagram on PDF p. 28. -/
+theorem workProblem62Curve (W : ℝ)
+    (balance : W + 0.2*9.8*4 = translationalEnergy 0.2 8) :
+    W = -1.44 := by
+  unfold translationalEnergy at balance
+  linarith
+
+/-! ### Problems 102–105. Two circular arcs
+The angle runs from zero to π/2. Parametrizing the Cartesian differentials
+avoids a singular slope at one endpoint. The second arc exchanges x and y.
+-/
+
+theorem workArcGeometry (t : ℝ) :
+    (2*Real.sin t)^2 + ((2-2*Real.cos t)-2)^2 = 4 ∧
+    HasDerivAt (fun s => 2*Real.sin s) (2*Real.cos t) t ∧
+    HasDerivAt (fun s => 2-2*Real.cos s) (2*Real.sin t) t := by
+  refine ⟨by nlinarith [Real.sin_sq_add_cos_sq t], (Real.hasDerivAt_sin t).const_mul 2, ?_⟩
+  convert ((Real.hasDerivAt_cos t).const_mul (2 : ℝ)).const_sub 2 using 1
+  ring
+
+/-- The polar integral for both orientations. -/
+theorem workArcIntegral (a b : ℝ) :
+    (∫ t in (0 : ℝ)..Real.pi/2, a*Real.cos t + b - 30*Real.cos (2*t)) =
+      a + b*Real.pi/2 := by
+  let f := fun t : ℝ => a*Real.sin t + b*t - 15*Real.sin (2*t)
+  have hd : ∀ t, HasDerivAt f (a*Real.cos t+b-30*Real.cos (2*t)) t := by
+    intro t
+    have d := ((Real.hasDerivAt_sin t).const_mul a).add ((hasDerivAt_id' t).const_mul b)
+    unfold f
+    convert d.sub ((oscillatoryDerivative 2 t).const_mul 15) using 1
+    ring
+  have hc : Continuous (fun t : ℝ => a*Real.cos t + b - 30*Real.cos (2*t)) :=
+    ((Real.continuous_cos.const_mul a).add continuous_const).sub
+      ((Real.continuous_cos.comp (continuous_id.const_mul 2)).const_mul 30)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := f) (fun u _ => hd u) (hc.intervalIntegrable _ _)]
+  simp [f, show 2*(Real.pi/2) = Real.pi by ring]
+  <;> ring
+
+theorem workProblem103 :
+    (∫ t in (0 : ℝ)..Real.pi/2, 20*Real.cos t+10-30*Real.cos (2*t)) =
+      20 + 5*Real.pi := by rw [workArcIntegral]; ring
+
+theorem workProblem105 :
+    (∫ t in (0 : ℝ)..Real.pi/2, 40*Real.cos t+(-10)-30*Real.cos (2*t)) =
+      40 - 5*Real.pi := by rw [workArcIntegral]; ring
+
+/-- Cartesian work 5y dx + 10x dy, center (0,2). -/
+theorem workProblem102 :
+    pathWork (fun t => 5*(2-2*Real.cos t)) (fun t => 10*(2*Real.sin t))
+      (fun t => 2*Real.cos t) (fun t => 2*Real.sin t) 0 (Real.pi/2) =
+      20 + 5*Real.pi := by
+  unfold pathWork planarWork
+  rw [← workProblem103]
+  apply intervalIntegral.integral_congr
+  intro t _
+  rw [Real.cos_two_mul]
+  nlinarith [Real.sin_sq_add_cos_sq t]
+
+/-- Cartesian work 5y dx + 10x dy, center (2,0). -/
+theorem workProblem104 :
+    pathWork (fun t => 5*(2*Real.sin t)) (fun t => 10*(2-2*Real.cos t))
+      (fun t => 2*Real.sin t) (fun t => 2*Real.cos t) 0 (Real.pi/2) =
+      40 - 5*Real.pi := by
+  unfold pathWork planarWork
+  rw [← workProblem105]
+  apply intervalIntegral.integral_congr
+  intro t _
+  rw [Real.cos_two_mul]
+  nlinarith [Real.sin_sq_add_cos_sq t]
+
 end PhysicsDegree.RealAnalysis
 
 end
