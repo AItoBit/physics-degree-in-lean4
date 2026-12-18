@@ -15,9 +15,9 @@ example,13,33,Rates,example13 example13b
 example,14,40,Shape,example14 example14B example14Roots
 example,15,43,Shape,example15
 example,16,44,Shape,example16 example16Time
-example,17,52,Shape,example17 example17Second
-example,18,54,Shape,example18 example18Second
-example,19,57,Shape,example19 example19Second example19Inflection
+example,17,52,Shape,example17 example17Second example17Turning1 example17Turning2
+example,18,54,Shape,example18 example18Second example18Turning1 example18Turning2
+example,19,57,Shape,example19 example19Second example19Inflection example19Turning1 example19Turning2
 example,20,60,Shape,example20 example20Second example20Critical
 example,21,69,Shape,example21 example21B example21C
 example,22,74,Shape,example22
@@ -26,7 +26,7 @@ example,24,77,Shape,example24 example24Left example24B example24BLeft
 example,25,78,Shape,example25 example25B example25CResidual example25C
 example,26,82,Shape,example26 example26Left
 example,27,85,Shape,example27 example27Left
-example,28,86,Shape,example28 example28Second
+example,28,86,Shape,example28 example28Second example28Turning1 example28Turning2
 example,29,88,Shape,example29Limit example29 example29Second
 example,30,91,Shape,example30Asymptote example30 example30Second
 example,31,93,Shape,example31
@@ -68,10 +68,10 @@ checkpoint,12,32,Rates,checkpoint12
 checkpoint,13,35,Rates,checkpoint13
 checkpoint,14,41,Shape,checkpoint14
 checkpoint,15,45,Shape,checkpoint15 checkpoint15Time
-checkpoint,16,54,Shape,checkpoint16 checkpoint16Second
+checkpoint,16,54,Shape,checkpoint16 checkpoint16Second checkpoint16Turning1 checkpoint16Turning2
 checkpoint,17,55,Shape,checkpoint17
 checkpoint,18,58,Shape,checkpoint18
-checkpoint,19,62,Shape,checkpoint19 checkpoint19Second checkpoint19Test
+checkpoint,19,62,Shape,checkpoint19 checkpoint19Second checkpoint19Test checkpoint19Turning1 checkpoint19Turning2
 checkpoint,20,72,Shape,checkpoint20
 checkpoint,21,74,Shape,checkpoint21
 checkpoint,22,75,Shape,checkpoint22
@@ -79,7 +79,7 @@ checkpoint,23,77,Shape,checkpoint23
 checkpoint,24,81,Shape,checkpoint24
 checkpoint,25,83,Shape,checkpoint25
 checkpoint,26,85,Shape,checkpoint26 checkpoint26Left
-checkpoint,27,88,Shape,checkpoint27 checkpoint27Second
+checkpoint,27,88,Shape,checkpoint27 checkpoint27Second checkpoint27Turning1
 checkpoint,28,91,Shape,checkpoint28Limit checkpoint28 checkpoint28Second
 checkpoint,29,93,Shape,checkpoint29Residual checkpoint29
 checkpoint,30,95,Shape,checkpoint30
@@ -252,18 +252,18 @@ exercise,122,37,Rates,exercise122
 exercise,123,37,Rates,exercise123
 exercise,124,37,Rates,exercise124
 exercise,125,37,Rates,exercise125
-exercise,126,37,Rates,exercise126
-exercise,127,37,Rates,exercise127
-exercise,128,37,Rates,exercise128
+exercise,126,37,Rates,exercise126 exercise126Lower exercise126Attainment
+exercise,127,37,Rates,exercise127 exercise127Lower
+exercise,128,37,Rates,exercise128 exercise128Lower
 exercise,129,37,Rates,exercise129
-exercise,130,37,Rates,exercise130
-exercise,131,37,Rates,exercise131
-exercise,132,37,Rates,exercise132
-exercise,133,37,Rates,exercise133
+exercise,130,37,Rates,exercise130 exercise130Extrema
+exercise,131,37,Rates,exercise131 exercise131Extrema
+exercise,132,37,Rates,exercise132 exercise132Extrema
+exercise,133,37,Rates,exercise133 exercise133Attainment
 exercise,134,37,Rates,exercise134
 exercise,135,37,Rates,exercise135
 exercise,136,37,Rates,exercise136
-exercise,137,37,Rates,exercise137
+exercise,137,37,Rates,exercise137 exercise137Extrema
 exercise,138,37,Rates,exercise138
 exercise,139,37,Rates,exercise139
 exercise,140,37,Rates,exercise140
@@ -350,17 +350,17 @@ exercise,220,65,Shape,exercise220
 exercise,221,65,Shape,exercise221 exercise221Second
 exercise,222,65,Shape,exercise222 exercise222Second
 exercise,223,65,Shape,exercise223 exercise223Second
-exercise,224,66,Shape,exercise224 exercise224Second
-exercise,225,66,Shape,exercise225 exercise225Second
-exercise,226,66,Shape,exercise226 exercise226Second
-exercise,227,66,Shape,exercise227 exercise227Second
-exercise,228,66,Shape,exercise228 exercise228Second
-exercise,229,66,Shape,exercise229 exercise229Second
-exercise,230,66,Shape,exercise230 exercise230Second
+exercise,224,66,Shape,exercise224 exercise224Second exercise224Turning1
+exercise,225,66,Shape,exercise225 exercise225Second exercise225Turning1 exercise225Turning2
+exercise,226,66,Shape,exercise226 exercise226Second exercise226Turning3
+exercise,227,66,Shape,exercise227 exercise227Second exercise227Turning1 exercise227Turning2
+exercise,228,66,Shape,exercise228 exercise228Second exercise228Turning1 exercise228Turning2
+exercise,229,66,Shape,exercise229 exercise229Second exercise229Turning1
+exercise,230,66,Shape,exercise230 exercise230Second exercise230Turning1
 exercise,231,66,Shape,exercise231 exercise231Second
 exercise,232,66,Shape,exercise232 exercise232Second
 exercise,233,66,Shape,exercise233 exercise233Second
-exercise,234,66,Shape,exercise234 exercise234Second
+exercise,234,66,Shape,exercise234 exercise234Second exercise234Turning1 exercise234Turning2 exercise234Turning3
 exercise,235,66,Shape,exercise235 exercise235Second
 exercise,236,66,Shape,exercise236 exercise236Second
 exercise,237,66,Shape,exercise237 exercise237Second
@@ -420,8 +420,8 @@ exercise,290,97,Shape,exercise290
 exercise,291,97,Shape,exercise291
 exercise,292,97,Shape,exercise292
 exercise,293,97,Shape,exercise293
-exercise,294,97,Shape,exercise294 exercise294Second
-exercise,295,97,Shape,exercise295 exercise295Second
+exercise,294,97,Shape,exercise294 exercise294Second exercise294Turning1
+exercise,295,97,Shape,exercise295 exercise295Second exercise295Turning1 exercise295Turning2
 exercise,296,97,Shape,exercise296Limit exercise296Poles exercise296 exercise296Second
 exercise,297,97,Shape,exercise297Reduced exercise297ReducedSecond exercise297
 exercise,298,98,Shape,exercise298Limit exercise298Poles exercise298 exercise298Second
@@ -568,10 +568,10 @@ exercise,438,144,Newton,exercise438
 exercise,439,144,Newton,exercise439
 exercise,440,144,Newton,exercise440
 exercise,441,144,Newton,exercise441
-exercise,442,144,Newton,exercise442
+exercise,442,144,Newton,exercise442 exercise442Maximum
 exercise,443,144,Newton,exercise443
 exercise,444,144,Newton,exercise444
-exercise,445,144,Newton,exercise445
+exercise,445,144,Newton,exercise445 exercise445Minimum
 exercise,446,144,Newton,exercise446
 exercise,447,144,Newton,exercise447
 exercise,448,144,Newton,exercise448

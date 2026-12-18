@@ -53,7 +53,7 @@ theorem law14Add {F : ℝ → ℝ} {a d : ℝ} (h : HasDerivAt F d a) (c : ℝ) 
 
 theorem law15 (x n : ℝ) (hx : 0 < x) (hn : n ≠ -1) :
     HasDerivAt (fun t : ℝ => t^(n+1)/(n+1)) (x^n) x := by
-  have p : n+1 ≠ 0 := by linarith
+  have p : n+1 ≠ 0 := by intro e; apply hn; linarith
   have h := ((hasDerivAt_id' x).rpow_const (p := n+1) (Or.inl hx.ne')).div_const (n+1)
   convert h using 1 <;> first | rfl | (simp only [one_mul,add_sub_cancel_right]; field_simp)
 
@@ -237,7 +237,7 @@ theorem exercise483 (x : ℝ) :
     first | rfl | (norm_num <;> ring)
 
 theorem exercise484 (x : ℝ) :
-    HasDerivAt (fun t : ℝ => 0)
+    HasDerivAt (fun _ : ℝ => (0:ℝ))
       (0) x := by
   convert (hasDerivAt_const x (0 : ℝ)) using 1 <;>
     first | rfl | (norm_num <;> ring)

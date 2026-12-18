@@ -51,6 +51,7 @@ theorem radial_derivative {x y : ℝ → ℝ} {t u v : ℝ}
     HasDerivAt (fun s => Real.sqrt (x s ^ 2 + y s ^ 2)) (radial (x t) (y t) u v) t := by
   apply (((hx.pow 2).add (hy.pow 2)).sqrt h).congr_deriv
   unfold radial
+  simp only [Pi.add_apply, Pi.pow_apply]
   ring
 
 theorem angular_derivative {x y : ℝ → ℝ} {t u v : ℝ}
@@ -58,6 +59,7 @@ theorem angular_derivative {x y : ℝ → ℝ} {t u v : ℝ}
     HasDerivAt (fun s => Real.arctan (y s / x s)) (angular (x t) (y t) u v) t := by
   apply ((Real.hasDerivAt_arctan _).comp t (hy.div hx h)).congr_deriv
   unfold angular
+  simp only [Pi.div_apply]
   have hp : 0 < x t ^ 2 + y t ^ 2 := by positivity
   field_simp
   <;> ring
@@ -322,7 +324,6 @@ theorem checkpoint5 : linear (fun x : ℝ => x ^ (1/3:ℝ)) 8 8.1 = 2+1/120 := b
     rw [show (8:ℝ) = 2^3 by norm_num, ← Real.rpow_natCast_mul (by norm_num : (0:ℝ) ≤ 2)]
     norm_num
   rw [linear_value (Real.hasDerivAt_rpow_const (x:=8) (p:=1/3) (Or.inl (by norm_num)))]
-  dsimp only
   rw [Real.rpow_sub_one (by norm_num : (8:ℝ) ≠ 0), h]
   norm_num
 
@@ -346,8 +347,8 @@ theorem example7Estimate : linear (fun t : ℝ => (1+t)^(3:ℝ)) 0 0.01 = 1.03 :
   norm_num
 
 theorem checkpoint7 (x : ℝ) : linear (fun t : ℝ => (1+t)^4) 0 x = 1+4*x := by
-  rw [linear_value (((hasDerivAt_id' (0:ℝ)).const_add 1).pow 4)]
-  norm_num
+  erw [linear_value (((hasDerivAt_id' (0:ℝ)).const_add 1).pow 4)]
+  norm_num [Pi.pow_apply]
 
 theorem example8 (x dx : ℝ) :
     differential (fun t => t^2+2*t) x dx = (2*x+2)*dx ∧
@@ -457,8 +458,8 @@ theorem exercise54 (x : ℝ) : linear (fun t => t*Real.sin t) (2*π) x = 2*π*(x
   simp [Pi.mul_apply,Real.sin_two_pi,Real.cos_two_pi]
 
 theorem exercise55 (x : ℝ) : linear (fun t => Real.sin t ^ 2) 0 x = 0 := by
-  rw [linear_value ((Real.hasDerivAt_sin 0).pow 2)]
-  norm_num
+  erw [linear_value ((Real.hasDerivAt_sin 0).pow 2)]
+  norm_num [Pi.pow_apply]
 
 theorem exercise56 : linear (fun t => t^6) 2 2.001 = 64.192 ∧ |(2.001:ℝ)^6-64.192| < 0.01 := by
   rw [linear_value (hasDerivAt_pow 6 _)]
@@ -495,7 +496,7 @@ theorem exercise63 : linear Real.cos 0 0.01 = 1 ∧ |Real.cos 0.01-1| = 1-Real.c
   norm_num <;> ring
 
 theorem exercise64 : linear (fun t => Real.sin t ^ 2) 0 0.01 = 0 ∧ |Real.sin 0.01 ^ 2 - 0| = Real.sin 0.01 ^ 2 := by
-  simp [exercise55,abs_of_nonneg (sq_nonneg _)]
+  exact ⟨exercise55 _, by rw [sub_zero, abs_of_nonneg (sq_nonneg (Real.sin 0.01))]⟩
 
 theorem exercise65 : linear (fun t => 1/t^3) 1 1.01 = 0.97 ∧ 1/(1.01:ℝ)^3-0.97 = 60803/103030100 := by
   erw [linear_value ((hasDerivAt_const (1:ℝ) (1:ℝ)).div (hasDerivAt_pow 3 1) (by norm_num))]
@@ -940,7 +941,9 @@ theorem exercise107 : Continuous graph107 ∧ ∀ x : ℝ, -4 ≤ x → x ≤ 4 
   refine ⟨by unfold graph107; fun_prop, ?_⟩
   intro x hx hy
   norm_num [graph107,abs_eq_max_neg,max_def]
-  split_ifs <;> refine ⟨?_,?_,?_,?_⟩ <;> intros <;> linarith
+  split_ifs
+  all_goals repeat' apply And.intro
+  all_goals intros <;> linarith
 
 theorem exercise108 (x : ℝ)  :
     HasDerivAt (fun t : ℝ => 4*t^3-3*t) (3*(2*x-1)*(2*x+1)) x ∧
@@ -963,7 +966,6 @@ theorem exercise109 (x : ℝ) (h : 0 < x) :
     · intro e
       have he : 2 = 2*x*Real.sqrt x := (div_eq_iff (Real.sqrt_pos.mpr h).ne').1 (sub_eq_zero.mp e)
       have hc := congrArg (fun z : ℝ => z^2) he
-      dsimp only at hc
       rw [mul_pow,Real.sq_sqrt h.le] at hc
       have hh : (x-1)*(x^2+x+1) = 0 := by linarith
       exact sub_eq_zero.mp ((mul_eq_zero.mp hh).resolve_right (by positivity))
@@ -1009,7 +1011,7 @@ theorem exercise114 (x : ℝ) (h : 0 < x) :
   · apply (((hasDerivAt_id' x).mul (Real.hasDerivAt_sqrt h.ne')).sub (((hasDerivAt_pow 2 x).const_mul 3).mul (Real.hasDerivAt_sqrt h.ne'))).congr_deriv
     have hp := Real.sqrt_pos.mpr h
     field_simp
-    <;> nlinarith [Real.sq_sqrt h.le, congrArg (fun z : ℝ => z*x) (Real.sq_sqrt h.le)]
+    <;> rw [Real.sq_sqrt h.le] <;> ring
   · have hp : 3*Real.sqrt x ≠ 0 := by positivity
     rw [div_eq_zero_iff,mul_eq_zero]
     simp [hp] <;> constructor <;> intro k <;> linarith
@@ -1172,7 +1174,7 @@ theorem exercise141 (t : ℝ) : -4.9*t^2+60*t+5 ≤ 9245/49 ∧ -4.9*(300/49:ℝ
 theorem exercise142 (t : ℝ) : 25*t/(t^2+16) ≤ 25/8 ∧ (25*t/(t^2+16) = 25/8 ↔ t = 4) := by
   have hp : 0 < t^2+16 := by positivity
   refine ⟨(div_le_iff₀ hp).2 (by nlinarith [sq_nonneg (t-4)]), ?_⟩
-  rw [div_eq_iff hp]
+  rw [div_eq_iff hp.ne']
   constructor
   · intro h
     have hs : (t-4)^2 = 0 := by linarith
@@ -1212,6 +1214,105 @@ theorem exercise147 (a x : ℝ) (ha : 1 < a) (hx : 1 ≤ x) : HasDerivAt (fun t 
       have hq : 0 < a := by linarith
       exact (show 0 < a*(x-1)^(a-1) by positivity).ne' h
     · intro h; rw [h,sub_self,Real.zero_rpow (by linarith),mul_zero]
+
+theorem exercise126Lower (x : ℝ) (h : 0 ≤ x) (k : x ≤ 4) :
+    -6 ≤ Real.sqrt x - Real.sqrt (x^3) := by
+  have b : Real.sqrt x ≤ 2 := by
+    nlinarith [Real.sq_sqrt h]
+  rw [show x^3 = x^2*x by ring, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h]
+  nlinarith [mul_nonneg (sub_nonneg.mpr k) (Real.sqrt_nonneg x)]
+
+theorem exercise126Attainment :
+    Real.sqrt 4 - Real.sqrt (4^3) = -6 ∧
+    Real.sqrt (1/3) - Real.sqrt ((1/3)^3) = 2*Real.sqrt 3/9 := by
+  have hs := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
+  rw [show Real.sqrt 4 = 2 by exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num),
+      show Real.sqrt (4^3) = 8 by exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num),
+      show Real.sqrt (1/3) = Real.sqrt 3/3 by
+        exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by positivity)).2 (by nlinarith),
+      show Real.sqrt ((1/3)^3) = Real.sqrt 3/9 by
+        exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by positivity)).2 (by nlinarith)]
+  constructor <;> ring
+
+theorem exercise127Lower (x : ℝ) :
+    -Real.sqrt 2 ≤ Real.sin x + Real.cos x ∧
+    Real.sin (5*π/4) + Real.cos (5*π/4) = -Real.sqrt 2 := by
+  have h := (exercise127 (x+π)).1
+  rw [Real.sin_add_pi, Real.cos_add_pi] at h
+  refine ⟨by linarith, ?_⟩
+  rw [show 5*π/4 = π/4+π by ring, Real.sin_add_pi, Real.cos_add_pi]
+  linarith [(exercise127 x).2]
+
+theorem exercise128Lower (x : ℝ) :
+    -5 ≤ 4*Real.sin x - 3*Real.cos x ∧
+    (4*Real.sin x - 3*Real.cos x = -5 ↔ Real.sin x = -4/5 ∧ Real.cos x = 3/5) := by
+  obtain ⟨h,k⟩ := exercise128 (x+π)
+  rw [Real.sin_add_pi, Real.cos_add_pi] at h k
+  refine ⟨by linarith, ?_⟩
+  constructor
+  · intro e
+    obtain ⟨a,b⟩ := k.mp (by linarith)
+    constructor <;> linarith
+  · rintro ⟨a,b⟩
+    linarith
+
+theorem exercise130Extrema :
+    IsLocalMax (fun x : ℝ => x^3-12*x) (-2) ∧ IsLocalMin (fun x : ℝ => x^3-12*x) 2 := by
+  constructor
+  · filter_upwards [Iio_mem_nhds (show (-2:ℝ) < 4 by norm_num)] with x hx
+    exact ((exercise130 x).1 (le_of_lt hx)).trans (by norm_num)
+  · filter_upwards [Ioi_mem_nhds (show (-4:ℝ) < 2 by norm_num)] with x hx
+    exact le_trans (by norm_num) ((exercise130 x).2 (le_of_lt hx))
+
+theorem exercise131Extrema :
+    IsLocalMin (fun x : ℝ => 3*x^4+8*x^3-18*x^2) (-3) ∧
+    IsLocalMin (fun x : ℝ => 3*x^4+8*x^3-18*x^2) 1 ∧
+    IsLocalMax (fun x : ℝ => 3*x^4+8*x^3-18*x^2) 0 := by
+  refine ⟨?_,?_,?_⟩
+  · filter_upwards with x
+    exact le_trans (by norm_num) (exercise131 x).1
+  · filter_upwards [Ioi_mem_nhds (show (0:ℝ) < 1 by norm_num)] with x hx
+    exact le_trans (by norm_num) ((exercise131 x).2.1 (le_of_lt hx))
+  · filter_upwards [Ioo_mem_nhds (show (-1:ℝ) < 0 by norm_num) (show (0:ℝ) < 1 by norm_num)] with x hx
+    exact ((exercise131 x).2.2 hx.1.le hx.2.le).trans (by norm_num)
+
+theorem exercise132Extrema :
+    IsLocalMax (fun x : ℝ => x^3*(1-x)^6) (1/3) ∧
+    IsLocalMin (fun x : ℝ => x^3*(1-x)^6) 1 := by
+  constructor
+  · filter_upwards [Ioo_mem_nhds (show (0:ℝ) < 1/3 by norm_num) (show (1:ℝ)/3 < 1 by norm_num)] with x hx
+    exact (exercise132 x hx.1.le hx.2.le).2.trans (by norm_num)
+  · filter_upwards [Ioi_mem_nhds (show (0:ℝ) < 1 by norm_num)] with x hx
+    have h : 0 < x := hx
+    change (1:ℝ)^3*(1-1)^6 ≤ x^3*(1-x)^6
+    norm_num
+    positivity
+
+theorem exercise133Attainment (u : ℝ) (h : u^2 = 8) :
+    ((1+u)^2+(1+u)+6)/((1+u)-1) = 3+2*u := by
+  apply (div_eq_iff (by intro k; have : u = 0 := by linarith; subst u; norm_num at h)).2
+  nlinarith
+
+def polynomial137 (x : ℝ) : ℝ := 12*x^5+45*x^4+20*x^3-90*x^2-120*x+3
+
+theorem exercise137Extrema :
+    IsLocalMax polynomial137 (-2) ∧ IsLocalMin polynomial137 1 ∧
+    polynomial137 (-2) = 59 ∧ polynomial137 1 = -130 := by
+  refine ⟨?_,?_,by norm_num [polynomial137],by norm_num [polynomial137]⟩
+  · filter_upwards [Iio_mem_nhds (show (-2:ℝ) < -3/2 by norm_num)] with x hx
+    have hu : x + 2 ≤ 1/2 := by change x < -3/2 at hx; linarith
+    have h : 0 ≤ 90-140*(x+2)+(75-12*(x+2))*(x+2)^2 :=
+      add_nonneg (by linarith) (mul_nonneg (by linarith) (sq_nonneg _))
+    change polynomial137 x ≤ polynomial137 (-2)
+    unfold polynomial137
+    nlinarith only [mul_nonneg (sq_nonneg (x+2)) h]
+  · filter_upwards [Ioi_mem_nhds (show (0:ℝ) < 1 by norm_num)] with x hx
+    have hu : 0 < x := hx
+    have h : 0 ≤ 360+320*(x-1)+(105+12*(x-1))*(x-1)^2 :=
+      add_nonneg (by linarith) (mul_nonneg (by linarith) (sq_nonneg _))
+    change polynomial137 1 ≤ polynomial137 x
+    unfold polynomial137
+    nlinarith only [mul_nonneg (sq_nonneg (x-1)) h]
 
 end PhysicsDegree.Applications.Rates
 end

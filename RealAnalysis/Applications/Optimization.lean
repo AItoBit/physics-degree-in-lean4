@@ -151,7 +151,7 @@ theorem checkpoint36 (x y : ℝ) (hx : 0 < x) (h : x^2*y=216) :
 /-- A zero derivative can occur at a minimum. -/
 theorem exercise311 :
     HasDerivAt (fun x : ℝ => x^2) 0 0 ∧ (0:ℝ)^2 < 1^2 := by
-  exact ⟨by simpa using (hasDerivAt_id' (0:ℝ)).pow 2,by norm_num⟩
+  exact ⟨((hasDerivAt_id' (0:ℝ)).pow 2).congr_deriv (by norm_num),by norm_num⟩
 
 theorem exercise312 (x : ℝ) (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     id x < id 1 ∧ HasDerivAt (fun t : ℝ => t) 1 x :=
@@ -339,8 +339,8 @@ theorem exercise336 (x : ℝ) :
 
 theorem exercise337 (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x+y=10) :
     0 ≤ x*y ∧ x*y ≤ 25 := by
-  exact ⟨mul_nonneg hx hy,by nlinarith [sq_nonneg (x-y),
-    show (x+y)^2=100 by rw [h]; norm_num]⟩
+  have e : (x+y)^2=100 := by rw [h]; norm_num
+  exact ⟨mul_nonneg hx hy,by nlinarith [sq_nonneg (x-y)]⟩
 
 theorem exercise338 (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x+y=10) :
     0 ≤ x^2*y^2 ∧ x^2*y^2 ≤ 625 := by
@@ -533,10 +533,13 @@ theorem sinRatio : Tendsto (fun x : ℝ => sin x/x) (𝓝[≠] 0) (𝓝 1) := by
 
 theorem tanRatio : Tendsto (fun x : ℝ => tan x/x) (𝓝[≠] 0) (𝓝 1) := by
   have c : Tendsto cos (𝓝[≠] 0) (𝓝 1) := by
-    simpa using (continuous_cos.tendsto 0).comp zeroId
+    simpa [Function.comp_def] using (continuous_cos.tendsto 0).comp zeroId
   have h := sinRatio.div c (by norm_num)
   rw [div_one] at h
-  exact h.congr fun x => by rw [tan_eq_sin_div_cos]; ring
+  exact h.congr fun x => by
+    change sin x/x/cos x = tan x/x
+    rw [tan_eq_sin_div_cos]
+    ring
 
 /-- A second-order quotient obtained by one application of Rule 4.12. -/
 theorem quadraticLimit {f F : ℝ → ℝ} {b : ℝ} (h : f 0=0) (z : F 0=0)
@@ -547,7 +550,7 @@ theorem quadraticLimit {f F : ℝ → ℝ} {b : ℝ} (h : f 0=0) (z : F 0=0)
   rw [h] at hf
   refine law12 (F:=F) (G:=fun x => 2*x) (df.filter_mono nhdsWithin_le_nhds)
     (.of_forall fun x => ?_) ?_ (hf.mono_left nhdsWithin_le_nhds) ?_ ?_
-  · simpa using (hasDerivAt_id' x).pow 2
+  · exact ((hasDerivAt_id' x).pow 2).congr_deriv (by simp)
   · filter_upwards [self_mem_nhdsWithin] with x (hx : x ≠ 0)
     exact mul_ne_zero (by norm_num) hx
   · simpa using zeroId.pow 2
@@ -610,7 +613,7 @@ theorem example39b : Tendsto (fun x : ℝ => log x/(1/tan x)) (𝓝[>] 0) (𝓝 
   rw [zero_mul] at h
   apply h.congr'
   filter_upwards [self_mem_nhdsWithin] with x (hx : 0 < x)
-  rw [div_one_div]
+  rw [one_div,div_inv_eq_mul]
   field_simp
 
 theorem exercise358 (k : ℝ) (hk : 0 < k) :
@@ -620,8 +623,9 @@ theorem exercise358 (k : ℝ) (hk : 0 < k) :
 theorem checkpoint38 : Tendsto (fun x : ℝ => log x/(5*x)) atTop (𝓝 0) := by
   have a : Tendsto (fun x : ℝ => log x/x) atTop (𝓝 0) := by
     simpa using exercise358 1 (by norm_num)
-  simpa only [zero_div] using (a.div_const 5).congr
-    (g:=fun x => log x/(5*x)) (fun x => by ring)
+  have t := a.div_const 5
+  rw [zero_div] at t
+  exact t.congr fun x => by ring
 
 theorem example40 :
     Tendsto (fun x : ℝ => (x^2+5)/(3*x+4)) (𝓝[≠] 1) (𝓝 (6/7)) ∧
@@ -633,7 +637,8 @@ theorem example40 :
   norm_num
 
 theorem checkpoint39 : Tendsto (fun x : ℝ => cos x/x) (𝓝[>] 0) atTop := by
-  have c : Tendsto cos (𝓝[>] 0) (𝓝 1) := by simpa using (continuous_cos.tendsto 0).comp rightId
+  have c : Tendsto cos (𝓝[>] 0) (𝓝 1) := by
+    simpa [Function.comp_def] using (continuous_cos.tendsto 0).comp rightId
   simpa only [div_eq_mul_inv] using c.pos_mul_atTop (by norm_num) tendsto_inv_nhdsGT_zero
 
 theorem checkpoint40 : Tendsto (fun x : ℝ => x*(1/tan x)) (𝓝[≠] 0) (𝓝 1) := by
@@ -663,6 +668,7 @@ theorem checkpoint41 : Tendsto (fun x : ℝ => 1/x-1/sin x) (𝓝[>] 0) (𝓝 0)
   filter_upwards [self_mem_nhdsWithin,
     (rightId.eventually (gt_mem_nhds pi_pos))] with x (hx : 0 < x) (hp : x < π)
   have s := (sin_pos_of_pos_of_lt_pi hx hp).ne'
+  change ((sin x-x)/x^2)/(sin x/x) = 1/x-1/sin x
   field_simp
   <;> ring
 
@@ -714,7 +720,7 @@ theorem exercise357 (k : ℝ) : Tendsto (fun x : ℝ => exp x/x^k) atTop atTop :
 theorem exercise361 (a : ℝ) (ha : a ≠ 0) (n : ℕ) (hn : 0 < n) :
     Tendsto (fun x : ℝ => (x-a)/(x^n-a^n)) (𝓝[≠] a) (𝓝 (1/(n*a^(n-1)))) := by
   have d : HasDerivAt (fun x : ℝ => x^n) (n*a^(n-1)) a := by
-    simpa using (hasDerivAt_id' a).pow n
+    exact ((hasDerivAt_id' a).pow n).congr_deriv (by simp)
   exact reciprocalSlope d (mul_ne_zero (by positivity) (pow_ne_zero _ ha))
 
 theorem exercise359 (a : ℝ) (ha : a ≠ 0) :
@@ -755,7 +761,9 @@ theorem exercise364 : Tendsto (fun x : ℝ => x^(2/x)) (𝓝[>] 0) (𝓝 0) :=
 
 /-- The denominator diverges, while the numerator vanishes. -/
 theorem exercise365 : Tendsto (fun x : ℝ => x^2/(1/x)) (𝓝[≠] 0) (𝓝 0) := by
-  simpa [div_one_div,pow_succ] using zeroId.pow 3
+  have h := zeroId.pow 3
+  rw [zero_pow (by decide : 3 ≠ 0)] at h
+  exact h.congr fun x => by rw [one_div,div_inv_eq_mul]; ring
 
 /-- This is already an infinity over infinity quotient. -/
 theorem exercise366 : Tendsto (fun x : ℝ => exp x/x) atTop atTop := exercise356
@@ -798,7 +806,9 @@ theorem exercise372 : Tendsto (fun x : ℝ => (x-1)/sin x) (𝓝[≠] 1) (𝓝 0
   have t : Tendsto (fun x : ℝ => x) (𝓝[≠] 1) (𝓝 1) :=
     tendsto_id.mono_left nhdsWithin_le_nhds
   have h := sin_pos_of_pos_of_lt_pi (show (0:ℝ)<1 by norm_num) (by linarith [pi_gt_three])
-  simpa [Function.comp_def] using (t.sub_const 1).div ((continuous_sin.tendsto 1).comp t) h.ne'
+  have r := (t.sub_const 1).div ((continuous_sin.tendsto 1).comp t) h.ne'
+  rw [sub_self,zero_div] at r
+  exact r
 
 theorem exercise374 (n : ℝ) :
     Tendsto (fun x : ℝ => ((1+x)^n-1-n*x)/x^2) (𝓝[≠] 0) (𝓝 (n*(n-1)/2)) := by
@@ -806,7 +816,7 @@ theorem exercise374 (n : ℝ) :
   · filter_upwards [lt_mem_nhds (show (-1:ℝ)<0 by norm_num)] with x (hx : -1 < x)
     have h := ((hasDerivAt_id' x).const_add 1).rpow_const (p:=n)
       (Or.inl (by dsimp; linarith))
-    simpa using (h.sub_const 1).sub ((hasDerivAt_id' x).const_mul n)
+    exact ((h.sub_const 1).sub ((hasDerivAt_id' x).const_mul n)).congr_deriv (by simp)
   · have h := ((hasDerivAt_id' (0:ℝ)).const_add 1).rpow_const (p:=n-1)
       (Or.inl (by norm_num))
     simpa using (h.const_mul n).sub_const n
@@ -816,7 +826,7 @@ theorem exercise375 :
   have c : Tendsto (fun x : ℝ => (cos x-1)/x^2) (𝓝[≠] 0) (𝓝 (-1/2)) := by
     refine quadraticLimit (F:=fun x => -sin x) (by simp) (by simp) ?_ ?_
     · exact .of_forall fun x => (hasDerivAt_cos x).sub_const 1
-    · simpa using (hasDerivAt_sin 0).neg
+    · exact (hasDerivAt_sin 0).neg.congr_deriv (by simp)
   have h := tanRatio.mul c
   rw [one_mul] at h
   apply h.congr'
@@ -860,7 +870,7 @@ theorem exercise380 :
   · filter_upwards [zeroId.eventually (lt_mem_nhds (show (-1:ℝ)<0 by norm_num))]
       with x (hx : -1 < x)
     linarith
-  · simpa [mul_one_div] using originSlope (((hasDerivAt_id' (0:ℝ)).add_const 1).log (by simp))
+  · simpa [div_eq_mul_inv] using originSlope (((hasDerivAt_id' (0:ℝ)).add_const 1).log (by simp))
 
 theorem exercise381 :
     Tendsto (fun x : ℝ => (√x-x^(1/3:ℝ))/(x-1)) (𝓝[≠] 1) (𝓝 (1/6)) := by
@@ -878,7 +888,7 @@ theorem exercise382 : Tendsto (fun x : ℝ => x^(2*x)) (𝓝[>] 0) (𝓝 1) := b
   exact t.congr fun x => by ring
 
 theorem exercise383 : Tendsto (fun x : ℝ => x*sin (1/x)) atTop (𝓝 1) := by
-  simpa [Function.comp_def,div_one_div,mul_comm] using sinRatio.comp inverseLimit
+  simpa [Function.comp_def,div_eq_mul_inv,mul_comm] using sinRatio.comp inverseLimit
 
 theorem exercise384 :
     Tendsto (fun x : ℝ => (sin x-x)/x^2) (𝓝[≠] 0) (𝓝 0) := example38d
@@ -906,7 +916,9 @@ theorem exercise388 :
 theorem exercise389 :
     Tendsto (fun x : ℝ => (1+1/x)/(1-1/x)) (𝓝[≠] 0) (𝓝 (-1)) := by
   have h : Tendsto (fun x : ℝ => (x+1)/(x-1)) (𝓝[≠] 0) (𝓝 (-1)) := by
-    simpa using (zeroId.add_const 1).div (zeroId.sub_const 1) (by norm_num)
+    have r := (zeroId.add_const 1).div (zeroId.sub_const 1) (by norm_num)
+    norm_num at r
+    exact r
   apply h.congr'
   filter_upwards [self_mem_nhdsWithin] with x (hx : x ≠ 0)
   have a : 1+1/x=(x+1)/x := by field_simp
@@ -944,7 +956,7 @@ theorem exercise393 : Tendsto (fun x : ℝ => x^(1/x)) (𝓝[>] 0) (𝓝 0) :=
 
 /-- Near zero, the base 1 - 1/x is positive on the left. -/
 theorem exercise394 : Tendsto (fun x : ℝ => (1-1/x)^x) (𝓝[<] 0) (𝓝 1) := by
-  rw [← exp_zero]
+  rw [show 𝓝 (1:ℝ) = 𝓝 (exp 0) by rw [exp_zero]]
   apply logPowerLimit
   · filter_upwards [self_mem_nhdsWithin] with x (hx : x < 0)
     linarith [one_div_neg.mpr hx]
@@ -964,7 +976,7 @@ theorem exercise395 : Tendsto (fun x : ℝ => (1-1/x)^x) atTop (𝓝 (exp (-1)))
     exact sub_pos.mpr ((div_lt_iff₀ (by linarith : 0 < x)).mpr (by linarith))
   · have s : Tendsto (fun u : ℝ => log (1-u)/u) (𝓝[≠] 0) (𝓝 (-1)) := by
       simpa using originSlope (((hasDerivAt_id' (0:ℝ)).const_sub 1).log (by norm_num))
-    simpa [Function.comp_def,div_one_div] using s.comp inverseLimit
+    simpa [Function.comp_def,div_eq_mul_inv] using s.comp inverseLimit
 
 theorem exercise397 : Tendsto (fun x : ℝ => x*sin (1/x)) (𝓝[≠] 0) (𝓝 0) := by
   have h : Tendsto (fun x : ℝ => |x|) (𝓝[≠] 0) (𝓝 0) := by simpa using zeroId.abs
@@ -981,7 +993,9 @@ theorem exercise398 :
   have t : Tendsto (fun x : ℝ => x) (𝓝[≠] 1) (𝓝 1) :=
     tendsto_id.mono_left nhdsWithin_le_nhds
   have c := (continuous_cos.tendsto (π*1)).comp (t.const_mul π)
-  simpa [Function.comp_def] using (t.sub_const 1).div (c.const_sub 1) (by norm_num)
+  have r := (t.sub_const 1).div (c.const_sub 1) (by norm_num)
+  rw [sub_self,zero_div] at r
+  exact r
 
 theorem exercise399 :
     Tendsto (fun x : ℝ => (exp (x-1)-1)/(x-1)) (𝓝[≠] 1) (𝓝 1) := by
@@ -1015,6 +1029,7 @@ theorem exercise402 :
     sinRatio.eventually (lt_mem_nhds (show (0:ℝ)<1 by norm_num))] with x (hx : x ≠ 0)
       (hp : 0 < sin x/x)
   have hs : sin x ≠ 0 := fun h => by rw [h,zero_div] at hp; exact lt_irrefl _ hp
+  change -(((sin x-x)/x^2)/(sin x/x)) = 1/sin x-1/x
   field_simp
   <;> ring
 
@@ -1137,7 +1152,7 @@ theorem exercise350BothMinima (x : ℝ) :
   · intro h
     have e := sq_eq_zero_iff.mp (show (x^2-5/2)^2=0 by linarith)
     exact sq_eq_sq_iff_eq_or_eq_neg.mp (by linarith)
-  · rintro (rfl|rfl) <;> simp [s]
+  · rintro (rfl|rfl) <;> simp only [neg_sq,s,sub_self] <;> norm_num
 
 end PhysicsDegree.Applications.Optimization
 end

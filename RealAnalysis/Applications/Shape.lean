@@ -88,7 +88,7 @@ theorem law7 (h : a < b) (hf : Differentiable ℝ f) (hg : Differentiable ℝ g)
   apply law6 (f := fun x => f x - g x) h (hf.continuous.sub hg.continuous).continuousOn
     (hf.sub hg).differentiableOn
   intro x hx
-  rw [((hf x).hasDerivAt.sub (hg x).hasDerivAt).deriv, he x hx, sub_self]
+  rw [(dsub (hf x).hasDerivAt (hg x).hasDerivAt).deriv, he x hx, sub_self]
 
 theorem law8 {s : Set ℝ} (hs : Convex ℝ s) (hf : ContinuousOn f s) :
     ((∀ x ∈ interior s, 0 < deriv f x) → StrictMonoOn f s) ∧
@@ -213,7 +213,7 @@ theorem exercise148 (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
     let f : ℝ → ℝ := fun t => if t = 0 then 1 else 0
     deriv f x ≠ (f 1 - f 0)/(1-0) := by
   have he : (fun t : ℝ => if t = 0 then (1:ℝ) else 0) =ᶠ[𝓝 x] fun _ => 0 := by
-    filter_upwards [lt_mem_nhds hx.1] with t ht
+    filter_upwards [Ioi_mem_nhds hx.1] with t ht
     simp [ne_of_gt ht]
   dsimp
   rw [he.deriv_eq, (hasDerivAt_const x (0:ℝ)).deriv]
@@ -230,7 +230,7 @@ theorem exercise151 :
     let f : ℝ → ℝ := fun t => if t = 0 then 1 else 0
     deriv f (1/2) = (f 1 - f (-1))/(1-(-1)) := by
   have he : (fun t : ℝ => if t = 0 then (1:ℝ) else 0) =ᶠ[𝓝 ((1:ℝ)/2)] fun _ => 0 := by
-    filter_upwards [lt_mem_nhds (by norm_num : (0:ℝ) < 1/2)] with t ht
+    filter_upwards [Ioi_mem_nhds (by norm_num : (0:ℝ) < 1/2)] with t ht
     simp [ne_of_gt ht]
   dsimp
   rw [he.deriv_eq, (hasDerivAt_const _ (0:ℝ)).deriv]
@@ -246,21 +246,21 @@ theorem exercise153 (a b : ℝ) (h : b < 0 ∨ 0 < a) :
   apply acceptsMVT
   rintro x ⟨ha,hb⟩
   have hx : x ≠ 0 := by rcases h with h|h <;> linarith
-  exact differentiableAt_const.div (differentiableAt_id.pow 3) (pow_ne_zero 3 hx)
+  exact (differentiableAt_const (1:ℝ)).div (differentiableAt_id.pow 3) (pow_ne_zero 3 hx)
 
 theorem exercise154 (a b : ℝ) (ha : -2 ≤ a) (hb : b ≤ 2) :
     AdmitsMVT (fun x => Real.sqrt (4-x^2)) a b := by
   refine ⟨by fun_prop, ?_⟩
   rintro x ⟨hl,hr⟩
   have hx : 4-x^2 ≠ 0 := ne_of_gt (by nlinarith [mul_pos (show 0 < x+2 by linarith) (show 0 < 2-x by linarith)])
-  exact ((differentiableAt_const.sub (differentiableAt_id.pow 2)).sqrt hx).differentiableWithinAt
+  exact (((differentiableAt_const (4:ℝ)).sub (differentiableAt_id.pow 2)).sqrt hx).differentiableWithinAt
 
 theorem exercise155 (a b : ℝ) (h : b ≤ -2 ∨ 2 ≤ a) :
     AdmitsMVT (fun x => Real.sqrt (x^2-4)) a b := by
   refine ⟨by fun_prop, ?_⟩
   rintro x ⟨hl,hr⟩
   have hx : x^2-4 ≠ 0 := ne_of_gt (by rcases h with h|h <;> nlinarith)
-  exact (((differentiableAt_id.pow 2).sub differentiableAt_const).sqrt hx).differentiableWithinAt
+  exact (((differentiableAt_id.pow 2).sub (differentiableAt_const (4:ℝ))).sqrt hx).differentiableWithinAt
 
 theorem exercise156 (a b : ℝ) (ha : 5/3 < a) :
     AdmitsMVT (fun x => Real.log (3*x-5)) a b := by
@@ -354,13 +354,15 @@ theorem exercise167 (x : ℝ) (h : x ≠ 1/2) :
     deriv (fun u : ℝ => |u-1/2|) x * 2 ≠ -1 := by
   have d := dsub (hasDerivAt_id' x) (hasDerivAt_const x ((1:ℝ)/2))
   rcases lt_or_gt_of_ne h with h|h
-  · have hd : HasDerivAt (fun u : ℝ => |u-1/2|) (-1*(1-0)) x :=
-      (hasDerivAt_abs_neg (sub_neg.mpr h)).comp x d
-    rw [hd.deriv]
+  · have he : (fun u : ℝ => |u-1/2|) =ᶠ[𝓝 x] fun u => 0-(u-1/2) := by
+      filter_upwards [Iio_mem_nhds h] with u hu
+      rw [abs_of_neg (sub_neg.mpr (show u < 1/2 from hu)),zero_sub]
+    rw [he.deriv_eq, (dsub (hasDerivAt_const x (0:ℝ)) d).deriv]
     norm_num
-  · have hd : HasDerivAt (fun u : ℝ => |u-1/2|) (1*(1-0)) x :=
-      (hasDerivAt_abs_pos (sub_pos.mpr h)).comp x d
-    rw [hd.deriv]
+  · have he : (fun u : ℝ => |u-1/2|) =ᶠ[𝓝 x] fun u => u-1/2 := by
+      filter_upwards [Ioi_mem_nhds h] with u hu
+      exact abs_of_pos (sub_pos.mpr (show 1/2 < u from hu))
+    rw [he.deriv_eq, d.deriv]
     norm_num
 
 theorem exercise168 (x : ℝ) (hx : x ≠ 0) :
@@ -411,13 +413,13 @@ theorem exercise174 : AdmitsMVT (fun x => Real.sqrt (9-x^2)) (-3) 3 := by
   refine ⟨by fun_prop, ?_⟩
   rintro x ⟨hl,hr⟩
   have hx : 9-x^2 ≠ 0 := ne_of_gt (by nlinarith [mul_pos (show 0 < x+3 by linarith) (show 0 < 3-x by linarith)])
-  exact ((differentiableAt_const.sub (differentiableAt_id.pow 2)).sqrt hx).differentiableWithinAt
+  exact (((differentiableAt_const (9:ℝ)).sub (differentiableAt_id.pow 2)).sqrt hx).differentiableWithinAt
 
 theorem exercise175 : AdmitsMVT (fun x => 1/|x+1|) 0 3 := by
   apply acceptsMVT
   rintro x ⟨hl,_⟩
   have h : x+1 ≠ 0 := by linarith
-  exact differentiableAt_const.div ((differentiableAt_id.add differentiableAt_const).abs h) (abs_ne_zero.mpr h)
+  exact (differentiableAt_const (1:ℝ)).div ((differentiableAt_id.add (differentiableAt_const (1:ℝ))).abs h) (abs_ne_zero.mpr h)
 
 theorem exercise176 : AdmitsMVT (fun x => x^3+2*x+1) 0 6 := by
   apply acceptsMVT
@@ -432,7 +434,8 @@ theorem exercise178 : AdmitsMVT (fun x => x/(Real.sin (π*x)+1)) 0 1 := by
   rintro x ⟨hl,hr⟩
   have hs := Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le hl)
     (show π*x ≤ π by nlinarith [Real.pi_pos])
-  exact DifferentiableAt.div (by fun_prop) (by fun_prop) (by linarith)
+  have hd : DifferentiableAt ℝ (fun t : ℝ => Real.sin (π*t)+1) x := by fun_prop
+  exact differentiableAt_id.div hd (show Real.sin (π*x)+1 ≠ 0 by linarith)
 
 theorem exercise179 : AdmitsMVT (fun x => Real.log (x+1)) 0 (Real.exp 1 - 1) := by
   apply acceptsMVT
@@ -476,7 +479,7 @@ theorem exercise184 (b : ℝ) : (∃! x : ℝ, Real.exp x - b = 0) ↔ 0 < b := 
   · rintro ⟨x,hx,_⟩
     linarith [Real.exp_pos x]
   · intro hb
-    refine ⟨Real.log b, by rw [Real.exp_log hb,sub_self], ?_⟩
+    refine ⟨Real.log b, by simp [Real.exp_log hb], ?_⟩
     intro x hx
     apply Real.exp_injective
     rw [Real.exp_log hb]
@@ -497,9 +500,13 @@ theorem exercise187 :
   have hd := dsub (dadd (dpow (hasDerivAt_id' (-1:ℝ)) 2)
     (dmul (hasDerivAt_const (-1:ℝ) (2:ℝ)) (hasDerivAt_id' (-1:ℝ))))
     (hasDerivAt_const (-1:ℝ) (4:ℝ))
-  have he := (hasDerivAt_abs_neg (by norm_num : (-1:ℝ)^2+2*(-1)-4 < 0)).comp (-1:ℝ) hd
-  change deriv (abs ∘ fun u : ℝ => u^2+2*u-4) (-1) = _
-  rw [he.deriv]
+  have he : (fun u : ℝ => |u^2+2*u-4|) =ᶠ[𝓝 (-1)] (fun u : ℝ => -(u^2+2*u-4)) := by
+    filter_upwards [Ioo_mem_nhds (by norm_num : (-2:ℝ) < -1) (by norm_num : (-1:ℝ) < 0)] with u hu
+    exact abs_of_neg (by nlinarith [mul_neg_of_pos_of_neg (sub_pos.mpr hu.1) hu.2])
+  rw [he.deriv_eq]
+  have hneg := dsub (hasDerivAt_const (-1:ℝ) (0:ℝ)) hd
+  simp only [zero_sub] at hneg
+  rw [hneg.deriv]
   norm_num
 
 theorem exercise188 (x : ℝ) (hx : x ≠ 0) :
@@ -539,7 +546,7 @@ theorem exercise191 (f g : ℝ → ℝ) (a b : ℝ) (h : a < b)
     ∃ c ∈ Ioo a b, deriv f c = deriv g c := by
   obtain ⟨c,hc,hz⟩ := law4 (f := fun t => f t - g t) h
     (hf.continuous.sub hg.continuous).continuousOn (hf.sub hg).differentiableOn (by simp [hs,he])
-  rw [((hf c).hasDerivAt.sub (hg c).hasDerivAt).deriv] at hz
+  rw [(dsub (hf c).hasDerivAt (hg c).hasDerivAt).deriv] at hz
   exact ⟨c,hc,sub_eq_zero.mp hz⟩
 
 theorem exercise192 (x : ℝ) (h : Real.cos x ≠ 0) :
@@ -649,12 +656,12 @@ theorem exercise194 (f : ℝ → ℝ) (hf : StrictMono f) (c : ℝ) :
   constructor
   · intro hm
     have hh : ∀ᶠ x in 𝓝 c, f x ≤ f c := hm
-    obtain ⟨x,hx,he⟩ := ((self_mem_nhdsWithin : Ioi c ∈ 𝓝[>] c).eventually.and
+    obtain ⟨x,hx,he⟩ := ((show ∀ᶠ x in 𝓝[>] c, c < x from self_mem_nhdsWithin).and
       (hh.filter_mono nhdsWithin_le_nhds)).exists
     exact (hf (show c < x from hx)).not_ge he
   · intro hm
     have hh : ∀ᶠ x in 𝓝 c, f c ≤ f x := hm
-    obtain ⟨x,hx,he⟩ := ((self_mem_nhdsWithin : Iio c ∈ 𝓝[<] c).eventually.and
+    obtain ⟨x,hx,he⟩ := ((show ∀ᶠ x in 𝓝[<] c, x < c from self_mem_nhdsWithin).and
       (hh.filter_mono nhdsWithin_le_nhds)).exists
     exact (hf (show x < c from hx)).not_ge he
 
@@ -677,15 +684,15 @@ theorem exercise197 (d : ℝ → ℝ) (c : ℝ) (hc : d c = 0)
     ∀ x ≠ c, 0 < d x := by
   intro x hx
   rcases lt_or_gt_of_ne hx with h|h
-  · exact hc.symm.trans_lt (hl h.le le_rfl h)
-  · exact hc.symm.trans_lt (hr le_rfl h.le h)
+  · exact hc.symm.trans_lt (hl h.le (show c ∈ Iic c from le_rfl) h)
+  · exact hc.symm.trans_lt (hr (show c ∈ Ici c from le_rfl) h.le h)
 
 /-- Redefining the peak of a downward parabola creates a strict minimum. -/
 theorem exercise198 : IsLocalMin (fun x : ℝ => if x = 0 then -1 else -x^2) 0 := by
   filter_upwards [Ioo_mem_nhds (by norm_num : (-1:ℝ) < 0) (by norm_num : (0:ℝ) < 1)] with x hx
   by_cases h : x = 0
   · simp [h]
-  · simp only [if_pos rfl,if_neg h]
+  · simp only [if_pos rfl,if_neg h,if_true]
     nlinarith [mul_pos (sub_pos.mpr hx.1) (sub_pos.mpr hx.2)]
 
 theorem exercise199 (x : ℝ) : -x^2-1 < 0 := by nlinarith [sq_nonneg x]
@@ -947,7 +954,13 @@ theorem exercise220 (x : ℝ) (hx : x ∈ Icc (-3:ℝ) 3) :
     0 < f x ∧ f x ≤ f 1 ∧ f x ≤ f (-1) := by
   dsimp
   have he : x^2 ≤ 9 := by nlinarith [mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hx.2)]
-  split_ifs <;> norm_num at * <;> nlinarith [sq_nonneg x]
+  have h1 : (1:ℝ)^2 = 1 := by norm_num
+  have h2 : (-1:ℝ)^2 = 1 := by norm_num
+  simp only [h1,h2,if_true,if_pos rfl]
+  by_cases h : x^2 = 1
+  · norm_num [h]
+  · simp only [if_neg h]
+    exact ⟨by positivity,by linarith,by linarith⟩
 
 /-! Each pair below gives the exact slope and its derivative. Factored
 expressions expose the sign changes, including stationary inflections. -/
@@ -956,13 +969,13 @@ theorem exercise221 (x : ℝ) :
     HasDerivAt (fun u : ℝ => (Real.sin u)+(Real.sin u)^3) ((Real.cos x)*(1+3*(Real.sin x)^2)) (x) := by
   apply (dadd (Real.hasDerivAt_sin x) (dpow (Real.hasDerivAt_sin x) 3)).congr_deriv
   have hs := congrArg (fun z : ℝ => z*Real.sin x) (Real.sin_sq_add_cos_sq x)
-  norm_num at hs ⊢ <;> nlinarith
+  norm_num <;> nlinarith [hs]
 
 theorem exercise221Second (x : ℝ) :
     HasDerivAt (fun u : ℝ => (Real.cos u)*(1+3*(Real.sin u)^2)) ((Real.sin x)*(5-9*(Real.sin x)^2)) (x) := by
   apply (dmul (Real.hasDerivAt_cos x) (dadd (hasDerivAt_const x (1 : ℝ)) (dmul (hasDerivAt_const x (3 : ℝ)) (dpow (Real.hasDerivAt_sin x) 2)))).congr_deriv
   have hs := congrArg (fun z : ℝ => z*Real.sin x) (Real.sin_sq_add_cos_sq x)
-  norm_num at hs ⊢ <;> nlinarith
+  norm_num <;> nlinarith [hs]
 
 theorem exercise222 (x : ℝ) :
     HasDerivAt (fun u : ℝ => u^2+(Real.cos u)) (2*x-(Real.sin x)) (x) := by
@@ -1289,7 +1302,7 @@ theorem checkpoint21 : Tendsto (fun x : ℝ => 3 - 1/x^2) atTop (𝓝 3) := by
 theorem example23 : Tendsto (fun x : ℝ => x^3) atTop atTop := by
   apply tendsto_atTop.2
   intro M
-  filter_upwards [eventually_le_atTop (1 : ℝ), eventually_le_atTop (M)] with x hx hM
+  filter_upwards [eventually_ge_atTop (1 : ℝ), eventually_ge_atTop (M)] with x hx hM
   have h : 1 ≤ x := by linarith
   have h₂ : x ≤ x^2 := by nlinarith
   have h₃ : x ≤ x^3 := by nlinarith [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ x by linarith)]
@@ -1299,7 +1312,7 @@ theorem example23 : Tendsto (fun x : ℝ => x^3) atTop atTop := by
 theorem checkpoint22 : Tendsto (fun x : ℝ => 3*x^2) atTop atTop := by
   apply tendsto_atTop.2
   intro M
-  filter_upwards [eventually_le_atTop (1 : ℝ), eventually_le_atTop (M)] with x hx hM
+  filter_upwards [eventually_ge_atTop (1 : ℝ), eventually_ge_atTop (M)] with x hx hM
   have h : 1 ≤ x := by linarith
   have h₂ : x ≤ x^2 := by nlinarith
   have h₃ : x ≤ x^3 := by nlinarith [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ x by linarith)]
@@ -1309,7 +1322,7 @@ theorem checkpoint22 : Tendsto (fun x : ℝ => 3*x^2) atTop atTop := by
 theorem example24 : Tendsto (fun x : ℝ => -5*x^3) atTop atBot := by
   apply tendsto_atBot.2
   intro M
-  filter_upwards [eventually_le_atTop (1 : ℝ), eventually_le_atTop ((-M))] with x hx hM
+  filter_upwards [eventually_ge_atTop (1 : ℝ), eventually_ge_atTop ((-M))] with x hx hM
   have h : 1 ≤ x := by linarith
   have h₂ : x ≤ x^2 := by nlinarith
   have h₃ : x ≤ x^3 := by nlinarith [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ x by linarith)]
@@ -1319,7 +1332,7 @@ theorem example24 : Tendsto (fun x : ℝ => -5*x^3) atTop atBot := by
 theorem example24Left : Tendsto (fun x : ℝ => -5*x^3) atBot atTop := by
   apply tendsto_atTop.2
   intro M
-  filter_upwards [eventually_ge_atBot ((-12) : ℝ), eventually_ge_atBot (-M)] with x hx hM
+  filter_upwards [eventually_le_atBot ((-12) : ℝ), eventually_le_atBot (-M)] with x hx hM
   have h : 1 ≤ (-x) := by linarith
   have h₂ : (-x) ≤ (-x)^2 := by nlinarith
   have h₃ : (-x) ≤ (-x)^3 := by nlinarith [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ (-x) by linarith)]
@@ -1329,7 +1342,7 @@ theorem example24Left : Tendsto (fun x : ℝ => -5*x^3) atBot atTop := by
 theorem example24B : Tendsto (fun x : ℝ => 2*x^4) atTop atTop := by
   apply tendsto_atTop.2
   intro M
-  filter_upwards [eventually_le_atTop (1 : ℝ), eventually_le_atTop (M)] with x hx hM
+  filter_upwards [eventually_ge_atTop (1 : ℝ), eventually_ge_atTop (M)] with x hx hM
   have h : 1 ≤ x := by linarith
   have h₂ : x ≤ x^2 := by nlinarith
   have h₃ : x ≤ x^3 := by nlinarith [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ x by linarith)]
@@ -1339,7 +1352,7 @@ theorem example24B : Tendsto (fun x : ℝ => 2*x^4) atTop atTop := by
 theorem example24BLeft : Tendsto (fun x : ℝ => 2*x^4) atBot atTop := by
   apply tendsto_atTop.2
   intro M
-  filter_upwards [eventually_ge_atBot ((-12) : ℝ), eventually_ge_atBot (-M)] with x hx hM
+  filter_upwards [eventually_le_atBot ((-12) : ℝ), eventually_le_atBot (-M)] with x hx hM
   have h : 1 ≤ (-x) := by linarith
   have h₂ : (-x) ≤ (-x)^2 := by nlinarith
   have h₃ : (-x) ≤ (-x)^3 := by nlinarith [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ (-x) by linarith)]
@@ -1349,7 +1362,7 @@ theorem example24BLeft : Tendsto (fun x : ℝ => 2*x^4) atBot atTop := by
 theorem checkpoint23 : Tendsto (fun x : ℝ => -3*x^4) atTop atBot := by
   apply tendsto_atBot.2
   intro M
-  filter_upwards [eventually_le_atTop (1 : ℝ), eventually_le_atTop ((-M))] with x hx hM
+  filter_upwards [eventually_ge_atTop (1 : ℝ), eventually_ge_atTop ((-M))] with x hx hM
   have h : 1 ≤ x := by linarith
   have h₂ : x ≤ x^2 := by nlinarith
   have h₃ : x ≤ x^3 := by nlinarith [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ x by linarith)]
@@ -1359,7 +1372,7 @@ theorem checkpoint23 : Tendsto (fun x : ℝ => -3*x^4) atTop atBot := by
 theorem exercise291 : Tendsto (fun x : ℝ => x^2+10*x+25) atBot atTop := by
   apply tendsto_atTop.2
   intro M
-  filter_upwards [eventually_ge_atBot ((-12) : ℝ), eventually_ge_atBot (-M)] with x hx hM
+  filter_upwards [eventually_le_atBot ((-12) : ℝ), eventually_le_atBot (-M)] with x hx hM
   have h : 1 ≤ (-x) := by linarith
   have h₂ : (-x) ≤ (-x)^2 := by nlinarith
   have h₃ : (-x) ≤ (-x)^3 := by nlinarith [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ (-x) by linarith)]
@@ -1367,80 +1380,84 @@ theorem exercise291 : Tendsto (fun x : ℝ => x^2+10*x+25) atBot atTop := by
   nlinarith
 
 
+theorem continuousQuotient (p q : ℝ → ℝ) (x : ℝ)
+    (hp : ContinuousAt p x) (hq : ContinuousAt q x) (h : q x ≠ 0) :
+    ContinuousAt (fun t => p t / q t) x := hp.div hq h
+
 theorem example25 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (3*x-1)/(2*x+5)) l (𝓝 (3/2)) := by
   apply viaInverse hl (fun t => (3-t)/(2+5*t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (3-t)) (fun t => (2+5*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 1 hx) <;> field_simp <;> ring
 
 theorem example25B (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (3*x^2+2*x)/(4*x^3-5*x+7)) l (𝓝 (0)) := by
   apply viaInverse hl (fun t => (3*t+2*t^2)/(4-5*t^2+7*t^3))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (3*t+2*t^2)) (fun t => (4-5*t^2+7*t^3)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 3 hx) <;> field_simp <;> ring
 
 theorem example25CResidual (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (4)/(x+2)) l (𝓝 (0)) := by
   apply viaInverse hl (fun t => (4*t)/(1+2*t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (4*t)) (fun t => (1+2*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 1 hx) <;> field_simp <;> ring
 
 theorem checkpoint24 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (3*x^2+2*x-1)/(5*x^2-4*x+7)) l (𝓝 (3/5)) := by
   apply viaInverse hl (fun t => (3+2*t-t^2)/(5-4*t+7*t^2))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (3+2*t-t^2)) (fun t => (5-4*t+7*t^2)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
 theorem example29Limit (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (x^2)/(1-x^2)) l (𝓝 (-1)) := by
   apply viaInverse hl (fun t => (1)/(t^2-1))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (1)) (fun t => (t^2-1)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
 theorem checkpoint28Limit (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (3*x+5)/(8+4*x)) l (𝓝 (3/4)) := by
   apply viaInverse hl (fun t => (3+5*t)/(8*t+4))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (3+5*t)) (fun t => (8*t+4)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 1 hx) <;> field_simp <;> ring
 
 theorem checkpoint29Residual (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (4*x+1)/(2*x^2-4)) l (𝓝 (0)) := by
   apply viaInverse hl (fun t => (4*t+t^2)/(2-4*t^2))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (4*t+t^2)) (fun t => (2-4*t^2)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
 theorem exercise261 :
     Tendsto (fun x : ℝ => (1)/(3*x+6)) atTop (𝓝 (0)) := by
   apply viaInverse (Or.inl rfl) (fun t => (t)/(3+6*t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (t)) (fun t => (3+6*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero (Or.inl rfl)] with x hx
   apply scaledFraction (pow_ne_zero 1 hx) <;> field_simp <;> ring
 
 theorem exercise262 :
     Tendsto (fun x : ℝ => (2*x-5)/(4*x)) atTop (𝓝 (1/2)) := by
   apply viaInverse (Or.inl rfl) (fun t => (2-5*t)/(4))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (2-5*t)) (fun t => (4)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero (Or.inl rfl)] with x hx
   apply scaledFraction (pow_ne_zero 1 hx) <;> field_simp <;> ring
 
 theorem exercise265 :
     Tendsto (fun x : ℝ => (x^4-4*x^3+1)/(2-2*x^2-7*x^4)) atBot (𝓝 (-1/7)) := by
   apply viaInverse (Or.inr rfl) (fun t => (1-4*t+t^4)/(2*t^4-2*t^2-7))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (1-4*t+t^4)) (fun t => (2*t^4-2*t^2-7)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero (Or.inr rfl)] with x hx
   apply scaledFraction (pow_ne_zero 4 hx) <;> field_simp <;> ring
 
 theorem exercise272 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (1)/(1-x^2)) l (𝓝 (0)) := by
   apply viaInverse hl (fun t => (t^2)/(t^2-1))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (t^2)) (fun t => (t^2-1)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
@@ -1448,63 +1465,63 @@ theorem exercise272 (l : Filter ℝ) (hl : EndFilter l) :
 theorem exercise274 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (x^2+3)/(x^2+1)) l (𝓝 (1)) := by
   apply viaInverse hl (fun t => (1+3*t^2)/(1+t^2))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (1+3*t^2)) (fun t => (1+t^2)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
 theorem exercise279 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (1)/(x^3+x^2)) l (𝓝 (0)) := by
   apply viaInverse hl (fun t => (t^3)/(1+t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (t^3)) (fun t => (1+t)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 3 hx) <;> field_simp <;> ring
 
 theorem exercise281 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (x^3+1)/(x^3-1)) l (𝓝 (1)) := by
   apply viaInverse hl (fun t => (1+t^3)/(1-t^3))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (1+t^3)) (fun t => (1-t^3)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 3 hx) <;> field_simp <;> ring
 
 theorem exercise289 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (1)/(x+10)) l (𝓝 (0)) := by
   apply viaInverse hl (fun t => (t)/(1+10*t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (t)) (fun t => (1+10*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 1 hx) <;> field_simp <;> ring
 
 theorem exercise290 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (x+1)/(x^2+7*x+6)) l (𝓝 (0)) := by
   apply viaInverse hl (fun t => (t+t^2)/(1+7*t+6*t^2))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (t+t^2)) (fun t => (1+7*t+6*t^2)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
 theorem exercise292 :
     Tendsto (fun x : ℝ => (x+2)/(x^2+7*x+6)) atBot (𝓝 (0)) := by
   apply viaInverse (Or.inr rfl) (fun t => (t+2*t^2)/(1+7*t+6*t^2))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (t+2*t^2)) (fun t => (1+7*t+6*t^2)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero (Or.inr rfl)] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
 theorem exercise293 :
     Tendsto (fun x : ℝ => (3*x+2)/(x+5)) atTop (𝓝 (3)) := by
   apply viaInverse (Or.inl rfl) (fun t => (3+2*t)/(1+5*t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (3+2*t)) (fun t => (1+5*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero (Or.inl rfl)] with x hx
   apply scaledFraction (pow_ne_zero 1 hx) <;> field_simp <;> ring
 
 theorem exercise296Limit (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (2*x+1)/(x^2+6*x+5)) l (𝓝 (0)) := by
   apply viaInverse hl (fun t => (2*t+t^2)/(1+6*t+5*t^2))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (2*t+t^2)) (fun t => (1+6*t+5*t^2)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
 theorem exercise298Limit (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (x^2+x-2)/(x^2-3*x-4)) l (𝓝 (1)) := by
   apply viaInverse hl (fun t => (1+t-2*t^2)/(1-3*t-4*t^2))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (1+t-2*t^2)) (fun t => (1-3*t-4*t^2)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   apply scaledFraction (pow_ne_zero 2 hx) <;> field_simp <;> ring
 
@@ -1513,9 +1530,12 @@ theorem scaleRoot (x a b : ℝ) (hx : 0 ≤ x) (h : x^2*a = b) :
     Real.sqrt a*x = Real.sqrt b := by
   rw [← h,Real.sqrt_mul (sq_nonneg x),Real.sqrt_sq hx,mul_comm]
 
+theorem sqrtFour : Real.sqrt 4 = 2 :=
+  (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)
+
 theorem example26 : Tendsto (fun x : ℝ => (3*x-2)/Real.sqrt (4*x^2+5)) atTop (𝓝 (3/2)) := by
   apply viaInverse (Or.inl rfl) (fun t => (3-2*t)/(Real.sqrt (4+5*t^2)))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (3-2*t)) (fun t => (Real.sqrt (4+5*t^2))) 0 (by fun_prop) (by fun_prop) (by norm_num [sqrtFour])) (by norm_num [sqrtFour])
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   have hn : x ≠ 0 := by linarith
   apply scaledFraction hx.ne'
@@ -1525,7 +1545,7 @@ theorem example26 : Tendsto (fun x : ℝ => (3*x-2)/Real.sqrt (4*x^2+5)) atTop (
 
 theorem example26Left : Tendsto (fun x : ℝ => (3*x-2)/Real.sqrt (4*x^2+5)) atBot (𝓝 (-3/2)) := by
   apply viaInverse (Or.inr rfl) (fun t => (-3+2*t)/(Real.sqrt (4+5*t^2)))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (-3+2*t)) (fun t => (Real.sqrt (4+5*t^2))) 0 (by fun_prop) (by fun_prop) (by norm_num [sqrtFour])) (by norm_num [sqrtFour])
   filter_upwards [eventually_lt_atBot (0:ℝ)] with x hx
   have hn : x ≠ 0 := by linarith
   apply scaledFraction (neg_pos.mpr hx).ne'
@@ -1535,7 +1555,7 @@ theorem example26Left : Tendsto (fun x : ℝ => (3*x-2)/Real.sqrt (4*x^2+5)) atB
 
 theorem checkpoint25 : Tendsto (fun x : ℝ => Real.sqrt (3*x^2+4)/(x+6)) atTop (𝓝 (Real.sqrt 3)) := by
   apply viaInverse (Or.inl rfl) (fun t => (Real.sqrt (3+4*t^2))/(1+6*t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (Real.sqrt (3+4*t^2))) (fun t => (1+6*t)) 0 (by fun_prop) (by fun_prop) (by norm_num [sqrtFour])) (by norm_num [sqrtFour])
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   have hn : x ≠ 0 := by linarith
   apply scaledFraction hx.ne'
@@ -1545,7 +1565,7 @@ theorem checkpoint25 : Tendsto (fun x : ℝ => Real.sqrt (3*x^2+4)/(x+6)) atTop 
 
 theorem exercise266 : Tendsto (fun x : ℝ => 3*x/Real.sqrt (x^2+1)) atTop (𝓝 (3)) := by
   apply viaInverse (Or.inl rfl) (fun t => (3)/(Real.sqrt (1+t^2)))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (3)) (fun t => (Real.sqrt (1+t^2))) 0 (by fun_prop) (by fun_prop) (by norm_num [sqrtFour])) (by norm_num [sqrtFour])
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   have hn : x ≠ 0 := by linarith
   apply scaledFraction hx.ne'
@@ -1555,7 +1575,7 @@ theorem exercise266 : Tendsto (fun x : ℝ => 3*x/Real.sqrt (x^2+1)) atTop (𝓝
 
 theorem exercise267 : Tendsto (fun x : ℝ => Real.sqrt (4*x^2-1)/(x+2)) atBot (𝓝 (-2)) := by
   apply viaInverse (Or.inr rfl) (fun t => (Real.sqrt (4-t^2))/(-1-2*t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (Real.sqrt (4-t^2))) (fun t => (-1-2*t)) 0 (by fun_prop) (by fun_prop) (by norm_num [sqrtFour])) (by norm_num [sqrtFour])
   filter_upwards [eventually_lt_atBot (0:ℝ)] with x hx
   have hn : x ≠ 0 := by linarith
   apply scaledFraction (neg_pos.mpr hx).ne'
@@ -1565,7 +1585,7 @@ theorem exercise267 : Tendsto (fun x : ℝ => Real.sqrt (4*x^2-1)/(x+2)) atBot (
 
 theorem exercise268 : Tendsto (fun x : ℝ => 4*x/Real.sqrt (x^2-1)) atTop (𝓝 (4)) := by
   apply viaInverse (Or.inl rfl) (fun t => (4)/(Real.sqrt (1-t^2)))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (4)) (fun t => (Real.sqrt (1-t^2))) 0 (by fun_prop) (by fun_prop) (by norm_num [sqrtFour])) (by norm_num [sqrtFour])
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   have hn : x ≠ 0 := by linarith
   apply scaledFraction hx.ne'
@@ -1575,7 +1595,7 @@ theorem exercise268 : Tendsto (fun x : ℝ => 4*x/Real.sqrt (x^2-1)) atTop (𝓝
 
 theorem exercise269 : Tendsto (fun x : ℝ => 4*x/Real.sqrt (x^2-1)) atBot (𝓝 (-4)) := by
   apply viaInverse (Or.inr rfl) (fun t => (-4)/(Real.sqrt (1-t^2)))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (-4)) (fun t => (Real.sqrt (1-t^2))) 0 (by fun_prop) (by fun_prop) (by norm_num [sqrtFour])) (by norm_num [sqrtFour])
   filter_upwards [eventually_lt_atBot (0:ℝ)] with x hx
   have hn : x ≠ 0 := by linarith
   apply scaledFraction (neg_pos.mpr hx).ne'
@@ -1585,12 +1605,12 @@ theorem exercise269 : Tendsto (fun x : ℝ => 4*x/Real.sqrt (x^2-1)) atBot (𝓝
 
 theorem exercise270 : Tendsto (fun x : ℝ => 2*Real.sqrt x/(x-Real.sqrt (x+1))) atTop (𝓝 (0)) := by
   apply viaInverse (Or.inl rfl) (fun t => (2*Real.sqrt t)/(1-Real.sqrt (t+t^2)))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => (2*Real.sqrt t)) (fun t => (1-Real.sqrt (t+t^2))) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   have hn : x ≠ 0 := by linarith
   apply scaledFraction hx.ne'
   · rw [mul_assoc,scaleRoot x x⁻¹ x hx.le (by field_simp)]
-  · rw [sub_mul,one_mul,scaleRoot x (x⁻¹+(x⁻¹)^2) (x+1) hx.le (by field_simp; ring)]
+  · rw [sub_mul,one_mul,scaleRoot x (x⁻¹+(x⁻¹)^2) (x+1) hx.le (by field_simp <;> ring)]
 
 
 theorem example25C (x : ℝ) (hx : x+2 ≠ 0) :
@@ -1600,7 +1620,8 @@ theorem example25C (x : ℝ) (hx : x+2 ≠ 0) :
 
 theorem checkpoint29 (x : ℝ) (hx : 2*x^2-4 ≠ 0) :
     (3*x^3-2*x+1)/(2*x^2-4) - 3*x/2 = (4*x+1)/(2*x^2-4) := by
-  field_simp
+  rw [sub_eq_iff_eq_add, div_eq_iff hx]
+  rw [add_mul,div_mul_cancel₀ _ hx]
   ring
 
 theorem exercise263 : Tendsto (fun x : ℝ => (x^2-2*x+5)/(x+2)) atTop atTop := by
@@ -1621,39 +1642,39 @@ theorem exercise264 : Tendsto (fun x : ℝ => (3*x^3-2*x)/(x^2+2*x+8)) atBot atB
     mul_le_mul_of_nonneg_right hM hd.le]
 
 theorem example27 :
-    Tendsto (fun x : ℝ => (2+3*Real.exp x)/(7-5*Real.exp x)) atTop (𝓝 (-3/5)) := by
+    Tendsto (fun x : ℝ => (2+3*Real.exp x)/(7-5*Real.exp x)) atTop (𝓝 (-(3/5))) := by
   have hc : ContinuousAt (fun t : ℝ => (2*t+3)/(7*t-5)) 0 :=
-    ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
+    continuousQuotient (fun t => (2*t+3)) (fun t => (7*t-5)) 0 (by fun_prop) (by fun_prop) (by norm_num)
   have he := hc.tendsto.comp (tendsto_inv_atTop_zero.comp Real.tendsto_exp_atTop)
   norm_num at he
   refine he.congr' ?_
   filter_upwards with x
-  simp only [Function.comp_apply]
+  try simp only [Function.comp_apply]
   have hx := Real.exp_pos x
   apply scaledFraction hx.ne' <;> field_simp <;> ring
 
 theorem example27Left :
     Tendsto (fun x : ℝ => (2+3*Real.exp x)/(7-5*Real.exp x)) atBot (𝓝 (2/7)) := by
   have hc : ContinuousAt (fun t : ℝ => (2+3*t)/(7-5*t)) 0 :=
-    ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
+    continuousQuotient (fun t => (2+3*t)) (fun t => (7-5*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)
   simpa [Function.comp_def] using hc.tendsto.comp Real.tendsto_exp_atBot
 
 theorem checkpoint26 :
     Tendsto (fun x : ℝ => (3*Real.exp x-4)/(5*Real.exp x+2)) atTop (𝓝 (3/5)) := by
   have hc : ContinuousAt (fun t : ℝ => (3-4*t)/(5+2*t)) 0 :=
-    ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
+    continuousQuotient (fun t => (3-4*t)) (fun t => (5+2*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)
   have he := hc.tendsto.comp (tendsto_inv_atTop_zero.comp Real.tendsto_exp_atTop)
   norm_num at he
   refine he.congr' ?_
   filter_upwards with x
-  simp only [Function.comp_apply]
+  try simp only [Function.comp_apply]
   have hx := Real.exp_pos x
   apply scaledFraction hx.ne' <;> field_simp <;> ring
 
 theorem checkpoint26Left :
     Tendsto (fun x : ℝ => (3*Real.exp x-4)/(5*Real.exp x+2)) atBot (𝓝 (-2)) := by
   have hc : ContinuousAt (fun t : ℝ => (3*t-4)/(5+2*t)) 0 :=
-    ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
+    continuousQuotient (fun t => (3*t-4)) (fun t => (5+2*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)
   have he := hc.tendsto.comp Real.tendsto_exp_atBot
   norm_num [Function.comp_def] at he
   exact he
@@ -1669,7 +1690,11 @@ theorem example31 (t : ℝ) :
 theorem checkpoint30 (t : ℝ) :
     (5-(5-t^2))^3 = (t^3)^2 ∧ (5-t^2 ≤ 5) ∧ (5-t^2 = 5 ↔ t = 0) := by
   refine ⟨by ring,by nlinarith [sq_nonneg t],?_⟩
-  simp
+  constructor
+  · intro h
+    exact sq_eq_zero_iff.mp (by linarith)
+  · intro h
+    rw [h]; norm_num
 
 
 theorem example28 (x : ℝ) :
@@ -1744,7 +1769,10 @@ theorem avoid (a b : ℝ) : ∀ᶠ x in 𝓝[≠] a, x ≠ b := by
   by_cases h : a = b
   · subst b
     exact self_mem_nhdsWithin
-  · have he : ∀ᶠ x in 𝓝 a, x ≠ b := isClosed_singleton.isOpen_compl.mem_nhds h
+  · have he : ∀ᶠ x in 𝓝 a, x ≠ b := by
+      rcases lt_or_gt_of_ne h with h|h
+      · filter_upwards [Iio_mem_nhds h] with x hx using (show x < b from hx).ne
+      · filter_upwards [Ioi_mem_nhds h] with x hx using (show b < x from hx).ne'
     exact he.filter_mono nhdsWithin_le_nhds
 
 theorem exercise251 :
@@ -1880,9 +1908,10 @@ theorem exercise298Poles :
 
 theorem exercise256 : Tendsto (fun x : ℝ => (x+1)/(x^2+5*x+4)) (𝓝[≠] (-1)) (𝓝 (1/3)) := by
   have hc : ContinuousAt (fun x : ℝ => 1/(x+4)) (-1) :=
-    ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
+    continuousQuotient (fun t => 1) (fun t => (t+4)) (-1) (by fun_prop) (by fun_prop) (by norm_num)
   have he := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := {(-1:ℝ)}ᶜ))
-  norm_num at he
+  change Tendsto (fun x : ℝ => 1/(x+4)) (𝓝[≠] (-1)) (𝓝 (1/((-1:ℝ)+4))) at he
+  rw [show (-1:ℝ)+4 = 3 by norm_num] at he
   refine he.congr' ?_
   filter_upwards [avoid (-1) (-1)] with x hx
   apply scaledFraction (by intro h; apply hx; linarith : x+1 ≠ 0) <;> ring
@@ -1900,8 +1929,10 @@ theorem exercise259 : Vertical (fun t : ℝ => 1/t) 0 :=
 /-- Parametrize by x = t⁵. -/
 theorem exercise260 : Tendsto (fun t : ℝ => 1+1/t^2) (𝓝 1) (𝓝 2) := by
   have hc : ContinuousAt (fun t : ℝ => 1+1/t^2) 1 :=
-    continuousAt_const.add (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num))
-  simpa using hc.tendsto
+    (show ContinuousAt (fun _ : ℝ => (1:ℝ)) 1 from continuousAt_const).add (continuousQuotient (fun t => 1) (fun t => t^2) 1 (by fun_prop) (by fun_prop) (by norm_num))
+  have he := hc.tendsto
+  norm_num at he
+  exact he
 
 theorem exercise271 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (x-9/x)-x) l (𝓝 0) := by
@@ -1933,7 +1964,7 @@ theorem exercise277 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => x*Real.sin x/(x^2-1)) l (𝓝 0) := by
   have h : Tendsto (fun x : ℝ => 1/(1-(x⁻¹)^2)) l (𝓝 1) := by
     have hc : ContinuousAt (fun t : ℝ => 1/(1-t^2)) 0 :=
-      ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
+      continuousQuotient (fun t => 1) (fun t => (1-t^2)) 0 (by fun_prop) (by fun_prop) (by norm_num)
     simpa [Function.comp_def] using hc.tendsto.comp (inverseLimit hl)
   have ht := (example21B l hl).mul h
   rw [zero_mul] at ht
@@ -1950,7 +1981,7 @@ theorem exercise278 (a : ℝ) (ha : a ≠ 0) (hs : Real.sin a = 0)
 theorem exercise280 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (1/(x-1)-2*x)-(-2*x)) l (𝓝 0) := by
   apply viaInverse hl (fun t => t/(1-t))
-    (ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
+    (continuousQuotient (fun t => t) (fun t => (1-t)) 0 (by fun_prop) (by fun_prop) (by norm_num)) (by norm_num)
   filter_upwards [awayFromZero hl] with x hx
   rw [show 1/(x-1)-2*x-(-2*x) = 1/(x-1) by ring]
   apply scaledFraction hx <;> field_simp <;> ring
@@ -1992,7 +2023,7 @@ theorem translatedHyperbola (a b : ℝ) :
     exact sub_ne_zero.mpr hx
   · intro l hl
     apply viaInverse hl (fun t => (b*(1-a*t)+t)/(1-a*t))
-      (ContinuousAt.div (by fun_prop) (by fun_prop) (by simp)) (by simp)
+      (continuousQuotient (fun t => (b*(1-a*t)+t)) (fun t => (1-a*t)) 0 (by fun_prop) (by fun_prop) (by simp)) (by simp)
     filter_upwards [awayFromZero hl] with x hx
     apply scaledFraction hx <;> field_simp <;> ring
 
@@ -2134,8 +2165,7 @@ theorem exercise299 (x : ℝ) (hx : x^2-5*x+4 ≠ 0) :
   have hd : HasDerivAt (fun u : ℝ => u^2-5*u+4) (2*x-5) x := by
     apply (dadd (dsub (dpow (hasDerivAt_id' x) 2) (dmul (hasDerivAt_const x (5 : ℝ)) (hasDerivAt_id' x))) (hasDerivAt_const x (4 : ℝ))).congr_deriv
     norm_num <;> ring
-  apply (hd.sqrt hx).congr_deriv
-  ring
+  exact hd.sqrt hx
 
 theorem exercise300 (x : ℝ) (hx : 16-x^2 ≠ 0) :
     HasDerivAt (fun u : ℝ => 2*u*Real.sqrt (16-u^2))
@@ -2168,7 +2198,8 @@ theorem finiteNotVertical {f : ℝ → ℝ} {a : ℝ} (hc : ContinuousAt f a) :
   intro h
   have he := hc.abs.tendsto.mono_left (nhdsWithin_le_nhds (s := {a}ᶜ))
   have hs : ∀ᶠ x in 𝓝[≠] a, |f x| < |f a|+1 :=
-    he.eventually (gt_mem_nhds (by linarith))
+    he.eventually (Iio_mem_nhds (by linarith))
+  unfold Vertical at h
   have hl : ∀ᶠ x in 𝓝[≠] a, |f a|+1 ≤ |f x| := (tendsto_atTop.1 h) _
   obtain ⟨x,hx,hy⟩ := (hs.and hl).exists
   exact hx.not_ge hy
@@ -2182,7 +2213,7 @@ theorem exercise307 (p q : ℝ → ℝ) (hp : Continuous p) (hq : Continuous q)
 A pole in the derivative away from the tail is immaterial to this estimate. -/
 theorem exercise308 (f : ℝ → ℝ) (hf : Tendsto (deriv f) atTop (𝓝 3)) :
     Tendsto f atTop atTop := by
-  obtain ⟨a,ha⟩ := eventually_atTop.1 (hf.eventually (lt_mem_nhds (by norm_num : (1:ℝ) < 3)))
+  obtain ⟨a,ha⟩ := eventually_atTop.1 (hf.eventually (Ioi_mem_nhds (by norm_num : (1:ℝ) < 3)))
   have hd : ∀ x ∈ Ici a, DifferentiableAt ℝ f x := by
     intro x hx
     by_contra hn
@@ -2204,7 +2235,446 @@ theorem exercise309 (x : ℝ) (hx : x < 1) :
     div_pos one_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hx.ne))⟩
 
 theorem exercise310 (a : ℝ) : ¬ Vertical (fun x => 1/(x^2+1)) a :=
-  finiteNotVertical (ContinuousAt.div (by fun_prop) (by fun_prop) (by positivity))
+  finiteNotVertical (continuousQuotient (fun t => 1) (fun t => (t^2+1)) a (by fun_prop) (by fun_prop) (by positivity))
+
+
+theorem example17Turning1 : IsLocalMax (fun u : ℝ => u^3-3*u^2-9*u-1) (-1) := by
+  apply law9 (f := fun u : ℝ => u^3-3*u^2-9*u-1) (a := (-1)-1) (c := -1) (b := 3)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(example17 x).deriv]
+    have hp0 : 0 < ((-1)-x) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    convert (show 0 < 3*((-1)-x)*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(example17 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(-1))*((3)-x) by positivity) using 1 <;> ring
+
+theorem example17Turning2 : IsLocalMin (fun u : ℝ => u^3-3*u^2-9*u-1) (3) := by
+  apply law9Min (f := fun u : ℝ => u^3-3*u^2-9*u-1) (a := -1) (c := 3) (b := (3)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(example17 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(-1))*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(example17 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < (x-(3)) := by linarith
+    convert (show 0 < 3*(x-(-1))*(x-(3)) by positivity) using 1 <;> ring
+
+theorem checkpoint16Turning1 : IsLocalMin (fun u : ℝ => 0-u^3+3/2*u^2+18*u) (-2) := by
+  apply law9Min (f := fun u : ℝ => 0-u^3+3/2*u^2+18*u) (a := (-2)-1) (c := -2) (b := 3)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint16 x).deriv]
+    have hp0 : 0 < ((-2)-x) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*((-2)-x)*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint16 x).deriv]
+    have hp0 : 0 < (x-(-2)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    convert (show 0 < 3*(x-(-2))*((3)-x) by positivity) using 1 <;> ring
+
+theorem checkpoint16Turning2 : IsLocalMax (fun u : ℝ => 0-u^3+3/2*u^2+18*u) (3) := by
+  apply law9 (f := fun u : ℝ => 0-u^3+3/2*u^2+18*u) (a := -2) (c := 3) (b := (3)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint16 x).deriv]
+    have hp0 : 0 < (x-(-2)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    convert (show 0 < 3*(x-(-2))*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint16 x).deriv]
+    have hp0 : 0 < (x-(-2)) := by linarith
+    have hp1 : 0 < (x-(3)) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(-2))*(x-(3)) by positivity) using 1 <;> ring
+
+theorem example18Turning1 : IsLocalMin (fun u : ℝ => 5*u-u^5) (-1) := by
+  apply law9Min (f := fun u : ℝ => 5*u-u^5) (a := (-1)-1) (c := -1) (b := 1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(example18 x).deriv]
+    have hp0 : 0 < ((-1)-x) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 5*(1+x^2)*((-1)-x)*((1)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(example18 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    convert (show 0 < 5*(1+x^2)*(x-(-1))*((1)-x) by positivity) using 1 <;> ring
+
+theorem example18Turning2 : IsLocalMax (fun u : ℝ => 5*u-u^5) (1) := by
+  apply law9 (f := fun u : ℝ => 5*u-u^5) (a := -1) (c := 1) (b := (1)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(example18 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    convert (show 0 < 5*(1+x^2)*(x-(-1))*((1)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(example18 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < (x-(1)) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 5*(1+x^2)*(x-(-1))*(x-(1)) by positivity) using 1 <;> ring
+
+theorem example19Turning1 : IsLocalMax (fun u : ℝ => u^3-6*u^2+9*u+30) (1) := by
+  apply law9 (f := fun u : ℝ => u^3-6*u^2+9*u+30) (a := (1)-1) (c := 1) (b := 3)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(example19 x).deriv]
+    have hp0 : 0 < ((1)-x) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    convert (show 0 < 3*((1)-x)*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(example19 x).deriv]
+    have hp0 : 0 < (x-(1)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(1))*((3)-x) by positivity) using 1 <;> ring
+
+theorem example19Turning2 : IsLocalMin (fun u : ℝ => u^3-6*u^2+9*u+30) (3) := by
+  apply law9Min (f := fun u : ℝ => u^3-6*u^2+9*u+30) (a := 1) (c := 3) (b := (3)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(example19 x).deriv]
+    have hp0 : 0 < (x-(1)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(1))*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(example19 x).deriv]
+    have hp0 : 0 < (x-(1)) := by linarith
+    have hp1 : 0 < (x-(3)) := by linarith
+    convert (show 0 < 3*(x-(1))*(x-(3)) by positivity) using 1 <;> ring
+
+
+theorem checkpoint19Turning1 : IsLocalMax (fun u : ℝ => u^3-3/2*u^2-18*u) (-2) := by
+  apply law9 (f := fun u : ℝ => u^3-3/2*u^2-18*u) (a := (-2)-1) (c := -2) (b := 3)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint19 x).deriv]
+    have hp0 : 0 < ((-2)-x) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    convert (show 0 < 3*((-2)-x)*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint19 x).deriv]
+    have hp0 : 0 < (x-(-2)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(-2))*((3)-x) by positivity) using 1 <;> ring
+
+theorem checkpoint19Turning2 : IsLocalMin (fun u : ℝ => u^3-3/2*u^2-18*u) (3) := by
+  apply law9Min (f := fun u : ℝ => u^3-3/2*u^2-18*u) (a := -2) (c := 3) (b := (3)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint19 x).deriv]
+    have hp0 : 0 < (x-(-2)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(-2))*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint19 x).deriv]
+    have hp0 : 0 < (x-(-2)) := by linarith
+    have hp1 : 0 < (x-(3)) := by linarith
+    convert (show 0 < 3*(x-(-2))*(x-(3)) by positivity) using 1 <;> ring
+
+theorem exercise224Turning1 : IsLocalMin (fun u : ℝ => u^2-6*u) (3) := by
+  apply law9Min (f := fun u : ℝ => u^2-6*u) (a := (3)-1) (c := 3) (b := (3)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise224 x).deriv]
+    have hp0 : 0 < ((3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 2*((3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise224 x).deriv]
+    have hp0 : 0 < (x-(3)) := by linarith
+    convert (show 0 < 2*(x-(3)) by positivity) using 1 <;> ring
+
+theorem exercise225Turning1 : IsLocalMax (fun u : ℝ => u^3-6*u^2) (0) := by
+  apply law9 (f := fun u : ℝ => u^3-6*u^2) (a := (0)-1) (c := 0) (b := 4)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise225 x).deriv]
+    have hp0 : 0 < ((0)-x) := by linarith
+    have hp1 : 0 < ((4)-x) := by linarith
+    convert (show 0 < 3*((0)-x)*((4)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise225 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < ((4)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(0))*((4)-x) by positivity) using 1 <;> ring
+
+theorem exercise225Turning2 : IsLocalMin (fun u : ℝ => u^3-6*u^2) (4) := by
+  apply law9Min (f := fun u : ℝ => u^3-6*u^2) (a := 0) (c := 4) (b := (4)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise225 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < ((4)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(0))*((4)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise225 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < (x-(4)) := by linarith
+    convert (show 0 < 3*(x-(0))*(x-(4)) by positivity) using 1 <;> ring
+
+theorem exercise226Turning3 : IsLocalMin (fun u : ℝ => u^4-6*u^3) (9/2) := by
+  apply law9Min (f := fun u : ℝ => u^4-6*u^3) (a := 0) (c := 9/2) (b := (9/2)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise226 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < ((9/2)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 4*(x-(0))*(x-(0))*((9/2)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise226 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < (x-(9/2)) := by linarith
+    convert (show 0 < 4*(x-(0))*(x-(0))*(x-(9/2)) by positivity) using 1 <;> ring
+
+theorem exercise227Turning1 : IsLocalMax (fun u : ℝ => u^11-6*u^10) (0) := by
+  apply law9 (f := fun u : ℝ => u^11-6*u^10) (a := (0)-1) (c := 0) (b := 60/11)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise227 x).deriv]
+    have hp0 : 0 < ((0)-x) := by linarith
+    have hp1 : 0 < ((60/11)-x) := by linarith
+    convert (show 0 < 11*((0)-x)^9*((60/11)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise227 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < ((60/11)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 11*(x-(0))^9*((60/11)-x) by positivity) using 1 <;> ring
+
+theorem exercise227Turning2 : IsLocalMin (fun u : ℝ => u^11-6*u^10) (60/11) := by
+  apply law9Min (f := fun u : ℝ => u^11-6*u^10) (a := 0) (c := 60/11) (b := (60/11)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise227 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < ((60/11)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 11*(x-(0))^9*((60/11)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise227 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < (x-(60/11)) := by linarith
+    convert (show 0 < 11*(x-(0))^9*(x-(60/11)) by positivity) using 1 <;> ring
+
+
+theorem exercise228Turning1 : IsLocalMin (fun u : ℝ => u+u^2-u^3) (-1/3) := by
+  apply law9Min (f := fun u : ℝ => u+u^2-u^3) (a := (-1/3)-1) (c := -1/3) (b := 1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise228 x).deriv]
+    have hp0 : 0 < ((-1/3)-x) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*((-1/3)-x)*((1)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise228 x).deriv]
+    have hp0 : 0 < (x-(-1/3)) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    convert (show 0 < 3*(x-(-1/3))*((1)-x) by positivity) using 1 <;> ring
+
+theorem exercise228Turning2 : IsLocalMax (fun u : ℝ => u+u^2-u^3) (1) := by
+  apply law9 (f := fun u : ℝ => u+u^2-u^3) (a := -1/3) (c := 1) (b := (1)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise228 x).deriv]
+    have hp0 : 0 < (x-(-1/3)) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    convert (show 0 < 3*(x-(-1/3))*((1)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise228 x).deriv]
+    have hp0 : 0 < (x-(-1/3)) := by linarith
+    have hp1 : 0 < (x-(1)) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(-1/3))*(x-(1)) by positivity) using 1 <;> ring
+
+theorem exercise229Turning1 : IsLocalMin (fun u : ℝ => u^2+u+1) (-1/2) := by
+  apply law9Min (f := fun u : ℝ => u^2+u+1) (a := (-1/2)-1) (c := -1/2) (b := (-1/2)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise229 x).deriv]
+    have hp0 : 0 < ((-1/2)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 2*((-1/2)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise229 x).deriv]
+    have hp0 : 0 < (x-(-1/2)) := by linarith
+    convert (show 0 < 2*(x-(-1/2)) by positivity) using 1 <;> ring
+
+theorem exercise230Turning1 : IsLocalMin (fun u : ℝ => u^3+u^4) (-3/4) := by
+  apply law9Min (f := fun u : ℝ => u^3+u^4) (a := (-3/4)-1) (c := -3/4) (b := 0)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise230 x).deriv]
+    have hp0 : 0 < ((-3/4)-x) := by linarith
+    have hp1 : 0 < ((0)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 4*((-3/4)-x)*((0)-x)*((0)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise230 x).deriv]
+    have hp0 : 0 < (x-(-3/4)) := by linarith
+    have hp1 : 0 < ((0)-x) := by linarith
+    convert (show 0 < 4*(x-(-3/4))*((0)-x)*((0)-x) by positivity) using 1 <;> ring
+
+theorem exercise234Turning1 : IsLocalMin (fun u : ℝ => (u-2)^2*(u-4)^2) (2) := by
+  apply law9Min (f := fun u : ℝ => (u-2)^2*(u-4)^2) (a := (2)-1) (c := 2) (b := 3)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise234 x).deriv]
+    have hp0 : 0 < ((2)-x) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    have hp2 : 0 < ((4)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 4*((2)-x)*((3)-x)*((4)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise234 x).deriv]
+    have hp0 : 0 < (x-(2)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    have hp2 : 0 < ((4)-x) := by linarith
+    convert (show 0 < 4*(x-(2))*((3)-x)*((4)-x) by positivity) using 1 <;> ring
+
+theorem exercise234Turning2 : IsLocalMax (fun u : ℝ => (u-2)^2*(u-4)^2) (3) := by
+  apply law9 (f := fun u : ℝ => (u-2)^2*(u-4)^2) (a := 2) (c := 3) (b := 4)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise234 x).deriv]
+    have hp0 : 0 < (x-(2)) := by linarith
+    have hp1 : 0 < ((3)-x) := by linarith
+    have hp2 : 0 < ((4)-x) := by linarith
+    convert (show 0 < 4*(x-(2))*((3)-x)*((4)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise234 x).deriv]
+    have hp0 : 0 < (x-(2)) := by linarith
+    have hp1 : 0 < (x-(3)) := by linarith
+    have hp2 : 0 < ((4)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 4*(x-(2))*(x-(3))*((4)-x) by positivity) using 1 <;> ring
+
+theorem exercise234Turning3 : IsLocalMin (fun u : ℝ => (u-2)^2*(u-4)^2) (4) := by
+  apply law9Min (f := fun u : ℝ => (u-2)^2*(u-4)^2) (a := 3) (c := 4) (b := (4)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise234 x).deriv]
+    have hp0 : 0 < (x-(2)) := by linarith
+    have hp1 : 0 < (x-(3)) := by linarith
+    have hp2 : 0 < ((4)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 4*(x-(2))*(x-(3))*((4)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise234 x).deriv]
+    have hp0 : 0 < (x-(2)) := by linarith
+    have hp1 : 0 < (x-(3)) := by linarith
+    have hp2 : 0 < (x-(4)) := by linarith
+    convert (show 0 < 4*(x-(2))*(x-(3))*(x-(4)) by positivity) using 1 <;> ring
+
+theorem example28Turning1 : IsLocalMax (fun u : ℝ => (u-1)^2*(u+2)) (-1) := by
+  apply law9 (f := fun u : ℝ => (u-1)^2*(u+2)) (a := (-1)-1) (c := -1) (b := 1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(example28 x).deriv]
+    have hp0 : 0 < ((-1)-x) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    convert (show 0 < 3*((-1)-x)*((1)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(example28 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(-1))*((1)-x) by positivity) using 1 <;> ring
+
+
+theorem example28Turning2 : IsLocalMin (fun u : ℝ => (u-1)^2*(u+2)) (1) := by
+  apply law9Min (f := fun u : ℝ => (u-1)^2*(u+2)) (a := -1) (c := 1) (b := (1)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(example28 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(-1))*((1)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(example28 x).deriv]
+    have hp0 : 0 < (x-(-1)) := by linarith
+    have hp1 : 0 < (x-(1)) := by linarith
+    convert (show 0 < 3*(x-(-1))*(x-(1)) by positivity) using 1 <;> ring
+
+theorem checkpoint27Turning1 : IsLocalMin (fun u : ℝ => (u-1)^3*(u+2)) (-5/4) := by
+  apply law9Min (f := fun u : ℝ => (u-1)^3*(u+2)) (a := (-5/4)-1) (c := -5/4) (b := 1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint27 x).deriv]
+    have hp0 : 0 < ((-5/4)-x) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 4*((-5/4)-x)*((1)-x)*((1)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(checkpoint27 x).deriv]
+    have hp0 : 0 < (x-(-5/4)) := by linarith
+    have hp1 : 0 < ((1)-x) := by linarith
+    convert (show 0 < 4*(x-(-5/4))*((1)-x)*((1)-x) by positivity) using 1 <;> ring
+
+theorem exercise294Turning1 : IsLocalMin (fun u : ℝ => 3*u^2+2*u+4) (-1/3) := by
+  apply law9Min (f := fun u : ℝ => 3*u^2+2*u+4) (a := (-1/3)-1) (c := -1/3) (b := (-1/3)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise294 x).deriv]
+    have hp0 : 0 < ((-1/3)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 6*((-1/3)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise294 x).deriv]
+    have hp0 : 0 < (x-(-1/3)) := by linarith
+    convert (show 0 < 6*(x-(-1/3)) by positivity) using 1 <;> ring
+
+theorem exercise295Turning1 : IsLocalMax (fun u : ℝ => u^3-3*u^2+4) (0) := by
+  apply law9 (f := fun u : ℝ => u^3-3*u^2+4) (a := (0)-1) (c := 0) (b := 2)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise295 x).deriv]
+    have hp0 : 0 < ((0)-x) := by linarith
+    have hp1 : 0 < ((2)-x) := by linarith
+    convert (show 0 < 3*((0)-x)*((2)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise295 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < ((2)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(0))*((2)-x) by positivity) using 1 <;> ring
+
+theorem exercise295Turning2 : IsLocalMin (fun u : ℝ => u^3-3*u^2+4) (2) := by
+  apply law9Min (f := fun u : ℝ => u^3-3*u^2+4) (a := 0) (c := 2) (b := (2)+1)
+    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise295 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < ((2)-x) := by linarith
+    apply neg_pos.mp
+    convert (show 0 < 3*(x-(0))*((2)-x) by positivity) using 1 <;> ring
+  · rintro x ⟨hl,hr⟩
+    rw [(exercise295 x).deriv]
+    have hp0 : 0 < (x-(0)) := by linarith
+    have hp1 : 0 < (x-(2)) := by linarith
+    convert (show 0 < 3*(x-(0))*(x-(2)) by positivity) using 1 <;> ring
 
 end PhysicsDegree.Applications.Shape
 end

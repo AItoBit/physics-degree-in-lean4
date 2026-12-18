@@ -58,7 +58,7 @@ theorem exercise527 (x : ℝ) :
     -exp (-x) < 0 ∧ HasDerivAt (fun t : ℝ => -exp (-t)) (exp (-x)) x ∧
     0 < exp (-x) ∧ HasDerivAt (fun t : ℝ => exp (-t)) (-exp (-x)) x := by
   have h := (hasDerivAt_id' x).neg.exp
-  exact ⟨neg_lt_zero.mpr (Real.exp_pos _),by simpa using h.neg,Real.exp_pos _,by simpa using h⟩
+  exact ⟨neg_lt_zero.mpr (Real.exp_pos _),by apply h.neg.congr_deriv; simp,Real.exp_pos _,by apply h.congr_deriv; simp⟩
 
 theorem exercise528 (x : ℝ) :
     HasDerivAt (fun t : ℝ => t^3) (3*x^2) x ∧ HasDerivAt (fun t : ℝ => 3*t^2) (6*x) x ∧
@@ -106,7 +106,7 @@ theorem exercise531 (x : ℝ) (h1 : cos (π * x) ≠ 0) :
 theorem exercise531Line (x : ℝ) :
     (1/4:ℝ)^2+tan (π*(1/4)) + (2*(1/4)+1/cos (π*(1/4))^2*π)*(x-1/4) =
       17/16+(1/2+2*π)*(x-1/4) := by
-  rw [show π*(1/4) = π/4 by ring,Real.tan_pi_div_four,Real.cos_pi_div_four,div_pow,
+  rw [show π*(1/4) = π/4 by ring,Real.tan_pi_div_four,Real.cos_pi_div_four,div_pow,div_pow,
     Real.sq_sqrt (by norm_num)]
   ring
 
@@ -220,7 +220,9 @@ theorem exercise539 :
       simpa only [one_div] using (tendsto_inv_atTop_zero : Tendsto (fun x : ℝ => x⁻¹) atTop (𝓝 0))
     simpa [div_pow] using (h.pow 2).const_sub 1
   have s : Tendsto (fun x : ℝ => 3/√(1-1/x^2)) atTop (𝓝 3) := by
-    simpa using (tendsto_const_nhds (x := (3:ℝ))).div t.sqrt (by simp)
+    have z := (tendsto_const_nhds (x := (3:ℝ))).div t.sqrt (by simp)
+    rw [Real.sqrt_one, div_one] at z
+    exact z
   apply s.congr'
   filter_upwards [eventually_gt_atTop (1:ℝ)] with x hx
   have hp : 0 < x := by linarith
@@ -243,7 +245,7 @@ theorem exercise541 :
     simpa using ((hasDerivAt_id' (1:ℝ)).const_mul π).sin
   have t := h.tendsto_slope.inv₀ (neg_ne_zero.mpr Real.pi_ne_zero)
   rw [slope_fun_def_field] at t
-  simpa [one_div] using t
+  simpa [neg_div,one_div] using t
 
 theorem exercise542 :
     Tendsto (fun x : ℝ => (3*x)^(1/x)) atTop (𝓝 1) := by
@@ -251,7 +253,7 @@ theorem exercise542 :
     Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero
   have c : Tendsto (fun x : ℝ => log 3 / x) atTop (𝓝 0) := tendsto_const_nhds.div_atTop tendsto_id
   have t : Tendsto (fun x : ℝ => exp (log 3/x+log x/x)) atTop (𝓝 1) := by
-    simpa using (c.add h).exp
+    simpa [Function.comp_def] using Real.continuous_exp.continuousAt.tendsto.comp (c.add h)
   apply t.congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   rw [Real.rpow_def_of_pos (by positivity),Real.log_mul (by norm_num) hx.ne']
@@ -300,7 +302,7 @@ theorem exercise547Second (x : ℝ) (h : x ≠ 0) (k : x+1 ≠ 0) :
       (2*x*(x+1)^3+x^2*(3*(x+1)^2)) x := by
     convert (i.pow 2).mul ((i.add_const 1).pow 3) using 1 <;> first | rfl | (norm_num <;> ring)
   convert (((i.const_mul 3).add_const 1).neg).div d (mul_ne_zero (pow_ne_zero 2 h) (pow_ne_zero 3 k)) using 1 <;>
-    first | rfl | (field_simp <;> ring)
+    first | rfl | (simp only [Pi.neg_apply]; field_simp <;> ring)
 
 theorem exercise547Features (x : ℝ) (h : x ≠ 0) (k : x+1 ≠ 0) :
     1/(x*(x+1)^2) ≠ 0 ∧ (-(3*x+1)/(x^2*(x+1)^3) = 0 ↔ x= -1/3) ∧
@@ -353,8 +355,8 @@ theorem angleIdentity (a b x : ℝ) (ha : 0 < a) (hb : 0 < b) (hx : 0 < x) :
   congr 1
   have u : 0 < 1-b/x * -(a/x) := by
     have := mul_neg_of_pos_of_neg (div_pos hb hx) (neg_lt_zero.mpr (div_pos ha hx)); linarith
-  field_simp
-  <;> ring
+  apply (div_eq_div_iff u.ne' (by positivity)).2
+  field_simp <;> ring
 
 theorem exercise551 (a b x : ℝ) (ha : 0 < a) (hab : a < b) (hx : 0 < x) :
     angle a b x ≤ angle a b (√(a*b)) := by

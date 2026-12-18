@@ -107,7 +107,7 @@ theorem alternating (F : ℝ → ℝ) (a b : ℝ) (u : F a = b) (v : F b = a) (n
   induction n with
   | zero => simp [orbit,u]
   | succ n ih =>
-    rw [show 2*(n+1) = 2*n+1+1 by omega, orbit, orbit,ih.2,v,u]
+    rw [show 2*(n+1) = 2*n+1+1 by omega, orbit,ih.2,v,orbit,orbit,ih.2,v,u]
 
 theorem noCycleLimit (F : ℝ → ℝ) (a b : ℝ) (u : F a = b) (v : F b = a) (hne : a ≠ b) :
     ¬ ∃ x : ℝ, Tendsto (orbit F a) atTop (𝓝 x) := by
@@ -275,7 +275,7 @@ theorem exercise412 :
     ¬ ∃ x, Tendsto (orbit (relax (fun t => t^2-4*t+3) (√2)) 2) atTop (𝓝 x) := by
   refine ⟨by norm_num [relax],by norm_num,?_⟩
   apply noCycleLimit _ 2 (2+√2) (by unfold relax; ring) _ (by have := Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<2); linarith)
-  unfold relax
+  simp only [relax]
   rw [show (2+√2)^2-4*(2+√2)+3 = 1 by nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]]
   ring
 
@@ -343,7 +343,7 @@ theorem exercise426 : ∃ x ∈ Set.Ioo (π/2) π, x+5*cos x = 0 := by
   constructor <;> simp <;> linarith [Real.pi_lt_four,Real.pi_pos]
 
 theorem exercise427 : (0:ℝ)+tan 0 = 0 ∧ (0:ℝ) ∈ Set.Ioo (-π/2) (π/2) := by
-  simp [Set.mem_Ioo,Real.pi_pos]
+  simp [Set.mem_Ioo,Real.pi_pos] <;> linarith [Real.pi_pos]
 
 theorem exercise428 : 1/(1-(1/2:ℝ))=2 := by norm_num
 
@@ -382,9 +382,10 @@ theorem exercise459 : ∃ x ∈ Set.Ioo (-1.17951:ℝ) (-1.17950), x^3+2*x+4 = 0
     (by norm_num) (by fun_prop)
   constructor <;> norm_num
 
+set_option maxHeartbeats 1500000 in
 theorem exercise462 : ∃ x ∈ Set.Ioo (0.0449243:ℝ) (0.0449244), (1+x)^25 = 3 := by
   apply intermediate_value_Ioo (a := 0.0449243) (b := 0.0449244) (f := fun x : ℝ => (1+x)^25)
-    (by norm_num) (by fun_prop)
+    (by norm_num) ((continuous_const.add continuous_id).pow 25).continuousOn
   constructor <;> norm_num
 
 theorem exercise464 : ∃ x ∈ Set.Ioo (5.0208:ℝ) (5.021), 8*x^3-x^2/2 = 1000 := by
@@ -522,6 +523,28 @@ theorem exercise464Books (u : ℝ) (h : u ∈ Set.Ioo (5.0208:ℝ) 5.021)
     have : 0 ≤ u := by linarith
     gcongr
   exact ⟨by linarith, by linarith, by linarith⟩
+
+theorem exercise442Maximum :
+    ∃ a ∈ Set.Ioo (-5.8055:ℝ) (-5.8045),
+      IsLocalMax (fun x : ℝ => x^3+10*x^2+15*x-2) a := by
+  obtain ⟨a,ha,da⟩ := exercise442
+  refine ⟨a,ha,?_⟩
+  filter_upwards [Iio_mem_nhds (show a < 0 by linarith [ha.2])] with x hx
+  have u : x < 0 := hx
+  have h := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg (x-a))
+    (show x+2*a+10 ≤ 0 by linarith [ha.2])
+  change x^3+10*x^2+15*x-2 ≤ a^3+10*a^2+15*a-2
+  nlinarith only [h, congrArg (fun z : ℝ => (x-a)*z) da]
+
+theorem exercise445Minimum :
+    ∃ a ∈ Set.Ioo (-1.3265:ℝ) (-1.3255), ∀ x : ℝ,
+      a^4+a^3+3*a^2+12*a+6 ≤ x^4+x^3+3*x^2+12*x+6 := by
+  obtain ⟨a,ha,da⟩ := exercise445
+  refine ⟨a,ha,?_⟩
+  intro x
+  have q : 0 ≤ x^2+(2*a+1)*x+3*a^2+2*a+3 := by
+    nlinarith [sq_nonneg (x+a+1/2),sq_nonneg (a+1/4)]
+  nlinarith only [mul_nonneg (sq_nonneg (x-a)) q, congrArg (fun z : ℝ => (x-a)*z) da]
 
 end PhysicsDegree.Applications.Newton
 end
