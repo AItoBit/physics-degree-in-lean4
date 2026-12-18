@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.Linarith
@@ -1554,6 +1555,303 @@ theorem overdampedDecay (γ d a b : ℝ) (hd : 0 < d) (hγ : d < γ) :
       atTop (𝓝 0) := by
   simpa only [zero_add] using
     (decayingMode (-γ+d) a (by linarith)).add (decayingMode (-γ-d) b (by linarith))
+
+/-! ## Dynamics and Relativity, Chapter 3. Dimensional analysis
+
+Logarithms turn positive multiplicative unit changes into translations.
+The three coordinates below are the mass, length and time exponents.
+Dimension vectors can have fractional entries. -/
+
+structure Dimension where
+  mass : ℝ
+  length : ℝ
+  time : ℝ
+
+def dimProduct (d e : Dimension) : Dimension :=
+  ⟨d.mass+e.mass, d.length+e.length, d.time+e.time⟩
+
+def dimPower (d : Dimension) (p : ℝ) : Dimension :=
+  ⟨p*d.mass, p*d.length, p*d.time⟩
+
+def dimMonomial (x y z : Dimension) (a b c : ℝ) : Dimension :=
+  dimProduct (dimProduct (dimPower x a) (dimPower y b)) (dimPower z c)
+
+def massDim : Dimension := ⟨1,0,0⟩
+def lengthDim : Dimension := ⟨0,1,0⟩
+def timeDim : Dimension := ⟨0,0,1⟩
+def speedDim := dimProduct lengthDim (dimPower timeDim (-1))
+def accelDim := dimProduct speedDim (dimPower timeDim (-1))
+def forceDim := dimProduct massDim accelDim
+def energyDim := dimProduct massDim (dimPower speedDim 2)
+def gravityDim := dimMonomial forceDim lengthDim massDim 1 2 (-2)
+def actionDim := dimProduct energyDim timeDim
+
+theorem mechanicsDimensions :
+    dimPower lengthDim 2 = ⟨0,2,0⟩ ∧ speedDim = ⟨0,1,-1⟩ ∧
+    accelDim = ⟨0,1,-2⟩ ∧ forceDim = ⟨1,1,-2⟩ ∧
+    energyDim = ⟨1,2,-2⟩ ∧ gravityDim = ⟨-1,3,-2⟩ ∧ actionDim = ⟨1,2,-1⟩ := by
+  norm_num [dimPower, dimProduct, dimMonomial, gravityDim, actionDim,
+    energyDim, forceDim, accelDim, speedDim, lengthDim, massDim, timeDim]
+
+/-- Equality of the dimensions of the linear and quadratic terms already
+forces a dimensionless Taylor argument. -/
+theorem dimensionlessArgument (d : Dimension) (h : dimPower d 2 = d) :
+    d = ⟨0,0,0⟩ := by
+  cases d
+  simp only [dimPower, Dimension.mk.injEq] at h ⊢
+  obtain ⟨hm,hl,ht⟩ := h
+  exact ⟨by linarith, by linarith, by linarith⟩
+
+/-- Buckingham's count for any finite list of variables. Columns of D are
+their dimension vectors. Independent dimensionless monomials form a basis
+of the kernel. The relevant k is the actual rank, including deficient cases. -/
+theorem buckinghamCount {n k : ℕ} (D : (Fin n → ℝ) →ₗ[ℝ] (Fin k → ℝ)) :
+    Module.finrank ℝ (LinearMap.ker D) = n - Module.finrank ℝ (LinearMap.range D) := by
+  have h := D.finrank_range_add_finrank_ker
+  rw [Module.finrank_fin_fun] at h
+  omega
+
+/-- Every solution of a dimension equation is a fixed particular solution
+plus a dimensionless combination. -/
+theorem dimensionSolutions {n k : ℕ} (D : (Fin n → ℝ) →ₗ[ℝ] (Fin k → ℝ))
+    (p q : Fin n → ℝ) : D q = D p ↔ q-p ∈ LinearMap.ker D := by
+  rw [LinearMap.mem_ker, map_sub, sub_eq_zero]
+
+/-- Bridgman scaling for a positive output in log coordinates. S maps
+unit changes to changes of input logs, B chooses a normalizing change.
+No continuity or power-series assumption on the unknown function is needed. -/
+theorem bridgmanScaling {n k : ℕ}
+    (S : (Fin k → ℝ) →ₗ[ℝ] (Fin n → ℝ)) (B : (Fin n → ℝ) →ₗ[ℝ] (Fin k → ℝ))
+    (weight : (Fin k → ℝ) →ₗ[ℝ] ℝ) (f : (Fin n → ℝ) → ℝ)
+    (cov : ∀ x u, f (x + S u) = f x + weight u) (x : Fin n → ℝ) :
+    Real.exp (f x) = Real.exp (f (x - S (B x))) * Real.exp (weight (B x)) := by
+  rw [← Real.exp_add, ← cov, sub_add_cancel]
+
+theorem normalizedInputsInvariant {n k : ℕ}
+    (S : (Fin k → ℝ) →ₗ[ℝ] (Fin n → ℝ)) (B : (Fin n → ℝ) →ₗ[ℝ] (Fin k → ℝ))
+    (left : ∀ u, B (S u) = u) (x : Fin n → ℝ) (u : Fin k → ℝ) :
+    x + S u - S (B (x + S u)) = x - S (B x) := by
+  rw [map_add, left, map_add, add_sub_add_right_eq_sub]
+
+theorem independentScaling {n : ℕ}
+    (S : (Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℝ))
+    (weight : (Fin n → ℝ) →ₗ[ℝ] ℝ) (f : (Fin n → ℝ) → ℝ)
+    (cov : ∀ x u, f (x + S u) = f x + weight u) (x : Fin n → ℝ) :
+    f x = f 0 + weight (S.symm x) := by
+  simpa using cov 0 (S.symm x)
+
+/-- Equation 3.1. The initial angle remains an unrestricted dimensionless input. -/
+theorem pendulumDimensionLaw (a b c : ℝ) :
+    dimMonomial accelDim massDim lengthDim a b c = timeDim ↔
+      a = -1/2 ∧ b = 0 ∧ c = 1/2 := by
+  simp only [dimMonomial, dimPower, dimProduct, accelDim, speedDim,
+    massDim, lengthDim, timeDim, Dimension.mk.injEq]
+  constructor <;> rintro ⟨h,i,j⟩ <;> exact ⟨by linarith, by linarith, by linarith⟩
+
+theorem equalAngleRatio (C g l r : ℝ) (hc : 0 < C) (hg : 0 < g)
+    (hl : 0 < l) (hr : 0 < r) :
+    (C*Real.sqrt (l/g))/(C*Real.sqrt (r/g)) = Real.sqrt (l/r) := by
+  rw [mul_div_mul_left _ _ hc.ne', ← Real.sqrt_div (div_pos hl hg).le]
+  congr 1
+  field_simp
+
+theorem dragTimeDimension :
+    dimMonomial (dimProduct forceDim (dimPower speedDim (-1)))
+      timeDim massDim 1 1 (-1) = ⟨0,0,0⟩ := by
+  norm_num [dimMonomial, dimProduct, dimPower, forceDim, accelDim,
+    speedDim, lengthDim, massDim, timeDim]
+
+/-- Page 6. With density, radius and time as the only inputs, all
+dimension equations have unique solutions, including the zero target. -/
+theorem similarityExponents (a b c M L T : ℝ) :
+    dimMonomial ⟨1,-3,0⟩ lengthDim timeDim a b c = ⟨M,L,T⟩ ↔
+      a = M ∧ b = L+3*M ∧ c = T := by
+  simp only [dimMonomial, dimProduct, dimPower, lengthDim, timeDim, Dimension.mk.injEq]
+  constructor <;> rintro ⟨h,i,j⟩ <;> exact ⟨by linarith, by linarith, by linarith⟩
+
+/-- Page 7. Normalize speed, area, power and rower count by their
+single-rower values. Geometric similarity gives A³=N². -/
+theorem rowingSpeedLaw (v A N : ℝ) (hn : 0 < N)
+    (area : A^3=N^2) (power : v^3*A=N) : v^9=N := by
+  apply mul_right_cancel₀ (show N^2 ≠ 0 by positivity)
+  calc
+    v^9*N^2 = (v^3*A)^3 := by rw [mul_pow, area]; ring
+    _ = N*N^2 := by rw [power]; ring
+
+/-- Unique powers of G, c and reduced Planck's constant for any target. -/
+theorem naturalUnitExponents (a b c M L T : ℝ) :
+    dimMonomial gravityDim speedDim actionDim a b c = ⟨M,L,T⟩ ↔
+    a = (L+T-M)/2 ∧ b = (M-3*L-5*T)/2 ∧ c = (L+T+M)/2 := by
+  simp only [dimMonomial, dimProduct, dimPower, gravityDim, speedDim,
+    actionDim, forceDim, accelDim, energyDim, lengthDim, timeDim, massDim, Dimension.mk.injEq]
+  constructor <;> rintro ⟨h,i,j⟩ <;> exact ⟨by linarith, by linarith, by linarith⟩
+
+theorem planckDimensions :
+    dimMonomial gravityDim speedDim actionDim (1/2) (-3/2) (1/2) = lengthDim ∧
+    dimMonomial gravityDim speedDim actionDim (1/2) (-5/2) (1/2) = timeDim ∧
+    dimMonomial gravityDim speedDim actionDim (-1/2) (1/2) (1/2) = massDim ∧
+    dimMonomial gravityDim speedDim actionDim (-1/2) (5/2) (1/2) = ⟨1,2,-2⟩ := by
+  norm_num [lengthDim, timeDim, massDim, naturalUnitExponents]
+
+/-! ## Free damped motion with arbitrary prescribed position and velocity
+Section 15.5. We prescribe the state at time zero. The initial-value formulas
+use γ = b/(2m) and the sign of k/m − γ². They are defined on the whole real
+line, with positive mass required only to convert physical coefficients.
+-/
+
+def FreeInitialState (m b k X V : ℝ) (x v : ℝ → ℝ) : Prop :=
+  Driven m b k (fun _ => 0) x v ∧ x 0 = X ∧ v 0 = V
+
+/-- Linear combination of free modes, with no restriction on either weight. -/
+theorem freeModeCombination {m b k : ℝ} {x v y u : ℝ → ℝ}
+    (h : Driven m b k (fun _ => 0) x v)
+    (g : Driven m b k (fun _ => 0) y u) (A B : ℝ) :
+    Driven m b k (fun _ => 0) (fun t => A*x t+B*y t) (fun t => A*v t+B*u t) := by
+  intro t
+  obtain ⟨hx,a,hv,ha⟩ := h t
+  obtain ⟨hy,c,hu,hc⟩ := g t
+  refine ⟨(hx.const_mul A).add (hy.const_mul B), A*a+B*c,
+    (hv.const_mul A).add (hu.const_mul B), ?_⟩
+  calc
+    _ = A*(m*a+b*v t+k*x t)+B*(m*c+b*u t+k*y t) := by ring
+    _ = _ := by rw [ha, hc]; ring
+
+/-- The two quadratures of the undamped oscillator. -/
+theorem sineCosineMode (w A B : ℝ) :
+    Oscillator w (fun t => A*Real.cos (w*t)+B*Real.sin (w*t))
+      (fun t => A*(-Real.sin (w*t)*w)+B*(Real.cos (w*t)*w)) := by
+  intro t
+  have ht : HasDerivAt (fun s : ℝ => w*s) w t := by
+    simpa only [mul_one] using (hasDerivAt_id' t).const_mul w
+  refine ⟨(ht.cos.const_mul A).add (ht.sin.const_mul B), ?_⟩
+  have hv := (ht.sin.neg.mul_const w).const_mul A
+  convert hv.add ((ht.cos.mul_const w).const_mul B) using 1 <;> ring
+
+def underPosition (γ w X V t : ℝ) : ℝ :=
+  Real.exp (-γ*t)*(X*Real.cos (w*t)+((V+γ*X)/w)*Real.sin (w*t))
+
+def underVelocity (γ w X V t : ℝ) : ℝ :=
+  Real.exp (-γ*t)*(-γ)*(X*Real.cos (w*t)+((V+γ*X)/w)*Real.sin (w*t))+
+    Real.exp (-γ*t)*(X*(-Real.sin (w*t)*w)+((V+γ*X)/w)*(Real.cos (w*t)*w))
+
+/-- The sine coefficient corrects for the initial slope of the envelope. -/
+theorem underdampedInitial (m γ w X V : ℝ) (hw : 0 < w) :
+    FreeInitialState m (2*m*γ) (m*(γ^2+w^2)) X V
+      (underPosition γ w X V) (underVelocity γ w X V) := by
+  refine ⟨dampedEnvelope m γ w _ _ (sineCosineMode w X ((V+γ*X)/w)), ?_, ?_⟩
+  · simp [underPosition]
+  · simp only [underVelocity, mul_zero, Real.exp_zero, Real.sin_zero, Real.cos_zero,
+      neg_zero, zero_mul, one_mul, add_zero, zero_add, mul_one, div_mul_cancel₀ _ hw.ne']
+    ring
+
+def criticalPosition (γ X V t : ℝ) : ℝ :=
+  X*Real.exp (-γ*t)+(V+γ*X)*(t*Real.exp (-γ*t))
+
+def criticalVelocity (γ X V t : ℝ) : ℝ :=
+  X*(Real.exp (-γ*t)*(-γ))+(V+γ*X)*(1*Real.exp (-γ*t)+t*(Real.exp (-γ*t)*(-γ)))
+
+/-- At the double root the second independent mode is t exp(-γt). -/
+theorem criticalInitial (m γ X V : ℝ) :
+    FreeInitialState m (2*m*γ) (m*γ^2) X V
+      (criticalPosition γ X V) (criticalVelocity γ X V) := by
+  have h := exponentialMode m (2*m*γ) (m*γ^2) (-γ) (by ring)
+  refine ⟨freeModeCombination h (criticalMode m γ) X (V+γ*X), ?_, ?_⟩
+  · simp [criticalPosition]
+  · simp [criticalVelocity] <;> ring
+
+/-- Coefficients of the slow and fast real modes, respectively. -/
+def slowWeight (γ d X V : ℝ) := (V+(γ+d)*X)/(2*d)
+
+def fastWeight (γ d X V : ℝ) := X - slowWeight γ d X V
+
+def overPosition (γ d X V t : ℝ) : ℝ :=
+  slowWeight γ d X V * Real.exp ((-γ+d)*t) +
+  fastWeight γ d X V * Real.exp ((-γ-d)*t)
+
+def overVelocity (γ d X V t : ℝ) : ℝ :=
+  slowWeight γ d X V * (Real.exp ((-γ+d)*t)*(-γ+d)) +
+  fastWeight γ d X V * (Real.exp ((-γ-d)*t)*(-γ-d))
+
+/-- The real roots are separated by 2d. The velocity constraint determines
+the slow coefficient after eliminating the fast one by the position constraint. -/
+theorem overdampedInitial (m γ d X V : ℝ) (hd : 0 < d) :
+    FreeInitialState m (2*m*γ) (m*(γ^2-d^2)) X V
+      (overPosition γ d X V) (overVelocity γ d X V) := by
+  have h := exponentialMode m (2*m*γ) (m*(γ^2-d^2)) (-γ-d) (by ring)
+  refine ⟨freeModeCombination (overdampedMode m γ d) h
+    (slowWeight γ d X V) (fastWeight γ d X V), ?_, ?_⟩
+  · simp [overPosition, fastWeight] <;> ring
+  · simp only [overVelocity, fastWeight, slowWeight, mul_zero, Real.exp_zero, one_mul]
+    field_simp <;> ring
+
+/-- Both quadratures are bounded, so the underdamped position tends to zero
+for arbitrary initial data when damping is positive. -/
+theorem underPositionDecay (γ w X V : ℝ) (hγ : 0 < γ) :
+    Tendsto (underPosition γ w X V) atTop (𝓝 0) := by
+  unfold underPosition
+  apply linearEnvelopeDecay γ (|X|+|(V+γ*X)/w|) hγ
+  intro t ht
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_mul, abs_mul, add_mul]
+  exact add_le_add
+    (mul_le_mul_of_nonneg_left ((Real.abs_cos_le_one _).trans ht) (abs_nonneg _))
+    (mul_le_mul_of_nonneg_left ((Real.abs_sin_le_one _).trans ht) (abs_nonneg _))
+
+theorem criticalPositionDecay (γ X V : ℝ) (hγ : 0 < γ) :
+    Tendsto (criticalPosition γ X V) atTop (𝓝 0) := by
+  have he : criticalPosition γ X V = (fun t => Real.exp (-γ*t)*(X+(V+γ*X)*t)) := by
+    funext t
+    unfold criticalPosition
+    ring
+  rw [he]
+  exact criticalDecay γ X (V+γ*X) hγ
+
+theorem overPositionDecay (γ d X V : ℝ) (hd : 0 < d) (hγ : d < γ) :
+    Tendsto (overPosition γ d X V) atTop (𝓝 0) := by
+  have he : overPosition γ d X V = (fun t =>
+      Real.exp ((-γ+d)*t)*slowWeight γ d X V +
+      Real.exp ((-γ-d)*t)*fastWeight γ d X V) := by
+    funext t
+    unfold overPosition
+    ring
+  rw [he]
+  exact overdampedDecay γ d _ _ hd hγ
+
+/-- All three regimes in physical parameters. Positive mass, damping and
+stiffness suffice for a solution with the prescribed data converging to rest
+in position. The overdamped case uses k > 0 to show both roots are negative. -/
+theorem dampedInitialExistence (m b k X V : ℝ)
+    (hm : 0 < m) (hb : 0 < b) (hk : 0 < k) :
+    ∃ x v : ℝ → ℝ, FreeInitialState m b k X V x v ∧ Tendsto x atTop (𝓝 0) := by
+  let γ := b/(2*m)
+  have hγ : 0 < γ := div_pos hb (mul_pos (by norm_num) hm)
+  have hcoef : 2*m*γ = b := by
+    unfold γ
+    field_simp <;> ring
+  have hratio : 0 < k/m := div_pos hk hm
+  have hprod : m*(k/m) = k := by field_simp <;> ring
+  rcases lt_trichotomy (k/m) (γ^2) with h | h | h
+  · let d := Real.sqrt (γ^2-k/m)
+    have hd : 0 < d := Real.sqrt_pos.mpr (sub_pos.mpr h)
+    have hs : d^2 = γ^2-k/m := Real.sq_sqrt (sub_pos.mpr h).le
+    have hlt : d < γ := by nlinarith
+    have hk' : m*(γ^2-d^2) = k := by
+      rw [hs, sub_sub_cancel, hprod]
+    have sol := overdampedInitial m γ d X V hd
+    rw [hcoef, hk'] at sol
+    exact ⟨_, _, sol, overPositionDecay γ d X V hd hlt⟩
+  · have hk' : m*γ^2 = k := by rw [← h, hprod]
+    have sol := criticalInitial m γ X V
+    rw [hcoef, hk'] at sol
+    exact ⟨_, _, sol, criticalPositionDecay γ X V hγ⟩
+  · let w := Real.sqrt (k/m-γ^2)
+    have hw : 0 < w := Real.sqrt_pos.mpr (sub_pos.mpr h)
+    have hs : w^2 = k/m-γ^2 := Real.sq_sqrt (sub_pos.mpr h).le
+    have hk' : m*(γ^2+w^2) = k := by
+      rw [hs, show γ^2+(k/m-γ^2) = k/m by ring, hprod]
+    have sol := underdampedInitial m γ w X V hw
+    rw [hcoef, hk'] at sol
+    exact ⟨_, _, sol, underPositionDecay γ w X V hγ⟩
 
 end PhysicsDegree.RealAnalysis
 
