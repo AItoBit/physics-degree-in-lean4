@@ -57,6 +57,10 @@ Use 9.80 m/s² for unspecified terrestrial gravity in numerical models. In 55(b)
 
 Quantities here are real numerical values in compatible SI units. The example derivations retain exact expressions involving π. Explicit rounding certificates and a dimensional type system remain pending.
 
+## Verified checkpoint
+
+[Verify Lean run 50234847841](https://github.com/AItoBit/physics-degree-in-lean4/actions/runs/50234847841) checked the [pinned source](https://github.com/AItoBit/physics-degree-in-lean4/blob/7ec50ad886732fe81a12ab2d8a49223117fc96b5/RealAnalysis/RealAnalysis.lean) with both jobs passing: 247 standard-library modules, 708 theorems in that package, and 106 real-analysis theorems. In particular, this checkpoint includes the continuous initial-value problem, uniqueness, energy conservation, period minimality for nonzero amplitude, the small-angle error bound, the secular resonant response, and mathematical models of Examples 15.1–15.5. It does not certify declarations added in later commits or imply that the chapter is complete.
+
 ## Closing a section
 
 The ledger above is an obligation map, not a finished line-by-line concordance. Expand it with equation, definition, example, and exercise identifiers before closing the section. Each substantive claim gets a faithful declaration or a checked reference to an equivalent imported result. Make domains, dimensions, idealizations, and approximations explicit. Formalize derivations and applicable worked examples, not just the final formula. Qualitative or empirical claims get an explicit model or a separately labelled evidence note, not a Lean theorem that pretends to validate a measurement. Compilation is necessary, not sufficient: compare the type and hypotheses to the source, then verify the exact proofs and audit dependencies. Keep a section partial when any substantive item lacks that evidence.
