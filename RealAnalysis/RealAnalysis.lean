@@ -1484,10 +1484,42 @@ theorem problem71RemainderContinuous (U R : ℝ) :
     ContinuousAt (molecularHookeRemainder U R) 0 := by
   have hSix : Continuous molecularBinomialSix := by
     unfold molecularBinomialSix
-    exact continuous_const.add (continuous_id.const_mul 20).add ((continuous_id.pow 2).const_mul 15).add ((continuous_id.pow 3).const_mul 6).add (continuous_id.pow 4)
+    exact (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (continuous_const : Continuous (fun _ : ℝ => (15 : ℝ)))
+      (continuous_id.const_mul 20))
+      ((continuous_id.pow 2).const_mul 15))
+      ((continuous_id.pow 3).const_mul 6))
+      (continuous_id.pow 4))
   have hThirteen : Continuous molecularBinomialThirteen := by
     unfold molecularBinomialThirteen
-    exact continuous_const.add (continuous_id.const_mul 78).add ((continuous_id.pow 2).const_mul 286).add ((continuous_id.pow 3).const_mul 715).add ((continuous_id.pow 4).const_mul 1287).add ((continuous_id.pow 5).const_mul 1716).add ((continuous_id.pow 6).const_mul 1716).add ((continuous_id.pow 7).const_mul 1287).add ((continuous_id.pow 8).const_mul 715).add ((continuous_id.pow 9).const_mul 286).add ((continuous_id.pow 10).const_mul 78).add ((continuous_id.pow 11).const_mul 13).add (continuous_id.pow 12)
+    exact (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (Continuous.add
+      (continuous_const : Continuous (fun _ : ℝ => (13 : ℝ)))
+      (continuous_id.const_mul 78))
+      ((continuous_id.pow 2).const_mul 286))
+      ((continuous_id.pow 3).const_mul 715))
+      ((continuous_id.pow 4).const_mul 1287))
+      ((continuous_id.pow 5).const_mul 1716))
+      ((continuous_id.pow 6).const_mul 1716))
+      ((continuous_id.pow 7).const_mul 1287))
+      ((continuous_id.pow 8).const_mul 715))
+      ((continuous_id.pow 9).const_mul 286))
+      ((continuous_id.pow 10).const_mul 78))
+      ((continuous_id.pow 11).const_mul 13))
+      (continuous_id.pow 12))
   have hDen : Continuous (fun e : ℝ => (1 + e)^13) :=
     (continuous_const.add continuous_id).pow 13
   exact (((hThirteen.const_mul 6).sub hSix).const_mul (12*U/R)).continuousAt.div
