@@ -16,7 +16,7 @@ The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines o
 
 ## Verification status
 
-The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 352 real analysis theorems. The [coverage table](Coverage.csv) lists the core results by module. The [analysis audit](RealAnalysis/Audit.lean) lists the additional theorems. The coverage table’s status column describes how much of the source is represented, independently of compilation.
+The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 354 real analysis theorems. The [coverage table](Coverage.csv) lists the core results by module. The [analysis audit](RealAnalysis/Audit.lean) lists the additional theorems. The coverage table’s status column describes how much of the source is represented, independently of compilation.
 
 Run `pwsh -File Verify.ps1 -InventoryOnly` to check the inventory separately. This checks names and source structure only.
 
@@ -59,7 +59,7 @@ Exact rational arithmetic keeps the algebra explicit. It does not provide comple
 
 Page numbers refer to the supplied chapter PDFs, counting from one. The table identifies starting points for comparison. The exact statements and proofs are in the linked modules. Additional page pointers in module comments locate the topic. Unless explicitly stated, a result may specialize a model or supply an intermediate lemma.
 
-See the [oscillations ledger](docs/coverage/openstax-university-physics-v1-ch15.md) for a section-by-section comparison with the source and the five worked examples.
+Detailed comparisons cover [dimensional analysis](docs/coverage/dynamics-and-relativity-ch03.md), [work and kinetic energy](docs/coverage/openstax-university-physics-v1-ch07.md) and [oscillations](docs/coverage/openstax-university-physics-v1-ch15.md).
 
 ## Longer proof chains
 

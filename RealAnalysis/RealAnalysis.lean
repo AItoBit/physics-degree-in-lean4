@@ -1873,6 +1873,7 @@ theorem weightedEnergyMonotone (m b k : ℝ) (hm : 0 < m) (hb : 0 ≤ b)
   · intro t
     exact (hd t).differentiableAt
   · intro t
+    change 0 ≤ deriv ((fun s : ℝ => Real.exp (2*b/m*s)) * mechanicalEnergy m k x v) t
     rw [(hd t).deriv]
     simp only [mechanicalEnergy, zero_mul, zero_sub]
     have eq : Real.exp (2*b/m*t)*(2*b/m)*(m*(v t)^2/2+k*(x t)^2/2) +
@@ -2917,6 +2918,7 @@ theorem workProblem102 :
   rw [← workProblem103]
   apply intervalIntegral.integral_congr
   intro t _
+  dsimp only
   rw [Real.cos_two_mul]
   nlinarith [Real.sin_sq_add_cos_sq t]
 
@@ -2929,8 +2931,61 @@ theorem workProblem104 :
   rw [← workProblem105]
   apply intervalIntegral.integral_congr
   intro t _
+  dsimp only
   rw [Real.cos_two_mul]
   nlinarith [Real.sin_sq_add_cos_sq t]
+
+/-- Problem 43. A primitive on the whole substitution interval, including
+both endpoints. The square root stays at least one. -/
+def arcPrimitive (x : ℝ) :=
+  x*Real.sqrt (2-x^2)/2 + Real.arctan (x/Real.sqrt (2-x^2))
+
+theorem arcPrimitiveSlope (u : ℝ) (hu : u^2 ≤ 1) :
+    HasDerivAt arcPrimitive (Real.sqrt (2-u^2)) u := by
+  have hp : 0 < 2-u^2 := by linarith
+  have hs : 0 < Real.sqrt (2-u^2) := Real.sqrt_pos.mpr hp
+  have he := Real.sq_sqrt hp.le
+  have h : HasDerivAt (fun x : ℝ => 2-x^2) (-2*u) u := by
+    convert ((hasDerivAt_id' u).pow 2).const_sub (2 : ℝ) using 1
+    norm_num <;> ring
+  have d := (Real.hasDerivAt_sqrt hp.ne').comp u h
+  have q := (hasDerivAt_id' u).div d hs.ne'
+  have r := (Real.hasDerivAt_arctan (u/Real.sqrt (2-u^2))).comp u q
+  have eq : 1 + (u/Real.sqrt (2-u^2))^2 = 2/(Real.sqrt (2-u^2))^2 := by
+    rw [div_pow, he]
+    field_simp
+    <;> ring
+  unfold arcPrimitive
+  convert (((hasDerivAt_id' u).mul d).div_const 2).add r using 1
+  try simp only [Function.comp_apply, Pi.div_apply, id_eq]
+  rw [eq]
+  field_simp
+  <;> nlinarith
+
+theorem workProblem43Exact :
+    (∫ x in (0 : ℝ)..10*Real.pi,
+      10*Real.sin (x/10)*Real.sqrt (1+Real.sin (x/10)^2)) = 100+50*Real.pi := by
+  let f := fun x : ℝ => -100*arcPrimitive (Real.cos (x/10))
+  let p := fun x : ℝ => 10*Real.sin (x/10)*Real.sqrt (1+Real.sin (x/10)^2)
+  have hd : ∀ x, HasDerivAt f (p x) x := by
+    intro x
+    have hc := ((hasDerivAt_id' x).div_const (10 : ℝ)).cos
+    have trig := Real.sin_sq_add_cos_sq (x/10)
+    have h := arcPrimitiveSlope (Real.cos (x/10)) (by nlinarith [sq_nonneg (Real.sin (x/10))])
+    unfold f p
+    convert (h.comp x hc).const_mul (-100 : ℝ) using 1
+    rw [show 2-Real.cos (x/10)^2 = 1+Real.sin (x/10)^2 by linarith]
+    ring
+  have hc : Continuous p := by
+    have hs := Real.continuous_sin.comp (continuous_id.div_const (10 : ℝ))
+    exact (hs.const_mul 10).mul (continuous_const.add (hs.pow 2)).sqrt
+  change (∫ x in (0 : ℝ)..10*Real.pi, p x) = _
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := f) (fun u _ => hd u) (hc.intervalIntegrable _ _)]
+  unfold f arcPrimitive
+  rw [show 10*Real.pi/10 = Real.pi by ring]
+  norm_num [Real.arctan_neg, Real.arctan_one]
+  <;> ring
 
 end PhysicsDegree.RealAnalysis
 
