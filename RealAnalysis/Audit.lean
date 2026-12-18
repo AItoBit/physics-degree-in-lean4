@@ -183,3 +183,9 @@ import RealAnalysis
 #print axioms PhysicsDegree.RealAnalysis.energyCannotBeConstant
 #print axioms PhysicsDegree.RealAnalysis.problem70Exponential
 #print axioms PhysicsDegree.RealAnalysis.buoyancyRoot
+#print axioms PhysicsDegree.RealAnalysis.exponentialLowerBound
+#print axioms PhysicsDegree.RealAnalysis.linearEnvelopeDecay
+#print axioms PhysicsDegree.RealAnalysis.underdampedDecay
+#print axioms PhysicsDegree.RealAnalysis.criticalDecay
+#print axioms PhysicsDegree.RealAnalysis.decayingMode
+#print axioms PhysicsDegree.RealAnalysis.overdampedDecay

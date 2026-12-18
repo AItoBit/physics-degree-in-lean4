@@ -29,7 +29,7 @@ This pass uses the chapter PDF with the SHA-256 digest recorded in Sources.csv. 
 | 12–17 | Work and energy | `springWork`, `mechanicalPower`, `conservedEnergy`, `phaseCircle`. The conservation theorem uses unit mass and squared angular frequency as stiffness. |
 | 18–21 | Circular projection | `circularRadius`, `circularProjection`, `circularTangent` |
 | 22–28 | Pendulums | `pendulumTorque`, `smallAngleError`, `pendulumLinearSolution`, `physicalPendulumPeriod`, `torsionPeriod`. The error bound controls acceleration at one angle. The linear periods do not assert exact nonlinear periodicity. |
-| 29–31 | Damping, equations 15.23–15.26 | `dampedNonpositivePower`, `dampedEnvelope`, `criticalMode`, `overdampedMode`. Mode substitution does not yet prove the full asymptotic classification. |
+| 29–31 | Damping, equations 15.23–15.26 | `dampedNonpositivePower`, `dampedEnvelope`, `criticalMode`, `overdampedMode`. `linearEnvelopeDecay`, `underdampedDecay`, `criticalDecay` and `overdampedDecay` give displacement limits for the three forms. Completeness of this family for arbitrary initial data and a settling-time comparison remain open. |
 | 32–36 | Forced response, equations 15.27–15.29 | `forcedCoefficients`, `forcedHarmonic`, `forcedAmplitude`, `peakMinimum`, `secularResponse`. The coefficients specify phase implicitly. |
 | 3 | Example 15.1 | `ultrasoundFrequency` |
 | 8–9 | Example 15.2 | `blockFrequency`, `blockPeriod`, `blockInitialState`, `blockTrajectory`, `blockEnergy` |

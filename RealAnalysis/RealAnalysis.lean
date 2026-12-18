@@ -1412,7 +1412,7 @@ theorem problem71 (U R r : ℝ) (hr : 0 < r) :
   have d := ((h.pow 12).sub ((h.pow 6).const_mul 2)).const_mul U
   convert d using 1
   unfold molecularForce
-  simp only [Pi.div_apply]
+  norm_num [Pi.div_apply]
   field_simp
   <;> ring
 
@@ -1428,7 +1428,7 @@ theorem problem71Hooke (U R : ℝ) (hR : 0 < R) :
       (hasDerivAt_id' R) hR.ne'
     unfold molecularForce
     convert d using 1
-    simp only [Pi.div_apply, Pi.pow_apply]
+    norm_num [Pi.sub_apply, Pi.div_apply, Pi.pow_apply, div_self hR.ne']
     field_simp
     <;> ring
 
@@ -1499,6 +1499,61 @@ theorem problem70Exponential (z r N t : ℂ) (root : r^2 = -(N^2)) :
 
 theorem buoyancyRoot (N : ℂ) : (Complex.I*N)^2 = -(N^2) := by
   rw [mul_pow, Complex.I_sq, neg_one_mul]
+
+/-! ## Long-time behavior of the three free damping modes -/
+
+/-- A quadratic lower bound, sufficient even for the repeated root. -/
+theorem exponentialLowerBound (u : ℝ) (hu : 0 ≤ u) :
+    u^2/4 ≤ Real.exp u := by
+  have h : u/2 ≤ Real.exp (u/2) := by linarith [Real.add_one_le_exp (u/2)]
+  have he : Real.exp (u/2)*Real.exp (u/2) = Real.exp u := by
+    rw [← Real.exp_add, show u/2+u/2=u by ring]
+  nlinarith [mul_self_le_mul_self (by linarith : 0 ≤ u/2) h]
+
+/-- Every envelope growing at most linearly is suppressed by positive
+exponential damping. The proof gives an explicit sufficient waiting time. -/
+theorem linearEnvelopeDecay (γ C : ℝ) (hγ : 0 < γ) (f : ℝ → ℝ)
+    (bound : ∀ t ≥ 1, |f t| ≤ C*t) :
+    Tendsto (fun t => Real.exp (-γ*t)*f t) atTop (𝓝 0) := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε hε
+  filter_upwards [eventually_ge_atTop (1 : ℝ),
+    eventually_gt_atTop (4*C/(ε*γ^2))] with t ht ht'
+  have ht0 : 0 < t := by linarith
+  have h₁ := (div_lt_iff₀ (by positivity : 0 < ε*γ^2)).mp ht'
+  have h₂ := mul_lt_mul_of_pos_right h₁ ht0
+  have h₃ := mul_le_mul_of_nonneg_left
+    (exponentialLowerBound (γ*t) (mul_pos hγ ht0).le) hε.le
+  rw [Real.dist_eq, sub_zero, abs_mul, abs_of_pos (Real.exp_pos _),
+    neg_mul, Real.exp_neg, inv_mul_eq_div]
+  apply (div_lt_iff₀ (Real.exp_pos _)).mpr
+  exact lt_of_le_of_lt (bound t ht) (by linarith only [h₂,h₃])
+
+theorem underdampedDecay (γ A w φ : ℝ) (hγ : 0 < γ) :
+    Tendsto (fun t => Real.exp (-γ*t)*displacement A w φ t) atTop (𝓝 0) := by
+  apply linearEnvelopeDecay γ |A| hγ
+  intro t ht
+  exact (displacementBound A φ w t).trans (le_mul_of_one_le_right (abs_nonneg _) ht)
+
+theorem criticalDecay (γ a b : ℝ) (hγ : 0 < γ) :
+    Tendsto (fun t => Real.exp (-γ*t)*(a+b*t)) atTop (𝓝 0) := by
+  apply linearEnvelopeDecay γ (|a|+|b|) hγ
+  intro t ht
+  refine (abs_add_le a (b*t)).trans ?_
+  rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ t), add_mul]
+  exact add_le_add (le_mul_of_one_le_right (abs_nonneg a) ht) le_rfl
+
+theorem decayingMode (r a : ℝ) (hr : r < 0) :
+    Tendsto (fun t => Real.exp (r*t)*a) atTop (𝓝 0) := by
+  simpa only [neg_neg] using
+    linearEnvelopeDecay (-r) |a| (neg_pos.mpr hr) (fun _ => a)
+      (fun _ ht => le_mul_of_one_le_right (abs_nonneg a) ht)
+
+theorem overdampedDecay (γ d a b : ℝ) (hd : 0 < d) (hγ : d < γ) :
+    Tendsto (fun t => Real.exp ((-γ+d)*t)*a + Real.exp ((-γ-d)*t)*b)
+      atTop (𝓝 0) := by
+  simpa only [zero_add] using
+    (decayingMode (-γ+d) a (by linarith)).add (decayingMode (-γ-d) b (by linarith))
 
 end PhysicsDegree.RealAnalysis
 
