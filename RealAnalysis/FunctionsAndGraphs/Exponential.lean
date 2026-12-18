@@ -486,7 +486,9 @@ theorem effectiveRateLimit (r : ℝ) (hr : 0 ≤ r) :
     simpa using (tendsto_const_div_atTop_nhds_zero_nat r).const_add (1 : ℝ)
   have lower : Tendsto (fun n : ℕ => r/(1+r/(n : ℝ))) atTop (𝓝 r) := by
     have c : Tendsto (fun _ : ℕ => r) atTop (𝓝 r) := tendsto_const_nhds
-    simpa using c.div h (by norm_num : (1 : ℝ) ≠ 0)
+    have e := c.div h (by norm_num : (1 : ℝ) ≠ 0)
+    rw [div_one] at e
+    exact e
   have bounds : ∀ᶠ n : ℕ in atTop,
       r/(1+r/(n : ℝ)) ≤ Real.log (1+r/(n : ℝ))*(n : ℝ) ∧
         Real.log (1+r/(n : ℝ))*(n : ℝ) ≤ r := by
@@ -504,6 +506,7 @@ theorem continuousCompoundingLimit (P r t : ℝ) (hr : 0 ≤ r) :
   have h := (((effectiveRateLimit r hr).mul_const t).rexp).const_mul P
   apply h.congr'
   exact Eventually.of_forall fun n => by
+    dsimp only
     rw [Real.rpow_def_of_pos (by positivity : 0 < 1+r/(n : ℝ)), mul_assoc]
 
 /-- The special case defining Euler's number in Table 1.12. -/

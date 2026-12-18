@@ -432,6 +432,7 @@ theorem exercise328Maximal :
   · intro a ha b hb he
     have e₁ := (exercise328 a 0).2.1 ha
     have e₂ := (exercise328 b 0).2.1 hb
+    dsimp only at he
     rw [he] at e₁
     exact e₁.symm.trans e₂
   · intro D h x hx
@@ -456,11 +457,13 @@ theorem exercise329Maximal :
   · intro a ha b hb he
     have e₁ := (exercise329 a 0).1 ha
     have e₂ := (exercise329 b 0).1 hb
+    dsimp only at he
     rw [he] at e₁
     exact e₁.symm.trans e₂
   · intro a ha b hb he
     have e₁ := (exercise329 a 0).2.1 ha
     have e₂ := (exercise329 b 0).2.1 hb
+    dsimp only at he
     rw [he] at e₁
     exact e₁.symm.trans e₂
   · intro D sub inj
@@ -512,7 +515,8 @@ theorem exercise335Rounded :
 theorem exercise336Rounded (t : ℝ) (ht : Real.exp (-0.0001210*t) = 1/4) :
     |t-11457| < 1/2 := by
   have he := (exercise336 t 1 (by norm_num)).2.mp ht
-  rw [he,Real.log_four_eq]
+  rw [he,Real.log_four_eq, show (0.0001210:ℝ) = 121/1000000 by norm_num]
+  rw [show 2*Real.log 2/(121/1000000) = (2000000/121)*Real.log 2 by ring]
   exact abs_lt.mpr ⟨by linarith [Real.log_two_gt_d9], by linarith [Real.log_two_lt_d9]⟩
 
 end PhysicsDegree.Calculus.Summary
