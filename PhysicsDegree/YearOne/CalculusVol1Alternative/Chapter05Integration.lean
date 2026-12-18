@@ -1,6 +1,11 @@
 import Std
 
-/-! # Integration -/
+/-! # Integration
+
+This module establishes finite rational identities. Real interval integrals,
+the fundamental theorem, substitution and the indexed exercise proofs live
+in the Mathlib project under RealAnalysis/Integration. See docs/coverage/Integration.md.
+-/
 
 namespace PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05
 
