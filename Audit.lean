@@ -294,6 +294,18 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.doubleQuarterTurn
 #check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.turnPreservesNorm
 #print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.turnPreservesNorm
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.productAssoc
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.productAssoc
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.productMagnitude
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.productMagnitude
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.productQuarterTurn
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.productQuarterTurn
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.cascadeAppend
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.cascadeAppend
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.cascadeFactor
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.cascadeFactor
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.losslessCascade
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.losslessCascade
 #check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter02.seriesImpedanceSquared
 #print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter02.seriesImpedanceSquared
 #check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter02.complexOhmLaw
@@ -362,6 +374,18 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.constantProfile
 #check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.periodicMass
 #print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.periodicMass
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.diffuseMass
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.diffuseMass
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.simulationMass
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.simulationMass
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.constantSimulation
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.constantSimulation
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.diffuseContrast
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.diffuseContrast
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.simulationContrast
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.simulationContrast
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.oneStepMixing
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.oneStepMixing
 #check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter09.quarticParity
 #print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter09.quarticParity
 #check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter09.doubleWellGap
@@ -390,6 +414,16 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.equilibriumStep
 #check PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.stepDoubling
 #print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.stepDoubling
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.restart
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.restart
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.equilibrium
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.equilibrium
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.perturbation
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.perturbation
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.equilibriumFormula
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.equilibriumFormula
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.periodTwo
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.periodTwo
 #check PhysicsDegree.YearTwo.DifferentialEquations.Chapter02.linearJets
 #print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter02.linearJets
 #check PhysicsDegree.YearTwo.DifferentialEquations.Chapter02.wronskianDerivative
@@ -446,6 +480,16 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.boostFactor
 #check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.lorentzInterval
 #print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.lorentzInterval
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.preservesInterval
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.preservesInterval
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.undoBoost
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.undoBoost
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.followAppend
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.followAppend
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.invariantAlongPath
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.invariantAlongPath
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.roundTrip
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.roundTrip
 #check PhysicsDegree.YearTwo.Electromagnetism.Chapter01.chargeReversal
 #print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter01.chargeReversal
 #check PhysicsDegree.YearTwo.Electromagnetism.Chapter01.electricPower
@@ -462,6 +506,16 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter04.inducedImpulse
 #check PhysicsDegree.YearTwo.Electromagnetism.Chapter04.chargeBalance
 #print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter04.chargeBalance
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter04.globalContinuity
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter04.globalContinuity
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter04.splitVolumes
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter04.splitVolumes
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter04.closedVolume
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter04.closedVolume
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter04.equalBoundaryData
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter04.equalBoundaryData
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter04.commonOffset
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter04.commonOffset
 #check PhysicsDegree.YearTwo.Electromagnetism.Chapter05.fieldInvariant
 #print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter05.fieldInvariant
 #check PhysicsDegree.YearTwo.Electromagnetism.Chapter05.boostParallelInvariant
@@ -532,10 +586,34 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.harmonicFunction
 #check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.ruinRecurrence
 #print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.ruinRecurrence
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.pathCount
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.pathCount
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.linearExpectation
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.linearExpectation
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.harmonicExpectation
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.harmonicExpectation
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.walkMean
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.walkMean
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.secondMoment
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.secondMoment
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.centeredMoment
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.centeredMoment
 #check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.photoelectricDifference
 #print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.photoelectricDifference
 #check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.slopeConsistency
 #print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.slopeConsistency
+#check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.exactReading
+#print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.exactReading
+#check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.uniqueCalibration
+#print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.uniqueCalibration
+#check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.perfectFit
+#print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.perfectFit
+#check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.shiftedResidual
+#print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.shiftedResidual
+#check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.interceptVariation
+#print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.interceptVariation
+#check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.interceptPenalty
+#print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.interceptPenalty
 #check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter01.driftCurrent
 #print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter01.driftCurrent
 #check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter01.neutrality
@@ -560,6 +638,18 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.cascadeGain
 #check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.powerGain
 #print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.powerGain
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.connectedOutput
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.connectedOutput
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.equivalentStage
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.equivalentStage
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.cascadeConnection
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.cascadeConnection
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.smallSignalGain
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.smallSignalGain
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.repeatedGain
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.repeatedGain
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.repeatedSignal
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.repeatedSignal
 #check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter07.collectorSwing
 #print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter07.collectorSwing
 #check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter07.loadedStage
@@ -644,6 +734,20 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.bindingEnergy
 #check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.reactionEnergy
 #print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.reactionEnergy
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.decayLaw
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.decayLaw
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.populationBalance
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.populationBalance
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.cumulativeDecays
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.cumulativeDecays
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.restartDecay
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.restartDecay
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.decayInWindow
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.decayInWindow
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.halfLife
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.halfLife
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.repeatedHalfLives
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.repeatedHalfLives
 #check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11.hubbleDifference
 #print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11.hubbleDifference
 #check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11.hubbleFlow
@@ -656,6 +760,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.matchedIndex
 #check PhysicsDegree.YearThree.BScOptics.Chapter02.parallelInterfaces
 #print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.parallelInterfaces
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.traceAppend
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.traceAppend
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.elementReversible
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.elementReversible
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.retrace
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.retrace
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.traceInjective
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.traceInjective
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.elementPreservesArea
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.elementPreservesArea
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.tracePreservesArea
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.tracePreservesArea
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.backFocalPlane
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.backFocalPlane
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.parallelFocus
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.parallelFocus
 #check PhysicsDegree.YearThree.BScOptics.Chapter03.compoundMagnification
 #print axioms PhysicsDegree.YearThree.BScOptics.Chapter03.compoundMagnification
 #check PhysicsDegree.YearThree.BScOptics.Chapter03.reciprocalMagnifications
@@ -680,6 +800,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.internalImpulse
 #check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.centralImpulse
 #print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.centralImpulse
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.driftConserves
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.driftConserves
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.kickConserves
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.kickConserves
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.leapfrogConserves
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.leapfrogConserves
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.trajectoryConserves
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.trajectoryConserves
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.undoDrift
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.undoDrift
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.undoKick
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.undoKick
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.reverseLeapfrog
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.reverseLeapfrog
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.trajectoryAdd
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.trajectoryAdd
 #check PhysicsDegree.YearThree.ClassicalDynamics.Chapter02.quadraticLegendre
 #print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter02.quadraticLegendre
 #check PhysicsDegree.YearThree.ClassicalDynamics.Chapter02.oscillatorEnergyRate
@@ -712,6 +848,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.simpleZero
 #check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.doubleFactor
 #print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.doubleFactor
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.differenceFactorization
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.differenceFactorization
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.diagonalDifference
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.diagonalDifference
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.rootFactor
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.rootFactor
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.deflatedRoot
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.deflatedRoot
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.symmetricDifference
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.symmetricDifference
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.slopeFactor
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.slopeFactor
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.taylorRemainder
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.taylorRemainder
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.repeatedRoot
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.repeatedRoot
 #check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter06.chartTransition
 #print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter06.chartTransition
 #check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter06.transitionInjective
@@ -744,6 +896,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.invariantEigenspace
 #check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.distinctEigenvalues
 #print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.distinctEigenvalues
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.gateOverlap
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.gateOverlap
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitOverlap
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitOverlap
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitNormalized
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitNormalized
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitOrthogonal
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitOrthogonal
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.inverseAction
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.inverseAction
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitAppend
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitAppend
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.undoCircuit
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.undoCircuit
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitInjective
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.circuitInjective
 #check PhysicsDegree.YearThree.QuantumMechanics.Chapter04.orbitalOrthogonality
 #print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter04.orbitalOrthogonality
 #check PhysicsDegree.YearThree.QuantumMechanics.Chapter04.orbitalMagnitude
@@ -784,6 +952,26 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.affineSteadyState
 #check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.conservativeExchange
 #print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.conservativeExchange
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.heatStepTotal
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.heatStepTotal
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.heatStepContrast
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.heatStepContrast
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.conservedTotal
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.conservedTotal
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.decayingMode
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.decayingMode
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.recoverLeft
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.recoverLeft
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.recoverRight
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.recoverRight
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.temperatureSolution
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.temperatureSolution
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.equilibriumPreserved
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.equilibriumPreserved
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.instantEquilibrium
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.instantEquilibrium
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.dissipationIdentity
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.dissipationIdentity
 #check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter00.identityExpectation
 #print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter00.identityExpectation
 #check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter00.balancedSuperpositions
@@ -792,6 +980,24 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.parityTwice
 #check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.oddProjection
 #print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.oddProjection
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.symmetricEven
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.symmetricEven
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.antisymmetricOdd
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.antisymmetricOdd
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.parityDecomposition
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.parityDecomposition
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.oddAtOrigin
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.oddAtOrigin
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.disjointParity
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.disjointParity
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.uniqueDecomposition
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.uniqueDecomposition
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.oppositeParityOrthogonal
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.oppositeParityOrthogonal
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.parityComponentsOrthogonal
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.parityComponentsOrthogonal
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.commutingPreservesEven
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.commutingPreservesEven
 #check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter02.symmetricPerturbation
 #print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter02.symmetricPerturbation
 #check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter02.perturbationDifference
@@ -842,6 +1048,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.superposition
 #check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.twoStepResponse
 #print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.twoStepResponse
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseUnique
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseUnique
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseCausal
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseCausal
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseAdd
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseAdd
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseScale
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseScale
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseRestart
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseRestart
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.initialStateInfluence
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.initialStateInfluence
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseSplit
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.responseSplit
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.zeroPoleMemory
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.zeroPoleMemory
 #check PhysicsDegree.YearFour.FeedbackSystems.Chapter07.polePlacement
 #print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter07.polePlacement
 #check PhysicsDegree.YearFour.FeedbackSystems.Chapter07.twoPolePlacement
@@ -882,6 +1104,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.incompressibleDensity
 #check PhysicsDegree.YearFour.FluidMechanics.Chapter01.constantSection
 #print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.constantSection
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.massBalance
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.massBalance
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.closedMass
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.closedMass
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.steadyCell
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.steadyCell
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.steadyFlow
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.steadyFlow
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.inferFlux
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.inferFlux
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.fluxUnique
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.fluxUnique
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.fluxOffset
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.fluxOffset
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.conservationInTime
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.conservationInTime
 #check PhysicsDegree.YearFour.FluidMechanics.Chapter02.pressureDrop
 #print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter02.pressureDrop
 #check PhysicsDegree.YearFour.FluidMechanics.Chapter02.bernoulliPotential
@@ -918,6 +1156,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionComposition
 #check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.chartInjective
 #print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.chartInjective
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionPoint
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionPoint
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.recoverTransition
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.recoverTransition
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.selfTransition
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.selfTransition
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.cocycle
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.cocycle
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.roundTrip
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.roundTrip
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionBijective
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionBijective
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.scalarInvariant
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.scalarInvariant
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.compatibleScalars
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.compatibleScalars
 #check PhysicsDegree.YearFour.GeneralRelativity.Chapter03.diagonalCurvature
 #print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter03.diagonalCurvature
 #check PhysicsDegree.YearFour.GeneralRelativity.Chapter03.cyclicDifference
@@ -954,6 +1208,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.periodicBand
 #check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.reciprocalRoots
 #print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.reciprocalRoots
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.areaFactor
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.areaFactor
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.reverseDet
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.reverseDet
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.reverseTwice
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.reverseTwice
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.undoCell
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.undoCell
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.chainAppend
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.chainAppend
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.stackArea
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.stackArea
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.undoStack
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.undoStack
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.stackInjective
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.stackInjective
 #check PhysicsDegree.YearFour.SolidStatePhysics.Chapter03.oppositeDrift
 #print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter03.oppositeDrift
 #check PhysicsDegree.YearFour.SolidStatePhysics.Chapter03.parabolicBand
@@ -966,6 +1236,20 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.partitionProduct
 #check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.binaryVariance
 #print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.binaryVariance
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.removeSite
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.removeSite
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.joinSamples
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.joinSamples
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.normalizedSample
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.normalizedSample
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.identicalSites
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.identicalSites
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.vanishingPartition
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.vanishingPartition
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.exchangeSites
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.exchangeSites
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.highMarginal
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.highMarginal
 #check PhysicsDegree.YearFour.StatisticalPhysics.Chapter02.isothermal
 #print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter02.isothermal
 #check PhysicsDegree.YearFour.StatisticalPhysics.Chapter02.gasEnergy
@@ -1026,6 +1310,22 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.envelopeLoss
 #check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.twoWindEpisodes
 #print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.twoWindEpisodes
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.budgetChannels
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.budgetChannels
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.feasibleIff
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.feasibleIff
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.consumedAppend
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.consumedAppend
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.feasibleAppend
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.feasibleAppend
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.feasiblePrefix
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.feasiblePrefix
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.feasibleLarger
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.feasibleLarger
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.stellarMassLedger
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.stellarMassLedger
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.strippedCore
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.strippedCore
 #check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter12.neutrinoBalance
 #print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter12.neutrinoBalance
 #check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter12.extraCooling

@@ -18,3 +18,36 @@ jobs:
         run: |
           ./Verify.ps1
           Get-Content .lake/Audit.log
+
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: RealAnalysis
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Lean
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+      - name: Restore dependency cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            RealAnalysis/.lake/packages
+            RealAnalysis/lake-manifest.json
+          key: analysis-v1-${{ hashFiles('RealAnalysis/lakefile.toml', 'RealAnalysis/lean-toolchain') }}
+      - name: Fetch the pinned real analysis dependencies
+        run: |
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
+      - name: Build and verify analysis
+        run: |
+          set -eo pipefail
+          lake build
+          lake env lean Audit.lean | tee audit.log
+          python3 verify.py
