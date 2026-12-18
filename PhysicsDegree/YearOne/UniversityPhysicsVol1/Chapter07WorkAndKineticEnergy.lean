@@ -17,4 +17,8 @@ theorem workFromMotion (m u v a t s : Rat)
   apply workEnergy (m*a) m a s u v rfl
   grind
 
+/-- The kinetic-energy changes on two successive segments telescope. -/
+theorem workAdditivity (m u v w : Rat)
+    : m*(v^2-u^2)+m*(w^2-v^2)=m*(w^2-u^2) := by grind
+
 end PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07

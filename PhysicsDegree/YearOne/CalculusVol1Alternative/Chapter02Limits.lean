@@ -19,4 +19,12 @@ theorem translationLimit (a b : Rat) : HasLimitAt (fun x => x + b) a (a + b) := 
   intro x _ hl hr
   constructor <;> grind
 
+/-- A constant has the same limit at every point of the rational line. -/
+theorem constantLimit (a c : Rat)
+    : HasLimitAt (fun _ => c) a c := by
+  intro ε he
+  refine ⟨ε, he, ?_⟩
+  intro x _ _ _
+  constructor <;> grind
+
 end PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02

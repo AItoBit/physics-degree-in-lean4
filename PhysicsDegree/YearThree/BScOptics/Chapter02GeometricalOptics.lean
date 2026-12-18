@@ -11,4 +11,10 @@ theorem matchedIndex (n incident transmitted : Rat) (hn : n ≠ 0)
   have hz := (Rat.mul_eq_zero.mp prod).resolve_right hn
   grind
 
+/-- Two successive Snell relations for parallel interfaces eliminate the middle
+index, regardless of its value (chapter PDF p. 1). -/
+theorem parallelInterfaces (n₁ n₂ n₃ s₁ s₂ s₃ : Rat)
+    (first : n₁*s₁ = n₂*s₂) (second : n₂*s₂ = n₃*s₃) :
+    n₁*s₁ = n₃*s₃ := first.trans second
+
 end PhysicsDegree.YearThree.BScOptics.Chapter02

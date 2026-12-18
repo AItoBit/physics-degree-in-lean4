@@ -24,4 +24,8 @@ theorem totalMass (p q : Rat) (start : Rat × Rat) (n : Nat) :
     simp only
     grind
 
+/-- Unnormalized stationary weights for a two-state chain with off-diagonal entries p and q. (Topic reference, chapter PDF p. 2.) -/
+theorem stationaryWeights (p q : Rat) :
+    q*(1-p)+p*q=q ∧ q*p+p*(1-q)=p := by grind
+
 end PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11

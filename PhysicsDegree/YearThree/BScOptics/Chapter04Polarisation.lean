@@ -11,4 +11,9 @@ theorem polarizerIdempotent (x y a b : Rat) (h : a*a + b*b = 1) :
     _ = (a*a + b*b) * (a*x + b*y) := by grind
     _ = _ := by rw [h]; grind
 
+/-- Ideal crossed polarizers give zero transmitted amplitude: the second
+axis is perpendicular to the first (polarizer model, chapter PDF p. 4). -/
+theorem crossedPolarizers (a b x y : Rat) :
+    (-b)*(a*(a*x+b*y)) + a*(b*(a*x+b*y)) = 0 := by grind
+
 end PhysicsDegree.YearThree.BScOptics.Chapter04

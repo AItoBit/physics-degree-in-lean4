@@ -17,9 +17,15 @@ def partialSum (r : Rat) : Nat → Rat
 theorem finiteGeometricSum (r : Rat) (n : Nat) :
     (1-r)*partialSum r n = 1-r^n := by
   induction n with
-  | zero => simp [partialSum]
+  | zero => simp [partialSum]; grind
   | succ n ih =>
     rw [partialSum, Rat.pow_succ]
     grind
+
+/-- Recover the quotient only for ratios distinct from one. -/
+theorem geometricClosedForm (r : Rat)
+    (n : Nat) (h : r ≠ 1) : partialSum r n = (1-r^n)/(1-r) := by
+  have hn : 1-r ≠ 0 := by grind
+  rw [← finiteGeometricSum r n, Rat.mul_comm (1-r), Rat.mul_div_cancel hn]
 
 end PhysicsDegree.YearOne.CalculusVol2.Chapter05

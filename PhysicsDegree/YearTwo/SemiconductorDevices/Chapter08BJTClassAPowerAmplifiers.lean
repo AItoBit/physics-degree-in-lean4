@@ -8,4 +8,8 @@ namespace PhysicsDegree.YearTwo.SemiconductorDevices.Chapter08
 theorem peakToPeak (bias amplitude : Rat) :
     (bias+amplitude)-(bias-amplitude)=2*amplitude := by grind
 
+/-- Power accounting relates efficiency deficit and dissipated power. (Topic reference, chapter PDF p. 1.) -/
+theorem powerBalance (supply current load loss : Rat) :
+    supply*current=load+loss → supply*current-load=loss := by grind
+
 end PhysicsDegree.YearTwo.SemiconductorDevices.Chapter08

@@ -38,4 +38,9 @@ theorem ensembleCHSH (samples : List Assignment) :
     simp only [List.length_cons, List.map_cons, List.sum_cons]
     omega
 
+/-- Two deterministic local assignments obey the CHSH bound also
+after averaging, with denominators cleared (Bell, chapter PDF p. 4). -/
+theorem twoSampleBound (x y : Int) (hx : x = 2 ∨ x = -2)
+    (hy : y = 2 ∨ y = -2) : -4 ≤ x+y ∧ x+y ≤ 4 := by omega
+
 end PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05

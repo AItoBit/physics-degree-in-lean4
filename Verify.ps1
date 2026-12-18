@@ -10,7 +10,7 @@ try {
     $names = foreach ($row in $rows) {
         $path = $row.Module.Replace('.', '/') + '.lean'
         $source = Get-Content -Raw -Encoding utf8 -LiteralPath $path
-        if ($source -match '\b(sorry|admit|axiom|unsafe|native_decide)\b') { throw "Review $path" }
+        if ($source -match '\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b') { throw "Review $path" }
         $ns = [regex]::Match($source, '(?m)^namespace ([\w.]+)').Groups[1].Value
         $localNames = @([regex]::Matches($source, '(?m)^theorem (\w+)') | ForEach-Object {
             $ns + '.' + $_.Groups[1].Value
@@ -22,6 +22,8 @@ try {
         ForEach-Object { $_ -replace '^#print axioms ', '' })
     if (Compare-Object $names $targets -CaseSensitive) { throw 'Audit targets differ from theorems.' }
     Write-Output "Inventory checked for $($names.Count) theorems."; if ($InventoryOnly) { return }
+    lake env lean --version
+    if ($LASTEXITCODE) { throw "Lean toolchain unavailable." }
     lake build
     if ($LASTEXITCODE) { throw 'Build failed.' }
     $log = @(lake env lean Audit.lean)

@@ -7,12 +7,14 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Lean toolchain manager
         run: |
-          sudo apt-get update
+          sudo apt-get update -qq
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
       - name: Build and check theorem dependencies
         shell: pwsh
-        run: ./Verify.ps1
+        run: |
+          ./Verify.ps1
+          Get-Content .lake/Audit.log | Select-String "depends on axioms|does not depend on any axioms"

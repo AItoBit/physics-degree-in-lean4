@@ -8,4 +8,9 @@ namespace PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter04
 theorem zeemanSpacing (base slope m : Rat) :
     (base+slope*(m+1)) - (base+slope*m) = slope := by grind
 
+/-- A symmetric Zeeman doublet has unchanged midpoint
+(chapter PDF p. 1). -/
+theorem zeemanMidpoint (energy slope m : Rat) :
+    (energy+slope*m)+(energy+slope*(-m)) = 2*energy := by grind
+
 end PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter04

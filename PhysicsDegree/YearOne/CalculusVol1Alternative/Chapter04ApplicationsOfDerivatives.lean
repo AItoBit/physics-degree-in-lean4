@@ -15,4 +15,11 @@ theorem vertexMinimum (x a b : Rat) :
       exact h'
   grind
 
+/-- For fixed semiperimeter the square maximizes area. -/
+theorem maximumRectangle (x y : Rat)
+    : 4*x*y ≤ (x+y)^2 := by
+  have h := vertexMinimum x y 0
+  rw [show (x+y)^2 = 4*x*y + ((x-y)^2 + 0) by grind]
+  grind
+
 end PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04

@@ -26,7 +26,7 @@ def Boost.compose (a b : Boost) : Boost where
   normalized := by
     calc
       _ = (a.c^2-a.s^2)*(b.c^2-b.s^2) := by grind
-      _ = 1 := by rw [a.normalized, b.normalized]; decide
+      _ = 1 := by rw [a.normalized, b.normalized]; simp
 
 theorem composeActs (a b : Boost) (p : Rat × Rat) :
     (a.compose b).act p = a.act (b.act p) := by
@@ -36,5 +36,13 @@ theorem composedInterval (a b : Boost) (p : Rat × Rat) :
     (a.act (b.act p)).2^2 - (a.act (b.act p)).1^2 = p.2^2 - p.1^2 := by
   rw [← composeActs]
   exact boostInterval _ _ p.1 p.2 (a.compose b).normalized
+
+/-- Chapter PDF p. 5. Boosts in one direction compose by the
+hyperbolic addition law, retaining unit Minkowski norm. -/
+theorem boostComposition (c s d t : Rat) (h₁ : c^2-s^2 = 1) (h₂ : d^2-t^2 = 1) :
+    (c*d+s*t)^2 - (c*t+s*d)^2 = 1 := by
+  calc
+    _ = (c^2-s^2)*(d^2-t^2) := by grind
+    _ = 1 := by rw [h₁, h₂]; simp
 
 end PhysicsDegree.YearFour.GeneralRelativity.Chapter01

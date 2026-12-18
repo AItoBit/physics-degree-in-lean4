@@ -8,4 +8,8 @@ namespace PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02
 theorem symmetricImaging (f : Rat) :
     (2*f)*(2*f)=f*(2*f+2*f) := by grind
 
+/-- The cleared thin-lens equation yields Newton's conjugate-distance formula. (Topic reference, chapter PDF p. 1.) -/
+theorem newtonLens (f u v : Rat) :
+    u*v=f*(u+v) → (u-f)*(v-f)=f^2 := by grind
+
 end PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02

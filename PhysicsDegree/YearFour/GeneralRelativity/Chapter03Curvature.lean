@@ -10,4 +10,9 @@ theorem diagonalCurvature {I : Type} (r : I → I → Rat)
   have hi := h i i
   grind
 
+/-- The algebraic Bianchi identity and antisymmetry determine the
+difference between two permuted curvature components. -/
+theorem cyclicDifference (a b c d : Rat) (cyclic : a+b+c = 0)
+    (swap : d = -b) : a-d = -c := by grind
+
 end PhysicsDegree.YearFour.GeneralRelativity.Chapter03

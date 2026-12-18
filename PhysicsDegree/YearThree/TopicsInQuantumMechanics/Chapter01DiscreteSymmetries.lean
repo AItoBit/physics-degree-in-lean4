@@ -10,4 +10,11 @@ theorem parityTwice {V : Type} (ψ : Int → V) :
   funext x
   simp
 
+/-- Spatial reflection negates the odd part of a wave function
+(here doubled, chapter PDF p. 1). -/
+theorem oddProjection (ψ : Int → Rat) (x : Int) :
+    ψ (-x) - ψ (-(-x)) = -(ψ x - ψ (-x)) := by
+  simp only [Int.neg_neg]
+  grind
+
 end PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01

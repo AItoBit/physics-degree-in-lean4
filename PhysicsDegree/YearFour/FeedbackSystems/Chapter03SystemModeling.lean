@@ -8,4 +8,9 @@ namespace PhysicsDegree.YearFour.FeedbackSystems.Chapter03
 theorem tankBalance (inflow transfer outflow : Rat) :
     (inflow - transfer) + (transfer - outflow) = inflow - outflow := by grind
 
+/-- A forward Euler step preserves the closed two-tank inventory
+for any step size and any internal flow rate. -/
+theorem discreteInventory (x y dt flow : Rat) :
+    (x - dt*flow) + (y + dt*flow) = x + y := by grind
+
 end PhysicsDegree.YearFour.FeedbackSystems.Chapter03

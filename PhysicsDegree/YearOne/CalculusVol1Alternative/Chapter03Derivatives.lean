@@ -25,4 +25,17 @@ theorem squareDerivative (a : Rat) : HasSlopeAt (fun x => x^2) a (2*a) := by
   rw [hs]
   constructor <;> grind
 
+/-- The secant slope of an affine function is constant on the punctured domain. -/
+theorem affineSlope (a m b : Rat)
+    : HasSlopeAt (fun x => m*x+b) a m := by
+  intro ε he
+  refine ⟨ε, he, ?_⟩
+  intro x hx _ _
+  have hn : x-a ≠ 0 := by grind
+  have eq : (m*x+b-(m*a+b))/(x-a) = m := by
+    rw [show m*x+b-(m*a+b) = m*(x-a) by grind, Rat.mul_div_cancel hn]
+  change m-ε < (m*x+b-(m*a+b))/(x-a) ∧ (m*x+b-(m*a+b))/(x-a) < m+ε
+  rw [eq]
+  constructor <;> grind
+
 end PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03
