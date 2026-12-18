@@ -1,6 +1,11 @@
 import Std
 
-/-! # Limits -/
+/-! # Limits
+
+The rational results below use Std. The companion real analysis library contains
+the [chapter modules](../../../RealAnalysis/Limits.lean) and a
+[page-by-page proof index](../../../docs/coverage/Limits.md).
+-/
 
 namespace PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02
 

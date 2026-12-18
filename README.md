@@ -16,6 +16,10 @@ The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines o
 
 The [University Physics exercise index](docs/coverage/UniversityPhysicsExercises.csv) records 4,647 end-of-chapter item numbers in 44 chapters. Page numbers start at one in each chapter PDF. The 181 nonempty rows in the last column link to related proofs for volume 1 chapters 7 and 15. Empty cells indicate no mapping yet. Subparts are grouped under the printed number. These links do not certify every subpart.
 
+## Calculus Volume 1 · Limits
+
+The [chapter guide](docs/coverage/Limits.md) maps numbered material to the [Lean library](RealAnalysis/Limits.lean). Run `python3 check_limits.py generate` from `RealAnalysis` to regenerate the coverage links and [axiom audit](RealAnalysis/LimitsAudit.lean).
+
 ## Calculus Volume 1 · Functions and Graphs
 
 The [chapter guide](docs/coverage/FunctionsAndGraphs.md) links all 41 examples, 35 checkpoints and 336 exercises to Lean declarations. See its source notes for graph interpretations and remaining checks. The [chapter library](RealAnalysis/FunctionsAndGraphs.lean) builds alongside the real analysis package. After editing a chapter module, run `python3 check_functions.py generate` from `RealAnalysis` to refresh links and audit targets.
@@ -44,12 +48,14 @@ The [companion Lean package](RealAnalysis/RealAnalysis.lean) pins Lean and Mathl
 ```sh
 cd RealAnalysis
 lake update
-lake exe cache get Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.Real.Pi.Bounds Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan Mathlib.Tactic.Positivity Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Sqrt Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc Mathlib.Topology.Algebra.Polynomial Mathlib.NumberTheory.Real.Irrational Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Pow.Continuity Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Topology.Algebra.Order.Field Mathlib.Analysis.Calculus.Deriv.Slope Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.Real.Pi.Bounds Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan Mathlib.Tactic.Positivity Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
 lake build
 lake env lean Audit.lean > audit.log
 python3 verify.py
 lake env lean FunctionsAudit.lean > functions.log
 python3 check_functions.py verify
+lake env lean LimitsAudit.lean > limits.log
+python3 check_limits.py verify
 ```
 
 ## Reading the mathematics
