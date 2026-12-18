@@ -444,6 +444,16 @@ import FunctionsAndGraphs
 #print axioms PhysicsDegree.Calculus.Review.exercise56
 #print axioms PhysicsDegree.Calculus.Review.exercise57
 #print axioms PhysicsDegree.Calculus.Review.exercise58
+#print axioms PhysicsDegree.Calculus.Review.verticalCharacterization
+#print axioms PhysicsDegree.Calculus.Review.compositionGraph
+#print axioms PhysicsDegree.Calculus.Review.associativeComposition
+#print axioms PhysicsDegree.Calculus.Review.pointwiseGraph
+#print axioms PhysicsDegree.Calculus.Review.quotientGraph
+#print axioms PhysicsDegree.Calculus.Review.exercise18NoIntercept
+#print axioms PhysicsDegree.Calculus.Review.exercise21NoIntercept
+#print axioms PhysicsDegree.Calculus.Review.exercise33Intervals
+#print axioms PhysicsDegree.Calculus.Review.exercise34Intervals
+#print axioms PhysicsDegree.Calculus.Review.exercise35Parity
 #print axioms PhysicsDegree.Calculus.Summary.exercise310
 #print axioms PhysicsDegree.Calculus.Summary.exercise311
 #print axioms PhysicsDegree.Calculus.Summary.exercise312

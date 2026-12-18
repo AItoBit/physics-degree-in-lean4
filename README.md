@@ -16,9 +16,13 @@ The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines o
 
 The [University Physics exercise index](docs/coverage/UniversityPhysicsExercises.csv) records 4,647 end-of-chapter item numbers in 44 chapters. Page numbers start at one in each chapter PDF. The 181 nonempty rows in the last column link to related proofs for volume 1 chapters 7 and 15. Empty cells indicate no mapping yet. Subparts are grouped under the printed number. These links do not certify every subpart.
 
+## Calculus Volume 1 · Functions and Graphs
+
+The [chapter guide](docs/coverage/FunctionsAndGraphs.md) links all 41 examples, 35 checkpoints and 336 exercises to Lean declarations. See its source notes for graph interpretations and remaining checks. The [chapter library](RealAnalysis/FunctionsAndGraphs.lean) builds alongside the real analysis package. After editing a chapter module, run `python3 check_functions.py generate` from `RealAnalysis` to refresh links and audit targets.
+
 ## Verification status
 
-The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 360 real analysis theorems. The [coverage table](Coverage.csv) lists the core results by module. The [analysis audit](RealAnalysis/Audit.lean) lists the additional theorems. The coverage table’s status column describes how much of the source is represented, independently of compilation.
+The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 360 real analysis theorems. A separate [chapter audit](RealAnalysis/FunctionsAudit.lean) covers Functions and Graphs. The [coverage table](Coverage.csv) lists the core results by module. The [analysis audit](RealAnalysis/Audit.lean) lists the additional theorems. The coverage table’s status column describes how much of the source is represented, independently of compilation.
 
 Run `pwsh -File Verify.ps1 -InventoryOnly` to check the inventory separately. This checks names and source structure only.
 

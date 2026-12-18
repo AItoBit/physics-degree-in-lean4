@@ -92,10 +92,10 @@ exercise,14,24,Review,exercise14
 exercise,15,24,Review,exercise15
 exercise,16,24,Review,exercise16
 exercise,17,24,Review,exercise17
-exercise,18,24,Review,exercise18
+exercise,18,24,Review,exercise18 exercise18NoIntercept
 exercise,19,24,Review,exercise19
 exercise,20,24,Review,exercise20
-exercise,21,24,Review,exercise21
+exercise,21,24,Review,exercise21 exercise21NoIntercept
 exercise,22,24,Review,exercise22
 exercise,23,24,Review,exercise23
 exercise,24,24,Review,exercise24
@@ -107,9 +107,9 @@ exercise,29,25,Review,exercise29 exercise29Intervals
 exercise,30,25,Review,exercise30
 exercise,31,26,Review,exercise31
 exercise,32,26,Review,exercise32
-exercise,33,26,Review,exercise33
-exercise,34,26,Review,exercise34
-exercise,35,26,Review,exercise35
+exercise,33,26,Review,exercise33 exercise33Intervals
+exercise,34,26,Review,exercise34 exercise34Intervals
+exercise,35,26,Review,exercise35 exercise35Parity
 exercise,36,26,Review,exercise36
 exercise,37,26,Review,exercise37
 exercise,38,26,Review,exercise38

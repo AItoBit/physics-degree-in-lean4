@@ -67,3 +67,31 @@ else:
         if set(map(str.strip, deps.split(","))) - {"", "propext", "Classical.choice", "Quot.sound"}:
             raise ValueError((n, deps))
     print(f"Verified {len(names)} Functions and Graphs theorems")
+
+lines = {}
+for path in modules:
+    for number, line in enumerate(path.read_text(encoding="utf8").splitlines(), 1):
+        m = re.match(r"^theorem (\w+)", line)
+        if m:
+            lines[path.stem, m[1]] = number
+guide = index.with_suffix(".md")
+intro = guide.read_text(encoding="utf8").split("<!-- generated links -->")[0]
+output = ["<!-- generated links -->"]
+previous = None
+for row in records:
+    kind = row["Kind"]
+    if kind != previous:
+        output.extend(["", "### " + kind.title() + "s", "",
+                       "| Number | PDF page | Lean declarations |", "| ---: | ---: | --- |"])
+        previous = kind
+    module = row["Module"]
+    links = []
+    for short in row["Related declarations"].split():
+        line = lines[module, short]
+        links.append(f"[{short}](../../RealAnalysis/FunctionsAndGraphs/{module}.lean#L{line})")
+    output.append("| {} | {} | {} |".format(row["Number"], row["PDF page"], ", ".join(links)))
+contents = intro + "\n".join(output) + "\n"
+if sys.argv[1] == "generate":
+    guide.write_text(contents, encoding="utf8")
+elif guide.read_text(encoding="utf8") != contents:
+    raise ValueError("Regenerate the chapter proof links with python3 check_functions.py generate")

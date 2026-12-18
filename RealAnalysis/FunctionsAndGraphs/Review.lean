@@ -794,5 +794,111 @@ theorem exercise58 (x : ℝ) :
       sub_eq_zero, sub_eq_zero, show ((9:ℝ) = x) ↔ (x = (9:ℝ)) from eq_comm]
   · rw [show (25-(0-4)^2 : ℝ)=3^2 by norm_num, Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 3)]
 
+/-! ### Domains, operations and the two directions of the vertical line test -/
+
+structure PartialMap where
+  domain : Set ℝ
+  value : ℝ → ℝ
+
+def onGraph (f : PartialMap) (x y : ℝ) := x ∈ f.domain ∧ y = f.value x
+
+theorem verticalCharacterization (R : ℝ → ℝ → Prop) :
+    VerticalTest R ↔ ∃ f : PartialMap, ∀ x y, R x y ↔ onGraph f x y := by
+  classical
+  constructor
+  · intro test
+    let D : Set ℝ := {x | ∃ y, R x y}
+    let v := fun x => if h : ∃ y, R x y then Classical.choose h else 0
+    have e (x : ℝ) (hx : x ∈ D) : R x (v x) := by
+      change ∃ y, R x y at hx
+      simp only [v,dif_pos hx]
+      exact Classical.choose_spec hx
+    refine ⟨⟨D,v⟩, ?_⟩
+    intro x y
+    change R x y ↔ x ∈ D ∧ y = v x
+    constructor
+    · intro h
+      exact ⟨⟨y,h⟩,test x y _ h (e x ⟨y,h⟩)⟩
+    · rintro ⟨hx,rfl⟩
+      exact e x hx
+  · rintro ⟨f,h⟩ x y z hy hz
+    exact ((h x y).mp hy).2.trans ((h x z).mp hz).2.symm
+
+def composeMaps (f g : PartialMap) : PartialMap :=
+  ⟨{x | x ∈ g.domain ∧ g.value x ∈ f.domain}, fun x => f.value (g.value x)⟩
+
+theorem compositionGraph (f g : PartialMap) (x y : ℝ) :
+    onGraph (composeMaps f g) x y ↔ ∃ t, onGraph g x t ∧ onGraph f t y := by
+  constructor
+  · rintro ⟨⟨hx,ht⟩,hy⟩
+    exact ⟨g.value x,⟨hx,rfl⟩,ht,hy⟩
+  · rintro ⟨_,⟨hx,rfl⟩,ht,hy⟩
+    exact ⟨⟨hx,ht⟩,hy⟩
+
+theorem associativeComposition (f g h : PartialMap) :
+    composeMaps (composeMaps f g) h = composeMaps f (composeMaps g h) := by
+  unfold composeMaps
+  rw [PartialMap.mk.injEq]
+  refine ⟨?_, rfl⟩
+  ext x
+  simp [and_assoc]
+
+def pointwise (op : ℝ → ℝ → ℝ) (f g : PartialMap) : PartialMap :=
+  ⟨f.domain ∩ g.domain, fun t => op (f.value t) (g.value t)⟩
+
+theorem pointwiseGraph (op : ℝ → ℝ → ℝ) (f g : PartialMap) (x y : ℝ) :
+    onGraph (pointwise op f g) x y ↔ ∃ a b, onGraph f x a ∧ onGraph g x b ∧ y = op a b := by
+  constructor
+  · rintro ⟨⟨hf,hg⟩,hy⟩
+    exact ⟨_,_,⟨hf,rfl⟩,⟨hg,rfl⟩,hy⟩
+  · rintro ⟨_,_,⟨hf,rfl⟩,⟨hg,rfl⟩,hy⟩
+    exact ⟨⟨hf,hg⟩,hy⟩
+
+def quotientMap (f g : PartialMap) : PartialMap :=
+  ⟨{x | x ∈ f.domain ∧ x ∈ g.domain ∧ g.value x ≠ 0}, fun x => f.value x/g.value x⟩
+
+theorem quotientGraph (f g : PartialMap) (x y : ℝ) :
+    onGraph (quotientMap f g) x y ↔
+      x ∈ f.domain ∧ x ∈ g.domain ∧ g.value x ≠ 0 ∧ y*g.value x = f.value x := by
+  change ((x ∈ f.domain ∧ x ∈ g.domain ∧ g.value x ≠ 0) ∧ y = f.value x/g.value x) ↔ _
+  constructor
+  · rintro ⟨⟨hf,hg,hn⟩,hy⟩
+    exact ⟨hf,hg,hn,(eq_div_iff hn).mp hy⟩
+  · rintro ⟨hf,hg,hn,hy⟩
+    exact ⟨⟨hf,hg,hn⟩,(eq_div_iff hn).mpr hy⟩
+
+theorem exercise18NoIntercept (x : ℝ) (hx : 9 < x) :
+    x ≠ 0 ∧ 0 < 1/Real.sqrt (x-9) :=
+  ⟨by linarith,one_div_pos.mpr (Real.sqrt_pos.mpr (sub_pos.mpr hx))⟩
+
+theorem exercise21NoIntercept (x : ℝ) (hx : 5 < x) :
+    x ≠ 0 ∧ 0 < Real.sqrt (7/(x-5)) :=
+  ⟨by linarith,Real.sqrt_pos.mpr (div_pos (by norm_num) (sub_pos.mpr hx))⟩
+
+theorem exercise33Intervals :
+    StrictMonoOn clipped (Set.Icc (-2) 2) ∧ clipped 0 = 0 ∧
+    (∀ x ≤ -2, clipped x = -2) ∧ (∀ x ≥ 2, clipped x = 2) := by
+  have e (x : ℝ) := exercise33 x 0
+  refine ⟨?_, by norm_num [clipped],fun x => (e x).2.2.2.1,fun x => (e x).2.2.2.2.2⟩
+  intro a ha b hb h
+  rw [(e a).2.2.2.2.1 ha.1 ha.2, (e b).2.2.2.2.1 hb.1 hb.2]
+  exact h
+
+theorem exercise34Intervals :
+    StrictMonoOn (fun x : ℝ => max 0 x) (Set.Ici 0) ∧
+    (∀ x : ℝ, x ≤ 0 → max 0 x = 0) := by
+  refine ⟨?_,fun _ h => max_eq_left h⟩
+  intro a ha b hb h
+  simpa only [max_eq_right (show 0 ≤ a from ha), max_eq_right (show 0 ≤ b from hb)] using h
+
+theorem exercise35Parity : Neither plateau ∧ plateau 0 = 4 := by
+  refine ⟨⟨?_, ?_⟩, by norm_num [plateau]⟩
+  · intro h
+    specialize h 4
+    norm_num [plateau] at h
+  · intro h
+    specialize h 0
+    norm_num [plateau] at h
+
 end PhysicsDegree.Calculus.Review
 end

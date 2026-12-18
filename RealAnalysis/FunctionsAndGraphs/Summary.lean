@@ -457,13 +457,11 @@ theorem exercise329Maximal :
   · intro a ha b hb he
     have e₁ := (exercise329 a 0).1 ha
     have e₂ := (exercise329 b 0).1 hb
-    dsimp only at he
     rw [he] at e₁
     exact e₁.symm.trans e₂
   · intro a ha b hb he
     have e₁ := (exercise329 a 0).2.1 ha
     have e₂ := (exercise329 b 0).2.1 hb
-    dsimp only at he
     rw [he] at e₁
     exact e₁.symm.trans e₂
   · intro D sub inj
