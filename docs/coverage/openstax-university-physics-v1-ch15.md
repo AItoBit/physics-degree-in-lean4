@@ -50,7 +50,8 @@ This pass uses the chapter PDF with the SHA-256 digest recorded in Sources.csv. 
 | 42–44 | 40–57 | `problem40` through `problem57`, splitting 55 into a and b and 56 into a and bcd. |
 | 44–45 | 58–69 | `problem58` through `problem69`. Some theorems assume the applicable physical balance or period law. |
 | 45 | 70 | `problem70`, `problem70Exponential`, `buoyancyRoot`. Real trajectory and complex mode with characteristic root iN. |
-| 45 | 71 | `problem71`, `problem71Hooke`. Differentiation gives the tangent stiffness directly. The suggested binomial expansion is not included. |
+| 45 | 71, force | `problem71` obtains the force as the negative spatial derivative of the potential. |
+| 45 | 71, small displacement | `problem71Binomial` uses finite binomial expansions and gives the exact residual after subtracting the Hooke term. `problem71RemainderContinuous` and `problem71QuadraticError` make the local approximation quantitative. `problem71Hooke` is the independent derivative proof. |
 | 45 | 72–73 | `problem72`, `problem73`. Clock rounding intervals and static compression of parallel springs. |
 
 Use 9.80 m/s² for unspecified terrestrial gravity in numerical models. In 55(b) sticking at the first turning point can leave elastic energy. In 56 interpret the printed spring constant unit as N/m and use downward-positive displacement for a vertical spring. Each entry identifies mathematical evidence. A row can cover only part of a multi-part question.

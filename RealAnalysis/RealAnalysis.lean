@@ -1433,6 +1433,81 @@ theorem problem71Hooke (U R : ℝ) (hR : 0 < R) :
     field_simp
     ring
 
+/-- Higher-order coefficients of the sixth-power binomial expansion. -/
+def molecularBinomialSix (e : ℝ) : ℝ := 15 + 20*e + 15*e^2 + 6*e^3 + e^4
+
+/-- The nonconstant terms of the thirteenth-power binomial expansion divided by e. -/
+def molecularBinomialThirteen (e : ℝ) : ℝ :=
+  13 + 78*e + 286*e^2 + 715*e^3 + 1287*e^4 + 1716*e^5 + 1716*e^6 +
+  1287*e^7 + 715*e^8 + 286*e^9 + 78*e^10 + 13*e^11 + e^12
+
+/-- Coefficient of e² in the error of the linear force law. -/
+def molecularHookeRemainder (U R e : ℝ) : ℝ :=
+  (12*U/R) * (6*molecularBinomialThirteen e - molecularBinomialSix e) / (1 + e)^13
+
+/-- Problem 71, binomial approach: e is the relative displacement (r − R)/R. -/
+theorem problem71Binomial (U R e : ℝ) (hR : 0 < R) (he : -1 < e) :
+    molecularForce U R (R*(1 + e)) =
+      -(72*U/R)*e + e^2*molecularHookeRemainder U R e := by
+  have hs : 1 + e ≠ 0 := ne_of_gt (by linarith)
+  have hratio : R / (R*(1 + e)) = 1 / (1 + e) := by
+    field_simp [hR.ne', hs]
+  have h6 : (1 + e)^6 - 1 = 6*e + e^2*molecularBinomialSix e := by
+    unfold molecularBinomialSix
+    ring
+  have h13 : (1 + e)^13 = 1 + e*molecularBinomialThirteen e := by
+    unfold molecularBinomialThirteen
+    ring
+  have hnum :
+      6*e*(1 + e)^13 - ((1 + e)^6 - 1) =
+        e^2*(6*molecularBinomialThirteen e - molecularBinomialSix e) := by
+    rw [h13, h6]
+    ring
+  calc
+    molecularForce U R (R*(1 + e)) =
+        -(12*U/R)*((1 + e)^6 - 1)/(1 + e)^13 := by
+      unfold molecularForce
+      rw [hratio]
+      field_simp [hR.ne', hs] <;> ring
+    _ = -(72*U/R)*e + (12*U/R) *
+        (6*e*(1 + e)^13 - ((1 + e)^6 - 1))/(1 + e)^13 := by
+      field_simp [hR.ne', hs] <;> ring
+    _ = _ := by
+      rw [hnum]
+      unfold molecularHookeRemainder
+      ring
+
+/-- The factor left after dividing the error by e² is regular at equilibrium. -/
+theorem problem71RemainderContinuous (U R : ℝ) :
+    ContinuousAt (molecularHookeRemainder U R) 0 := by
+  unfold molecularHookeRemainder molecularBinomialThirteen molecularBinomialSix
+  fun_prop (disch := norm_num)
+
+/-- A local quadratic error bound in the dimensionless displacement. -/
+theorem problem71QuadraticError (U R : ℝ) (hR : 0 < R) :
+    ∃ C : ℝ, 0 < C ∧ ∃ η : ℝ, 0 < η ∧ ∀ e : ℝ, |e| < η →
+      |molecularForce U R (R*(1 + e)) + (72*U/R)*e| ≤ C*e^2 := by
+  obtain ⟨δ, hδ, hlocal⟩ :=
+    Metric.continuousAt_iff.mp (problem71RemainderContinuous U R) 1 zero_lt_one
+  refine ⟨|molecularHookeRemainder U R 0| + 1, by positivity,
+    min δ 1, lt_min hδ zero_lt_one, ?_⟩
+  intro e he
+  have hsmall : |e| < 1 := he.trans_le (min_le_right _ _)
+  have hbelow : -1 < e := (abs_lt.mp hsmall).1
+  have hclose := hlocal (show dist e 0 < δ by
+    simpa only [Real.dist_eq, sub_zero] using he.trans_le (min_le_left δ 1))
+  rw [Real.dist_eq] at hclose
+  have hbound : |molecularHookeRemainder U R e| ≤ |molecularHookeRemainder U R 0| + 1 := by
+    calc
+      _ = |(molecularHookeRemainder U R e - molecularHookeRemainder U R 0) +
+             molecularHookeRemainder U R 0| := by rw [sub_add_cancel]
+      _ ≤ _ := (abs_add_le _ _).trans (by linarith)
+  rw [problem71Binomial U R e hR hbelow]
+  have hexact : -(72*U/R)*e + e^2*molecularHookeRemainder U R e + (72*U/R)*e =
+      e^2*molecularHookeRemainder U R e := by ring
+  rw [hexact, abs_mul, abs_of_nonneg (sq_nonneg e), mul_comm (e^2)]
+  exact mul_le_mul_of_nonneg_right hbound (sq_nonneg e)
+
 /-- Problem 72. Hours indicated since noon, with four-significant-digit
 rounding certified for both lengthening (23.88) and shortening (24.12).
 The hypotheses are the squared clock-rate laws for 24 actual hours. -/
