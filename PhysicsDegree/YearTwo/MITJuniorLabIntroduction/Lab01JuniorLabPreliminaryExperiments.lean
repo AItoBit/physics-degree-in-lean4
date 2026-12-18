@@ -66,7 +66,7 @@ theorem interceptVariation (h w d : Rat) (rs : List Reading) :
     squaredError h (w+d) rs =
       squaredError h w rs + 2*d*residualSum h w rs + rs.length*d^2 := by
   induction rs with
-  | nil => simp [squaredError, residualSum]
+  | nil => simp [squaredError, residualSum]; grind
   | cons r rs ih =>
     simp only [squaredError, shiftedResidual, ih, residualSum, List.length_cons]
     grind

@@ -94,6 +94,28 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.eliminateVariable
 #check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.uniqueFirstCoordinate
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.uniqueFirstCoordinate
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.actionAdd
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.actionAdd
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.actionScale
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.actionScale
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.adjugateLeft
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.adjugateLeft
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.adjugateRight
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.adjugateRight
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.inverseScale
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.inverseScale
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.solveCorrect
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.solveCorrect
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.solveRecovers
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.solveRecovers
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.nonsingularUnique
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.nonsingularUnique
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.singularKernel
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.singularKernel
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.singularAlternative
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.singularAlternative
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.determinantCriterion
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.determinantCriterion
 #check PhysicsDegree.YearOne.LinearAlgebra.Chapter02.kernelClosed
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter02.kernelClosed
 #check PhysicsDegree.YearOne.LinearAlgebra.Chapter02.kernelSpan
@@ -102,14 +124,56 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.linearCombination
 #check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.compositionRow
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.compositionRow
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.identityAction
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.identityAction
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.productAction
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.productAction
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.matricesEqual
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.matricesEqual
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.multiplyAssoc
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.multiplyAssoc
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.identityLeft
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.identityLeft
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.identityRight
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.identityRight
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.powerAdd
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.powerAdd
 #check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.determinantProduct
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.determinantProduct
 #check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.rowReplacement
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.rowReplacement
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.detMultiply
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.detMultiply
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.detIdentity
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.detIdentity
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.detPower
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.detPower
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.singularProduct
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.singularProduct
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.nonsingularFactors
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.nonsingularFactors
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.adjugateDet
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.adjugateDet
 #check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.cyclicTrace
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.cyclicTrace
 #check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.shearConjugation
 #print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.shearConjugation
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.shiftedDet
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.shiftedDet
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.shiftedKernel
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.shiftedKernel
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.eigenvalueCriterion
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.eigenvalueCriterion
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.cayleyHamilton
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.cayleyHamilton
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.traceCyclic
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.traceCyclic
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.conjugateTrace
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.conjugateTrace
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.conjugateDet
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.conjugateDet
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.conjugateSpectrum
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.conjugateSpectrum
 #check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter01.ballHeight
 #print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter01.ballHeight
 #check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter01.apexGain
@@ -218,6 +282,14 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.rotationPreservesEnergy
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.midpointCoefficientIdentity
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.midpointCoefficientIdentity
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.turnEnergy
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.turnEnergy
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.midpointEnergy
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.midpointEnergy
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.integrateAppend
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.integrateAppend
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.turnDistance
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.turnDistance
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16.travelingProfile
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16.travelingProfile
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16.waveSuperposition
@@ -266,6 +338,16 @@ import PhysicsDegree
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesResistance
 #check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.parallelResistance
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.parallelResistance
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesLaw
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesLaw
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesPower
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesPower
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.concatenateSeries
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.concatenateSeries
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesCurrent
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesCurrent
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesCurrentUnique
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesCurrentUnique
 #check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11.magneticPower
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11.magneticPower
 #check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11.lorentzOrthogonal

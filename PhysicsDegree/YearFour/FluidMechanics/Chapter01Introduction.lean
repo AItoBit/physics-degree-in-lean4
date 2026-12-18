@@ -32,9 +32,9 @@ def transport (m flux : Nat → Rat) (i : Nat) : Rat :=
 theorem massBalance (m flux : Nat → Rat) (n : Nat) :
     massIn (transport m flux) n = massIn m n + flux 0 - flux n := by
   induction n with
-  | zero => simp [massIn]
+  | zero => simp [massIn]; grind
   | succ n ih =>
-    rw [massIn, massIn m, ih, transport]
+    simp only [massIn, ih, transport]
     grind
 
 /-- Periodic or impermeable boundaries preserve total mass. -/

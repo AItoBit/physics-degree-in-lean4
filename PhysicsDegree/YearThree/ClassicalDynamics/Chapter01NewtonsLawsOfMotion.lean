@@ -87,6 +87,6 @@ theorem trajectoryAdd (h : Rat) (f : PhasePoint → Rat) (s : PhasePoint)
     (n m : Nat) : trajectory h f s (n+m) = trajectory h f (trajectory h f s n) m := by
   induction m with
   | zero => rfl
-  | succ m ih => rw [Nat.add_succ, trajectory, ih, trajectory h f _ (m+1)]
+  | succ m ih => simp only [Nat.add_succ, trajectory, ih]
 
 end PhysicsDegree.YearThree.ClassicalDynamics.Chapter01

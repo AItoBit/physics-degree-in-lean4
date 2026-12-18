@@ -32,7 +32,7 @@ theorem decayLaw (p population : Rat) (n : Nat) :
 theorem populationBalance (p population : Rat) (n : Nat) :
     remaining p population n + decays p population n = population := by
   induction n with
-  | zero => simp [remaining, decays]
+  | zero => simp [remaining, decays]; grind
   | succ n ih =>
     rw [remaining, decays]
     grind
@@ -48,7 +48,7 @@ theorem restartDecay (p population : Rat) (m n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [Nat.add_succ, remaining, ih, remaining p (remaining p population m) (n+1)]
+    simp only [Nat.add_succ, remaining, ih]
 
 theorem decayInWindow (p population : Rat) (m n : Nat) :
     decays p population (m+n) - decays p population m =

@@ -66,7 +66,8 @@ theorem roundTrip (bs : List Boost) (p : Rat × Rat) :
   induction bs generalizing p with
   | nil => rfl
   | cons b bs ih =>
-    rw [returnPath, followAppend, follow, ih]
+    rw [returnPath, followAppend]
+    simp only [follow, ih]
     exact undoBoost b p
 
 end PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07

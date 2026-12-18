@@ -12,6 +12,7 @@ Sections refer to Calculus Volume 1 unless a different book is named.
 
 open Filter Topology
 open scoped Interval
+noncomputable section
 namespace PhysicsDegree.RealAnalysis
 
 /-! ## Sections 1.1–1.5. Functions and inverses -/
@@ -74,7 +75,8 @@ theorem limitUnique (f : ℝ → ℝ) (x u v : ℝ)
 /-! ## Sections 3.1–3.9. Differentiation laws -/
 
 theorem slopeAffine (m c x : ℝ) : HasDerivAt (affine m c) m x := by
-  simpa [affine] using ((hasDerivAt_id' x).const_mul m).add_const c
+  change HasDerivAt (fun y : ℝ => m*y+c) m x
+  simpa only [mul_one] using ((hasDerivAt_id' x).const_mul m).add_const c
 
 theorem quadraticDerivative (a b c x : ℝ) :
     HasDerivAt (fun y : ℝ => a*y^2+b*y+c) (2*a*x+b) x := by
@@ -178,7 +180,11 @@ theorem positionDerivative (s u a t : ℝ) :
 
 theorem velocityDerivative (u a t : ℝ) :
     HasDerivAt (velocity u a) a t := by
-  simpa [velocity, affine, add_comm] using slopeAffine a u t
+  have h : velocity u a = affine a u := by
+    funext x
+    exact add_comm u (a*x)
+  rw [h]
+  exact slopeAffine a u t
 
 theorem velocitySquared (s u a t : ℝ) :
     (velocity u a t)^2-u^2 = 2*a*(position s u a t-s) := by
@@ -193,3 +199,5 @@ theorem workEnergy (m s u a t : ℝ) :
     _ = _ := by rw [← h]; ring
 
 end PhysicsDegree.RealAnalysis
+
+end

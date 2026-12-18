@@ -20,7 +20,7 @@ def pathSum (payoff : Rat → Rat) : Nat → Rat → Rat
 theorem pathCount (n : Nat) (x : Rat) :
     pathSum (fun _ => 1) n x = 2^n := by
   induction n generalizing x with
-  | zero => simp [pathSum]
+  | zero => simp [pathSum]; grind
   | succ n ih =>
     rw [pathSum, ih, ih, Rat.pow_succ]
     grind
@@ -52,7 +52,7 @@ theorem walkMean (n : Nat) (x : Rat) :
 theorem secondMoment (n : Nat) (x : Rat) :
     pathSum (fun y => y^2) n x = 2^n*(x^2 + (n : Rat)) := by
   induction n generalizing x with
-  | zero => simp [pathSum]
+  | zero => simp [pathSum]; grind
   | succ n ih =>
     rw [pathSum, ih, ih, Rat.pow_succ]
     grind
@@ -64,7 +64,7 @@ theorem centeredMoment (n : Nat) (x : Rat) :
     induction k generalizing z with
     | zero => rfl
     | succ k ih =>
-      rw [pathSum, pathSum (fun y => y^2) (k+1), ih, ih]
+      simp only [pathSum, ih]
       rw [show z-1-x = z-x-1 by grind, show z+1-x = z-x+1 by grind]
   rw [shift, secondMoment]
   grind

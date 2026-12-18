@@ -67,7 +67,8 @@ theorem retrace (es : List Element) (r : Ray) :
   | cons e es ih =>
     have step : reverseSystem (e :: es) = reverseSystem es ++ [invertElement e] := by
       simp [reverseSystem]
-    rw [step, traceAppend, traceRay, ih]
+    rw [step, traceAppend]
+    simp only [traceRay, ih]
     exact elementReversible e r
 
 theorem traceInjective (es : List Element) (r s : Ray)

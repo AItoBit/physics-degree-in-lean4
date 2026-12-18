@@ -40,7 +40,7 @@ theorem responseCausal (a x : Rat) (u v : Nat → Rat) (n : Nat)
   | zero => rfl
   | succ n ih =>
     have prev := ih (fun j hj => agree j (by omega))
-    rw [response, response a x v, prev, agree n (by omega)]
+    simp only [response, prev, agree n (by omega)]
 
 /-- Superposition holds simultaneously for initial states and inputs. -/
 theorem responseAdd (a x y : Rat) (u v : Nat → Rat) (n : Nat) :
@@ -49,7 +49,7 @@ theorem responseAdd (a x y : Rat) (u v : Nat → Rat) (n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [response, response a x u, response a y v, ih]
+    simp only [response, ih]
     grind
 
 /-- Homogeneity of input and initial state at any fixed horizon. -/
@@ -58,7 +58,7 @@ theorem responseScale (a x k : Rat) (u : Nat → Rat) (n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [response, response a x u, ih]
+    simp only [response, ih]
     grind
 
 /-- The state at a cut time is sufficient to restart the trajectory. -/
@@ -68,7 +68,7 @@ theorem responseRestart (a x : Rat) (u : Nat → Rat) (m n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [Nat.add_succ, response, ih, response a (response a x u m)]
+    simp only [Nat.add_succ, response, ih]
 
 /-- The same forcing cancels from the difference of two trajectories. -/
 theorem initialStateInfluence (a x y : Rat) (u : Nat → Rat) (n : Nat) :
@@ -78,7 +78,7 @@ theorem initialStateInfluence (a x y : Rat) (u : Nat → Rat) (n : Nat) :
   | succ n ih =>
     calc
       _ = a * (response a x u n - response a y u n) := by
-        rw [response, response a y u]; grind
+        simp only [response]; grind
       _ = _ := by rw [ih, Rat.pow_succ]; grind
 
 /-- Split the response into an autonomous term and a zero-state term. -/
