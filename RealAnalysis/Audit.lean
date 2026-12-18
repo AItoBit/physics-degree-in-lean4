@@ -35,3 +35,11 @@ import RealAnalysis
 #print axioms PhysicsDegree.RealAnalysis.velocityDerivative
 #print axioms PhysicsDegree.RealAnalysis.velocitySquared
 #print axioms PhysicsDegree.RealAnalysis.workEnergy
+#print axioms PhysicsDegree.RealAnalysis.oscillatorPositionDerivative
+#print axioms PhysicsDegree.RealAnalysis.oscillatorVelocityDerivative
+#print axioms PhysicsDegree.RealAnalysis.springSolution
+#print axioms PhysicsDegree.RealAnalysis.oscillatorPeriod
+#print axioms PhysicsDegree.RealAnalysis.oscillatorEnergyDerivative
+#print axioms PhysicsDegree.RealAnalysis.undampedEnergyDerivative
+#print axioms PhysicsDegree.RealAnalysis.undampedEnergyConserved
+#print axioms PhysicsDegree.RealAnalysis.springUnique
