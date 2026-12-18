@@ -48,7 +48,7 @@ theorem restartDecay (p population : Rat) (m n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [Nat.add_succ, remaining, ih]
+    exact congrArg (fun z => z*p) ih
 
 theorem decayInWindow (p population : Rat) (m n : Nat) :
     decays p population (m+n) - decays p population m =

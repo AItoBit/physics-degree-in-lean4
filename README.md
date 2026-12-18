@@ -16,13 +16,13 @@ The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines o
 
 ## Verification status
 
-The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for all 517 theorem declarations. The [coverage table](Coverage.csv) lists them by module. Its status column describes how much of the source is represented, independently of compilation.
+The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 62 real analysis theorems. The [coverage table](Coverage.csv) lists them by module. Its status column describes how much of the source is represented, independently of compilation.
 
 Run `pwsh -File Verify.ps1 -InventoryOnly` to check the inventory separately. This checks names and source structure only.
 
 ## Build and inspect
 
-Use the Lean version in [lean-toolchain](lean-toolchain). Only the bundled standard library is needed. From the repository root run
+Use the Lean version in [lean-toolchain](lean-toolchain). The core uses only the bundled standard library. From the repository root run
 
 ```sh
 lake build
@@ -30,6 +30,19 @@ lake env lean Audit.lean
 ```
 
 With PowerShell 7, `pwsh -File Verify.ps1` also checks the inventory and the audit targets, writes `.lake/Audit.log` and checks reported axioms against `propext`, `Quot.sound` and `Classical.choice`. The library root imports every chapter. The audit imports that root and requests the type and axiom dependencies of each theorem.
+
+## Real analysis and continuous mechanics
+
+The [companion Lean package](RealAnalysis/RealAnalysis.lean) pins Lean and Mathlib v4.37.0. It covers derivatives, real limits, oriented integrals, Newtonian motion, uniqueness of harmonic oscillator trajectories and mechanical power balance. The second CI job builds it separately from the Lean 4.37.1 core.
+
+```sh
+cd RealAnalysis
+lake update
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
+lake build
+lake env lean Audit.lean > audit.log
+python3 verify.py
+```
 
 ## Reading the mathematics
 
@@ -59,4 +72,4 @@ Page numbers refer to the supplied chapter PDFs, counting from one. The table id
 1. Locate the file using the English title and SHA-256 digest in the inventory. Check the source assumptions, conventions, domain and boundary cases.
 2. Add definitions and theorems inside the existing namespace. Import earlier chapters directly when using their results. Record the section and any model restrictions.
 3. Run `pwsh -File UpdateIndex.ps1` to regenerate [Audit.lean](Audit.lean) and the coverage table, then run verification. The inventory names the initial theorem of each module.
-4. Prioritize real analysis and dimensional quantities for the next layer. Introduce a pinned compatible Mathlib dependency when extending beyond the current standard-library models.
+4. Prioritize real analysis and dimensional quantities for the next layer. Use the Mathlib package for statements that require the continuum.

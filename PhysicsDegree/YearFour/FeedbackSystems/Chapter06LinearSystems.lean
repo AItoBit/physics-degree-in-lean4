@@ -68,7 +68,7 @@ theorem responseRestart (a x : Rat) (u : Nat → Rat) (m n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [Nat.add_succ, response, ih]
+    exact congrArg (fun z => a*z + u (m+n)) ih
 
 /-- The same forcing cancels from the difference of two trajectories. -/
 theorem initialStateInfluence (a x y : Rat) (u : Nat → Rat) (n : Nat) :

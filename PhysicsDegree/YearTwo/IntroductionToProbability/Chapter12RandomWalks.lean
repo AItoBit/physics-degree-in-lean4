@@ -20,7 +20,7 @@ def pathSum (payoff : Rat → Rat) : Nat → Rat → Rat
 theorem pathCount (n : Nat) (x : Rat) :
     pathSum (fun _ => 1) n x = 2^n := by
   induction n generalizing x with
-  | zero => simp [pathSum]; grind
+  | zero => simp [pathSum]
   | succ n ih =>
     rw [pathSum, ih, ih, Rat.pow_succ]
     grind

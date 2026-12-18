@@ -24,7 +24,7 @@ theorem restart (h a b y : Rat) (m n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [Nat.add_succ, euler, ih]
+    exact congrArg (fun z => z + h*(a*z+b)) ih
 
 theorem equilibrium (h a b y : Rat) (hy : a*y+b=0) (n : Nat) :
     euler h a b y n = y := by
