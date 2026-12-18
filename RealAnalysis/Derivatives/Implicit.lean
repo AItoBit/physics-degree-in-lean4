@@ -642,7 +642,6 @@ theorem exercise315Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (π/
 theorem exercise323Production (x y : ℝ) (hx : 0 < x) (hy : 0 < y)
     (production : 60*x^((3:ℝ)/4)*y^((1:ℝ)/4) = 3240) : x^3*y = 81^3*16 := by
   have h := congrArg (fun z : ℝ => z^4) production
-  dsimp only at h
   rw [mul_pow,mul_pow,← Real.rpow_mul_natCast hx.le,← Real.rpow_mul_natCast hy.le] at h
   rw [show (3:ℝ)/4*(↑(4:ℕ):ℝ) = (↑(3:ℕ):ℝ) by norm_num, Real.rpow_natCast] at h
   norm_num at h
@@ -651,7 +650,6 @@ theorem exercise323Production (x y : ℝ) (hx : 0 < x) (hy : 0 < y)
 theorem exercise324Production (x y : ℝ) (hx : 0 < x) (hy : 0 < y)
     (production : 30*x^((1:ℝ)/3)*y^((2:ℝ)/3) = 360) : x*y^2 = 27*8^2 := by
   have h := congrArg (fun z : ℝ => z^3) production
-  dsimp only at h
   rw [mul_pow,mul_pow,← Real.rpow_mul_natCast hx.le,← Real.rpow_mul_natCast hy.le] at h
   rw [show (2:ℝ)/3*(↑(3:ℕ):ℝ) = (↑(2:ℕ):ℝ) by norm_num, Real.rpow_natCast] at h
   norm_num at h
