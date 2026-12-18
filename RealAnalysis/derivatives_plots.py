@@ -126,3 +126,17 @@ sheet("DerivativesInverse", [
     ("355    Normal at 1", (0,2,0,20),
      [(0,2,lambda x:x*5**x),(0,2,lambda x:5-(x-1)/(5+5*log(5)),"second")],[(1,5,1)]),
 ])
+
+sheet("DerivativesReview", [
+    ("299    Viewing angle derivative", (0,40,-.02,.08),
+     [(0,40,lambda x:10/(100+x*x)-40/(1600+x*x))],[(20,0,1)]),
+    ("358    Current and its derivative", (0,6,-.2,1),
+     [(0,6,lambda x:sin(x)/exp(x)),(0,6,lambda x:(cos(x)-sin(x))/exp(x),"second")],
+     [(pi/4,0,1),(5*pi/4,0,1)]),
+    ("386    Smooth interpolation and slope", (-3,3,-12,8),
+     [(-3,3,lambda x:2+.75*x**3-5*x**5/64),(-3,3,lambda x:x*x*(144-25*x*x)/64,"second")],
+     [(-2.4,0,1),(0,0,1),(2.4,0,1)]),
+    ("387    Corner and one-sided slopes", (-1,2,-5,5),
+     [(-1,0,lambda x:-4*x),(0,2,lambda x:x*x),(-1,0,const(-4),"second"),
+      (0,2,lambda x:2*x,"second")],[(0,-4,0),(0,0,0)]),
+])

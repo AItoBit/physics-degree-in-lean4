@@ -244,5 +244,23 @@ theorem exercise389 :
 theorem exercise390 : ((29+49)/2:ℝ) = 39 ∧ (145-115:ℝ)/(49-29) = 1.5 := by norm_num
 theorem exercise391 : ((81+85)/2:ℝ) = 83 ∧ (95-125:ℝ)/(85-81) = -7.5 := by norm_num
 
+
+/-- An interpolation of the sketch, with stationary points at 0 and ±2.4.
+Only a qualitative derivative can be inferred from the unlabeled curve. -/
+theorem exercise386Sketch (x : ℝ) :
+    HasDerivAt (fun t : ℝ => ((2 + ((3 / 4) * (t ^ 3))) - ((5 / 64) * (t ^ 5))))
+      (x^2*(144-25*x^2)/64) x := by
+  convert (((hasDerivAt_const x (2 : ℝ)).add (((hasDerivAt_const x (3 : ℝ)).div (hasDerivAt_const x (4 : ℝ)) (by norm_num)).mul ((hasDerivAt_id' x).pow 3))).sub (((hasDerivAt_const x (5 : ℝ)).div (hasDerivAt_const x (64 : ℝ)) (by norm_num)).mul ((hasDerivAt_id' x).pow 5))) using 1 <;>
+    first | rfl | (norm_num <;> ring)
+
+
+theorem exercise386Zeros (x : ℝ) :
+    x^2*(144-25*x^2)/64 = 0 ↔ x=0 ∨ x= -2.4 ∨ x=2.4 := by
+  rw [show 144-25*x^2 = (12+5*x)*(12-5*x) by ring]
+  simp only [div_eq_zero_iff, mul_eq_zero, sq_eq_zero_iff]
+  have a : (12+5*x = 0) ↔ x= -2.4 := by constructor <;> intro h <;> linarith
+  have b : (12-5*x = 0) ↔ x=2.4 := by constructor <;> intro h <;> linarith
+  simp [a,b]
+
 end PhysicsDegree.Derivatives.Review
 end

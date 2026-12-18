@@ -494,5 +494,20 @@ theorem exercise366Extrapolation (c : ℝ) :
     ∃ f : ℝ → ℝ, (∀ t, t ≤ 70 → f t = population t) ∧ f 220 = c :=
   ⟨fun t => if t ≤ 70 then population t else c, fun _ h => if_pos h, by norm_num⟩
 
+/-- Inside (-2,2), the signed cube root is the negative of a positive root. -/
+theorem exercise352Negative (x : ℝ) (hx : x^2 < 4) :
+    HasDerivAt (fun t : ℝ => (t+11)/(-((4-t^2)^((1:ℝ)/3))))
+      ((-((4-x^2)^((1:ℝ)/3)) - (x+11)*((2*x)*((1:ℝ)/3)*(4-x^2)^((1:ℝ)/3-1))) /
+        (-((4-x^2)^((1:ℝ)/3)))^2) x := by
+  have h : HasDerivAt (fun t : ℝ => 4-t^2) (-2*x) x := by
+    convert ((hasDerivAt_id' x).pow 2).const_sub 4 using 1 <;> first | rfl | (norm_num <;> ring)
+  have p := sub_pos.mpr hx
+  have s := (h.rpow_const (p := (1:ℝ)/3) (Or.inl p.ne')).neg
+  have d : HasDerivAt (fun t : ℝ => -((4-t^2)^((1:ℝ)/3)))
+      (2*x*((1:ℝ)/3)*(4-x^2)^((1:ℝ)/3-1)) x := by
+    convert s using 1 <;> first | rfl | ring
+  have nz : -((4-x^2)^((1:ℝ)/3)) ≠ 0 := neg_ne_zero.mpr (Real.rpow_pos_of_pos p _).ne'
+  convert ((hasDerivAt_id' x).add_const 11).div d nz using 1 <;> first | rfl | ring
+
 end PhysicsDegree.Derivatives.Exponential
 end

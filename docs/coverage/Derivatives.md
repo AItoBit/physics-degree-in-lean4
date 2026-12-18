@@ -9,7 +9,7 @@ The index checks that each source number has a corresponding declaration. The au
 - The derivative of an inverse depends on its local branch. The Branch predicate records continuity, the chosen preimage and the inverse identity near the evaluation point. Graphs without formulas use compatible local models.
 - Implicit differentiation starts from a differentiable branch satisfying the stated equation in a neighborhood. Some answers retain a linear equation for the slope to avoid dividing by a possibly zero coefficient. For 323 and 324 we use the positive-domain polynomial forms after raising the production constraints to integer powers.
 - In 325 the printed point has volume 256π/3, different from 85π. The derivative at that point refers to the level set through it.
-- Logarithms and square roots in Lean are total functions. Apply each result on the textbook domain. Inverse secant and cosecant use arccosine and arcsine of the reciprocal. The inverse cotangent convention is π/2 minus arctangent. For 352 the real power expression uses a positive radicand.
+- Logarithms and square roots in Lean are total functions. Apply each result on the textbook domain. Inverse secant and cosecant use arccosine and arcsine of the reciprocal. The inverse cotangent convention is π/2 minus arctangent. For 352 the two formulas cover positive and negative radicands separately.
 - Exact expressions can replace rounded calculator displays. Numeric estimates from tables are secants and need a model to identify them with instantaneous rates.
 
 ## Numerical work and sketches
@@ -21,6 +21,10 @@ Some sketches use local reconstructions. In particular, the slopes in 78 and the
 ![Regression fits](DerivativesFits.svg)
 ![Inverses and contact lines](DerivativesInverse.svg)
 ![Implicit curves and tangents](DerivativesImplicit.svg)
+
+![Rates and graphical derivatives](DerivativesReview.svg)
+
+The exercise 386 curve is a smooth polynomial interpolation of the drawing. Its stationary points illustrate the sign changes and the horizontal inflection. For 387 the open circles refer to the derivative. The function itself includes the origin.
 
 <!-- generated links -->
 
@@ -517,24 +521,24 @@ Some sketches use local reconstructions. In particular, the slopes in 78 and the
 | 307 | 105 | [exercise307](../../RealAnalysis/Derivatives/Implicit.lean#L160) |
 | 308 | 105 | [exercise308](../../RealAnalysis/Derivatives/Implicit.lean#L170) |
 | 309 | 105 | [exercise309](../../RealAnalysis/Derivatives/Implicit.lean#L180) |
-| 310 | 105 | [exercise310](../../RealAnalysis/Derivatives/Implicit.lean#L190), [exercise310Line](../../RealAnalysis/Derivatives/Implicit.lean#L424) |
-| 311 | 105 | [exercise311](../../RealAnalysis/Derivatives/Implicit.lean#L200), [exercise311Line](../../RealAnalysis/Derivatives/Implicit.lean#L429) |
-| 312 | 105 | [exercise312](../../RealAnalysis/Derivatives/Implicit.lean#L210), [exercise312Line](../../RealAnalysis/Derivatives/Implicit.lean#L471) |
-| 313 | 105 | [exercise313](../../RealAnalysis/Derivatives/Implicit.lean#L220), [exercise313Line](../../RealAnalysis/Derivatives/Implicit.lean#L475) |
-| 314 | 105 | [exercise314](../../RealAnalysis/Derivatives/Implicit.lean#L230), [exercise314Line](../../RealAnalysis/Derivatives/Implicit.lean#L434) |
-| 315 | 105 | [exercise315](../../RealAnalysis/Derivatives/Implicit.lean#L240), [exercise315Line](../../RealAnalysis/Derivatives/Implicit.lean#L479) |
-| 316 | 105 | [exercise316](../../RealAnalysis/Derivatives/Implicit.lean#L250), [exercise316Line](../../RealAnalysis/Derivatives/Implicit.lean#L439), [exercise316Normal](../../RealAnalysis/Derivatives/Implicit.lean#L483) |
-| 317 | 105 | [exercise317](../../RealAnalysis/Derivatives/Implicit.lean#L260), [exercise317Line](../../RealAnalysis/Derivatives/Implicit.lean#L444), [exercise317Intersection](../../RealAnalysis/Derivatives/Implicit.lean#L488) |
+| 310 | 105 | [exercise310](../../RealAnalysis/Derivatives/Implicit.lean#L190), [exercise310Line](../../RealAnalysis/Derivatives/Implicit.lean#L424), [exercise310Contact](../../RealAnalysis/Derivatives/Implicit.lean#L544) |
+| 311 | 105 | [exercise311](../../RealAnalysis/Derivatives/Implicit.lean#L200), [exercise311Line](../../RealAnalysis/Derivatives/Implicit.lean#L429), [exercise311Contact](../../RealAnalysis/Derivatives/Implicit.lean#L552) |
+| 312 | 105 | [exercise312](../../RealAnalysis/Derivatives/Implicit.lean#L210), [exercise312Line](../../RealAnalysis/Derivatives/Implicit.lean#L471), [exercise312Contact](../../RealAnalysis/Derivatives/Implicit.lean#L616) |
+| 313 | 105 | [exercise313](../../RealAnalysis/Derivatives/Implicit.lean#L220), [exercise313Line](../../RealAnalysis/Derivatives/Implicit.lean#L475), [exercise313Contact](../../RealAnalysis/Derivatives/Implicit.lean#L627) |
+| 314 | 105 | [exercise314](../../RealAnalysis/Derivatives/Implicit.lean#L230), [exercise314Line](../../RealAnalysis/Derivatives/Implicit.lean#L434), [exercise314Contact](../../RealAnalysis/Derivatives/Implicit.lean#L560) |
+| 315 | 105 | [exercise315](../../RealAnalysis/Derivatives/Implicit.lean#L240), [exercise315Line](../../RealAnalysis/Derivatives/Implicit.lean#L479), [exercise315Contact](../../RealAnalysis/Derivatives/Implicit.lean#L635) |
+| 316 | 105 | [exercise316](../../RealAnalysis/Derivatives/Implicit.lean#L250), [exercise316Line](../../RealAnalysis/Derivatives/Implicit.lean#L439), [exercise316Normal](../../RealAnalysis/Derivatives/Implicit.lean#L483), [exercise316Contact](../../RealAnalysis/Derivatives/Implicit.lean#L568) |
+| 317 | 105 | [exercise317](../../RealAnalysis/Derivatives/Implicit.lean#L260), [exercise317Line](../../RealAnalysis/Derivatives/Implicit.lean#L444), [exercise317Intersection](../../RealAnalysis/Derivatives/Implicit.lean#L488), [exercise317Contact](../../RealAnalysis/Derivatives/Implicit.lean#L576) |
 | 318 | 105 | [exercise318](../../RealAnalysis/Derivatives/Implicit.lean#L270), [exercise318Vertical](../../RealAnalysis/Derivatives/Implicit.lean#L495) |
 | 319 | 105 | [exercise319](../../RealAnalysis/Derivatives/Implicit.lean#L280), [exercise319Intercepts](../../RealAnalysis/Derivatives/Implicit.lean#L511) |
 | 320 | 105 | [exercise320](../../RealAnalysis/Derivatives/Implicit.lean#L290), [exercise320Line](../../RealAnalysis/Derivatives/Implicit.lean#L518) |
-| 321 | 105 | [exercise321](../../RealAnalysis/Derivatives/Implicit.lean#L300), [exercise321Line](../../RealAnalysis/Derivatives/Implicit.lean#L449) |
+| 321 | 105 | [exercise321](../../RealAnalysis/Derivatives/Implicit.lean#L300), [exercise321Line](../../RealAnalysis/Derivatives/Implicit.lean#L449), [exercise321Contact](../../RealAnalysis/Derivatives/Implicit.lean#L584) |
 | 322 | 105 | [exercise322](../../RealAnalysis/Derivatives/Implicit.lean#L310), [exercise322Second](../../RealAnalysis/Derivatives/Implicit.lean#L524) |
-| 323 | 106 | [exercise323](../../RealAnalysis/Derivatives/Implicit.lean#L320), [exercise323Rate](../../RealAnalysis/Derivatives/Implicit.lean#L454) |
-| 324 | 106 | [exercise324](../../RealAnalysis/Derivatives/Implicit.lean#L330), [exercise324Rate](../../RealAnalysis/Derivatives/Implicit.lean#L459) |
-| 325 | 106 | [exercise325](../../RealAnalysis/Derivatives/Implicit.lean#L340), [exercise325Data](../../RealAnalysis/Derivatives/Implicit.lean#L534) |
+| 323 | 106 | [exercise323](../../RealAnalysis/Derivatives/Implicit.lean#L320), [exercise323Rate](../../RealAnalysis/Derivatives/Implicit.lean#L454), [exercise323Contact](../../RealAnalysis/Derivatives/Implicit.lean#L592), [exercise323Production](../../RealAnalysis/Derivatives/Implicit.lean#L642) |
+| 324 | 106 | [exercise324](../../RealAnalysis/Derivatives/Implicit.lean#L330), [exercise324Rate](../../RealAnalysis/Derivatives/Implicit.lean#L459), [exercise324Contact](../../RealAnalysis/Derivatives/Implicit.lean#L600), [exercise324Production](../../RealAnalysis/Derivatives/Implicit.lean#L651) |
+| 325 | 106 | [exercise325](../../RealAnalysis/Derivatives/Implicit.lean#L340), [exercise325Data](../../RealAnalysis/Derivatives/Implicit.lean#L534), [exercise325Compatible](../../RealAnalysis/Derivatives/Implicit.lean#L660) |
 | 326 | 106 | [exercise326](../../RealAnalysis/Derivatives/Implicit.lean#L539) |
-| 327 | 106 | [exercise327](../../RealAnalysis/Derivatives/Implicit.lean#L350), [exercise327Rate](../../RealAnalysis/Derivatives/Implicit.lean#L464) |
+| 327 | 106 | [exercise327](../../RealAnalysis/Derivatives/Implicit.lean#L350), [exercise327Rate](../../RealAnalysis/Derivatives/Implicit.lean#L464), [exercise327Contact](../../RealAnalysis/Derivatives/Implicit.lean#L608) |
 | 328 | 106 | [exercise328](../../RealAnalysis/Derivatives/Implicit.lean#L360) |
 | 329 | 106 | [exercise329](../../RealAnalysis/Derivatives/Implicit.lean#L370) |
 | 330 | 106 | [exercise330](../../RealAnalysis/Derivatives/Implicit.lean#L380) |
@@ -559,7 +563,7 @@ Some sketches use local reconstructions. In particular, the slopes in 78 and the
 | 349 | 119 | [exercise349](../../RealAnalysis/Derivatives/Exponential.lean#L261) |
 | 350 | 119 | [exercise350](../../RealAnalysis/Derivatives/Exponential.lean#L267) |
 | 351 | 119 | [exercise351](../../RealAnalysis/Derivatives/Exponential.lean#L273) |
-| 352 | 119 | [exercise352](../../RealAnalysis/Derivatives/Exponential.lean#L279) |
+| 352 | 119 | [exercise352](../../RealAnalysis/Derivatives/Exponential.lean#L279), [exercise352Negative](../../RealAnalysis/Derivatives/Exponential.lean#L498) |
 | 353 | 119 | [exercise353](../../RealAnalysis/Derivatives/Exponential.lean#L285) |
 | 354 | 119 | [exercise354](../../RealAnalysis/Derivatives/Exponential.lean#L291), [exercise354Line](../../RealAnalysis/Derivatives/Exponential.lean#L303) |
 | 355 | 119 | [exercise355](../../RealAnalysis/Derivatives/Exponential.lean#L297), [exercise355Normal](../../RealAnalysis/Derivatives/Exponential.lean#L306) |
@@ -593,7 +597,7 @@ Some sketches use local reconstructions. In particular, the slopes in 78 and the
 | 383 | 127 | [exercise383](../../RealAnalysis/Derivatives/Review.lean#L139), [exercise383Second](../../RealAnalysis/Derivatives/Review.lean#L145) |
 | 384 | 127 | [exercise384](../../RealAnalysis/Derivatives/Review.lean#L151), [exercise384Line](../../RealAnalysis/Derivatives/Review.lean#L181) |
 | 385 | 127 | [exercise385](../../RealAnalysis/Derivatives/Review.lean#L157), [exercise385Line](../../RealAnalysis/Derivatives/Review.lean#L182) |
-| 386 | 127 | [exercise386](../../RealAnalysis/Derivatives/Review.lean#L186) |
+| 386 | 127 | [exercise386](../../RealAnalysis/Derivatives/Review.lean#L186), [exercise386Sketch](../../RealAnalysis/Derivatives/Review.lean#L250), [exercise386Zeros](../../RealAnalysis/Derivatives/Review.lean#L257) |
 | 387 | 127 | [exercise387](../../RealAnalysis/Derivatives/Review.lean#L203), [exercise387Corner](../../RealAnalysis/Derivatives/Review.lean#L219) |
 | 388 | 127 | [exercise388](../../RealAnalysis/Derivatives/Review.lean#L163) |
 | 389 | 128 | [exercise389](../../RealAnalysis/Derivatives/Review.lean#L237) |

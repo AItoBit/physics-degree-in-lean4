@@ -468,24 +468,24 @@ exercise,306,105,Implicit,exercise306
 exercise,307,105,Implicit,exercise307
 exercise,308,105,Implicit,exercise308
 exercise,309,105,Implicit,exercise309
-exercise,310,105,Implicit,exercise310 exercise310Line
-exercise,311,105,Implicit,exercise311 exercise311Line
-exercise,312,105,Implicit,exercise312 exercise312Line
-exercise,313,105,Implicit,exercise313 exercise313Line
-exercise,314,105,Implicit,exercise314 exercise314Line
-exercise,315,105,Implicit,exercise315 exercise315Line
-exercise,316,105,Implicit,exercise316 exercise316Line exercise316Normal
-exercise,317,105,Implicit,exercise317 exercise317Line exercise317Intersection
+exercise,310,105,Implicit,exercise310 exercise310Line exercise310Contact
+exercise,311,105,Implicit,exercise311 exercise311Line exercise311Contact
+exercise,312,105,Implicit,exercise312 exercise312Line exercise312Contact
+exercise,313,105,Implicit,exercise313 exercise313Line exercise313Contact
+exercise,314,105,Implicit,exercise314 exercise314Line exercise314Contact
+exercise,315,105,Implicit,exercise315 exercise315Line exercise315Contact
+exercise,316,105,Implicit,exercise316 exercise316Line exercise316Normal exercise316Contact
+exercise,317,105,Implicit,exercise317 exercise317Line exercise317Intersection exercise317Contact
 exercise,318,105,Implicit,exercise318 exercise318Vertical
 exercise,319,105,Implicit,exercise319 exercise319Intercepts
 exercise,320,105,Implicit,exercise320 exercise320Line
-exercise,321,105,Implicit,exercise321 exercise321Line
+exercise,321,105,Implicit,exercise321 exercise321Line exercise321Contact
 exercise,322,105,Implicit,exercise322 exercise322Second
-exercise,323,106,Implicit,exercise323 exercise323Rate
-exercise,324,106,Implicit,exercise324 exercise324Rate
-exercise,325,106,Implicit,exercise325 exercise325Data
+exercise,323,106,Implicit,exercise323 exercise323Rate exercise323Contact exercise323Production
+exercise,324,106,Implicit,exercise324 exercise324Rate exercise324Contact exercise324Production
+exercise,325,106,Implicit,exercise325 exercise325Data exercise325Compatible
 exercise,326,106,Implicit,exercise326
-exercise,327,106,Implicit,exercise327 exercise327Rate
+exercise,327,106,Implicit,exercise327 exercise327Rate exercise327Contact
 exercise,328,106,Implicit,exercise328
 exercise,329,106,Implicit,exercise329
 exercise,330,106,Implicit,exercise330
@@ -510,7 +510,7 @@ exercise,348,119,Exponential,exercise348
 exercise,349,119,Exponential,exercise349
 exercise,350,119,Exponential,exercise350
 exercise,351,119,Exponential,exercise351
-exercise,352,119,Exponential,exercise352
+exercise,352,119,Exponential,exercise352 exercise352Negative
 exercise,353,119,Exponential,exercise353
 exercise,354,119,Exponential,exercise354 exercise354Line
 exercise,355,119,Exponential,exercise355 exercise355Normal
@@ -544,7 +544,7 @@ exercise,382,127,Review,exercise382 exercise382Second exercise382Third
 exercise,383,127,Review,exercise383 exercise383Second
 exercise,384,127,Review,exercise384 exercise384Line
 exercise,385,127,Review,exercise385 exercise385Line
-exercise,386,127,Review,exercise386
+exercise,386,127,Review,exercise386 exercise386Sketch exercise386Zeros
 exercise,387,127,Review,exercise387 exercise387Corner
 exercise,388,127,Review,exercise388
 exercise,389,128,Review,exercise389

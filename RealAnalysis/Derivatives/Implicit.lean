@@ -538,5 +538,133 @@ theorem exercise325Data :
 
 theorem exercise326 (x y : ℝ) : x*x+x*x+4*(x*y) = 2*x^2+4*x*y := by ring
 
+
+/-! Specialization of the implicit slope relations at points of contact. -/
+
+theorem exercise310Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (-1))
+    (point : y (-1) = -1) (curve : ∀ᶠ t in 𝓝 (-1:ℝ), t^4*y t-t*y t^3+2 = 0) :
+    m = -5/4 := by
+  have e := exercise310 y (-1) m hy curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise311Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (2))
+    (point : y (2) = 1) (curve : ∀ᶠ t in 𝓝 (2:ℝ), t^2*y t^2+5*t*y t-14 = 0) :
+    m = -1/2 := by
+  have e := exercise311 y (2) m hy curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise314Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (1))
+    (point : y (1) = 2) (curve : ∀ᶠ t in 𝓝 (1:ℝ), t/y t+5*t-7+3*y t/4 = 0) :
+    m = -11 := by
+  have e := exercise314 y (1) m hy (by rw [point]; norm_num) curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise316Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (2))
+    (point : y (2) = 1) (curve : ∀ᶠ t in 𝓝 (2:ℝ), 2*t^3+2*y t^3-9*t*y t = 0) :
+    m = 5/4 := by
+  have e := exercise316 y (2) m hy curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise317Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (1))
+    (point : y (1) = 1) (curve : ∀ᶠ t in 𝓝 (1:ℝ), t^2+2*t*y t-3*y t^2 = 0) :
+    m = 1 := by
+  have e := exercise317 y (1) m hy curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise321Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (0))
+    (point : y (0) = 1) (curve : ∀ᶠ t in 𝓝 (0:ℝ), arctan (t+y t)-t^2-π/4 = 0) :
+    m = -1 := by
+  have e := exercise321 y (0) m hy curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise323Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (81))
+    (point : y (81) = 16) (curve : ∀ᶠ t in 𝓝 (81:ℝ), t^3*y t-81^3*16 = 0) :
+    m = -16/27 := by
+  have e := exercise323 y (81) m hy curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise324Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (27))
+    (point : y (27) = 8) (curve : ∀ᶠ t in 𝓝 (27:ℝ), t*y t^2-27*8^2 = 0) :
+    m = -4/27 := by
+  have e := exercise324 y (27) m hy curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise327Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (3))
+    (point : y (3) = 5) (curve : ∀ᶠ t in 𝓝 (3:ℝ), 2*t^2+4*t*y t-78 = 0) :
+    m = -8/3 := by
+  have e := exercise327 y (3) m hy curve
+  rw [point] at e
+  norm_num at e
+  <;> linarith
+
+theorem exercise312Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (π/4))
+    (point : y (π/4) = 1) (curve : ∀ᶠ t in 𝓝 (π/4), tan (t*y t)-y t = 0) :
+    m = 4/(2-π) := by
+  have s : cos (π/4)^2 = 1/2 := by
+    rw [Real.cos_pi_div_four,div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  have e := exercise312 y (π/4) m hy (by rw [point,mul_one]; intro h; rw [h] at s; norm_num at s) curve
+  rw [point,mul_one,s] at e
+  apply exercise312Line
+  convert e using 1 <;> norm_num
+
+theorem exercise313Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m 2)
+    (point : y 2 = -3) (curve : ∀ᶠ t in 𝓝 (2:ℝ), t*y t^2+sin (π*y t)-2*t^2-10 = 0) :
+    m = 1/(12+π) := by
+  have e := exercise313 y 2 m hy curve
+  rw [point, show π*(-3) = -(π+2*π) by ring,Real.cos_neg,Real.cos_add_two_pi,Real.cos_pi] at e
+  apply exercise313Line
+  linarith
+
+theorem exercise315Contact (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m (π/2))
+    (point : y (π/2) = 0) (curve : ∀ᶠ t in 𝓝 (π/2), t*y t+sin t-1 = 0) :
+    m = 0 := by
+  have e := exercise315 y (π/2) m hy curve
+  rw [point,zero_add] at e
+  exact exercise315Line m e
+
+theorem exercise323Production (x y : ℝ) (hx : 0 < x) (hy : 0 < y)
+    (production : 60*x^((3:ℝ)/4)*y^((1:ℝ)/4) = 3240) : x^3*y = 81^3*16 := by
+  have h := congrArg (fun z : ℝ => z^4) production
+  dsimp only at h
+  rw [mul_pow,mul_pow,← Real.rpow_mul_natCast hx.le,← Real.rpow_mul_natCast hy.le] at h
+  rw [show (3:ℝ)/4*(↑(4:ℕ):ℝ) = (↑(3:ℕ):ℝ) by norm_num, Real.rpow_natCast] at h
+  norm_num at h
+  linarith
+
+theorem exercise324Production (x y : ℝ) (hx : 0 < x) (hy : 0 < y)
+    (production : 30*x^((1:ℝ)/3)*y^((2:ℝ)/3) = 360) : x*y^2 = 27*8^2 := by
+  have h := congrArg (fun z : ℝ => z^3) production
+  dsimp only at h
+  rw [mul_pow,mul_pow,← Real.rpow_mul_natCast hx.le,← Real.rpow_mul_natCast hy.le] at h
+  rw [show (2:ℝ)/3*(↑(3:ℕ):ℝ) = (↑(2:ℕ):ℝ) by norm_num, Real.rpow_natCast] at h
+  norm_num at h
+  linarith
+
+theorem exercise325Compatible (y : ℝ → ℝ) (m : ℝ) (hy : HasDerivAt y m 4)
+    (point : y 4 = 16) (curve : ∀ᶠ t in 𝓝 (4:ℝ), t^2*y t = 256) : m = -8 := by
+  have h := implicitZero ((((hasDerivAt_id' (4:ℝ)).pow 2).mul hy).sub_const 256)
+    (by filter_upwards [curve] with t ht; exact sub_eq_zero.mpr ht)
+  change 2*(4:ℝ)^(2-1:ℕ)*1*y 4+4^2*m = 0 at h
+  rw [point] at h
+  norm_num at h
+  <;> linarith
+
 end PhysicsDegree.Derivatives.Implicit
 end
