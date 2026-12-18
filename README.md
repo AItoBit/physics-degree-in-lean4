@@ -63,6 +63,7 @@ python3 check_limits.py verify
 python3 limits_tables.py verify
 lake env lean DerivativesAudit.lean > derivatives.log
 python3 check_derivatives.py verify
+python3 derivative_applications.py verify
 ```
 
 ## Reading the mathematics

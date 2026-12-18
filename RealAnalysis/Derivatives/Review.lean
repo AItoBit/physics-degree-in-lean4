@@ -151,7 +151,7 @@ theorem exercise383Second (x : ℝ) :
 theorem exercise384 :
     HasDerivAt (fun t : ℝ => ((arccos t) + t))
       (0) (0:ℝ) := by
-  convert (((Real.hasDerivAt_arccos (x := (0:ℝ)) h1 (show (0:ℝ) ≠ 1 by norm_num)).comp (0:ℝ) (hasDerivAt_id' (0:ℝ))).add (hasDerivAt_id' (0:ℝ))) using 1 <;>
+  convert (((Real.hasDerivAt_arccos (x := (0:ℝ)) (by norm_num) (show (0:ℝ) ≠ 1 by norm_num)).comp (0:ℝ) (hasDerivAt_id' (0:ℝ))).add (hasDerivAt_id' (0:ℝ))) using 1 <;>
     first | rfl | (norm_num <;> ring)
 
 theorem exercise385 :
@@ -211,7 +211,7 @@ theorem exercise387 (x : ℝ) :
     exact if_pos (show u < 0 from hu)
   · intro h
     have d : HasDerivAt (fun t : ℝ => t^2) (2*x) x := by
-      simpa using (hasDerivAt_id' x).pow 2
+      convert (hasDerivAt_id' x).pow 2 using 1 <;> first | rfl | norm_num
     apply d.congr_of_eventuallyEq
     filter_upwards [Ioi_mem_nhds h] with u hu
     exact if_neg (not_lt.mpr (show 0 < u from hu).le)
@@ -224,7 +224,8 @@ theorem exercise387Corner : ¬ DifferentiableAt ℝ corner 0 := by
     apply tendsto_const_nhds.congr'
     filter_upwards [self_mem_nhdsWithin] with x hx
     have a : x < 0 := hx
-    simp [corner,a,mul_div_cancel_right₀ _ a.ne]
+    simp only [corner,if_pos a,lt_self_iff_false,if_false,zero_pow (by decide : 2 ≠ 0),sub_zero]
+    exact (mul_div_cancel_right₀ (-4:ℝ) a.ne).symm
   have r : Tendsto (fun x => (corner x-corner 0)/(x-0)) (𝓝[>] 0) (𝓝 0) := by
     apply (tendsto_id.mono_left nhdsWithin_le_nhds).congr'
     filter_upwards [self_mem_nhdsWithin] with x hx

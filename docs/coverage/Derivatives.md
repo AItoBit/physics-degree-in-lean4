@@ -12,6 +12,16 @@ The index checks that each source number has a corresponding declaration. The au
 - Logarithms and square roots in Lean are total functions. Apply each result on the textbook domain. Inverse secant and cosecant use arccosine and arcsine of the reciprocal. The inverse cotangent convention is π/2 minus arctangent. For 352 the real power expression uses a positive radicand.
 - Exact expressions can replace rounded calculator displays. Numeric estimates from tables are secants and need a model to identify them with instantaneous rates.
 
+## Numerical work and sketches
+
+The [application tables](DerivativeApplications.md) were evaluated independently at 50 and 75 decimal digits. The results are numerical supplements. Lean verifies the symbolic model, including the least-squares objective in log space. For exercise 104 both signs of the cubic term are compared. For 174 a particular type III response improves on the competing families without a claim of optimality within type III.
+
+Some sketches use local reconstructions. In particular, the slopes in 78 and the parabolic branches in 159 depend on graph readings. The plots below sample the selected curves and use separate axis scales. In the first panel filled dots show heights and open dots show velocity estimates. Red lines distinguish slopes, inverses, tangents and normals from the original graphs.
+
+![Regression fits](DerivativesFits.svg)
+![Inverses and contact lines](DerivativesInverse.svg)
+![Implicit curves and tangents](DerivativesImplicit.svg)
+
 <!-- generated links -->
 
 ### Examples
@@ -28,12 +38,12 @@ The index checks that each source number has a corresponding declaration. The au
 | 8 | 13 | [example8](../../RealAnalysis/Derivatives/Definition.lean#L157) |
 | 9 | 14 | [example9](../../RealAnalysis/Derivatives/Definition.lean#L164) |
 | 10 | 15 | [example10](../../RealAnalysis/Derivatives/Definition.lean#L170) |
-| 11 | 20 | [example11](../../RealAnalysis/Derivatives/Definition.lean#L591), [example11Vertical](../../RealAnalysis/Derivatives/Definition.lean#L595) |
-| 12 | 21 | [example12](../../RealAnalysis/Derivatives/Definition.lean#L608) |
-| 13 | 23 | [example13](../../RealAnalysis/Derivatives/Definition.lean#L621) |
-| 14 | 27 | [example14](../../RealAnalysis/Derivatives/Definition.lean#L666), [example14Coefficients](../../RealAnalysis/Derivatives/Definition.lean#L671) |
-| 15 | 29 | [example15](../../RealAnalysis/Derivatives/Definition.lean#L693) |
-| 16 | 30 | [example16](../../RealAnalysis/Derivatives/Definition.lean#L703) |
+| 11 | 20 | [example11](../../RealAnalysis/Derivatives/Definition.lean#L592), [example11Vertical](../../RealAnalysis/Derivatives/Definition.lean#L596) |
+| 12 | 21 | [example12](../../RealAnalysis/Derivatives/Definition.lean#L610) |
+| 13 | 23 | [example13](../../RealAnalysis/Derivatives/Definition.lean#L623) |
+| 14 | 27 | [example14](../../RealAnalysis/Derivatives/Definition.lean#L668), [example14Coefficients](../../RealAnalysis/Derivatives/Definition.lean#L673) |
+| 15 | 29 | [example15](../../RealAnalysis/Derivatives/Definition.lean#L695) |
+| 16 | 30 | [example16](../../RealAnalysis/Derivatives/Definition.lean#L705) |
 | 17 | 35 | [example17](../../RealAnalysis/Derivatives/Rules.lean#L96) |
 | 18 | 36 | [example18](../../RealAnalysis/Derivatives/Rules.lean#L99) |
 | 19 | 38 | [example19](../../RealAnalysis/Derivatives/Rules.lean#L105) |
@@ -111,11 +121,11 @@ The index checks that each source number has a corresponding declaration. The au
 | 3 | 10 | [checkpoint3](../../RealAnalysis/Derivatives/Definition.lean#L138) |
 | 4 | 12 | [checkpoint4](../../RealAnalysis/Derivatives/Definition.lean#L149) |
 | 5 | 15 | [checkpoint5](../../RealAnalysis/Derivatives/Definition.lean#L176) |
-| 6 | 21 | [checkpoint6](../../RealAnalysis/Derivatives/Definition.lean#L616) |
-| 7 | 24 | [checkpoint7](../../RealAnalysis/Derivatives/Definition.lean#L639) |
-| 8 | 28 | [checkpoint8](../../RealAnalysis/Derivatives/Definition.lean#L674) |
-| 9 | 30 | [checkpoint9](../../RealAnalysis/Derivatives/Definition.lean#L699) |
-| 10 | 30 | [checkpoint10](../../RealAnalysis/Derivatives/Definition.lean#L709) |
+| 6 | 21 | [checkpoint6](../../RealAnalysis/Derivatives/Definition.lean#L618) |
+| 7 | 24 | [checkpoint7](../../RealAnalysis/Derivatives/Definition.lean#L641) |
+| 8 | 28 | [checkpoint8](../../RealAnalysis/Derivatives/Definition.lean#L676) |
+| 9 | 30 | [checkpoint9](../../RealAnalysis/Derivatives/Definition.lean#L701) |
+| 10 | 30 | [checkpoint10](../../RealAnalysis/Derivatives/Definition.lean#L711) |
 | 11 | 36 | [checkpoint11](../../RealAnalysis/Derivatives/Rules.lean#L97) |
 | 12 | 37 | [checkpoint12](../../RealAnalysis/Derivatives/Rules.lean#L102) |
 | 13 | 38 | [checkpoint13](../../RealAnalysis/Derivatives/Rules.lean#L108) |
@@ -183,6 +193,17 @@ The index checks that each source number has a corresponding declaration. The au
 | 15 | 112 | [law15](../../RealAnalysis/Derivatives/Exponential.lean#L40) |
 | 16 | 114 | [law16](../../RealAnalysis/Derivatives/Exponential.lean#L43), [law16Log](../../RealAnalysis/Derivatives/Exponential.lean#L47) |
 
+### Project steps
+
+| Number | PDF page | Lean declarations |
+| ---: | ---: | --- |
+| 1 | 50 | [project1](../../RealAnalysis/Derivatives/Rules.lean#L251) |
+| 2 | 50 | [project2](../../RealAnalysis/Derivatives/Rules.lean#L261) |
+| 3 | 50 | [project3](../../RealAnalysis/Derivatives/Rules.lean#L264) |
+| 4 | 50 | [project4](../../RealAnalysis/Derivatives/Rules.lean#L267) |
+| 5 | 50 | [project5](../../RealAnalysis/Derivatives/Rules.lean#L270) |
+| 6 | 50 | [project6](../../RealAnalysis/Derivatives/Rules.lean#L276) |
+
 ### Exercises
 
 | Number | PDF page | Lean declarations |
@@ -197,101 +218,101 @@ The index checks that each source number has a corresponding declaration. The au
 | 8 | 16 | [exercise8](../../RealAnalysis/Derivatives/Definition.lean#L206) |
 | 9 | 16 | [exercise9](../../RealAnalysis/Derivatives/Definition.lean#L213) |
 | 10 | 16 | [exercise10](../../RealAnalysis/Derivatives/Definition.lean#L221) |
-| 11 | 16 | [exercise11](../../RealAnalysis/Derivatives/Definition.lean#L228) |
-| 12 | 16 | [exercise12](../../RealAnalysis/Derivatives/Definition.lean#L232) |
-| 13 | 16 | [exercise13](../../RealAnalysis/Derivatives/Definition.lean#L236) |
-| 14 | 16 | [exercise14](../../RealAnalysis/Derivatives/Definition.lean#L240) |
-| 15 | 16 | [exercise15](../../RealAnalysis/Derivatives/Definition.lean#L244) |
-| 16 | 16 | [exercise16](../../RealAnalysis/Derivatives/Definition.lean#L248) |
-| 17 | 16 | [exercise17](../../RealAnalysis/Derivatives/Definition.lean#L252) |
-| 18 | 16 | [exercise18](../../RealAnalysis/Derivatives/Definition.lean#L256) |
-| 19 | 16 | [exercise19](../../RealAnalysis/Derivatives/Definition.lean#L260) |
-| 20 | 16 | [exercise20](../../RealAnalysis/Derivatives/Definition.lean#L264) |
-| 21 | 16 | [exercise21](../../RealAnalysis/Derivatives/Definition.lean#L268) |
-| 22 | 16 | [exercise22](../../RealAnalysis/Derivatives/Definition.lean#L272) |
-| 23 | 16 | [exercise23](../../RealAnalysis/Derivatives/Definition.lean#L276) |
-| 24 | 16 | [exercise24](../../RealAnalysis/Derivatives/Definition.lean#L280) |
-| 25 | 16 | [exercise25](../../RealAnalysis/Derivatives/Definition.lean#L284) |
-| 26 | 16 | [exercise26](../../RealAnalysis/Derivatives/Definition.lean#L288) |
-| 27 | 16 | [exercise27](../../RealAnalysis/Derivatives/Definition.lean#L292) |
-| 28 | 16 | [exercise28](../../RealAnalysis/Derivatives/Definition.lean#L296) |
-| 29 | 16 | [exercise29](../../RealAnalysis/Derivatives/Definition.lean#L300) |
-| 30 | 16 | [exercise30](../../RealAnalysis/Derivatives/Definition.lean#L304) |
-| 31 | 17 | [exercise31](../../RealAnalysis/Derivatives/Definition.lean#L311) |
-| 32 | 17 | [exercise32](../../RealAnalysis/Derivatives/Definition.lean#L321) |
-| 33 | 17 | [exercise33](../../RealAnalysis/Derivatives/Definition.lean#L332) |
-| 34 | 17 | [exercise34](../../RealAnalysis/Derivatives/Definition.lean#L346) |
-| 35 | 18 | [exercise35](../../RealAnalysis/Derivatives/Definition.lean#L373) |
-| 36 | 18 | [exercise36](../../RealAnalysis/Derivatives/Definition.lean#L378) |
-| 37 | 18 | [exercise37](../../RealAnalysis/Derivatives/Definition.lean#L383) |
-| 38 | 18 | [exercise38](../../RealAnalysis/Derivatives/Definition.lean#L388) |
-| 39 | 18 | [exercise39](../../RealAnalysis/Derivatives/Definition.lean#L440) |
-| 40 | 18 | [exercise40](../../RealAnalysis/Derivatives/Definition.lean#L447) |
-| 41 | 18 | [exercise41](../../RealAnalysis/Derivatives/Definition.lean#L487) |
-| 42 | 18 | [exercise42](../../RealAnalysis/Derivatives/Definition.lean#L491) |
-| 43 | 18 | [exercise43](../../RealAnalysis/Derivatives/Definition.lean#L496) |
-| 44 | 18 | [exercise44](../../RealAnalysis/Derivatives/Definition.lean#L499) |
-| 45 | 18 | [exercise45](../../RealAnalysis/Derivatives/Definition.lean#L511) |
-| 46 | 18 | [exercise46](../../RealAnalysis/Derivatives/Definition.lean#L518) |
-| 47 | 18 | [exercise47](../../RealAnalysis/Derivatives/Definition.lean#L524) |
-| 48 | 19 | [exercise48](../../RealAnalysis/Derivatives/Definition.lean#L535) |
-| 49 | 19 | [exercise49](../../RealAnalysis/Derivatives/Definition.lean#L543) |
-| 50 | 19 | [exercise50](../../RealAnalysis/Derivatives/Definition.lean#L558) |
-| 51 | 19 | [exercise51](../../RealAnalysis/Derivatives/Definition.lean#L569) |
-| 52 | 19 | [exercise52](../../RealAnalysis/Derivatives/Definition.lean#L574) |
-| 53 | 19 | [exercise53](../../RealAnalysis/Derivatives/Definition.lean#L582) |
-| 54 | 31 | [exercise54](../../RealAnalysis/Derivatives/Definition.lean#L715) |
-| 55 | 31 | [exercise55](../../RealAnalysis/Derivatives/Definition.lean#L718) |
-| 56 | 31 | [exercise56](../../RealAnalysis/Derivatives/Definition.lean#L723) |
-| 57 | 31 | [exercise57](../../RealAnalysis/Derivatives/Definition.lean#L728) |
-| 58 | 31 | [exercise58](../../RealAnalysis/Derivatives/Definition.lean#L733) |
-| 59 | 31 | [exercise59](../../RealAnalysis/Derivatives/Definition.lean#L738) |
-| 60 | 31 | [exercise60](../../RealAnalysis/Derivatives/Definition.lean#L744) |
-| 61 | 31 | [exercise61](../../RealAnalysis/Derivatives/Definition.lean#L749) |
-| 62 | 31 | [exercise62](../../RealAnalysis/Derivatives/Definition.lean#L753) |
-| 63 | 31 | [exercise63](../../RealAnalysis/Derivatives/Definition.lean#L758) |
-| 64 | 31 | [exercise64](../../RealAnalysis/Derivatives/Definition.lean#L767) |
-| 65 | 31 | [exercise65](../../RealAnalysis/Derivatives/Definition.lean#L772) |
-| 66 | 31 | [exercise66](../../RealAnalysis/Derivatives/Definition.lean#L776) |
-| 67 | 32 | [exercise67](../../RealAnalysis/Derivatives/Definition.lean#L780) |
-| 68 | 32 | [exercise68](../../RealAnalysis/Derivatives/Definition.lean#L784) |
-| 69 | 32 | [exercise69](../../RealAnalysis/Derivatives/Definition.lean#L791) |
-| 70 | 32 | [exercise70](../../RealAnalysis/Derivatives/Definition.lean#L797) |
-| 71 | 32 | [exercise71](../../RealAnalysis/Derivatives/Definition.lean#L802) |
-| 72 | 32 | [exercise72](../../RealAnalysis/Derivatives/Definition.lean#L807) |
-| 73 | 32 | [exercise73](../../RealAnalysis/Derivatives/Definition.lean#L814) |
-| 74 | 32 | [exercise74](../../RealAnalysis/Derivatives/Definition.lean#L820) |
-| 75 | 32 | [exercise75](../../RealAnalysis/Derivatives/Definition.lean#L825) |
-| 76 | 32 | [exercise76](../../RealAnalysis/Derivatives/Definition.lean#L830) |
-| 77 | 32 | [exercise77](../../RealAnalysis/Derivatives/Definition.lean#L835) |
-| 78 | 32 | [exercise78](../../RealAnalysis/Derivatives/Definition.lean#L859) |
-| 79 | 32 | [exercise79](../../RealAnalysis/Derivatives/Definition.lean#L869) |
-| 80 | 33 | [exercise80](../../RealAnalysis/Derivatives/Definition.lean#L891) |
-| 81 | 33 | [exercise81](../../RealAnalysis/Derivatives/Definition.lean#L910) |
-| 82 | 33 | [exercise82](../../RealAnalysis/Derivatives/Definition.lean#L913) |
-| 83 | 33 | [exercise83](../../RealAnalysis/Derivatives/Definition.lean#L917) |
-| 84 | 33 | [exercise84](../../RealAnalysis/Derivatives/Definition.lean#L923) |
-| 85 | 33 | [exercise85](../../RealAnalysis/Derivatives/Definition.lean#L927) |
-| 86 | 33 | [exercise86](../../RealAnalysis/Derivatives/Definition.lean#L931) |
-| 87 | 33 | [exercise87](../../RealAnalysis/Derivatives/Definition.lean#L935) |
-| 88 | 33 | [exercise88](../../RealAnalysis/Derivatives/Definition.lean#L940) |
-| 89 | 33 | [exercise89](../../RealAnalysis/Derivatives/Definition.lean#L945) |
-| 90 | 33 | [exercise90](../../RealAnalysis/Derivatives/Definition.lean#L960) |
-| 91 | 33 | [exercise91](../../RealAnalysis/Derivatives/Definition.lean#L965) |
-| 92 | 33 | [exercise92](../../RealAnalysis/Derivatives/Definition.lean#L970) |
-| 93 | 33 | [exercise93](../../RealAnalysis/Derivatives/Definition.lean#L975) |
-| 94 | 33 | [exercise94](../../RealAnalysis/Derivatives/Definition.lean#L980) |
-| 95 | 33 | [exercise95](../../RealAnalysis/Derivatives/Definition.lean#L985) |
-| 96 | 33 | [exercise96](../../RealAnalysis/Derivatives/Definition.lean#L1004) |
-| 97 | 33 | [exercise97](../../RealAnalysis/Derivatives/Definition.lean#L1041) |
-| 98 | 33 | [exercise98](../../RealAnalysis/Derivatives/Definition.lean#L1048) |
-| 99 | 34 | [exercise99](../../RealAnalysis/Derivatives/Definition.lean#L1061) |
-| 100 | 34 | [exercise100](../../RealAnalysis/Derivatives/Definition.lean#L1089) |
-| 101 | 34 | [exercise101](../../RealAnalysis/Derivatives/Definition.lean#L1099) |
-| 102 | 34 | [exercise102](../../RealAnalysis/Derivatives/Definition.lean#L1106) |
-| 103 | 34 | [exercise103](../../RealAnalysis/Derivatives/Definition.lean#L1109) |
-| 104 | 34 | [exercise104](../../RealAnalysis/Derivatives/Definition.lean#L1118), [exercise104Comparison](../../RealAnalysis/Derivatives/Definition.lean#L1127) |
-| 105 | 34 | [exercise105](../../RealAnalysis/Derivatives/Definition.lean#L1134) |
+| 11 | 16 | [exercise11](../../RealAnalysis/Derivatives/Definition.lean#L229) |
+| 12 | 16 | [exercise12](../../RealAnalysis/Derivatives/Definition.lean#L233) |
+| 13 | 16 | [exercise13](../../RealAnalysis/Derivatives/Definition.lean#L237) |
+| 14 | 16 | [exercise14](../../RealAnalysis/Derivatives/Definition.lean#L241) |
+| 15 | 16 | [exercise15](../../RealAnalysis/Derivatives/Definition.lean#L245) |
+| 16 | 16 | [exercise16](../../RealAnalysis/Derivatives/Definition.lean#L249) |
+| 17 | 16 | [exercise17](../../RealAnalysis/Derivatives/Definition.lean#L253) |
+| 18 | 16 | [exercise18](../../RealAnalysis/Derivatives/Definition.lean#L257) |
+| 19 | 16 | [exercise19](../../RealAnalysis/Derivatives/Definition.lean#L261) |
+| 20 | 16 | [exercise20](../../RealAnalysis/Derivatives/Definition.lean#L265) |
+| 21 | 16 | [exercise21](../../RealAnalysis/Derivatives/Definition.lean#L269) |
+| 22 | 16 | [exercise22](../../RealAnalysis/Derivatives/Definition.lean#L273) |
+| 23 | 16 | [exercise23](../../RealAnalysis/Derivatives/Definition.lean#L277) |
+| 24 | 16 | [exercise24](../../RealAnalysis/Derivatives/Definition.lean#L281) |
+| 25 | 16 | [exercise25](../../RealAnalysis/Derivatives/Definition.lean#L285) |
+| 26 | 16 | [exercise26](../../RealAnalysis/Derivatives/Definition.lean#L289) |
+| 27 | 16 | [exercise27](../../RealAnalysis/Derivatives/Definition.lean#L293) |
+| 28 | 16 | [exercise28](../../RealAnalysis/Derivatives/Definition.lean#L297) |
+| 29 | 16 | [exercise29](../../RealAnalysis/Derivatives/Definition.lean#L301) |
+| 30 | 16 | [exercise30](../../RealAnalysis/Derivatives/Definition.lean#L305) |
+| 31 | 17 | [exercise31](../../RealAnalysis/Derivatives/Definition.lean#L312) |
+| 32 | 17 | [exercise32](../../RealAnalysis/Derivatives/Definition.lean#L322) |
+| 33 | 17 | [exercise33](../../RealAnalysis/Derivatives/Definition.lean#L333) |
+| 34 | 17 | [exercise34](../../RealAnalysis/Derivatives/Definition.lean#L347) |
+| 35 | 18 | [exercise35](../../RealAnalysis/Derivatives/Definition.lean#L374) |
+| 36 | 18 | [exercise36](../../RealAnalysis/Derivatives/Definition.lean#L379) |
+| 37 | 18 | [exercise37](../../RealAnalysis/Derivatives/Definition.lean#L384) |
+| 38 | 18 | [exercise38](../../RealAnalysis/Derivatives/Definition.lean#L389) |
+| 39 | 18 | [exercise39](../../RealAnalysis/Derivatives/Definition.lean#L441) |
+| 40 | 18 | [exercise40](../../RealAnalysis/Derivatives/Definition.lean#L448) |
+| 41 | 18 | [exercise41](../../RealAnalysis/Derivatives/Definition.lean#L488) |
+| 42 | 18 | [exercise42](../../RealAnalysis/Derivatives/Definition.lean#L492) |
+| 43 | 18 | [exercise43](../../RealAnalysis/Derivatives/Definition.lean#L497) |
+| 44 | 18 | [exercise44](../../RealAnalysis/Derivatives/Definition.lean#L500) |
+| 45 | 18 | [exercise45](../../RealAnalysis/Derivatives/Definition.lean#L512) |
+| 46 | 18 | [exercise46](../../RealAnalysis/Derivatives/Definition.lean#L519) |
+| 47 | 18 | [exercise47](../../RealAnalysis/Derivatives/Definition.lean#L525) |
+| 48 | 19 | [exercise48](../../RealAnalysis/Derivatives/Definition.lean#L536) |
+| 49 | 19 | [exercise49](../../RealAnalysis/Derivatives/Definition.lean#L544) |
+| 50 | 19 | [exercise50](../../RealAnalysis/Derivatives/Definition.lean#L559) |
+| 51 | 19 | [exercise51](../../RealAnalysis/Derivatives/Definition.lean#L570) |
+| 52 | 19 | [exercise52](../../RealAnalysis/Derivatives/Definition.lean#L575) |
+| 53 | 19 | [exercise53](../../RealAnalysis/Derivatives/Definition.lean#L583) |
+| 54 | 31 | [exercise54](../../RealAnalysis/Derivatives/Definition.lean#L717) |
+| 55 | 31 | [exercise55](../../RealAnalysis/Derivatives/Definition.lean#L720) |
+| 56 | 31 | [exercise56](../../RealAnalysis/Derivatives/Definition.lean#L725) |
+| 57 | 31 | [exercise57](../../RealAnalysis/Derivatives/Definition.lean#L730) |
+| 58 | 31 | [exercise58](../../RealAnalysis/Derivatives/Definition.lean#L735) |
+| 59 | 31 | [exercise59](../../RealAnalysis/Derivatives/Definition.lean#L740) |
+| 60 | 31 | [exercise60](../../RealAnalysis/Derivatives/Definition.lean#L746) |
+| 61 | 31 | [exercise61](../../RealAnalysis/Derivatives/Definition.lean#L751) |
+| 62 | 31 | [exercise62](../../RealAnalysis/Derivatives/Definition.lean#L755) |
+| 63 | 31 | [exercise63](../../RealAnalysis/Derivatives/Definition.lean#L760) |
+| 64 | 31 | [exercise64](../../RealAnalysis/Derivatives/Definition.lean#L769) |
+| 65 | 31 | [exercise65](../../RealAnalysis/Derivatives/Definition.lean#L774) |
+| 66 | 31 | [exercise66](../../RealAnalysis/Derivatives/Definition.lean#L778) |
+| 67 | 32 | [exercise67](../../RealAnalysis/Derivatives/Definition.lean#L782) |
+| 68 | 32 | [exercise68](../../RealAnalysis/Derivatives/Definition.lean#L786) |
+| 69 | 32 | [exercise69](../../RealAnalysis/Derivatives/Definition.lean#L793) |
+| 70 | 32 | [exercise70](../../RealAnalysis/Derivatives/Definition.lean#L799) |
+| 71 | 32 | [exercise71](../../RealAnalysis/Derivatives/Definition.lean#L804) |
+| 72 | 32 | [exercise72](../../RealAnalysis/Derivatives/Definition.lean#L809) |
+| 73 | 32 | [exercise73](../../RealAnalysis/Derivatives/Definition.lean#L816) |
+| 74 | 32 | [exercise74](../../RealAnalysis/Derivatives/Definition.lean#L822) |
+| 75 | 32 | [exercise75](../../RealAnalysis/Derivatives/Definition.lean#L827) |
+| 76 | 32 | [exercise76](../../RealAnalysis/Derivatives/Definition.lean#L832) |
+| 77 | 32 | [exercise77](../../RealAnalysis/Derivatives/Definition.lean#L837) |
+| 78 | 32 | [exercise78](../../RealAnalysis/Derivatives/Definition.lean#L861) |
+| 79 | 32 | [exercise79](../../RealAnalysis/Derivatives/Definition.lean#L871) |
+| 80 | 33 | [exercise80](../../RealAnalysis/Derivatives/Definition.lean#L893) |
+| 81 | 33 | [exercise81](../../RealAnalysis/Derivatives/Definition.lean#L912) |
+| 82 | 33 | [exercise82](../../RealAnalysis/Derivatives/Definition.lean#L915) |
+| 83 | 33 | [exercise83](../../RealAnalysis/Derivatives/Definition.lean#L919) |
+| 84 | 33 | [exercise84](../../RealAnalysis/Derivatives/Definition.lean#L925) |
+| 85 | 33 | [exercise85](../../RealAnalysis/Derivatives/Definition.lean#L929) |
+| 86 | 33 | [exercise86](../../RealAnalysis/Derivatives/Definition.lean#L933) |
+| 87 | 33 | [exercise87](../../RealAnalysis/Derivatives/Definition.lean#L937) |
+| 88 | 33 | [exercise88](../../RealAnalysis/Derivatives/Definition.lean#L942) |
+| 89 | 33 | [exercise89](../../RealAnalysis/Derivatives/Definition.lean#L947) |
+| 90 | 33 | [exercise90](../../RealAnalysis/Derivatives/Definition.lean#L962) |
+| 91 | 33 | [exercise91](../../RealAnalysis/Derivatives/Definition.lean#L967) |
+| 92 | 33 | [exercise92](../../RealAnalysis/Derivatives/Definition.lean#L972) |
+| 93 | 33 | [exercise93](../../RealAnalysis/Derivatives/Definition.lean#L977) |
+| 94 | 33 | [exercise94](../../RealAnalysis/Derivatives/Definition.lean#L982) |
+| 95 | 33 | [exercise95](../../RealAnalysis/Derivatives/Definition.lean#L987) |
+| 96 | 33 | [exercise96](../../RealAnalysis/Derivatives/Definition.lean#L1006) |
+| 97 | 33 | [exercise97](../../RealAnalysis/Derivatives/Definition.lean#L1043) |
+| 98 | 33 | [exercise98](../../RealAnalysis/Derivatives/Definition.lean#L1050) |
+| 99 | 34 | [exercise99](../../RealAnalysis/Derivatives/Definition.lean#L1063) |
+| 100 | 34 | [exercise100](../../RealAnalysis/Derivatives/Definition.lean#L1092) |
+| 101 | 34 | [exercise101](../../RealAnalysis/Derivatives/Definition.lean#L1102) |
+| 102 | 34 | [exercise102](../../RealAnalysis/Derivatives/Definition.lean#L1109) |
+| 103 | 34 | [exercise103](../../RealAnalysis/Derivatives/Definition.lean#L1112) |
+| 104 | 34 | [exercise104](../../RealAnalysis/Derivatives/Definition.lean#L1121), [exercise104Comparison](../../RealAnalysis/Derivatives/Definition.lean#L1130) |
+| 105 | 34 | [exercise105](../../RealAnalysis/Derivatives/Definition.lean#L1137) |
 | 106 | 51 | [exercise106](../../RealAnalysis/Derivatives/Rules.lean#L283) |
 | 107 | 51 | [exercise107](../../RealAnalysis/Derivatives/Rules.lean#L288) |
 | 108 | 51 | [exercise108](../../RealAnalysis/Derivatives/Rules.lean#L293) |
@@ -354,13 +375,13 @@ The index checks that each source number has a corresponding declaration. The au
 | 165 | 62 | [exercise165](../../RealAnalysis/Derivatives/Rules.lean#L1083), [exercise165Second](../../RealAnalysis/Derivatives/Rules.lean#L1088), [exercise165Rates](../../RealAnalysis/Derivatives/Rules.lean#L1124) |
 | 166 | 62 | [exercise166](../../RealAnalysis/Derivatives/Rules.lean#L1094), [exercise166Numeric](../../RealAnalysis/Derivatives/Rules.lean#L1130) |
 | 167 | 63 | [exercise167](../../RealAnalysis/Derivatives/Rules.lean#L1195), [exercise167Rate](../../RealAnalysis/Derivatives/Rules.lean#L1205), [exercise167Second](../../RealAnalysis/Derivatives/Rules.lean#L1210) |
-| 168 | 63 | [exercise168](../../RealAnalysis/Derivatives/Rules.lean#L1218), [exercise168Rate](../../RealAnalysis/Derivatives/Rules.lean#L1228), [exercise168Second](../../RealAnalysis/Derivatives/Rules.lean#L1233) |
-| 169 | 63 | [exercise169](../../RealAnalysis/Derivatives/Rules.lean#L1241), [exercise169Rate](../../RealAnalysis/Derivatives/Rules.lean#L1251), [exercise169Second](../../RealAnalysis/Derivatives/Rules.lean#L1256) |
-| 170 | 63 | [exercise170](../../RealAnalysis/Derivatives/Rules.lean#L1264), [exercise170Rate](../../RealAnalysis/Derivatives/Rules.lean#L1274), [exercise170Second](../../RealAnalysis/Derivatives/Rules.lean#L1279), [exercise170Comparison](../../RealAnalysis/Derivatives/Rules.lean#L1289) |
-| 171 | 63 | [exercise171](../../RealAnalysis/Derivatives/Rules.lean#L1304), [exercise171Second](../../RealAnalysis/Derivatives/Rules.lean#L1309), [exercise171Unbounded](../../RealAnalysis/Derivatives/Rules.lean#L1337) |
-| 172 | 64 | [exercise172](../../RealAnalysis/Derivatives/Rules.lean#L1314), [exercise172Second](../../RealAnalysis/Derivatives/Rules.lean#L1319), [exercise172Half](../../RealAnalysis/Derivatives/Rules.lean#L1343), [exercise172Shape](../../RealAnalysis/Derivatives/Rules.lean#L1350) |
-| 173 | 64 | [exercise173](../../RealAnalysis/Derivatives/Rules.lean#L1325), [exercise173Second](../../RealAnalysis/Derivatives/Rules.lean#L1330), [exercise173Shape](../../RealAnalysis/Derivatives/Rules.lean#L1364), [exercise173Graphs](../../RealAnalysis/Derivatives/Rules.lean#L1372) |
-| 174 | 64 | [exercise174Linear](../../RealAnalysis/Derivatives/Rules.lean#L1384), [exercise174Saturating](../../RealAnalysis/Derivatives/Rules.lean#L1404), [exercise174](../../RealAnalysis/Derivatives/Rules.lean#L1413) |
+| 168 | 63 | [exercise168](../../RealAnalysis/Derivatives/Rules.lean#L1217), [exercise168Rate](../../RealAnalysis/Derivatives/Rules.lean#L1227), [exercise168Second](../../RealAnalysis/Derivatives/Rules.lean#L1232) |
+| 169 | 63 | [exercise169](../../RealAnalysis/Derivatives/Rules.lean#L1240), [exercise169Rate](../../RealAnalysis/Derivatives/Rules.lean#L1250), [exercise169Second](../../RealAnalysis/Derivatives/Rules.lean#L1255) |
+| 170 | 63 | [exercise170](../../RealAnalysis/Derivatives/Rules.lean#L1263), [exercise170Rate](../../RealAnalysis/Derivatives/Rules.lean#L1273), [exercise170Second](../../RealAnalysis/Derivatives/Rules.lean#L1278), [exercise170Comparison](../../RealAnalysis/Derivatives/Rules.lean#L1288) |
+| 171 | 63 | [exercise171](../../RealAnalysis/Derivatives/Rules.lean#L1303), [exercise171Second](../../RealAnalysis/Derivatives/Rules.lean#L1308), [exercise171Unbounded](../../RealAnalysis/Derivatives/Rules.lean#L1336) |
+| 172 | 64 | [exercise172](../../RealAnalysis/Derivatives/Rules.lean#L1313), [exercise172Second](../../RealAnalysis/Derivatives/Rules.lean#L1318), [exercise172Half](../../RealAnalysis/Derivatives/Rules.lean#L1342), [exercise172Shape](../../RealAnalysis/Derivatives/Rules.lean#L1349) |
+| 173 | 64 | [exercise173](../../RealAnalysis/Derivatives/Rules.lean#L1324), [exercise173Second](../../RealAnalysis/Derivatives/Rules.lean#L1329), [exercise173Shape](../../RealAnalysis/Derivatives/Rules.lean#L1363), [exercise173Graphs](../../RealAnalysis/Derivatives/Rules.lean#L1371) |
+| 174 | 64 | [exercise174Linear](../../RealAnalysis/Derivatives/Rules.lean#L1383), [exercise174Saturating](../../RealAnalysis/Derivatives/Rules.lean#L1403), [exercise174](../../RealAnalysis/Derivatives/Rules.lean#L1412) |
 | 175 | 73 | [exercise175](../../RealAnalysis/Derivatives/Chain.lean#L344) |
 | 176 | 73 | [exercise176](../../RealAnalysis/Derivatives/Chain.lean#L350) |
 | 177 | 73 | [exercise177](../../RealAnalysis/Derivatives/Chain.lean#L356) |
@@ -388,7 +409,7 @@ The index checks that each source number has a corresponding declaration. The au
 | 199 | 73 | [exercise199](../../RealAnalysis/Derivatives/Chain.lean#L638), [exercise199ordinates](../../RealAnalysis/Derivatives/Chain.lean#L657) |
 | 200 | 73 | [exercise200](../../RealAnalysis/Derivatives/Chain.lean#L565), [exercise200value](../../RealAnalysis/Derivatives/Chain.lean#L668) |
 | 201 | 73 | [exercise201slope](../../RealAnalysis/Derivatives/Chain.lean#L571), [exercise201](../../RealAnalysis/Derivatives/Chain.lean#L671) |
-| 202 | 73 | [exercise202velocity](../../RealAnalysis/Derivatives/Chain.lean#L577), [exercise202acceleration](../../RealAnalysis/Derivatives/Chain.lean#L583), [exercise202](../../RealAnalysis/Derivatives/Chain.lean#L679), [exercise202samples](../../RealAnalysis/Derivatives/Chain.lean#L1479), [exercise202bounds](../../RealAnalysis/Derivatives/Chain.lean#L1486), [exercise202period](../../RealAnalysis/Derivatives/Chain.lean#L1493) |
+| 202 | 73 | [exercise202velocity](../../RealAnalysis/Derivatives/Chain.lean#L577), [exercise202acceleration](../../RealAnalysis/Derivatives/Chain.lean#L583), [exercise202](../../RealAnalysis/Derivatives/Chain.lean#L679), [exercise202samples](../../RealAnalysis/Derivatives/Chain.lean#L1480), [exercise202bounds](../../RealAnalysis/Derivatives/Chain.lean#L1487), [exercise202period](../../RealAnalysis/Derivatives/Chain.lean#L1494) |
 | 203 | 74 | [exercise203rate](../../RealAnalysis/Derivatives/Chain.lean#L589), [exercise203](../../RealAnalysis/Derivatives/Chain.lean#L705) |
 | 204 | 74 | [exercise204rate](../../RealAnalysis/Derivatives/Chain.lean#L595), [exercise204](../../RealAnalysis/Derivatives/Chain.lean#L735) |
 | 205 | 74 | [exercise205](../../RealAnalysis/Derivatives/Chain.lean#L68) |
@@ -431,21 +452,21 @@ The index checks that each source number has a corresponding declaration. The au
 | 242 | 85 | [exercise242](../../RealAnalysis/Derivatives/Chain.lean#L1257) |
 | 243 | 85 | [exercise243](../../RealAnalysis/Derivatives/Chain.lean#L1263) |
 | 244 | 85 | [exercise244](../../RealAnalysis/Derivatives/Chain.lean#L1294) |
-| 245 | 86 | [exercise245](../../RealAnalysis/Derivatives/Chain.lean#L1310) |
-| 246 | 86 | [exercise246](../../RealAnalysis/Derivatives/Chain.lean#L1315) |
-| 247 | 86 | [exercise247](../../RealAnalysis/Derivatives/Chain.lean#L1320) |
-| 248 | 86 | [exercise248](../../RealAnalysis/Derivatives/Chain.lean#L1327) |
-| 249 | 86 | [exercise249](../../RealAnalysis/Derivatives/Chain.lean#L1333) |
-| 250 | 86 | [exercise250](../../RealAnalysis/Derivatives/Chain.lean#L1338) |
-| 251 | 86 | [exercise251](../../RealAnalysis/Derivatives/Chain.lean#L1343) |
-| 252 | 86 | [exercise252](../../RealAnalysis/Derivatives/Chain.lean#L1351) |
-| 253 | 86 | [exercise253velocity](../../RealAnalysis/Derivatives/Chain.lean#L1359), [exercise253acceleration](../../RealAnalysis/Derivatives/Chain.lean#L1365), [exercise253](../../RealAnalysis/Derivatives/Chain.lean#L1409) |
-| 254 | 86 | [exercise254velocity](../../RealAnalysis/Derivatives/Chain.lean#L1371), [exercise254](../../RealAnalysis/Derivatives/Chain.lean#L1422) |
-| 255 | 86 | [exercise255marginal](../../RealAnalysis/Derivatives/Chain.lean#L1377), [exercise255](../../RealAnalysis/Derivatives/Chain.lean#L1437), [exercise255value](../../RealAnalysis/Derivatives/Chain.lean#L1446) |
-| 256 | 86 | [exercise256](../../RealAnalysis/Derivatives/Chain.lean#L1383), [exercise256value](../../RealAnalysis/Derivatives/Chain.lean#L1451) |
-| 257 | 86 | [exercise257](../../RealAnalysis/Derivatives/Chain.lean#L1389), [exercise257value](../../RealAnalysis/Derivatives/Chain.lean#L1456) |
-| 258 | 86 | [exercise258rate](../../RealAnalysis/Derivatives/Chain.lean#L1395), [exercise258](../../RealAnalysis/Derivatives/Chain.lean#L1461) |
-| 259 | 86 | [exercise259rate](../../RealAnalysis/Derivatives/Chain.lean#L1401), [exercise259](../../RealAnalysis/Derivatives/Chain.lean#L1468) |
+| 245 | 86 | [exercise245](../../RealAnalysis/Derivatives/Chain.lean#L1311) |
+| 246 | 86 | [exercise246](../../RealAnalysis/Derivatives/Chain.lean#L1316) |
+| 247 | 86 | [exercise247](../../RealAnalysis/Derivatives/Chain.lean#L1321) |
+| 248 | 86 | [exercise248](../../RealAnalysis/Derivatives/Chain.lean#L1328) |
+| 249 | 86 | [exercise249](../../RealAnalysis/Derivatives/Chain.lean#L1334) |
+| 250 | 86 | [exercise250](../../RealAnalysis/Derivatives/Chain.lean#L1339) |
+| 251 | 86 | [exercise251](../../RealAnalysis/Derivatives/Chain.lean#L1344) |
+| 252 | 86 | [exercise252](../../RealAnalysis/Derivatives/Chain.lean#L1352) |
+| 253 | 86 | [exercise253velocity](../../RealAnalysis/Derivatives/Chain.lean#L1360), [exercise253acceleration](../../RealAnalysis/Derivatives/Chain.lean#L1366), [exercise253](../../RealAnalysis/Derivatives/Chain.lean#L1410) |
+| 254 | 86 | [exercise254velocity](../../RealAnalysis/Derivatives/Chain.lean#L1372), [exercise254](../../RealAnalysis/Derivatives/Chain.lean#L1423) |
+| 255 | 86 | [exercise255marginal](../../RealAnalysis/Derivatives/Chain.lean#L1378), [exercise255](../../RealAnalysis/Derivatives/Chain.lean#L1438), [exercise255value](../../RealAnalysis/Derivatives/Chain.lean#L1447) |
+| 256 | 86 | [exercise256](../../RealAnalysis/Derivatives/Chain.lean#L1384), [exercise256value](../../RealAnalysis/Derivatives/Chain.lean#L1452) |
+| 257 | 86 | [exercise257](../../RealAnalysis/Derivatives/Chain.lean#L1390), [exercise257value](../../RealAnalysis/Derivatives/Chain.lean#L1457) |
+| 258 | 86 | [exercise258rate](../../RealAnalysis/Derivatives/Chain.lean#L1396), [exercise258](../../RealAnalysis/Derivatives/Chain.lean#L1462) |
+| 259 | 86 | [exercise259rate](../../RealAnalysis/Derivatives/Chain.lean#L1402), [exercise259](../../RealAnalysis/Derivatives/Chain.lean#L1469) |
 | 260 | 94 | [exercise260](../../RealAnalysis/Derivatives/Inverse.lean#L154) |
 | 261 | 94 | [exercise261](../../RealAnalysis/Derivatives/Inverse.lean#L160) |
 | 262 | 94 | [exercise262](../../RealAnalysis/Derivatives/Inverse.lean#L166), [exercise262Reflection](../../RealAnalysis/Derivatives/Inverse.lean#L179) |
@@ -511,8 +532,8 @@ The index checks that each source number has a corresponding declaration. The au
 | 322 | 105 | [exercise322](../../RealAnalysis/Derivatives/Implicit.lean#L310), [exercise322Second](../../RealAnalysis/Derivatives/Implicit.lean#L524) |
 | 323 | 106 | [exercise323](../../RealAnalysis/Derivatives/Implicit.lean#L320), [exercise323Rate](../../RealAnalysis/Derivatives/Implicit.lean#L454) |
 | 324 | 106 | [exercise324](../../RealAnalysis/Derivatives/Implicit.lean#L330), [exercise324Rate](../../RealAnalysis/Derivatives/Implicit.lean#L459) |
-| 325 | 106 | [exercise325](../../RealAnalysis/Derivatives/Implicit.lean#L340), [exercise325Data](../../RealAnalysis/Derivatives/Implicit.lean#L533) |
-| 326 | 106 | [exercise326](../../RealAnalysis/Derivatives/Implicit.lean#L538) |
+| 325 | 106 | [exercise325](../../RealAnalysis/Derivatives/Implicit.lean#L340), [exercise325Data](../../RealAnalysis/Derivatives/Implicit.lean#L534) |
+| 326 | 106 | [exercise326](../../RealAnalysis/Derivatives/Implicit.lean#L539) |
 | 327 | 106 | [exercise327](../../RealAnalysis/Derivatives/Implicit.lean#L350), [exercise327Rate](../../RealAnalysis/Derivatives/Implicit.lean#L464) |
 | 328 | 106 | [exercise328](../../RealAnalysis/Derivatives/Implicit.lean#L360) |
 | 329 | 106 | [exercise329](../../RealAnalysis/Derivatives/Implicit.lean#L370) |
@@ -544,15 +565,15 @@ The index checks that each source number has a corresponding declaration. The au
 | 355 | 119 | [exercise355](../../RealAnalysis/Derivatives/Exponential.lean#L297), [exercise355Normal](../../RealAnalysis/Derivatives/Exponential.lean#L306) |
 | 356 | 119 | [exercise356](../../RealAnalysis/Derivatives/Exponential.lean#L319), [exercise356Line](../../RealAnalysis/Derivatives/Exponential.lean#L328) |
 | 357 | 119 | [exercise357](../../RealAnalysis/Derivatives/Exponential.lean#L334), [exercise357Signs](../../RealAnalysis/Derivatives/Exponential.lean#L344) |
-| 358 | 120 | [exercise358](../../RealAnalysis/Derivatives/Exponential.lean#L363), [exercise358Table](../../RealAnalysis/Derivatives/Exponential.lean#L371), [exercise358Horizontal](../../RealAnalysis/Derivatives/Exponential.lean#L383) |
-| 359 | 120 | [exercise359](../../RealAnalysis/Derivatives/Exponential.lean#L389), [exercise359Ten](../../RealAnalysis/Derivatives/Exponential.lean#L395) |
-| 360 | 120 | [exercise360](../../RealAnalysis/Derivatives/Exponential.lean#L401), [exercise360Four](../../RealAnalysis/Derivatives/Exponential.lean#L407) |
-| 361 | 120 | [exercise361](../../RealAnalysis/Derivatives/Exponential.lean#L413), [exercise361Values](../../RealAnalysis/Derivatives/Exponential.lean#L419) |
-| 362 | 120 | [exercise362](../../RealAnalysis/Derivatives/Exponential.lean#L428), [exercise362Value](../../RealAnalysis/Derivatives/Exponential.lean#L437) |
-| 363 | 121 | [exercise363](../../RealAnalysis/Derivatives/Exponential.lean#L459), [exercise363Model](../../RealAnalysis/Derivatives/Exponential.lean#L468) |
-| 364 | 121 | [exercise364](../../RealAnalysis/Derivatives/Exponential.lean#L475) |
-| 365 | 121 | [exercise365](../../RealAnalysis/Derivatives/Exponential.lean#L479) |
-| 366 | 121 | [exercise366](../../RealAnalysis/Derivatives/Exponential.lean#L483), [exercise366Extrapolation](../../RealAnalysis/Derivatives/Exponential.lean#L488) |
+| 358 | 120 | [exercise358](../../RealAnalysis/Derivatives/Exponential.lean#L368), [exercise358Table](../../RealAnalysis/Derivatives/Exponential.lean#L376), [exercise358Horizontal](../../RealAnalysis/Derivatives/Exponential.lean#L388) |
+| 359 | 120 | [exercise359](../../RealAnalysis/Derivatives/Exponential.lean#L394), [exercise359Ten](../../RealAnalysis/Derivatives/Exponential.lean#L400) |
+| 360 | 120 | [exercise360](../../RealAnalysis/Derivatives/Exponential.lean#L406), [exercise360Four](../../RealAnalysis/Derivatives/Exponential.lean#L412) |
+| 361 | 120 | [exercise361](../../RealAnalysis/Derivatives/Exponential.lean#L418), [exercise361Values](../../RealAnalysis/Derivatives/Exponential.lean#L424) |
+| 362 | 120 | [exercise362](../../RealAnalysis/Derivatives/Exponential.lean#L433), [exercise362Value](../../RealAnalysis/Derivatives/Exponential.lean#L442) |
+| 363 | 121 | [exercise363](../../RealAnalysis/Derivatives/Exponential.lean#L464), [exercise363Model](../../RealAnalysis/Derivatives/Exponential.lean#L473) |
+| 364 | 121 | [exercise364](../../RealAnalysis/Derivatives/Exponential.lean#L480) |
+| 365 | 121 | [exercise365](../../RealAnalysis/Derivatives/Exponential.lean#L484) |
+| 366 | 121 | [exercise366](../../RealAnalysis/Derivatives/Exponential.lean#L488), [exercise366Extrapolation](../../RealAnalysis/Derivatives/Exponential.lean#L493) |
 | 367 | 127 | [exercise367](../../RealAnalysis/Derivatives/Review.lean#L42) |
 | 368 | 127 | [exercise368](../../RealAnalysis/Derivatives/Review.lean#L50) |
 | 369 | 127 | [exercise369](../../RealAnalysis/Derivatives/Review.lean#L54) |
@@ -575,6 +596,6 @@ The index checks that each source number has a corresponding declaration. The au
 | 386 | 127 | [exercise386](../../RealAnalysis/Derivatives/Review.lean#L186) |
 | 387 | 127 | [exercise387](../../RealAnalysis/Derivatives/Review.lean#L203), [exercise387Corner](../../RealAnalysis/Derivatives/Review.lean#L219) |
 | 388 | 127 | [exercise388](../../RealAnalysis/Derivatives/Review.lean#L163) |
-| 389 | 128 | [exercise389](../../RealAnalysis/Derivatives/Review.lean#L236) |
-| 390 | 128 | [exercise390](../../RealAnalysis/Derivatives/Review.lean#L243) |
-| 391 | 128 | [exercise391](../../RealAnalysis/Derivatives/Review.lean#L244) |
+| 389 | 128 | [exercise389](../../RealAnalysis/Derivatives/Review.lean#L237) |
+| 390 | 128 | [exercise390](../../RealAnalysis/Derivatives/Review.lean#L244) |
+| 391 | 128 | [exercise391](../../RealAnalysis/Derivatives/Review.lean#L245) |

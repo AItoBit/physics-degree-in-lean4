@@ -1208,9 +1208,8 @@ theorem exercise167Rate (x : ℝ) :
   norm_num <;> ring
 
 theorem exercise167Second (x : ℝ) :
-    HasDerivAt (fun u : ℝ => (1*(5257/132000))) (0) (x) := by
-  apply (dmul (hasDerivAt_const x (1 : ℝ)) (ddiv (hasDerivAt_const x (5257 : ℝ)) (hasDerivAt_const x (132000 : ℝ)) (by norm_num))).congr_deriv
-  norm_num <;> ring
+    HasDerivAt (fun _ : ℝ => (5257/132000 : ℝ)) 0 x :=
+  law2 (5257/132000) x
 
 def fit168 (x : ℝ) : ℝ := (24312851/26400000)+(939/200000)*x+(10081/26400000)*x^2
 

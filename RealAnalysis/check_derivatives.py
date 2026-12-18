@@ -24,14 +24,14 @@ with index.open(encoding="utf8") as handle:
     columns = reader.fieldnames
     records = list(reader)
 expected = {(kind, i) for kind, last in
-            [("exercise", 391), ("example", 83), ("checkpoint", 55), ("law", 16)]
+            [("exercise", 391), ("example", 83), ("checkpoint", 55), ("law", 16), ("project", 6)]
             for i in range(1, last + 1)}
 if len(records) != len(expected) or {(r["Kind"], int(r["Number"])) for r in records} != expected:
     raise ValueError("Missing or repeated source items")
 by_number = defaultdict(list)
 for name in names:
     module, short = name.split(".")[-2:]
-    match = re.match(r"(exercise|checkpoint|example|law)([0-9]+)", short)
+    match = re.match(r"(exercise|checkpoint|example|law|project)([0-9]+)", short)
     if match:
         by_number[(module, *match.groups())].append(short)
 for row in records:
@@ -81,7 +81,7 @@ previous = None
 for row in records:
     kind = row["Kind"]
     if kind != previous:
-        output.extend(["", "### " + kind.title() + "s", "",
+        output.extend(["", "### " + ("Project steps" if kind == "project" else kind.title() + "s"), "",
                        "| Number | PDF page | Lean declarations |", "| ---: | ---: | --- |"])
         previous = kind
     module = row["Module"]

@@ -364,7 +364,7 @@ theorem exercise328 (y : ℝ → ℝ) (x m : ℝ) (hy : HasDerivAt y m x)
       (((cos (y x) * m) - 1)) x := by
     convert ((hy.sin).sub (hasDerivAt_id' x)) using 1 <;> first | rfl | (norm_num <;> ring)
   have e := implicitZero h curve
-  simp only [one_mul,mul_one,zero_mul,mul_zero,sub_zero,add_zero,zero_add,pow_one] at e
+  try simp only [one_mul,mul_one,zero_mul,mul_zero,sub_zero,add_zero,zero_add,pow_one] at e
   linarith only [e]
 
 theorem exercise329 (y : ℝ → ℝ) (x m : ℝ) (hy : HasDerivAt y m x)
@@ -374,7 +374,7 @@ theorem exercise329 (y : ℝ → ℝ) (x m : ℝ) (hy : HasDerivAt y m x)
       (((-sin (y x) * m) - 1)) x := by
     convert ((hy.cos).sub (hasDerivAt_id' x)) using 1 <;> first | rfl | (norm_num <;> ring)
   have e := implicitZero h curve
-  simp only [one_mul,mul_one,zero_mul,mul_zero,sub_zero,add_zero,zero_add,pow_one] at e
+  try simp only [one_mul,mul_one,zero_mul,mul_zero,sub_zero,add_zero,zero_add,pow_one] at e
   linarith only [e]
 
 theorem exercise330 (y : ℝ → ℝ) (x m : ℝ) (hy : HasDerivAt y m x) (h1 : cos (y x) ≠ 0)
@@ -384,7 +384,7 @@ theorem exercise330 (y : ℝ → ℝ) (x m : ℝ) (hy : HasDerivAt y m x) (h1 : 
       (((1/(cos (y x))^2 * m) - 1)) x := by
     convert (((Real.hasDerivAt_tan (x := (y x)) h1).comp x hy).sub (hasDerivAt_id' x)) using 1 <;> first | rfl | (norm_num <;> ring)
   have e := implicitZero h curve
-  simp only [one_mul,mul_one,zero_mul,mul_zero,sub_zero,add_zero,zero_add,pow_one] at e
+  try simp only [one_mul,mul_one,zero_mul,mul_zero,sub_zero,add_zero,zero_add,pow_one] at e
   linarith only [e]
 
 
@@ -398,7 +398,7 @@ theorem example70 (y : ℝ → ℝ) (x m n : ℝ) (hy : HasDerivAt y m x)
   have a : x+y x*m = 0 := by simpa [hy.deriv] using h.self_of_nhds
   rw [hy.deriv] at e
   rw [eq_div_iff (pow_ne_zero 3 hp)]
-  have q : x^2 = (y x*m)^2 := by rw [show x = -(y x*m) by linarith]; ring
+  have q : x^2 = (y x*m)^2 := by nlinarith [congrArg (fun z : ℝ => z^2) (show x = -(y x*m) by linarith)]
   nlinarith only [hc,q,congrArg (fun v : ℝ => v*y x^2) e]
 
 theorem example71 (m t : ℝ) (e : 3+(-4)*m = 0) :
@@ -528,6 +528,7 @@ theorem exercise322Second (y : ℝ → ℝ) (x m n : ℝ) (hy : HasDerivAt y m x
   have i := hasDerivAt_id' x
   have e := implicitZero (((((i.const_mul 3).sub (hy.const_mul 2)).mul hd).add i).add (hy.const_mul 3)) h
   rw [hy.deriv] at e
+  change (3*1-2*m)*m + (3*x-2*y x)*n+1+3*m = 0 at e
   linarith
 
 theorem exercise325Data :

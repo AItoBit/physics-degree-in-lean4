@@ -153,6 +153,12 @@ law,13,92,Inverse,law13
 law,14,111,Exponential,law14 law14Chain
 law,15,112,Exponential,law15
 law,16,114,Exponential,law16 law16Log
+project,1,50,Rules,project1
+project,2,50,Rules,project2
+project,3,50,Rules,project3
+project,4,50,Rules,project4
+project,5,50,Rules,project5
+project,6,50,Rules,project6
 exercise,1,16,Definition,exercise1
 exercise,2,16,Definition,exercise2
 exercise,3,16,Definition,exercise3

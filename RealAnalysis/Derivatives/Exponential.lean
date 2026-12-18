@@ -112,7 +112,7 @@ theorem example81 (x : ℝ) (h1 : cos x ≠ 0) (h2 : 0 < ((2 * (x ^ 4)) + 1)) :
     HasDerivAt (fun t : ℝ => (((2 * (t ^ 4)) + 1) ^ ((tan t) : ℝ)))
       (8*x^3*tan x*(2*x^4+1)^(tan x-1) + 1/cos x^2*(2*x^4+1)^tan x*log (2*x^4+1)) x := by
   convert ((((hasDerivAt_const x (2 : ℝ)).mul ((hasDerivAt_id' x).pow 4)).add (hasDerivAt_const x (1 : ℝ))).rpow ((Real.hasDerivAt_tan (x := x) h1).comp x (hasDerivAt_id' x)) h2) using 1 <;>
-    first | rfl | (norm_num <;> ring)
+    first | rfl | (norm_num <;> ring <;> simp)
 
 theorem example82 (x : ℝ) (h1 : ((2 * x) + 1) ≠ 0) (h2 : ((exp x) * ((sin x) ^ 3)) ≠ 0) :
     HasDerivAt (fun t : ℝ => ((t * (sqrt ((2 * t) + 1))) / ((exp t) * ((sin t) ^ 3))))
@@ -129,8 +129,8 @@ theorem checkpoint54 (x : ℝ) (h1 : 0 < x) :
 theorem checkpoint55 (x : ℝ) (h1 : cos x ≠ 0) (h2 : 0 < (tan x)) :
     HasDerivAt (fun t : ℝ => ((tan t) ^ (π : ℝ)))
       (1/cos x^2*π*(tan x)^(π-1)) x := by
-  convert (((Real.hasDerivAt_tan (x := x) h1).comp x (hasDerivAt_id' x)).rpow (hasDerivAt_const x (π : ℝ)) h2) using 1 <;>
-    first | rfl | (norm_num <;> ring)
+  exact (Real.hasDerivAt_tan h1).rpow_const (p := π) (Or.inl h2.ne')
+
 
 
 theorem example76Ratio (t : ℝ) :
@@ -196,12 +196,12 @@ theorem exercise338 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((3 : ℝ) ^ ((sin (3 * t)) : ℝ)))
       (3*cos (3*x)*(3:ℝ)^sin (3*x)*log 3) x := by
   convert ((hasDerivAt_const x (3 : ℝ)).rpow (((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_id' x)).sin) (by norm_num)) using 1 <;>
-    first | rfl | (norm_num <;> ring)
+    first | rfl | (norm_num <;> ring <;> simp)
 
 theorem exercise339 (x : ℝ) (h1 : 0 < x) :
     HasDerivAt (fun t : ℝ => ((t ^ (π : ℝ)) * (π ^ (t : ℝ))))
       (π*x^(π-1)*π^x+x^π*π^x*log π) x := by
-  convert (((hasDerivAt_id' x).rpow (hasDerivAt_const x (π : ℝ)) h1).mul ((hasDerivAt_const x (π : ℝ)).rpow (hasDerivAt_id' x) (by norm_num))) using 1 <;>
+  convert (((hasDerivAt_id' x).rpow (hasDerivAt_const x (π : ℝ)) h1).mul ((hasDerivAt_const x (π : ℝ)).rpow (hasDerivAt_id' x) Real.pi_pos)) using 1 <;>
     first | rfl | (norm_num <;> ring)
 
 theorem exercise340 (x : ℝ) (h1 : ((4 * (x ^ 3)) + x) ≠ 0) :
@@ -250,7 +250,7 @@ theorem exercise347 (x : ℝ) (h1 : 0 < (sin (2 * x))) :
     HasDerivAt (fun t : ℝ => ((sin (2 * t)) ^ ((4 * t) : ℝ)))
       (2*cos (2*x)*(4*x)*sin (2*x)^(4*x-1)+4*sin (2*x)^(4*x)*log (sin (2*x))) x := by
   convert ((((hasDerivAt_const x (2 : ℝ)).mul (hasDerivAt_id' x)).sin).rpow ((hasDerivAt_const x (4 : ℝ)).mul (hasDerivAt_id' x)) h1) using 1 <;>
-    first | rfl | (norm_num <;> ring)
+    first | rfl | (norm_num <;> ring <;> simp)
 
 theorem exercise348 (x : ℝ) (h1 : x ≠ 0) (h2 : 0 < (log x)) :
     HasDerivAt (fun t : ℝ => ((log t) ^ ((log t) : ℝ)))
@@ -348,8 +348,13 @@ theorem exercise357Signs (x : ℝ) (hx : 0 < x) :
   have h := Real.exp_log hx
   dsimp only
   rw [div_eq_zero_iff, mul_eq_zero, div_pos_iff_of_pos_right (sq_pos_of_pos hx),
-    div_neg_iff_of_pos_right (sq_pos_of_pos hx),mul_pos_iff_of_pos_left hp,
-    mul_neg_iff_of_pos_left hp,sub_pos,sub_neg,sub_eq_zero]
+    div_lt_iff₀ (sq_pos_of_pos hx), zero_mul, mul_pos_iff_of_pos_left hp,
+    show x^(1/x)*(1-log x) < 0 ↔ 1-log x < 0 by
+      constructor
+      · intro l
+        by_contra! h'
+        exact l.not_ge (mul_nonneg hp.le h')
+      · exact fun l => mul_neg_of_pos_of_neg hp l,sub_pos,sub_neg,sub_eq_zero]
   simp only [hp.ne',ne_of_gt (sq_pos_of_pos hx),false_or,or_false]
   rw [Real.log_lt_iff_lt_exp hx,Real.lt_log_iff_exp_lt hx]
   have e : 1 = log x ↔ x = exp 1 := by
@@ -358,7 +363,7 @@ theorem exercise357Signs (x : ℝ) (hx : 0 < x) :
       rw [a,h]
     · intro a
       rw [a,Real.log_exp]
-  simp [e, (sq_pos_of_pos hx).ne']
+  simp [e]
 
 theorem exercise358 (x : ℝ) (h1 : (exp x) ≠ 0) :
     HasDerivAt (fun t : ℝ => ((sin t) / (exp t)))

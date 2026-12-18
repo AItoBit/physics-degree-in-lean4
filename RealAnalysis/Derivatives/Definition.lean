@@ -214,16 +214,17 @@ theorem exercise9 : secant (fun x => x^(1/3:ℝ)+1) 0 8 = 1/4 := by
   have h : (8:ℝ)^(1/3:ℝ)=2 := by
     rw [show (8:ℝ)=2^3 by norm_num,cubeRootPower _ _ (by norm_num)]
     norm_num
-  unfold secant
+  dsimp only [secant]
   rw [h, Real.zero_rpow (by norm_num : (1/3:ℝ) ≠ 0)]
   norm_num
 
 theorem exercise10 : secant (fun x => 6*x^(2/3:ℝ)+2*x^(1/3:ℝ)) 1 27 = 2 := by
   have h (p : ℝ) : (27:ℝ)^p=3^(3*p) := by
     rw [show (27:ℝ)=3^3 by norm_num,cubeRootPower _ _ (by norm_num)]
-  unfold secant
-  rw [h,h (1/3)]
-  norm_num [Real.rpow_two]
+  dsimp only [secant]
+  rw [h (2/3),h (1/3),show (3:ℝ)*(2/3)=2 by norm_num,
+    show (3:ℝ)*(1/3)=1 by norm_num,Real.rpow_two,Real.rpow_one]
+  norm_num
 
 theorem exercise11 : Tangent (fun x => 3-4*x) (2) (-4) (3) := by
   refine tangentOf ?_ (by norm_num [sqrtNine])
@@ -563,7 +564,7 @@ theorem exercise50 (x : ℝ) :
       (by positivity)).congr_deriv (by norm_num <;> ring)
   · have hn : (1+x^2)^2 ≠ 0 := by positivity
     rw [div_eq_zero_iff, or_iff_left hn,show 1-x^2=(1-x)*(x-(-1)) by ring,
-      mul_eq_zero, sub_eq_zero, sub_eq_zero, eq_comm (1:ℝ)]
+      mul_eq_zero, sub_eq_zero, sub_eq_zero, show (1=x) ↔ (x=1) from eq_comm]
 
 /-- Fuel consumption in gallons, then gallons per mile. -/
 theorem exercise51 :
@@ -601,7 +602,8 @@ theorem example11Vertical :
   have hp : Tendsto (fun x : ℝ => 2*Real.sqrt x) (𝓝[>] 0) (𝓝[>] 0) := by
     refine tendsto_inf.mpr ⟨h,tendsto_principal.mpr ?_⟩
     filter_upwards [self_mem_nhdsWithin] with x hx
-    exact mul_pos (by norm_num) (Real.sqrt_pos.mpr hx)
+    change 0 < 2*Real.sqrt x
+    exact mul_pos (by norm_num : (0:ℝ)<2) (Real.sqrt_pos.mpr hx)
   simp only [one_div]
   exact tendsto_inv_nhdsGT_zero.comp hp
 
@@ -1066,7 +1068,8 @@ theorem exercise99 (t : ℝ) :
     apply tendsto_atBot.mpr
     intro b
     filter_upwards [eventually_ge_atTop ((3-b)/1.5)] with x hx
-    linarith
+    have hbound := (div_le_iff₀ (by norm_num : (0:ℝ)<1.5)).mp hx
+    linarith only [hbound]
   have hx := Real.tendsto_exp_atBot.comp he
   refine ⟨?_,by unfold weeklyCases; positivity,?_,by norm_num [weeklyCases],?_,?_⟩
   · have hd := ((((hasDerivAt_id' t).const_mul 1.5).const_sub 3).exp).const_add 1

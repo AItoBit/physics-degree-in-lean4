@@ -113,7 +113,7 @@ theorem example64 (x : ℝ) (h1 : (2 * (x ^ 3)) ≠ -1) (h2 : (2 * (x ^ 3)) ≠ 
     HasDerivAt (fun t : ℝ => (arcsin (2 * (t ^ 3))))
       (1/√(1-(2*x^3)^2)*(6*x^2)) x := by
   convert ((Real.hasDerivAt_arcsin (x := (2 * (x ^ 3))) h1 h2).comp x ((hasDerivAt_const x (2 : ℝ)).mul ((hasDerivAt_id' x).pow 3))) using 1 <;>
-    first | rfl | (norm_num <;> ring)
+    first | rfl | (norm_num <;> ring <;> simp)
 
 theorem checkpoint45 (x : ℝ) :
     HasDerivAt (fun t : ℝ => (arctan t))
@@ -148,7 +148,7 @@ theorem example67 :
 theorem checkpoint47 :
     HasDerivAt (fun t : ℝ => (arcsin t))
       (1) (0:ℝ) := by
-  convert ((Real.hasDerivAt_arcsin (x := (0:ℝ)) h1 (show (0:ℝ) ≠ 1 by norm_num)).comp (0:ℝ) (hasDerivAt_id' (0:ℝ))) using 1 <;>
+  convert ((Real.hasDerivAt_arcsin (x := (0:ℝ)) (by norm_num) (show (0:ℝ) ≠ 1 by norm_num)).comp (0:ℝ) (hasDerivAt_id' (0:ℝ))) using 1 <;>
     first | rfl | (norm_num <;> ring)
 
 theorem exercise260 :
@@ -494,7 +494,7 @@ theorem exercise296Rate :
 theorem exercise297Rate :
     HasDerivAt (fun t : ℝ => (arcsin (75 / t)))
       (1/√(1-(75/90:ℝ)^2)*(-75/90^2)) (90:ℝ) := by
-  convert ((Real.hasDerivAt_arcsin (x := (75 / (90:ℝ))) h2 (show (75 / (90:ℝ)) ≠ 1 by norm_num)).comp (90:ℝ) ((hasDerivAt_const (90:ℝ) (75 : ℝ)).div (hasDerivAt_id' (90:ℝ)) (show (90:ℝ) ≠ 0 by norm_num))) using 1 <;>
+  convert ((Real.hasDerivAt_arcsin (x := (75 / (90:ℝ))) (by norm_num) (show (75 / (90:ℝ)) ≠ 1 by norm_num)).comp (90:ℝ) ((hasDerivAt_const (90:ℝ) (75 : ℝ)).div (hasDerivAt_id' (90:ℝ)) (show (90:ℝ) ≠ 0 by norm_num))) using 1 <;>
     first | rfl | (norm_num <;> ring)
 
 theorem exercise298Rate (x : ℝ) (distance : x^2+2000^2=5000^2) :

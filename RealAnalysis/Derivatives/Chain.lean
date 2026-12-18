@@ -164,7 +164,7 @@ theorem example39 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((5*(t^3))*(sin t)))
       (15*x^2*sin x+5*x^3*cos x) x := by
   refine (mulD (mulD (hasDerivAt_const x (5 : ℝ)) (powerChain (hasDerivAt_id' x) 3)) (hasDerivAt_id' x).sin).congr_deriv ?_
-  norm_num <;> ring
+  norm_num <;> ring_nf <;> simp
 
 theorem checkpoint25 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((sin t)*(cos t)))
@@ -432,7 +432,7 @@ theorem exercise189 : tangent (fun x => x^2-tan x) 0 0 (-1) := by
   norm_num [secant]
 
 theorem exercise190 : tangent (fun x => 5*cotangent x) (π/4) 5 (-10) := by
-  refine ⟨by rw [example43.1, mul_one], (example43.2.const_mul 5).congr_deriv ?_⟩
+  refine ⟨by simp only [example43.1, mul_one], (example43.2.const_mul 5).congr_deriv ?_⟩
   norm_num
 
 /-! ### Higher derivatives. Each successive formula differentiates the
@@ -682,9 +682,9 @@ theorem exercise202 :
     Function.Periodic (fun t => 5*cos t) (2*π) ∧
     (∀ t : ℝ, 0 ≤ t → t ≤ 2*π → (5*sin t = 0 ↔ t = 0 ∨ t = π ∨ t = 2*π)) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro t; rw [cos_add_two_pi]
-  · intro t; rw [sin_add_two_pi]
-  · intro t; rw [cos_add_two_pi]
+  · intro t; simp only [cos_add_two_pi]
+  · intro t; simp only [sin_add_two_pi]
+  · intro t; simp only [cos_add_two_pi]
   · intro t hl hu
     have hp := Real.pi_pos
     constructor
@@ -697,7 +697,7 @@ theorem exercise202 :
         exact Or.inl u
       · have hz : sin (t-π) = 0 := by rw [sin_sub_pi,z,neg_zero]
         have eq := (Real.sin_eq_zero_iff_of_lt_of_lt (by linarith : -π < t-π)
-          (by linarith)).mp hz
+          (by linarith [lt_of_le_of_ne hu endpt])).mp hz
         exact Or.inr (Or.inl (by linarith))
     · rintro (rfl|rfl|rfl) <;> simp
 
@@ -908,7 +908,7 @@ theorem checkpoint34 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((((2*(t^3))+(2*t))-1)^4))
       (4*(2*x^3+2*x-1)^3*(6*x^2+2)) x := by
   refine (powerChain (subD (addD (mulD (hasDerivAt_const x (2 : ℝ)) (powerChain (hasDerivAt_id' x) 3)) (mulD (hasDerivAt_const x (2 : ℝ)) (hasDerivAt_id' x))) (hasDerivAt_const x (1 : ℝ))) 4).congr_deriv ?_
-  norm_num <;> ring
+  norm_num <;> ring_nf <;> simp
 
 theorem example49 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((sin t)^3))
@@ -998,7 +998,7 @@ theorem example59 (x : ℝ) (hc : cos (4*x^2-3*x+1) ≠ 0) :
     HasDerivAt (fun t : ℝ => (tan (((4*(t^2))-(3*t))+1)))
       (secant (4*x^2-3*x+1)^2*(8*x-3)) x := by
   refine (tanD (addD (subD (mulD (hasDerivAt_const x (4 : ℝ)) (powerChain (hasDerivAt_id' x) 2)) (mulD (hasDerivAt_const x (3 : ℝ)) (hasDerivAt_id' x))) (hasDerivAt_const x (1 : ℝ))) hc).congr_deriv ?_
-  norm_num <;> ring
+  norm_num <;> ring_nf <;> simp
 
 theorem checkpoint41 (x : ℝ) :
     HasDerivAt (fun t : ℝ => (cos (t^3)))
@@ -1127,7 +1127,7 @@ theorem exercise223 (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt (fun t : ℝ => (((t/7)+(7/t))^7))
       (7*(x/7+7/x)^6*(1/7-7/x^2)) x := by
   refine (powerChain (addD (divD (hasDerivAt_id' x) (hasDerivAt_const x (7 : ℝ)) (by norm_num)) (divD (hasDerivAt_const x (7 : ℝ)) (hasDerivAt_id' x) hx)) 7).congr_deriv ?_
-  norm_num <;> ring
+  norm_num <;> ring_nf <;> simp
 
 theorem exercise224 (x : ℝ) (hc : cos x ≠ 0) (ho : cos (secant x) ≠ 0) :
     HasDerivAt (fun t : ℝ => (tan (secant t)))
@@ -1157,7 +1157,7 @@ theorem exercise228 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((((3*(t^2))+(3*t))-1)^4))
       (4*(3*x^2+3*x-1)^3*(6*x+3)) x := by
   refine (powerChain (subD (addD (mulD (hasDerivAt_const x (3 : ℝ)) (powerChain (hasDerivAt_id' x) 2)) (mulD (hasDerivAt_const x (3 : ℝ)) (hasDerivAt_id' x))) (hasDerivAt_const x (1 : ℝ))) 4).congr_deriv ?_
-  norm_num <;> ring
+  norm_num <;> ring_nf <;> simp
 
 theorem exercise229 (x : ℝ) (hd : 5-2*x ≠ 0) :
     HasDerivAt (fun t : ℝ => (1/((5-(2*t))^2)))
@@ -1175,7 +1175,7 @@ theorem exercise231 (x : ℝ) :
     HasDerivAt (fun t : ℝ => (((((2*(t^3))-(t^2))+(6*t))+1)^3))
       (3*(2*x^3-x^2+6*x+1)^2*(6*x^2-2*x+6)) x := by
   refine (powerChain (addD (addD (subD (mulD (hasDerivAt_const x (2 : ℝ)) (powerChain (hasDerivAt_id' x) 3)) (powerChain (hasDerivAt_id' x) 2)) (mulD (hasDerivAt_const x (6 : ℝ)) (hasDerivAt_id' x))) (hasDerivAt_const x (1 : ℝ))) 3).congr_deriv ?_
-  norm_num <;> ring
+  norm_num <;> ring_nf <;> simp
 
 theorem exercise232 (x : ℝ) (hs : sin x ≠ 0) :
     HasDerivAt (fun t : ℝ => (1/((sin t)^2)))
@@ -1245,7 +1245,7 @@ theorem exercise240 (f : ℝ → ℝ) (d : ℝ) (given : f 4 = 6)
       ((hasDerivAt_id' (2 : ℝ)).const_mul 2)).congr_deriv ?_
     norm_num
   have h : HasDerivAt f d ((2 : ℝ)^3-2*2) := by norm_num; exact hf
-  have eq := (powerChain (addD (chainRule h inner)
+  have eq := (powerChain (addD (chainRule (g := fun t => t^3-2*t) (x := 2) h inner)
     ((hasDerivAt_id' (2 : ℝ)).const_mul 3)) 2).unique rate
   norm_num [given] at eq
   linarith
@@ -1266,7 +1266,7 @@ theorem exercise243 (x : ℝ) (hx : x ≠ 0) :
       (8*(x-6/x)^7*(1+6/x^2)) x := by
     refine (powerChain (subD (hasDerivAt_id' x)
       (divD (hasDerivAt_const x (6 : ℝ)) (hasDerivAt_id' x) hx)) 8).congr_deriv ?_
-    norm_num <;> ring
+    norm_num <;> ring_nf <;> simp
   have pos : 0 < 1+6/x^2 := by positivity
   have sq : (√6)^2 = 6 := Real.sq_sqrt (by norm_num)
   rw [h.deriv]
@@ -1298,7 +1298,8 @@ theorem exercise244 :
   have hp := Real.pi_ne_zero
   have phase : π*(1/4) = π/4 := by ring
   refine ⟨⟨?_, ?_⟩, by field_simp, by ring⟩
-  · rw [phase, sin_pi_div_four, div_pow, sq]
+  · change sin (π*(1/4))^2 = 1/2
+    rw [phase, sin_pi_div_four, div_pow, sq]
     norm_num
   · refine (powerChain ((hasDerivAt_id' (1/4 : ℝ)).const_mul π).sin 2).congr_deriv ?_
     rw [phase, sin_pi_div_four, cos_pi_div_four]
@@ -1333,7 +1334,7 @@ theorem exercise248 (f g : ℝ → ℝ) (f₃ : f 3 = 3) (g₃ : g 3 = 2)
 theorem exercise249 (f : ℝ → ℝ) (f₁ : f 1 = 1) (d₁ : HasDerivAt f (-2) 1)
     (d₂ : HasDerivAt f 4 2) : HasDerivAt (fun t => f (t+f t)) (-4) 1 := by
   have h : HasDerivAt f 4 (1+f 1) := by rw [f₁]; norm_num <;> exact d₂
-  exact (chainRule h (addD (hasDerivAt_id' _) d₁)).congr_deriv (by norm_num)
+  exact (chainRule (g := fun t => t+f t) (x := 1) h (addD (hasDerivAt_id' _) d₁)).congr_deriv (by norm_num)
 
 theorem exercise250 (g : ℝ → ℝ) (g₂ : g 2 = 1) (dg : HasDerivAt g (-1) 2) :
     HasDerivAt (fun t => (1+g t)^3) (-12) 2 := by
@@ -1346,7 +1347,7 @@ theorem exercise251 (f g : ℝ → ℝ) (f₁ : f 1 = 1) (df : HasDerivAt f (-2)
   have h : HasDerivAt f (-2) ((1 : ℝ)^2) := by rw [one_pow]; exact df
   have k : HasDerivAt g 3 (2+f (1^2)) := by norm_num [f₁] <;> exact dg
   have inner := chainRule h (powerChain (hasDerivAt_id' (1 : ℝ)) 2)
-  exact (chainRule k (inner.const_add 2)).congr_deriv (by norm_num)
+  exact (chainRule (g := fun t => 2+f (t^2)) (x := 1) k (inner.const_add 2)).congr_deriv (by norm_num)
 
 theorem exercise252 (f g : ℝ → ℝ) (g₀ : g 0 = 0) (df : HasDerivAt f 5 0)
     (dg : HasDerivAt g 2 0) : HasDerivAt (fun t => f (g (sin t))) 10 0 := by
