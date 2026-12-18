@@ -17,4 +17,4 @@ jobs:
         shell: pwsh
         run: |
           ./Verify.ps1
-          Get-Content .lake/Audit.log | Select-String "depends on axioms|does not depend on any axioms"
+          Get-Content .lake/Audit.log

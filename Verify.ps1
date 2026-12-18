@@ -29,13 +29,17 @@ try {
     $log = @(lake env lean Audit.lean)
     if ($LASTEXITCODE) { $log; throw 'Audit failed.' }
     $log | Set-Content -Encoding utf8 .lake/Audit.log
-    $reports = @($log | Where-Object { $_ -match 'depends on axioms|does not depend on any axioms' })
-    if ($reports.Count -ne $names.Count) { throw 'Incomplete axiom reports.' }
-    foreach ($line in $reports) {
-        if ($line -match 'does not depend on any axioms') { continue }
-        if ($line -notmatch 'depends on axioms:\s*\[([^\]]*)\]') { throw $line }
-        foreach ($item in $Matches[1].Split(',')) {
-            if ($item.Trim() -cnotin 'propext','Quot.sound','Classical.choice') { throw $line }
+    # Long qualified names can cause Lean to wrap the axiom list across lines.
+    $pattern = "(?m)^'([\w.]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])\r?$"
+    $reports = [regex]::Matches(($log -join [Environment]::NewLine), $pattern)
+    $reportedNames = @($reports | ForEach-Object { $_.Groups[1].Value })
+    if ($reports.Count -ne $names.Count -or (Compare-Object $names $reportedNames -CaseSensitive)) {
+        throw 'Incomplete or inconsistent axiom reports.'
+    }
+    foreach ($report in $reports) {
+        if (-not $report.Groups[2].Success) { continue }
+        foreach ($item in $report.Groups[2].Value.Split(',')) {
+            if ($item.Trim() -cnotin 'propext','Quot.sound','Classical.choice') { throw $report.Value }
         }
     }
     Write-Output "Checked $($rows.Count) modules and $($names.Count) theorems. See .lake/Audit.log."

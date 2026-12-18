@@ -1,7 +1,5 @@
 import PhysicsDegree
 
-set_option pp.width 240
-
 #check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01.affineComposition
 #print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01.affineComposition
 #check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01.affineInverse

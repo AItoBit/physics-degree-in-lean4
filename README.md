@@ -12,9 +12,11 @@ An undergraduate physics curriculum organized by year, book and chapter. Start w
 
 **Coverage is partial throughout.** Every module starts with a result related to its topic. Some are elementary identities used in a derivation. Others prove a special case, a discrete model or a consequence of stated assumptions. No chapter is claimed complete. The [source inventory](Sources.csv) also records 27 front matter files, 77 supplements and one chapter file containing a bibliography. These have no assigned proof obligations. Original PDFs stay outside Git.
 
+The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines of the three Calculus and three University Physics volumes. Of 401 sections, 100 have a related lemma and 301 have no mapped result. These are topic links only. The other 22 books and guides currently have chapter-level tracking.
+
 ## Verification status
 
-The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for all 515 theorem declarations. The [coverage table](Coverage.csv) lists them by module. Its status column describes how much of the source is represented, independently of compilation.
+The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for all 517 theorem declarations. The [coverage table](Coverage.csv) lists them by module. Its status column describes how much of the source is represented, independently of compilation.
 
 Run `pwsh -File Verify.ps1 -InventoryOnly` to check the inventory separately. This checks names and source structure only.
 

@@ -47,7 +47,7 @@
 "YearOne","UniversityPhysicsVol1","12","Static Equilibrium and Elasticity","PhysicsDegree/YearOne/UniversityPhysicsVol1/Chapter12StaticEquilibriumAndElasticity.lean","2","Partial","torqueOrigin leverBalance"
 "YearOne","UniversityPhysicsVol1","13","Gravitation","PhysicsDegree/YearOne/UniversityPhysicsVol1/Chapter13Gravitation.lean","2","Partial","inverseSquareScaling orbitalSpeed"
 "YearOne","UniversityPhysicsVol1","14","Fluid Mechanics","PhysicsDegree/YearOne/UniversityPhysicsVol1/Chapter14FluidMechanics.lean","2","Partial","hydrostaticDifference continuity"
-"YearOne","UniversityPhysicsVol1","15","Oscillations","PhysicsDegree/YearOne/UniversityPhysicsVol1/Chapter15Oscillations.lean","2","Partial","springSymmetry restoringForce"
+"YearOne","UniversityPhysicsVol1","15","Oscillations","PhysicsDegree/YearOne/UniversityPhysicsVol1/Chapter15Oscillations.lean","4","Partial","springSymmetry restoringForce rotationPreservesEnergy midpointCoefficientIdentity"
 "YearOne","UniversityPhysicsVol1","16","Waves","PhysicsDegree/YearOne/UniversityPhysicsVol1/Chapter16Waves.lean","2","Partial","travelingProfile waveSuperposition"
 "YearOne","UniversityPhysicsVol1","17","Sound","PhysicsDegree/YearOne/UniversityPhysicsVol1/Chapter17Sound.lean","2","Partial","soundSpreading beatPeriod"
 "YearOne","UniversityPhysicsVol2","01","Temperature and Heat","PhysicsDegree/YearOne/UniversityPhysicsVol2/Chapter01TemperatureAndHeat.lean","2","Partial","thermalMixing fahrenheitDifference"

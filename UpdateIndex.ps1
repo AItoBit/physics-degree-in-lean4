@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
-    $audit = @('import PhysicsDegree', '', 'set_option pp.width 240', '')
+    $audit = @('import PhysicsDegree', '')
     $index = foreach ($row in Import-Csv Sources.csv | Where-Object Module) {
         $path = $row.Module.Replace('.', '/') + '.lean'
         $source = Get-Content -Raw -Encoding utf8 -LiteralPath $path

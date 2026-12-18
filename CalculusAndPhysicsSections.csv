@@ -1,0 +1,402 @@
+﻿Year,Book,Section,Title,Chapter module,Status,Related lemmas
+YearOne,CalculusVol1Alternative,1.1,Review of Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01FunctionsAndGraphs,Related result only,affineComposition
+YearOne,CalculusVol1Alternative,1.2,Basic Classes of Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01FunctionsAndGraphs,No result mapped,
+YearOne,CalculusVol1Alternative,1.3,Trigonometric Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01FunctionsAndGraphs,No result mapped,
+YearOne,CalculusVol1Alternative,1.4,Inverse Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01FunctionsAndGraphs,Related result only,affineInverse
+YearOne,CalculusVol1Alternative,1.5,Exponential and Logarithmic Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01FunctionsAndGraphs,No result mapped,
+YearOne,CalculusVol1Alternative,2.1,A Preview of Calculus,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02Limits,No result mapped,
+YearOne,CalculusVol1Alternative,2.2,The Limit of a Function,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02Limits,Related result only,removableFactor
+YearOne,CalculusVol1Alternative,2.3,The Limit Laws,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02Limits,No result mapped,
+YearOne,CalculusVol1Alternative,2.4,Continuity,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02Limits,No result mapped,
+YearOne,CalculusVol1Alternative,2.5,Definition of Limit,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02Limits,Related result only,translationLimit constantLimit
+YearOne,CalculusVol1Alternative,3.1,Defining the Derivative,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,Related result only,squareIncrement squareDerivative affineSlope
+YearOne,CalculusVol1Alternative,3.2,The Derivative as a Function,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,No result mapped,
+YearOne,CalculusVol1Alternative,3.3,Differentiation Rules,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,No result mapped,
+YearOne,CalculusVol1Alternative,3.4,Derivatives as Rates of Change,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,No result mapped,
+YearOne,CalculusVol1Alternative,3.5,Derivatives of Trigonometric Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,No result mapped,
+YearOne,CalculusVol1Alternative,3.6,The Chain Rule,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,No result mapped,
+YearOne,CalculusVol1Alternative,3.7,Derivatives of Inverse Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,No result mapped,
+YearOne,CalculusVol1Alternative,3.8,Implicit Differentiation,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,No result mapped,
+YearOne,CalculusVol1Alternative,3.9,Derivatives of Exponential and Logarithmic Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03Derivatives,No result mapped,
+YearOne,CalculusVol1Alternative,4.1,Related Rates,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,No result mapped,
+YearOne,CalculusVol1Alternative,4.2,Linear Approximations and Differentials,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,No result mapped,
+YearOne,CalculusVol1Alternative,4.3,Maxima and Minima,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,Related result only,vertexMinimum
+YearOne,CalculusVol1Alternative,4.4,The Mean Value Theorem,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,No result mapped,
+YearOne,CalculusVol1Alternative,4.5,Derivatives and the Shape of a Graph,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,No result mapped,
+YearOne,CalculusVol1Alternative,4.6,Limits at Infinity and Asymptotes,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,No result mapped,
+YearOne,CalculusVol1Alternative,4.7,Applied Optimization Problems,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,Related result only,maximumRectangle
+YearOne,CalculusVol1Alternative,4.8,L’Hôpital’s Rule,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,No result mapped,
+YearOne,CalculusVol1Alternative,4.9,Newton’s Method,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,No result mapped,
+YearOne,CalculusVol1Alternative,4.10,Antiderivatives,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04ApplicationsOfDerivatives,No result mapped,
+YearOne,CalculusVol1Alternative,5.1,Approximating Areas,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05Integration,Related result only,rectangleSplit rectangleRefinement affineQuadrature areaLinear
+YearOne,CalculusVol1Alternative,5.2,The Definite Integral,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05Integration,No result mapped,
+YearOne,CalculusVol1Alternative,5.3,The Fundamental Theorem of Calculus,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05Integration,No result mapped,
+YearOne,CalculusVol1Alternative,5.4,Integration Formulas and the Net Change Theorem,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05Integration,No result mapped,
+YearOne,CalculusVol1Alternative,5.5,Substitution,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05Integration,No result mapped,
+YearOne,CalculusVol1Alternative,5.6,Integrals Involving Exponential and Logarithmic Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05Integration,No result mapped,
+YearOne,CalculusVol1Alternative,5.7,Integrals Resulting in Inverse Trigonometric Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05Integration,No result mapped,
+YearOne,CalculusVol1Alternative,6.1,Areas between Curves,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,Related result only,sliceTranslation
+YearOne,CalculusVol1Alternative,6.2,Determining Volumes by Slicing,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,Related result only,washerArea
+YearOne,CalculusVol1Alternative,6.3,Volumes of Revolution: Cylindrical Shells,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol1Alternative,6.4,Arc Length of a Curve and Surface Area,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol1Alternative,6.5,Physical Applications,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol1Alternative,6.6,Moments and Centers of Mass,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol1Alternative,6.7,"Integrals, Exponential Functions, and Logarithms",PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol1Alternative,6.8,Exponential Growth and Decay,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol1Alternative,6.9,Calculus of the Hyperbolic Functions,PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol2,1.1,Approximating Areas,PhysicsDegree.YearOne.CalculusVol2.Chapter01Integration,Related result only,trapezoidRefinement trapezoidLinearity
+YearOne,CalculusVol2,1.2,The Definite Integral,PhysicsDegree.YearOne.CalculusVol2.Chapter01Integration,No result mapped,
+YearOne,CalculusVol2,1.3,The Fundamental Theorem of Calculus,PhysicsDegree.YearOne.CalculusVol2.Chapter01Integration,No result mapped,
+YearOne,CalculusVol2,1.4,Integration Formulas and the Net Change Theorem,PhysicsDegree.YearOne.CalculusVol2.Chapter01Integration,No result mapped,
+YearOne,CalculusVol2,1.5,Substitution,PhysicsDegree.YearOne.CalculusVol2.Chapter01Integration,No result mapped,
+YearOne,CalculusVol2,1.6,Integrals Involving Exponential and Logarithmic Functions,PhysicsDegree.YearOne.CalculusVol2.Chapter01Integration,No result mapped,
+YearOne,CalculusVol2,1.7,Integrals Resulting in Inverse Trigonometric Functions,PhysicsDegree.YearOne.CalculusVol2.Chapter01Integration,No result mapped,
+YearOne,CalculusVol2,2.1,Areas between Curves,PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol2,2.2,Determining Volumes by Slicing,PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol2,2.3,Volumes of Revolution: Cylindrical Shells,PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,Related result only,shellVolume
+YearOne,CalculusVol2,2.4,Arc Length of a Curve and Surface Area,PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol2,2.5,Physical Applications,PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol2,2.6,Moments and Centers of Mass,PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,Related result only,centroidBalance
+YearOne,CalculusVol2,2.7,"Integrals, Exponential Functions, and Logarithms",PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol2,2.8,Exponential Growth and Decay,PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol2,2.9,Calculus of the Hyperbolic Functions,PhysicsDegree.YearOne.CalculusVol2.Chapter02ApplicationsOfIntegration,No result mapped,
+YearOne,CalculusVol2,3.1,Integration by Parts,PhysicsDegree.YearOne.CalculusVol2.Chapter03TechniquesOfIntegration,Related result only,summationByParts
+YearOne,CalculusVol2,3.2,Trigonometric Integrals,PhysicsDegree.YearOne.CalculusVol2.Chapter03TechniquesOfIntegration,No result mapped,
+YearOne,CalculusVol2,3.3,Trigonometric Substitution,PhysicsDegree.YearOne.CalculusVol2.Chapter03TechniquesOfIntegration,No result mapped,
+YearOne,CalculusVol2,3.4,Partial Fractions,PhysicsDegree.YearOne.CalculusVol2.Chapter03TechniquesOfIntegration,Related result only,partialFractions
+YearOne,CalculusVol2,3.5,Other Strategies for Integration,PhysicsDegree.YearOne.CalculusVol2.Chapter03TechniquesOfIntegration,No result mapped,
+YearOne,CalculusVol2,3.6,Numerical Integration,PhysicsDegree.YearOne.CalculusVol2.Chapter03TechniquesOfIntegration,No result mapped,
+YearOne,CalculusVol2,3.7,Improper Integrals,PhysicsDegree.YearOne.CalculusVol2.Chapter03TechniquesOfIntegration,No result mapped,
+YearOne,CalculusVol2,4.1,Basics of Differential Equations,PhysicsDegree.YearOne.CalculusVol2.Chapter04IntroductionToDifferentialEquations,No result mapped,
+YearOne,CalculusVol2,4.2,Direction Fields and Numerical Methods,PhysicsDegree.YearOne.CalculusVol2.Chapter04IntroductionToDifferentialEquations,No result mapped,
+YearOne,CalculusVol2,4.3,Separable Equations,PhysicsDegree.YearOne.CalculusVol2.Chapter04IntroductionToDifferentialEquations,No result mapped,
+YearOne,CalculusVol2,4.4,The Logistic Equation,PhysicsDegree.YearOne.CalculusVol2.Chapter04IntroductionToDifferentialEquations,Related result only,logisticSymmetry eulerEquilibria
+YearOne,CalculusVol2,4.5,First-order Linear Equations,PhysicsDegree.YearOne.CalculusVol2.Chapter04IntroductionToDifferentialEquations,No result mapped,
+YearOne,CalculusVol2,5.1,Sequences,PhysicsDegree.YearOne.CalculusVol2.Chapter05SequencesAndSeries,No result mapped,
+YearOne,CalculusVol2,5.2,Infinite Series,PhysicsDegree.YearOne.CalculusVol2.Chapter05SequencesAndSeries,Related result only,geometricSum finiteGeometricSum geometricClosedForm
+YearOne,CalculusVol2,5.3,The Divergence and Integral Tests,PhysicsDegree.YearOne.CalculusVol2.Chapter05SequencesAndSeries,No result mapped,
+YearOne,CalculusVol2,5.4,Comparison Tests,PhysicsDegree.YearOne.CalculusVol2.Chapter05SequencesAndSeries,No result mapped,
+YearOne,CalculusVol2,5.5,Alternating Series,PhysicsDegree.YearOne.CalculusVol2.Chapter05SequencesAndSeries,No result mapped,
+YearOne,CalculusVol2,5.6,Ratio and Root Tests,PhysicsDegree.YearOne.CalculusVol2.Chapter05SequencesAndSeries,No result mapped,
+YearOne,CalculusVol2,6.1,Power Series and Functions,PhysicsDegree.YearOne.CalculusVol2.Chapter06PowerSeries,Related result only,geometricRemainder
+YearOne,CalculusVol2,6.2,Properties of Power Series,PhysicsDegree.YearOne.CalculusVol2.Chapter06PowerSeries,Related result only,quadraticProduct
+YearOne,CalculusVol2,6.3,Taylor and Maclaurin Series,PhysicsDegree.YearOne.CalculusVol2.Chapter06PowerSeries,No result mapped,
+YearOne,CalculusVol2,6.4,Working with Taylor Series,PhysicsDegree.YearOne.CalculusVol2.Chapter06PowerSeries,No result mapped,
+YearOne,CalculusVol2,7.1,Parametric Equations,PhysicsDegree.YearOne.CalculusVol2.Chapter07ParametricEquationsAndPolarCoordinates,No result mapped,
+YearOne,CalculusVol2,7.2,Calculus of Parametric Curves,PhysicsDegree.YearOne.CalculusVol2.Chapter07ParametricEquationsAndPolarCoordinates,No result mapped,
+YearOne,CalculusVol2,7.3,Polar Coordinates,PhysicsDegree.YearOne.CalculusVol2.Chapter07ParametricEquationsAndPolarCoordinates,Related result only,polarRadius polarAntipode
+YearOne,CalculusVol2,7.4,Area and Arc Length in Polar Coordinates,PhysicsDegree.YearOne.CalculusVol2.Chapter07ParametricEquationsAndPolarCoordinates,No result mapped,
+YearOne,CalculusVol2,7.5,Conic Sections,PhysicsDegree.YearOne.CalculusVol2.Chapter07ParametricEquationsAndPolarCoordinates,No result mapped,
+YearOne,CalculusVol3,1.1,Parametric Equations,PhysicsDegree.YearOne.CalculusVol3.Chapter01ParametricEquationsAndPolarCoordinates,Related result only,parabolaElimination rationalCircle
+YearOne,CalculusVol3,1.2,Calculus of Parametric Curves,PhysicsDegree.YearOne.CalculusVol3.Chapter01ParametricEquationsAndPolarCoordinates,No result mapped,
+YearOne,CalculusVol3,1.3,Polar Coordinates,PhysicsDegree.YearOne.CalculusVol3.Chapter01ParametricEquationsAndPolarCoordinates,No result mapped,
+YearOne,CalculusVol3,1.4,Area and Arc Length in Polar Coordinates,PhysicsDegree.YearOne.CalculusVol3.Chapter01ParametricEquationsAndPolarCoordinates,No result mapped,
+YearOne,CalculusVol3,1.5,Conic Sections,PhysicsDegree.YearOne.CalculusVol3.Chapter01ParametricEquationsAndPolarCoordinates,No result mapped,
+YearOne,CalculusVol3,2.1,Vectors in the Plane,PhysicsDegree.YearOne.CalculusVol3.Chapter02VectorsInSpace,No result mapped,
+YearOne,CalculusVol3,2.2,Vectors in Three Dimensions,PhysicsDegree.YearOne.CalculusVol3.Chapter02VectorsInSpace,No result mapped,
+YearOne,CalculusVol3,2.3,The Dot Product,PhysicsDegree.YearOne.CalculusVol3.Chapter02VectorsInSpace,No result mapped,
+YearOne,CalculusVol3,2.4,The Cross Product,PhysicsDegree.YearOne.CalculusVol3.Chapter02VectorsInSpace,Related result only,crossOrthogonal lagrangeIdentity
+YearOne,CalculusVol3,2.5,Equations of Lines and Planes in Space,PhysicsDegree.YearOne.CalculusVol3.Chapter02VectorsInSpace,No result mapped,
+YearOne,CalculusVol3,2.6,Quadric Surfaces,PhysicsDegree.YearOne.CalculusVol3.Chapter02VectorsInSpace,No result mapped,
+YearOne,CalculusVol3,2.7,Cylindrical and Spherical Coordinates,PhysicsDegree.YearOne.CalculusVol3.Chapter02VectorsInSpace,No result mapped,
+YearOne,CalculusVol3,3.1,Vector-Valued Functions and Space Curves,PhysicsDegree.YearOne.CalculusVol3.Chapter03VectorValuedFunctions,Related result only,lineIncrement
+YearOne,CalculusVol3,3.2,Calculus of Vector-Valued Functions,PhysicsDegree.YearOne.CalculusVol3.Chapter03VectorValuedFunctions,No result mapped,
+YearOne,CalculusVol3,3.3,Arc Length and Curvature,PhysicsDegree.YearOne.CalculusVol3.Chapter03VectorValuedFunctions,No result mapped,
+YearOne,CalculusVol3,3.4,Motion in Space,PhysicsDegree.YearOne.CalculusVol3.Chapter03VectorValuedFunctions,Related result only,velocityMidpoint
+YearOne,CalculusVol3,4.1,Functions of Several Variables,PhysicsDegree.YearOne.CalculusVol3.Chapter04DifferentiationOfFunctionsOfSeveralVariables,No result mapped,
+YearOne,CalculusVol3,4.2,Limits and Continuity,PhysicsDegree.YearOne.CalculusVol3.Chapter04DifferentiationOfFunctionsOfSeveralVariables,No result mapped,
+YearOne,CalculusVol3,4.3,Partial Derivatives,PhysicsDegree.YearOne.CalculusVol3.Chapter04DifferentiationOfFunctionsOfSeveralVariables,Related result only,mixedDifference
+YearOne,CalculusVol3,4.4,Tangent Planes and Linear Approximations,PhysicsDegree.YearOne.CalculusVol3.Chapter04DifferentiationOfFunctionsOfSeveralVariables,Related result only,bilinearRemainder
+YearOne,CalculusVol3,4.5,The Chain Rule,PhysicsDegree.YearOne.CalculusVol3.Chapter04DifferentiationOfFunctionsOfSeveralVariables,No result mapped,
+YearOne,CalculusVol3,4.6,Directional Derivatives and the Gradient,PhysicsDegree.YearOne.CalculusVol3.Chapter04DifferentiationOfFunctionsOfSeveralVariables,No result mapped,
+YearOne,CalculusVol3,4.7,Maxima/Minima Problems,PhysicsDegree.YearOne.CalculusVol3.Chapter04DifferentiationOfFunctionsOfSeveralVariables,No result mapped,
+YearOne,CalculusVol3,4.8,Lagrange Multipliers,PhysicsDegree.YearOne.CalculusVol3.Chapter04DifferentiationOfFunctionsOfSeveralVariables,No result mapped,
+YearOne,CalculusVol3,5.1,Double Integrals over Rectangular Regions,PhysicsDegree.YearOne.CalculusVol3.Chapter05MultipleIntegration,Related result only,gridSumOrder
+YearOne,CalculusVol3,5.2,Double Integrals over General Regions,PhysicsDegree.YearOne.CalculusVol3.Chapter05MultipleIntegration,No result mapped,
+YearOne,CalculusVol3,5.3,Double Integrals in Polar Coordinates,PhysicsDegree.YearOne.CalculusVol3.Chapter05MultipleIntegration,No result mapped,
+YearOne,CalculusVol3,5.4,Triple Integrals,PhysicsDegree.YearOne.CalculusVol3.Chapter05MultipleIntegration,No result mapped,
+YearOne,CalculusVol3,5.5,Triple Integrals in Cylindrical and Spherical Coordinates,PhysicsDegree.YearOne.CalculusVol3.Chapter05MultipleIntegration,No result mapped,
+YearOne,CalculusVol3,5.6,Calculating Centers of Mass and Moments of Inertia,PhysicsDegree.YearOne.CalculusVol3.Chapter05MultipleIntegration,No result mapped,
+YearOne,CalculusVol3,5.7,Change of Variables in Multiple Integrals,PhysicsDegree.YearOne.CalculusVol3.Chapter05MultipleIntegration,Related result only,rectangleJacobian
+YearOne,CalculusVol3,6.1,Vector Fields,PhysicsDegree.YearOne.CalculusVol3.Chapter06VectorCalculus,No result mapped,
+YearOne,CalculusVol3,6.2,Line Integrals,PhysicsDegree.YearOne.CalculusVol3.Chapter06VectorCalculus,No result mapped,
+YearOne,CalculusVol3,6.3,Conservative Vector Fields,PhysicsDegree.YearOne.CalculusVol3.Chapter06VectorCalculus,Related result only,potentialTelescopes
+YearOne,CalculusVol3,6.4,Green’s Theorem,PhysicsDegree.YearOne.CalculusVol3.Chapter06VectorCalculus,No result mapped,
+YearOne,CalculusVol3,6.5,Divergence and Curl,PhysicsDegree.YearOne.CalculusVol3.Chapter06VectorCalculus,Related result only,discreteCurl
+YearOne,CalculusVol3,6.6,Surface Integrals,PhysicsDegree.YearOne.CalculusVol3.Chapter06VectorCalculus,No result mapped,
+YearOne,CalculusVol3,6.7,Stokes’ Theorem,PhysicsDegree.YearOne.CalculusVol3.Chapter06VectorCalculus,No result mapped,
+YearOne,CalculusVol3,6.8,The Divergence Theorem,PhysicsDegree.YearOne.CalculusVol3.Chapter06VectorCalculus,No result mapped,
+YearOne,CalculusVol3,7.1,Second-Order Linear Equations,PhysicsDegree.YearOne.CalculusVol3.Chapter07SecondOrderDifferentialEquations,Related result only,recurrenceSuperposition
+YearOne,CalculusVol3,7.2,Nonhomogeneous Linear Equations,PhysicsDegree.YearOne.CalculusVol3.Chapter07SecondOrderDifferentialEquations,No result mapped,
+YearOne,CalculusVol3,7.3,Applications,PhysicsDegree.YearOne.CalculusVol3.Chapter07SecondOrderDifferentialEquations,Related result only,oscillatorRecurrence
+YearOne,CalculusVol3,7.4,Series Solutions of Differential Equations,PhysicsDegree.YearOne.CalculusVol3.Chapter07SecondOrderDifferentialEquations,No result mapped,
+YearOne,UniversityPhysicsVol1,1.1,The Scope and Scale of Physics,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01UnitsAndMeasurement,No result mapped,
+YearOne,UniversityPhysicsVol1,1.2,Units and Standards,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01UnitsAndMeasurement,No result mapped,
+YearOne,UniversityPhysicsVol1,1.3,Unit Conversion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01UnitsAndMeasurement,Related result only,kilometersToCentimeters areaConversion
+YearOne,UniversityPhysicsVol1,1.4,Dimensional Analysis,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01UnitsAndMeasurement,No result mapped,
+YearOne,UniversityPhysicsVol1,1.5,Estimates and Fermi Calculations,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01UnitsAndMeasurement,No result mapped,
+YearOne,UniversityPhysicsVol1,1.6,Significant Figures,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01UnitsAndMeasurement,No result mapped,
+YearOne,UniversityPhysicsVol1,1.7,Solving Problems in Physics,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01UnitsAndMeasurement,No result mapped,
+YearOne,UniversityPhysicsVol1,2.1,Scalars and Vectors,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter02Vectors,No result mapped,
+YearOne,UniversityPhysicsVol1,2.2,Coordinate Systems and Components of a Vector,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter02Vectors,No result mapped,
+YearOne,UniversityPhysicsVol1,2.3,Algebra of Vectors,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter02Vectors,Related result only,parallelogramLaw
+YearOne,UniversityPhysicsVol1,2.4,Products of Vectors,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter02Vectors,Related result only,orthogonalPythagoras
+YearOne,UniversityPhysicsVol1,3.1,"Position, Displacement, and Average Velocity",PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03MotionAlongAStraightLine,No result mapped,
+YearOne,UniversityPhysicsVol1,3.2,Instantaneous Velocity and Speed,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03MotionAlongAStraightLine,No result mapped,
+YearOne,UniversityPhysicsVol1,3.3,Average and Instantaneous Acceleration,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03MotionAlongAStraightLine,No result mapped,
+YearOne,UniversityPhysicsVol1,3.4,Motion with Constant Acceleration,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03MotionAlongAStraightLine,Related result only,constantAcceleration meanVelocity advanceComposition reverseMotion kinematicInvariant
+YearOne,UniversityPhysicsVol1,3.5,Free Fall,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03MotionAlongAStraightLine,No result mapped,
+YearOne,UniversityPhysicsVol1,3.6,Finding Velocity and Displacement from Acceleration,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03MotionAlongAStraightLine,No result mapped,
+YearOne,UniversityPhysicsVol1,4.1,Displacement and Velocity Vectors,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04MotionInTwoAndThreeDimensions,No result mapped,
+YearOne,UniversityPhysicsVol1,4.2,Acceleration Vector,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04MotionInTwoAndThreeDimensions,No result mapped,
+YearOne,UniversityPhysicsVol1,4.3,Projectile Motion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04MotionInTwoAndThreeDimensions,Related result only,projectileSymmetry trajectoryElimination
+YearOne,UniversityPhysicsVol1,4.4,Uniform Circular Motion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04MotionInTwoAndThreeDimensions,No result mapped,
+YearOne,UniversityPhysicsVol1,4.5,Relative Motion in One and Two Dimensions,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04MotionInTwoAndThreeDimensions,No result mapped,
+YearOne,UniversityPhysicsVol1,5.1,Forces,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05NewtonsLawsOfMotion,No result mapped,
+YearOne,UniversityPhysicsVol1,5.2,Newton's First Law,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05NewtonsLawsOfMotion,No result mapped,
+YearOne,UniversityPhysicsVol1,5.3,Newton's Second Law,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05NewtonsLawsOfMotion,No result mapped,
+YearOne,UniversityPhysicsVol1,5.4,Mass and Weight,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05NewtonsLawsOfMotion,No result mapped,
+YearOne,UniversityPhysicsVol1,5.5,Newton’s Third Law,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05NewtonsLawsOfMotion,Related result only,internalForces thirdLawMomentum
+YearOne,UniversityPhysicsVol1,5.6,Common Forces,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05NewtonsLawsOfMotion,No result mapped,
+YearOne,UniversityPhysicsVol1,5.7,Drawing Free-Body Diagrams,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05NewtonsLawsOfMotion,No result mapped,
+YearOne,UniversityPhysicsVol1,6.1,Solving Problems with Newton’s Laws,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter06ApplicationsOfNewtonsLaws,Related result only,atwoodBalance atwoodTension
+YearOne,UniversityPhysicsVol1,6.2,Friction,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter06ApplicationsOfNewtonsLaws,No result mapped,
+YearOne,UniversityPhysicsVol1,6.3,Centripetal Force,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter06ApplicationsOfNewtonsLaws,No result mapped,
+YearOne,UniversityPhysicsVol1,6.4,Drag Force and Terminal Speed,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter06ApplicationsOfNewtonsLaws,No result mapped,
+YearOne,UniversityPhysicsVol1,7.1,Work,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07WorkAndKineticEnergy,No result mapped,
+YearOne,UniversityPhysicsVol1,7.2,Kinetic Energy,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07WorkAndKineticEnergy,Related result only,workAdditivity
+YearOne,UniversityPhysicsVol1,7.3,Work-Energy Theorem,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07WorkAndKineticEnergy,Related result only,workEnergy workFromMotion
+YearOne,UniversityPhysicsVol1,7.4,Power,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07WorkAndKineticEnergy,No result mapped,
+YearOne,UniversityPhysicsVol1,8.1,Potential Energy of a System,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter08PotentialEnergyAndConservationOfEnergy,No result mapped,
+YearOne,UniversityPhysicsVol1,8.2,Conservative and Non-Conservative Forces,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter08PotentialEnergyAndConservationOfEnergy,No result mapped,
+YearOne,UniversityPhysicsVol1,8.3,Conservation of Energy,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter08PotentialEnergyAndConservationOfEnergy,Related result only,energyTransfer freeFallEnergy
+YearOne,UniversityPhysicsVol1,8.4,Potential Energy Diagrams and Stability,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter08PotentialEnergyAndConservationOfEnergy,No result mapped,
+YearOne,UniversityPhysicsVol1,8.5,Sources of Energy,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter08PotentialEnergyAndConservationOfEnergy,No result mapped,
+YearOne,UniversityPhysicsVol1,9.1,Linear Momentum,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09LinearMomentumAndCollisions,No result mapped,
+YearOne,UniversityPhysicsVol1,9.2,Impulse and Collisions,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09LinearMomentumAndCollisions,No result mapped,
+YearOne,UniversityPhysicsVol1,9.3,Conservation of Linear Momentum,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09LinearMomentumAndCollisions,Related result only,collisionImpulse
+YearOne,UniversityPhysicsVol1,9.4,Types of Collisions,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09LinearMomentumAndCollisions,Related result only,inelasticLoss
+YearOne,UniversityPhysicsVol1,9.5,Collisions in Multiple Dimensions,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09LinearMomentumAndCollisions,No result mapped,
+YearOne,UniversityPhysicsVol1,9.6,Center of Mass,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09LinearMomentumAndCollisions,No result mapped,
+YearOne,UniversityPhysicsVol1,9.7,Rocket Propulsion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09LinearMomentumAndCollisions,No result mapped,
+YearOne,UniversityPhysicsVol1,10.1,Rotational Variables,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10FixedAxisRotation,No result mapped,
+YearOne,UniversityPhysicsVol1,10.2,Rotation with Constant Angular Acceleration,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10FixedAxisRotation,No result mapped,
+YearOne,UniversityPhysicsVol1,10.3,Relating Angular and Translational Quantities,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10FixedAxisRotation,No result mapped,
+YearOne,UniversityPhysicsVol1,10.4,Moment of Inertia and Rotational Kinetic Energy,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10FixedAxisRotation,Related result only,rotationalEnergy
+YearOne,UniversityPhysicsVol1,10.5,Calculating Moments of Inertia,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10FixedAxisRotation,Related result only,parallelAxis
+YearOne,UniversityPhysicsVol1,10.6,Torque,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10FixedAxisRotation,No result mapped,
+YearOne,UniversityPhysicsVol1,10.7,Newton’s Second Law for Rotation,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10FixedAxisRotation,No result mapped,
+YearOne,UniversityPhysicsVol1,10.8,Work and Power for Rotational Motion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10FixedAxisRotation,No result mapped,
+YearOne,UniversityPhysicsVol1,11.1,Rolling Motion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter11AngularMomentum,No result mapped,
+YearOne,UniversityPhysicsVol1,11.2,Angular Momentum,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter11AngularMomentum,Related result only,angularImpulse radialForceTorque
+YearOne,UniversityPhysicsVol1,11.3,Conservation of Angular Momentum,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter11AngularMomentum,No result mapped,
+YearOne,UniversityPhysicsVol1,11.4,Precession of a Gyroscope,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter11AngularMomentum,No result mapped,
+YearOne,UniversityPhysicsVol1,12.1,Conditions for Static Equilibrium,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter12StaticEquilibriumAndElasticity,Related result only,torqueOrigin
+YearOne,UniversityPhysicsVol1,12.2,Examples of Static Equilibrium,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter12StaticEquilibriumAndElasticity,Related result only,leverBalance
+YearOne,UniversityPhysicsVol1,12.3,"Stress, Strain, and Elastic Modulus",PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter12StaticEquilibriumAndElasticity,No result mapped,
+YearOne,UniversityPhysicsVol1,12.4,Elasticity and Plasticity,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter12StaticEquilibriumAndElasticity,No result mapped,
+YearOne,UniversityPhysicsVol1,13.1,Newton's Law of Universal Gravitation,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13Gravitation,Related result only,inverseSquareScaling
+YearOne,UniversityPhysicsVol1,13.2,Gravitation Near Earth's Surface,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13Gravitation,No result mapped,
+YearOne,UniversityPhysicsVol1,13.3,Gravitational Potential Energy and Total Energy,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13Gravitation,No result mapped,
+YearOne,UniversityPhysicsVol1,13.4,Satellite Orbits and Energy,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13Gravitation,Related result only,orbitalSpeed
+YearOne,UniversityPhysicsVol1,13.5,Kepler's Laws of Planetary Motion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13Gravitation,No result mapped,
+YearOne,UniversityPhysicsVol1,13.6,Tidal Forces,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13Gravitation,No result mapped,
+YearOne,UniversityPhysicsVol1,13.7,Einstein's Theory of Gravity,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13Gravitation,No result mapped,
+YearOne,UniversityPhysicsVol1,14.1,"Fluids, Density, and Pressure",PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14FluidMechanics,Related result only,hydrostaticDifference
+YearOne,UniversityPhysicsVol1,14.2,Measuring Pressure,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14FluidMechanics,No result mapped,
+YearOne,UniversityPhysicsVol1,14.3,Pascal's Principle and Hydraulics,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14FluidMechanics,No result mapped,
+YearOne,UniversityPhysicsVol1,14.4,Archimedes’ Principle and Buoyancy,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14FluidMechanics,No result mapped,
+YearOne,UniversityPhysicsVol1,14.5,Fluid Dynamics,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14FluidMechanics,Related result only,continuity
+YearOne,UniversityPhysicsVol1,14.6,Bernoulli’s Equation,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14FluidMechanics,No result mapped,
+YearOne,UniversityPhysicsVol1,14.7,Viscosity and Turbulence,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14FluidMechanics,No result mapped,
+YearOne,UniversityPhysicsVol1,15.1,Simple Harmonic Motion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15Oscillations,No result mapped,
+YearOne,UniversityPhysicsVol1,15.2,Energy in Simple Harmonic Motion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15Oscillations,Related result only,springSymmetry restoringForce rotationPreservesEnergy midpointCoefficientIdentity
+YearOne,UniversityPhysicsVol1,15.3,Comparing Simple Harmonic Motion and Circular Motion,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15Oscillations,No result mapped,
+YearOne,UniversityPhysicsVol1,15.4,Pendulums,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15Oscillations,No result mapped,
+YearOne,UniversityPhysicsVol1,15.5,Damped Oscillations,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15Oscillations,No result mapped,
+YearOne,UniversityPhysicsVol1,15.6,Forced Oscillations,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15Oscillations,No result mapped,
+YearOne,UniversityPhysicsVol1,16.1,Traveling Waves,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16Waves,Related result only,travelingProfile
+YearOne,UniversityPhysicsVol1,16.2,Mathematics of Waves,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16Waves,No result mapped,
+YearOne,UniversityPhysicsVol1,16.3,Wave Speed on a Stretched String,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16Waves,No result mapped,
+YearOne,UniversityPhysicsVol1,16.4,Energy and Power of a Wave,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16Waves,No result mapped,
+YearOne,UniversityPhysicsVol1,16.5,Interference of Waves,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16Waves,Related result only,waveSuperposition
+YearOne,UniversityPhysicsVol1,16.6,Standing Waves and Resonance,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16Waves,No result mapped,
+YearOne,UniversityPhysicsVol1,17.1,Sound Waves,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17Sound,No result mapped,
+YearOne,UniversityPhysicsVol1,17.2,Speed of Sound,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17Sound,No result mapped,
+YearOne,UniversityPhysicsVol1,17.3,Sound Intensity,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17Sound,Related result only,soundSpreading
+YearOne,UniversityPhysicsVol1,17.4,Normal Modes of a Standing Sound Wave,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17Sound,No result mapped,
+YearOne,UniversityPhysicsVol1,17.5,Sources of Musical Sound,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17Sound,No result mapped,
+YearOne,UniversityPhysicsVol1,17.6,Beats,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17Sound,Related result only,beatPeriod
+YearOne,UniversityPhysicsVol1,17.7,The Doppler Effect,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17Sound,No result mapped,
+YearOne,UniversityPhysicsVol1,17.8,Shock Waves,PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17Sound,No result mapped,
+YearOne,UniversityPhysicsVol2,1.1,Temperature and Thermal Equilibrium,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter01TemperatureAndHeat,No result mapped,
+YearOne,UniversityPhysicsVol2,1.2,Thermometers and Temperature Scales,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter01TemperatureAndHeat,Related result only,fahrenheitDifference
+YearOne,UniversityPhysicsVol2,1.3,Thermal Expansion,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter01TemperatureAndHeat,No result mapped,
+YearOne,UniversityPhysicsVol2,1.4,"Heat Transfer, Specific Heat, and Calorimetry",PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter01TemperatureAndHeat,Related result only,thermalMixing
+YearOne,UniversityPhysicsVol2,1.5,Phase Changes,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter01TemperatureAndHeat,No result mapped,
+YearOne,UniversityPhysicsVol2,1.6,Mechanisms of Heat Transfer,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter01TemperatureAndHeat,No result mapped,
+YearOne,UniversityPhysicsVol2,2.1,Molecular Model of an Ideal Gas,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter02TheKineticTheoryOfGases,Related result only,isothermalCompression
+YearOne,UniversityPhysicsVol2,2.2,"Pressure, Temperature, and RMS Speed",PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter02TheKineticTheoryOfGases,Related result only,gasEnergy
+YearOne,UniversityPhysicsVol2,2.3,Heat Capacity and Equipartition of Energy,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter02TheKineticTheoryOfGases,No result mapped,
+YearOne,UniversityPhysicsVol2,2.4,Distribution of Molecular Speeds,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter02TheKineticTheoryOfGases,No result mapped,
+YearOne,UniversityPhysicsVol2,3.1,Thermodynamic Systems,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter03TheFirstLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,3.2,"Work, Heat, and Internal Energy",PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter03TheFirstLawOfThermodynamics,Related result only,isobaricWork
+YearOne,UniversityPhysicsVol2,3.3,First Law of Thermodynamics,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter03TheFirstLawOfThermodynamics,Related result only,cycleBalance
+YearOne,UniversityPhysicsVol2,3.4,Thermodynamic Processes,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter03TheFirstLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,3.5,Heat Capacities of an Ideal Gas,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter03TheFirstLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,3.6,Adiabatic Processes for an Ideal Gas,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter03TheFirstLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,4.1,Reversible and Irreversible Processes,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04TheSecondLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,4.2,Heat Engines,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04TheSecondLawOfThermodynamics,Related result only,engineBound
+YearOne,UniversityPhysicsVol2,4.3,Refrigerators and Heat Pumps,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04TheSecondLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,4.4,Statements of the Second Law of Thermodynamics,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04TheSecondLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,4.5,The Carnot Cycle,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04TheSecondLawOfThermodynamics,Related result only,carnotEfficiency
+YearOne,UniversityPhysicsVol2,4.6,Entropy,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04TheSecondLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,4.7,Entropy on a Microscopic Scale,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04TheSecondLawOfThermodynamics,No result mapped,
+YearOne,UniversityPhysicsVol2,5.1,Electric Charge,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05ElectricChargesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,5.2,"Conductors, Insulators, and Charging by Induction",PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05ElectricChargesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,5.3,Coulomb's Law,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05ElectricChargesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,5.4,Electric Field,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05ElectricChargesAndFields,Related result only,fieldSuperposition
+YearOne,UniversityPhysicsVol2,5.5,Calculating Electric Fields of Charge Distributions,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05ElectricChargesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,5.6,Electric Field Lines,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05ElectricChargesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,5.7,Electric Dipoles,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05ElectricChargesAndFields,Related result only,dipoleMoment
+YearOne,UniversityPhysicsVol2,6.1,Electric Flux,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter06GaussLaw,Related result only,closedBoxFlux
+YearOne,UniversityPhysicsVol2,6.2,Explaining Gauss’s Law,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter06GaussLaw,Related result only,gaussianShell
+YearOne,UniversityPhysicsVol2,6.3,Applying Gauss’s Law,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter06GaussLaw,No result mapped,
+YearOne,UniversityPhysicsVol2,6.4,Conductors in Electrostatic Equilibrium,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter06GaussLaw,No result mapped,
+YearOne,UniversityPhysicsVol2,7.1,Electric Potential Energy,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter07ElectricPotential,No result mapped,
+YearOne,UniversityPhysicsVol2,7.2,Electric Potential and Potential Difference,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter07ElectricPotential,Related result only,potentialWork
+YearOne,UniversityPhysicsVol2,7.3,Calculations of Electric Potential,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter07ElectricPotential,No result mapped,
+YearOne,UniversityPhysicsVol2,7.4,Determining Field from Potential,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter07ElectricPotential,No result mapped,
+YearOne,UniversityPhysicsVol2,7.5,Equipotential Surfaces and Conductors,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter07ElectricPotential,Related result only,equipotential
+YearOne,UniversityPhysicsVol2,7.6,Applications of Electrostatics,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter07ElectricPotential,No result mapped,
+YearOne,UniversityPhysicsVol2,8.1,Capacitors and Capacitance,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter08Capacitance,No result mapped,
+YearOne,UniversityPhysicsVol2,8.2,Capacitors in Series and in Parallel,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter08Capacitance,Related result only,parallelCapacitance seriesCapacitance
+YearOne,UniversityPhysicsVol2,8.3,Energy Stored in a Capacitor,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter08Capacitance,No result mapped,
+YearOne,UniversityPhysicsVol2,8.4,Capacitor with a Dielectric,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter08Capacitance,No result mapped,
+YearOne,UniversityPhysicsVol2,8.5,Molecular Model of a Dielectric,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter08Capacitance,No result mapped,
+YearOne,UniversityPhysicsVol2,9.1,Electrical Current,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter09CurrentAndResistance,Related result only,driftCharge
+YearOne,UniversityPhysicsVol2,9.2,Model of Conduction in Metals,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter09CurrentAndResistance,No result mapped,
+YearOne,UniversityPhysicsVol2,9.3,Resistivity and Resistance,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter09CurrentAndResistance,No result mapped,
+YearOne,UniversityPhysicsVol2,9.4,Ohm's Law,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter09CurrentAndResistance,No result mapped,
+YearOne,UniversityPhysicsVol2,9.5,Electrical Energy and Power,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter09CurrentAndResistance,Related result only,joulePower
+YearOne,UniversityPhysicsVol2,9.6,Superconductors,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter09CurrentAndResistance,No result mapped,
+YearOne,UniversityPhysicsVol2,10.1,Electromotive Force,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10DirectCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,10.2,Resistors in Series and Parallel,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10DirectCurrentCircuits,Related result only,seriesResistance parallelResistance
+YearOne,UniversityPhysicsVol2,10.3,Kirchhoff's Rules,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10DirectCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,10.4,Electrical Measuring Instruments,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10DirectCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,10.5,RC Circuits,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10DirectCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,10.6,Household Wiring and Electrical Safety,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10DirectCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,11.1,Magnetism and Its Historical Discoveries,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11MagneticForcesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,11.2,Magnetic Fields and Lines,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11MagneticForcesAndFields,Related result only,magneticPower lorentzOrthogonal
+YearOne,UniversityPhysicsVol2,11.3,Motion of a Charged Particle in a Magnetic Field,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11MagneticForcesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,11.4,Magnetic Force on a Current-Carrying Conductor,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11MagneticForcesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,11.5,Force and Torque on a Current Loop,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11MagneticForcesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,11.6,The Hall Effect,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11MagneticForcesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,11.7,Applications of Magnetic Forces and Fields,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11MagneticForcesAndFields,No result mapped,
+YearOne,UniversityPhysicsVol2,12.1,The Biot-Savart Law,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12SourcesOfMagneticFields,No result mapped,
+YearOne,UniversityPhysicsVol2,12.2,Magnetic Field Due to a Thin Straight Wire,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12SourcesOfMagneticFields,Related result only,wireField
+YearOne,UniversityPhysicsVol2,12.3,Magnetic Force between Two Parallel Currents,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12SourcesOfMagneticFields,No result mapped,
+YearOne,UniversityPhysicsVol2,12.4,Magnetic Field of a Current Loop,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12SourcesOfMagneticFields,No result mapped,
+YearOne,UniversityPhysicsVol2,12.5,Ampère’s Law,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12SourcesOfMagneticFields,Related result only,ampereDifference
+YearOne,UniversityPhysicsVol2,12.6,Solenoids and Toroids,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12SourcesOfMagneticFields,No result mapped,
+YearOne,UniversityPhysicsVol2,12.7,Magnetism in Matter,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12SourcesOfMagneticFields,No result mapped,
+YearOne,UniversityPhysicsVol2,13.1,Faraday’s Law,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13ElectromagneticInduction,Related result only,fluxReversal inductionTelescopes
+YearOne,UniversityPhysicsVol2,13.2,Lenz's Law,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13ElectromagneticInduction,No result mapped,
+YearOne,UniversityPhysicsVol2,13.3,Motional Emf,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13ElectromagneticInduction,No result mapped,
+YearOne,UniversityPhysicsVol2,13.4,Induced Electric Fields,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13ElectromagneticInduction,No result mapped,
+YearOne,UniversityPhysicsVol2,13.5,Eddy Currents,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13ElectromagneticInduction,No result mapped,
+YearOne,UniversityPhysicsVol2,13.6,Electric Generators and Back Emf,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13ElectromagneticInduction,No result mapped,
+YearOne,UniversityPhysicsVol2,13.7,Applications of Electromagnetic Induction,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13ElectromagneticInduction,No result mapped,
+YearOne,UniversityPhysicsVol2,14.1,Mutual Inductance,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter14Inductance,Related result only,mutualEnergy
+YearOne,UniversityPhysicsVol2,14.2,Self-Inductance and Inductors,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter14Inductance,No result mapped,
+YearOne,UniversityPhysicsVol2,14.3,Energy in a Magnetic Field,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter14Inductance,Related result only,inductorEnergy
+YearOne,UniversityPhysicsVol2,14.4,RL Circuits,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter14Inductance,No result mapped,
+YearOne,UniversityPhysicsVol2,14.5,Oscillations in an LC Circuit,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter14Inductance,No result mapped,
+YearOne,UniversityPhysicsVol2,14.6,RLC Series Circuits,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter14Inductance,No result mapped,
+YearOne,UniversityPhysicsVol2,15.1,AC Sources,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter15AlternatingCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,15.2,Simple AC Circuits,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter15AlternatingCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,15.3,RLC Series Circuits with AC,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter15AlternatingCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,15.4,Power in an AC Circuit,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter15AlternatingCurrentCircuits,Related result only,powerTriangle
+YearOne,UniversityPhysicsVol2,15.5,Resonance in an AC Circuit,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter15AlternatingCurrentCircuits,Related result only,resonantImpedance
+YearOne,UniversityPhysicsVol2,15.6,Transformers,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter15AlternatingCurrentCircuits,No result mapped,
+YearOne,UniversityPhysicsVol2,16.1,Maxwell’s Equations and Electromagnetic Waves,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter16ElectromagneticWaves,No result mapped,
+YearOne,UniversityPhysicsVol2,16.2,Plane Electromagnetic Waves,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter16ElectromagneticWaves,Related result only,waveEnergy
+YearOne,UniversityPhysicsVol2,16.3,Energy Carried by Electromagnetic Waves,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter16ElectromagneticWaves,No result mapped,
+YearOne,UniversityPhysicsVol2,16.4,Momentum and Radiation Pressure,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter16ElectromagneticWaves,Related result only,radiationPressure
+YearOne,UniversityPhysicsVol2,16.5,The Electromagnetic Spectrum,PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter16ElectromagneticWaves,No result mapped,
+YearTwo,UniversityPhysicsVol3,1.1,The Propagation of Light,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01TheNatureOfLight,No result mapped,
+YearTwo,UniversityPhysicsVol3,1.2,The Law of Reflection,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01TheNatureOfLight,No result mapped,
+YearTwo,UniversityPhysicsVol3,1.3,Refraction,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01TheNatureOfLight,Related result only,parallelInterfaces snellSquared
+YearTwo,UniversityPhysicsVol3,1.4,Total Internal Reflection,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01TheNatureOfLight,No result mapped,
+YearTwo,UniversityPhysicsVol3,1.5,Dispersion,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01TheNatureOfLight,No result mapped,
+YearTwo,UniversityPhysicsVol3,1.6,Huygens’s Principle,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01TheNatureOfLight,No result mapped,
+YearTwo,UniversityPhysicsVol3,1.7,Polarization,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01TheNatureOfLight,No result mapped,
+YearTwo,UniversityPhysicsVol3,2.1,Images Formed by Plane Mirrors,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02GeometricOpticsAndImageFormation,No result mapped,
+YearTwo,UniversityPhysicsVol3,2.2,Spherical Mirrors,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02GeometricOpticsAndImageFormation,No result mapped,
+YearTwo,UniversityPhysicsVol3,2.3,Images Formed by Refraction,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02GeometricOpticsAndImageFormation,No result mapped,
+YearTwo,UniversityPhysicsVol3,2.4,Thin Lenses,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02GeometricOpticsAndImageFormation,Related result only,symmetricImaging newtonLens
+YearTwo,UniversityPhysicsVol3,2.5,The Eye,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02GeometricOpticsAndImageFormation,No result mapped,
+YearTwo,UniversityPhysicsVol3,2.6,The Camera,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02GeometricOpticsAndImageFormation,No result mapped,
+YearTwo,UniversityPhysicsVol3,2.7,The Simple Magnifier,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02GeometricOpticsAndImageFormation,No result mapped,
+YearTwo,UniversityPhysicsVol3,2.8,Microscopes and Telescopes,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02GeometricOpticsAndImageFormation,No result mapped,
+YearTwo,UniversityPhysicsVol3,3.1,Young's Double-Slit Interference,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter03Interference,No result mapped,
+YearTwo,UniversityPhysicsVol3,3.2,Mathematics of Interference,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter03Interference,Related result only,interference fringeContrast
+YearTwo,UniversityPhysicsVol3,3.3,Multiple-Slit Interference,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter03Interference,No result mapped,
+YearTwo,UniversityPhysicsVol3,3.4,Interference in Thin Films,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter03Interference,No result mapped,
+YearTwo,UniversityPhysicsVol3,3.5,The Michelson Interferometer,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter03Interference,No result mapped,
+YearTwo,UniversityPhysicsVol3,4.1,Single-Slit Diffraction,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04Diffraction,No result mapped,
+YearTwo,UniversityPhysicsVol3,4.2,Intensity in Single-Slit Diffraction,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04Diffraction,No result mapped,
+YearTwo,UniversityPhysicsVol3,4.3,Double-Slit Diffraction,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04Diffraction,No result mapped,
+YearTwo,UniversityPhysicsVol3,4.4,Diffraction Gratings,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04Diffraction,Related result only,orderSpacing gratingSeparation
+YearTwo,UniversityPhysicsVol3,4.5,Circular Apertures and Resolution,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04Diffraction,No result mapped,
+YearTwo,UniversityPhysicsVol3,4.6,X-Ray Diffraction,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04Diffraction,No result mapped,
+YearTwo,UniversityPhysicsVol3,4.7,Holography,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04Diffraction,No result mapped,
+YearTwo,UniversityPhysicsVol3,5.1,Invariance of Physical Laws,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,No result mapped,
+YearTwo,UniversityPhysicsVol3,5.2,Relativity of Simultaneity,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,No result mapped,
+YearTwo,UniversityPhysicsVol3,5.3,Time Dilation,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,No result mapped,
+YearTwo,UniversityPhysicsVol3,5.4,Length Contraction,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,No result mapped,
+YearTwo,UniversityPhysicsVol3,5.5,The Lorentz Transformation,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,Related result only,lightRay inverseBoost
+YearTwo,UniversityPhysicsVol3,5.6,Relativistic Velocity Transformation,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,No result mapped,
+YearTwo,UniversityPhysicsVol3,5.7,Doppler Effect for Light,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,No result mapped,
+YearTwo,UniversityPhysicsVol3,5.8,Relativistic Momentum,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,No result mapped,
+YearTwo,UniversityPhysicsVol3,5.9,Relativistic Energy,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05Relativity,No result mapped,
+YearTwo,UniversityPhysicsVol3,6.1,Blackbody Radiation,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter06PhotonsAndMatterWaves,No result mapped,
+YearTwo,UniversityPhysicsVol3,6.2,Photoelectric Effect,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter06PhotonsAndMatterWaves,Related result only,photonEnergy stoppingPotential
+YearTwo,UniversityPhysicsVol3,6.3,The Compton Effect,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter06PhotonsAndMatterWaves,No result mapped,
+YearTwo,UniversityPhysicsVol3,6.4,Bohr’s Model of the Hydrogen Atom,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter06PhotonsAndMatterWaves,No result mapped,
+YearTwo,UniversityPhysicsVol3,6.5,De Broglie’s Matter Waves,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter06PhotonsAndMatterWaves,No result mapped,
+YearTwo,UniversityPhysicsVol3,6.6,Wave-Particle Duality,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter06PhotonsAndMatterWaves,No result mapped,
+YearTwo,UniversityPhysicsVol3,7.1,Wave Functions,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter07QuantumMechanics,Related result only,phaseRotation bornProduct
+YearTwo,UniversityPhysicsVol3,7.2,The Heisenberg Uncertainty Principle,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter07QuantumMechanics,No result mapped,
+YearTwo,UniversityPhysicsVol3,7.3,The Schrӧdinger Equation,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter07QuantumMechanics,No result mapped,
+YearTwo,UniversityPhysicsVol3,7.4,The Quantum Particle in a Box,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter07QuantumMechanics,No result mapped,
+YearTwo,UniversityPhysicsVol3,7.5,The Quantum Harmonic Oscillator,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter07QuantumMechanics,No result mapped,
+YearTwo,UniversityPhysicsVol3,7.6,The Quantum Tunneling of Particles through Potential Barriers,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter07QuantumMechanics,No result mapped,
+YearTwo,UniversityPhysicsVol3,8.1,The Hydrogen Atom,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter08AtomicStructure,Related result only,hydrogenGap
+YearTwo,UniversityPhysicsVol3,8.2,Orbital Magnetic Dipole Moment of the Electron,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter08AtomicStructure,No result mapped,
+YearTwo,UniversityPhysicsVol3,8.3,Electron Spin,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter08AtomicStructure,No result mapped,
+YearTwo,UniversityPhysicsVol3,8.4,The Exclusion Principle and the Periodic Table,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter08AtomicStructure,No result mapped,
+YearTwo,UniversityPhysicsVol3,8.5,Atomic Spectra and X-rays,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter08AtomicStructure,Related result only,cascadeEnergy
+YearTwo,UniversityPhysicsVol3,8.6,Lasers,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter08AtomicStructure,No result mapped,
+YearTwo,UniversityPhysicsVol3,9.1,Types of Molecular Bonds,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09CondensedMatterPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,9.2,Molecular Spectra,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09CondensedMatterPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,9.3,Bonding in Crystalline Solids,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09CondensedMatterPhysics,Related result only,latticeTranslation
+YearTwo,UniversityPhysicsVol3,9.4,Free Electron Model of Metals,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09CondensedMatterPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,9.5,Band Theory of Solids,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09CondensedMatterPhysics,Related result only,bandGap
+YearTwo,UniversityPhysicsVol3,9.6,Semiconductors and Doping,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09CondensedMatterPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,9.7,Semiconductor Devices,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09CondensedMatterPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,9.8,Superconductivity,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09CondensedMatterPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,10.1,Properties of Nuclei,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10NuclearPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,10.2,Nuclear Binding Energy,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10NuclearPhysics,Related result only,bindingEnergy
+YearTwo,UniversityPhysicsVol3,10.3,Radioactive Decay,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10NuclearPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,10.4,Nuclear Reactions,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10NuclearPhysics,Related result only,reactionEnergy
+YearTwo,UniversityPhysicsVol3,10.5,Fission,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10NuclearPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,10.6,Nuclear Fusion,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10NuclearPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,10.7,Medical Applications and Biological Effects of Nuclear Radiation,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10NuclearPhysics,No result mapped,
+YearTwo,UniversityPhysicsVol3,11.1,Introduction to Particle Physics,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11ParticlePhysicsAndCosmology,No result mapped,
+YearTwo,UniversityPhysicsVol3,11.2,Particle Conservation Laws,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11ParticlePhysicsAndCosmology,No result mapped,
+YearTwo,UniversityPhysicsVol3,11.3,Quarks,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11ParticlePhysicsAndCosmology,No result mapped,
+YearTwo,UniversityPhysicsVol3,11.4,Particle Accelerators and Detectors,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11ParticlePhysicsAndCosmology,No result mapped,
+YearTwo,UniversityPhysicsVol3,11.5,The Standard Model,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11ParticlePhysicsAndCosmology,No result mapped,
+YearTwo,UniversityPhysicsVol3,11.6,The Big Bang,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11ParticlePhysicsAndCosmology,Related result only,hubbleDifference hubbleFlow
+YearTwo,UniversityPhysicsVol3,11.7,Evolution of the Early Universe,PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11ParticlePhysicsAndCosmology,No result mapped,
