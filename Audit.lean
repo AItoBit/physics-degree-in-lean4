@@ -1,0 +1,512 @@
+import PhysicsDegree
+
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01.affineComposition
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter01.affineComposition
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02.removableFactor
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02.removableFactor
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03.squareIncrement
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03.squareIncrement
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04.vertexMinimum
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04.vertexMinimum
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.rectangleSplit
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.rectangleSplit
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06.washerArea
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06.washerArea
+#check PhysicsDegree.YearOne.CalculusVol2.Chapter01.trapezoidRefinement
+#print axioms PhysicsDegree.YearOne.CalculusVol2.Chapter01.trapezoidRefinement
+#check PhysicsDegree.YearOne.CalculusVol2.Chapter02.shellVolume
+#print axioms PhysicsDegree.YearOne.CalculusVol2.Chapter02.shellVolume
+#check PhysicsDegree.YearOne.CalculusVol2.Chapter03.partialFractions
+#print axioms PhysicsDegree.YearOne.CalculusVol2.Chapter03.partialFractions
+#check PhysicsDegree.YearOne.CalculusVol2.Chapter04.logisticSymmetry
+#print axioms PhysicsDegree.YearOne.CalculusVol2.Chapter04.logisticSymmetry
+#check PhysicsDegree.YearOne.CalculusVol2.Chapter05.geometricSum
+#print axioms PhysicsDegree.YearOne.CalculusVol2.Chapter05.geometricSum
+#check PhysicsDegree.YearOne.CalculusVol2.Chapter06.quadraticProduct
+#print axioms PhysicsDegree.YearOne.CalculusVol2.Chapter06.quadraticProduct
+#check PhysicsDegree.YearOne.CalculusVol2.Chapter07.polarRadius
+#print axioms PhysicsDegree.YearOne.CalculusVol2.Chapter07.polarRadius
+#check PhysicsDegree.YearOne.CalculusVol3.Chapter01.parabolaElimination
+#print axioms PhysicsDegree.YearOne.CalculusVol3.Chapter01.parabolaElimination
+#check PhysicsDegree.YearOne.CalculusVol3.Chapter02.crossOrthogonal
+#print axioms PhysicsDegree.YearOne.CalculusVol3.Chapter02.crossOrthogonal
+#check PhysicsDegree.YearOne.CalculusVol3.Chapter03.lineIncrement
+#print axioms PhysicsDegree.YearOne.CalculusVol3.Chapter03.lineIncrement
+#check PhysicsDegree.YearOne.CalculusVol3.Chapter04.bilinearRemainder
+#print axioms PhysicsDegree.YearOne.CalculusVol3.Chapter04.bilinearRemainder
+#check PhysicsDegree.YearOne.CalculusVol3.Chapter05.gridSumOrder
+#print axioms PhysicsDegree.YearOne.CalculusVol3.Chapter05.gridSumOrder
+#check PhysicsDegree.YearOne.CalculusVol3.Chapter06.potentialTelescopes
+#print axioms PhysicsDegree.YearOne.CalculusVol3.Chapter06.potentialTelescopes
+#check PhysicsDegree.YearOne.CalculusVol3.Chapter07.oscillatorRecurrence
+#print axioms PhysicsDegree.YearOne.CalculusVol3.Chapter07.oscillatorRecurrence
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter01.eliminateVariable
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter01.eliminateVariable
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter02.kernelClosed
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter02.kernelClosed
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter03.linearCombination
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter03.linearCombination
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter04.determinantProduct
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter04.determinantProduct
+#check PhysicsDegree.YearOne.LinearAlgebra.Chapter05.cyclicTrace
+#print axioms PhysicsDegree.YearOne.LinearAlgebra.Chapter05.cyclicTrace
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter01.ballHeight
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter01.ballHeight
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter02.gridEndpoint
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter02.gridEndpoint
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter03.loopInvariant
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter03.loopInvariant
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter04.hornerEvaluation
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter04.hornerEvaluation
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter05.shiftedData
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter05.shiftedData
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter06.midpointExact
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter06.midpointExact
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter07.bisectionWidths
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter07.bisectionWidths
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter08.eulerGrowth
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter08.eulerGrowth
+#check PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter09.heatStencil
+#print axioms PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter09.heatStencil
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01.kilometersToCentimeters
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter01.kilometersToCentimeters
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter02.parallelogramLaw
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter02.parallelogramLaw
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.constantAcceleration
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.constantAcceleration
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04.projectileSymmetry
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04.projectileSymmetry
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05.internalForces
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter05.internalForces
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter06.atwoodBalance
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter06.atwoodBalance
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07.workEnergy
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07.workEnergy
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter08.energyTransfer
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter08.energyTransfer
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09.collisionImpulse
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter09.collisionImpulse
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10.rotationalEnergy
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter10.rotationalEnergy
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter11.angularImpulse
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter11.angularImpulse
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter12.torqueOrigin
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter12.torqueOrigin
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13.inverseSquareScaling
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter13.inverseSquareScaling
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14.hydrostaticDifference
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter14.hydrostaticDifference
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.springSymmetry
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter15.springSymmetry
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16.travelingProfile
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter16.travelingProfile
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17.soundSpreading
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter17.soundSpreading
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter01.thermalMixing
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter01.thermalMixing
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter02.gasEnergy
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter02.gasEnergy
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter03.cycleBalance
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter03.cycleBalance
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04.engineBound
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter04.engineBound
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05.fieldSuperposition
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter05.fieldSuperposition
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter06.closedBoxFlux
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter06.closedBoxFlux
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter07.potentialWork
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter07.potentialWork
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter08.parallelCapacitance
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter08.parallelCapacitance
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter09.joulePower
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter09.joulePower
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesResistance
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter10.seriesResistance
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11.magneticPower
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter11.magneticPower
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12.wireField
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter12.wireField
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13.fluxReversal
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter13.fluxReversal
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter14.inductorEnergy
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter14.inductorEnergy
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter15.resonantImpedance
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter15.resonantImpedance
+#check PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter16.waveEnergy
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol2.Chapter16.waveEnergy
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.doubleQuarterTurn
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter01.doubleQuarterTurn
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter02.seriesImpedanceSquared
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter02.seriesImpedanceSquared
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter03.parallelCancellation
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter03.parallelCancellation
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter04.supplyDrop
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter04.supplyDrop
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter05.superposition
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter05.superposition
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter06.meshCancellation
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter06.meshCancellation
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter07.powerTriangle
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter07.powerTriangle
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter08.resonantMagnitude
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter08.resonantMagnitude
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter09.neutralCurrent
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter09.neutralCurrent
+#check PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter10.decadeIncrement
+#print axioms PhysicsDegree.YearTwo.ACElectricalCircuitAnalysis.Chapter10.decadeIncrement
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter01.lowBit
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter01.lowBit
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter02.secondDifference
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter02.secondDifference
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter03.logisticReflection
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter03.logisticReflection
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter04.velocitySteps
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter04.velocitySteps
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter05.horizontalMotion
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter05.horizontalMotion
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter06.magneticIncrement
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter06.magneticIncrement
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter07.midpointField
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter07.midpointField
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.constantProfile
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter08.constantProfile
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter09.quarticParity
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter09.quarticParity
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter10.shootingStep
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter10.shootingStep
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter11.walkSpread
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter11.walkSpread
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter12.centeredSample
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter12.centeredSample
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter13.spinFlip
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter13.spinFlip
+#check PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter14.quadraticScaling
+#print axioms PhysicsDegree.YearTwo.ComputationalPhysicsCpp.Chapter14.quadraticScaling
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.equilibriumStep
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter01.equilibriumStep
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter02.linearJets
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter02.linearJets
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter03.oscillatorTangency
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter03.oscillatorTangency
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter04.boundaryValue
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter04.boundaryValue
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter05.scaledEigenEquation
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter05.scaledEigenEquation
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter06.secondDerivativeTransform
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter06.secondDerivativeTransform
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter07.seriesProduct
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter07.seriesProduct
+#check PhysicsDegree.YearTwo.DifferentialEquations.Chapter08.linearization
+#print axioms PhysicsDegree.YearTwo.DifferentialEquations.Chapter08.linearization
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter01.relativeVelocity
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter01.relativeVelocity
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter02.springWork
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter02.springWork
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter03.lengthExponent
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter03.lengthExponent
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter04.radialTorque
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter04.radialTorque
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter05.internalForces
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter05.internalForces
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter06.coriolisPower
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter06.coriolisPower
+#check PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.boostFactor
+#print axioms PhysicsDegree.YearTwo.DynamicsAndRelativity.Chapter07.boostFactor
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter01.chargeReversal
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter01.chargeReversal
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter02.gaugeShift
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter02.gaugeShift
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter03.magneticOrthogonality
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter03.magneticOrthogonality
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter04.inducedImpulse
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter04.inducedImpulse
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter05.fieldInvariant
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter05.fieldInvariant
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter06.radiationFlux
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter06.radiationFlux
+#check PhysicsDegree.YearTwo.Electromagnetism.Chapter07.displacement
+#print axioms PhysicsDegree.YearTwo.Electromagnetism.Chapter07.displacement
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter01.doubleComplement
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter01.doubleComplement
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter02.uniformMass
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter02.uniformMass
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter03.orderedPairs
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter03.orderedPairs
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter04.bayes
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter04.bayes
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter05.binomialMass
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter05.binomialMass
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter06.bernoulliVariance
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter06.bernoulliVariance
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter07.sumDistribution
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter07.sumDistribution
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.meanSquare
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.meanSquare
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter09.centeredCount
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter09.centeredCount
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter10.bernoulliProduct
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter10.bernoulliProduct
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.markovMass
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.markovMass
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.harmonicFunction
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.harmonicFunction
+#check PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.photoelectricDifference
+#print axioms PhysicsDegree.YearTwo.MITJuniorLabIntroduction.Lab01.photoelectricDifference
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter01.driftCurrent
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter01.driftCurrent
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter02.zeroBiasCurrent
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter02.zeroBiasCurrent
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter03.bridgeDrop
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter03.bridgeDrop
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter04.emitterCurrent
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter04.emitterCurrent
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter05.biasVoltage
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter05.biasVoltage
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.cascadeGain
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter06.cascadeGain
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter07.collectorSwing
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter07.collectorSwing
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter08.peakToPeak
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter08.peakToPeak
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter09.pushPull
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter09.pushPull
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter10.pinchOff
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter10.pinchOff
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter11.sourceFeedback
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter11.sourceFeedback
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter12.squareLaw
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter12.squareLaw
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter13.symmetricSignal
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter13.symmetricSignal
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter14.pwmAverage
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter14.pwmAverage
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter15.conductionLoss
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter15.conductionLoss
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter16.combinedSlope
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter16.combinedSlope
+#check PhysicsDegree.YearTwo.SemiconductorDevices.Chapter17.bandwidth
+#print axioms PhysicsDegree.YearTwo.SemiconductorDevices.Chapter17.bandwidth
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01.parallelInterfaces
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter01.parallelInterfaces
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02.symmetricImaging
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter02.symmetricImaging
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter03.interference
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter03.interference
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04.orderSpacing
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter04.orderSpacing
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05.lightRay
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter05.lightRay
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter06.photonEnergy
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter06.photonEnergy
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter07.phaseRotation
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter07.phaseRotation
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter08.cascadeEnergy
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter08.cascadeEnergy
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09.latticeTranslation
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter09.latticeTranslation
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.bindingEnergy
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter10.bindingEnergy
+#check PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11.hubbleDifference
+#print axioms PhysicsDegree.YearTwo.UniversityPhysicsVol3.Chapter11.hubbleDifference
+#check PhysicsDegree.YearThree.BScOptics.Chapter01.transverseRotation
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter01.transverseRotation
+#check PhysicsDegree.YearThree.BScOptics.Chapter02.matchedIndex
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter02.matchedIndex
+#check PhysicsDegree.YearThree.BScOptics.Chapter03.compoundMagnification
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter03.compoundMagnification
+#check PhysicsDegree.YearThree.BScOptics.Chapter04.polarizerIdempotent
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter04.polarizerIdempotent
+#check PhysicsDegree.YearThree.BScOptics.Chapter05.interferenceTerm
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter05.interferenceTerm
+#check PhysicsDegree.YearThree.BScOptics.Chapter06.oppositePhasors
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter06.oppositePhasors
+#check PhysicsDegree.YearThree.BScOptics.Chapter07.thresholdRoundTrip
+#print axioms PhysicsDegree.YearThree.BScOptics.Chapter07.thresholdRoundTrip
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.internalImpulse
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter01.internalImpulse
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter02.quadraticLegendre
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter02.quadraticLegendre
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter03.parallelAxisPair
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter03.parallelAxisPair
+#check PhysicsDegree.YearThree.ClassicalDynamics.Chapter04.autonomousEnergyRate
+#print axioms PhysicsDegree.YearThree.ClassicalDynamics.Chapter04.autonomousEnergyRate
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter01.modulusProduct
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter01.modulusProduct
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter02.cauchyRiemannJacobian
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter02.cauchyRiemannJacobian
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter03.trianglePrimitive
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter03.trianglePrimitive
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter04.branchInjective
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter04.branchInjective
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.simpleZero
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter05.simpleZero
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter06.chartTransition
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter06.chartTransition
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter07.harmonicQuadratic
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter07.harmonicQuadratic
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter08.persistentZero
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter08.persistentZero
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter09.geometricResidual
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter09.geometricResidual
+#check PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter10.reflectionBoundary
+#print axioms PhysicsDegree.YearThree.GuideToCultivatingComplexAnalysis.Chapter10.reflectionBoundary
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter01.signInvariantWeight
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter01.signInvariantWeight
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter02.doubledMode
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter02.doubledMode
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter03.invariantEigenspace
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter03.invariantEigenspace
+#check PhysicsDegree.YearThree.QuantumMechanics.Chapter04.orbitalOrthogonality
+#print axioms PhysicsDegree.YearThree.QuantumMechanics.Chapter04.orbitalOrthogonality
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter01.isothermalProduct
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter01.isothermalProduct
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter02.cyclicFirstLaw
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter02.cyclicFirstLaw
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter03.constantPressureHeat
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter03.constantPressureHeat
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter04.rejectedHeat
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter04.rejectedHeat
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter05.entropyBalance
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter05.entropyBalance
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter06.gibbsFromHelmholtz
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter06.gibbsFromHelmholtz
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter07.coexistenceEnthalpy
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter07.coexistenceEnthalpy
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter08.zeroTemperatureChange
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter08.zeroTemperatureChange
+#check PhysicsDegree.YearThree.ThermalPhysics.Chapter09.affineSteadyState
+#print axioms PhysicsDegree.YearThree.ThermalPhysics.Chapter09.affineSteadyState
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter00.identityExpectation
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter00.identityExpectation
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.parityTwice
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter01.parityTwice
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter02.symmetricPerturbation
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter02.symmetricPerturbation
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter03.exchangeAntisymmetry
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter03.exchangeAntisymmetry
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter04.zeemanSpacing
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter04.zeemanSpacing
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.deterministicCHSH
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.deterministicCHSH
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter06.incoherentCrossSection
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter06.incoherentCrossSection
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter01.commonOffset
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter01.commonOffset
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter02.closedLoop
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter02.closedLoop
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter03.tankBalance
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter03.tankBalance
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter04.cruiseBalance
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter04.cruiseBalance
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter05.equilibrium
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter05.equilibrium
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter06.superposition
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter06.superposition
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter07.polePlacement
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter07.polePlacement
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter08.observerError
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter08.observerError
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter09.cascade
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter09.cascade
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter10.criticalDistance
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter10.criticalDistance
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter11.pidConstantError
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter11.pidConstantError
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter12.sensitivityIdentity
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter12.sensitivityIdentity
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter13.perturbedLoop
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter13.perturbedLoop
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter14.simultaneousRejectionImpossible
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter14.simultaneousRejectionImpossible
+#check PhysicsDegree.YearFour.FeedbackSystems.Chapter15.feedforward
+#print axioms PhysicsDegree.YearFour.FeedbackSystems.Chapter15.feedforward
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter01.incompressibleDensity
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter01.incompressibleDensity
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter02.pressureDrop
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter02.pressureDrop
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter03.poiseuilleProfile
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter03.poiseuilleProfile
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter04.travellingPhase
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter04.travellingPhase
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter05.modeGrowth
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter05.modeGrowth
+#check PhysicsDegree.YearFour.FluidMechanics.Chapter06.reynoldsPair
+#print axioms PhysicsDegree.YearFour.FluidMechanics.Chapter06.reynoldsPair
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter01.boostInterval
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter01.boostInterval
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionComposition
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionComposition
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter03.diagonalCurvature
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter03.diagonalCurvature
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter04.tracedEquation
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter04.tracedEquation
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter05.bracketSwap
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter05.bracketSwap
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter06.traceReversal
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter06.traceReversal
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter07.horizon
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter07.horizon
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter08.compoundedRedshift
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter08.compoundedRedshift
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter00.extensiveCount
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter00.extensiveCount
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter01.magneticPower
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter01.magneticPower
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.periodicBand
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter02.periodicBand
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter03.oppositeDrift
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter03.oppositeDrift
+#check PhysicsDegree.YearFour.SolidStatePhysics.Chapter04.acousticTranslation
+#print axioms PhysicsDegree.YearFour.SolidStatePhysics.Chapter04.acousticTranslation
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.partitionProduct
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter01.partitionProduct
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter02.isothermal
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter02.isothermal
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter03.fermiOccupation
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter03.fermiOccupation
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter04.helmholtzDifference
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter04.helmholtzDifference
+#check PhysicsDegree.YearFour.StatisticalPhysics.Chapter05.landauSymmetry
+#print axioms PhysicsDegree.YearFour.StatisticalPhysics.Chapter05.landauSymmetry
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter01.luminosityScaling
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter01.luminosityScaling
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter02.hydrostaticBalance
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter02.hydrostaticBalance
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter03.radiationScaling
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter03.radiationScaling
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter04.indexOne
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter04.indexOne
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter05.fluxReversal
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter05.fluxReversal
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter06.reactionChain
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter06.reactionChain
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter07.restoringPotential
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter07.restoringPotential
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter08.virialEnergy
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter08.virialEnergy
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter09.mainSequenceBudget
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter09.mainSequenceBudget
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter10.tripleAlpha
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter10.tripleAlpha
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.envelopeLoss
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter11.envelopeLoss
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter12.neutrinoBalance
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter12.neutrinoBalance
+#check PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter13.ejectaEnergy
+#print axioms PhysicsDegree.YearFour.StellarStructureAndEvolution.Chapter13.ejectaEnergy
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02.translationLimit
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02.translationLimit
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03.squareDerivative
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03.squareDerivative
+#check PhysicsDegree.YearOne.CalculusVol2.Chapter05.finiteGeometricSum
+#print axioms PhysicsDegree.YearOne.CalculusVol2.Chapter05.finiteGeometricSum
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07.workFromMotion
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter07.workFromMotion
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.totalMass
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.totalMass
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.ensembleCHSH
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.ensembleCHSH
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter01.composeActs
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter01.composeActs
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter01.composedInterval
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter01.composedInterval

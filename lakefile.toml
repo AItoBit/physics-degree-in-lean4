@@ -1,0 +1,6 @@
+name = "physics-degree-in-lean4"
+version = "0.1.0"
+defaultTargets = ["PhysicsDegree"]
+
+[[lean_lib]]
+name = "PhysicsDegree"

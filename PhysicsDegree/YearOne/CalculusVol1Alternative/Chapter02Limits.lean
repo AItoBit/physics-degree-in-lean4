@@ -1,0 +1,22 @@
+import Std
+
+/-! # Limits -/
+
+namespace PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02
+
+/-- Factorization underlying the removable singularity of the difference quotient. -/
+theorem removableFactor (x a : Rat) :
+    x^2 - a^2 = (x - a) * (x + a) := by grind
+
+/-- Punctured two-sided limit on the rational line, with open interval bounds. -/
+def HasLimitAt (f : Rat → Rat) (a L : Rat) : Prop :=
+  ∀ ε : Rat, 0 < ε → ∃ δ : Rat, 0 < δ ∧
+    ∀ x : Rat, x ≠ a → a - δ < x → x < a + δ → L - ε < f x ∧ f x < L + ε
+
+theorem translationLimit (a b : Rat) : HasLimitAt (fun x => x + b) a (a + b) := by
+  intro ε hε
+  refine ⟨ε, hε, ?_⟩
+  intro x _ hl hr
+  constructor <;> grind
+
+end PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02

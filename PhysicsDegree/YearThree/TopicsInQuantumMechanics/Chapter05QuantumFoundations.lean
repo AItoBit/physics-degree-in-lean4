@@ -1,0 +1,41 @@
+import Std
+
+/-! # Quantum Foundations -/
+
+namespace PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05
+
+/-- A deterministic local assignment of four binary outcomes has CHSH value ±2. -/
+theorem deterministicCHSH (a b c d : Int)
+    (ha : a = 1 ∨ a = -1) (hb : b = 1 ∨ b = -1)
+    (hc : c = 1 ∨ c = -1) (hd : d = 1 ∨ d = -1) :
+    a*(c+d) + b*(c-d) = 2 ∨ a*(c+d) + b*(c-d) = -2 := by
+  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;>
+    rcases hc with rfl | rfl <;> rcases hd with rfl | rfl <;> decide
+
+/-- A predetermined assignment of outcomes for both settings on each side. -/
+structure Assignment where
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+  ha : a = 1 ∨ a = -1
+  hb : b = 1 ∨ b = -1
+  hc : c = 1 ∨ c = -1
+  hd : d = 1 ∨ d = -1
+
+def score (s : Assignment) : Int :=
+  s.a*(s.c+s.d) + s.b*(s.c-s.d)
+
+/-- A finite ensemble obeys both CHSH bounds, without dividing by the sample size. -/
+theorem ensembleCHSH (samples : List Assignment) :
+    -2 * (samples.length : Int) ≤ (samples.map score).sum ∧
+    (samples.map score).sum ≤ 2 * (samples.length : Int) := by
+  induction samples with
+  | nil => decide
+  | cons s rest ih =>
+    have h : score s = 2 ∨ score s = -2 :=
+      deterministicCHSH s.a s.b s.c s.d s.ha s.hb s.hc s.hd
+    simp only [List.length_cons, List.map_cons, List.sum_cons]
+    omega
+
+end PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05

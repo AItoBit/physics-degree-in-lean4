@@ -1,0 +1,40 @@
+import Std
+
+/-! # Special Relativity and Flat Spacetime -/
+
+namespace PhysicsDegree.YearFour.GeneralRelativity.Chapter01
+
+/-- In 1+1 dimensions a boost in rapidity coordinates preserves the interval. -/
+theorem boostInterval (c s t x : Rat) (h : c^2 - s^2 = 1) :
+    (c*x - s*t)^2 - (c*t - s*x)^2 = x^2 - t^2 := by
+  calc
+    _ = (c^2 - s^2)*(x^2 - t^2) := by grind
+    _ = _ := by rw [h]; simp
+
+/-- The two coefficients of a normalized boost in one spatial dimension. -/
+structure Boost where
+  c : Rat
+  s : Rat
+  normalized : c^2 - s^2 = 1
+
+def Boost.act (b : Boost) (p : Rat × Rat) : Rat × Rat :=
+  (b.c*p.1 - b.s*p.2, b.c*p.2 - b.s*p.1)
+
+def Boost.compose (a b : Boost) : Boost where
+  c := a.c*b.c + a.s*b.s
+  s := a.c*b.s + a.s*b.c
+  normalized := by
+    calc
+      _ = (a.c^2-a.s^2)*(b.c^2-b.s^2) := by grind
+      _ = 1 := by rw [a.normalized, b.normalized]; decide
+
+theorem composeActs (a b : Boost) (p : Rat × Rat) :
+    (a.compose b).act p = a.act (b.act p) := by
+  apply Prod.ext <;> simp only [Boost.compose, Boost.act] <;> grind
+
+theorem composedInterval (a b : Boost) (p : Rat × Rat) :
+    (a.act (b.act p)).2^2 - (a.act (b.act p)).1^2 = p.2^2 - p.1^2 := by
+  rw [← composeActs]
+  exact boostInterval _ _ p.1 p.2 (a.compose b).normalized
+
+end PhysicsDegree.YearFour.GeneralRelativity.Chapter01

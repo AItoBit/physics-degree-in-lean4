@@ -1,0 +1,18 @@
+import Std
+
+/-! # Applications of Derivatives -/
+
+namespace PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04
+
+/-- A translated upward parabola attains its minimum at the vertex. -/
+theorem vertexMinimum (x a b : Rat) :
+    b ≤ (x-a)^2 + b := by
+  have sq : 0 ≤ (x-a)^2 := by
+    rcases Rat.nonneg_total (x-a) with h | h
+    · exact Rat.pow_nonneg h
+    · have h' : 0 ≤ (-(x-a))^2 := Rat.pow_nonneg h
+      rw [show (-(x-a))^2 = (x-a)^2 by grind] at h'
+      exact h'
+  grind
+
+end PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04
