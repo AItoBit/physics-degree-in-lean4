@@ -17,6 +17,7 @@ theorem accumulatedSum
   | succ n ih =>
     rw [step]
     have h := loopInvariant (n : Rat) (s n) ih
-    simpa using h
+    simp
+    grind
 
 end PhysicsDegree.YearOne.ProgrammingForComputationsPython.Chapter03

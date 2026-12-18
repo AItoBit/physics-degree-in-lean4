@@ -14,6 +14,6 @@ theorem sensitivityTradeoff (s t : Rat) (h : s+t = 1) :
     2*(s^2+t^2) = 1+(s-t)^2 := by
   calc
     _ = (s+t)^2 + (s-t)^2 := by grind
-    _ = _ := by rw [h]; simp
+    _ = _ := by rw [h]; grind
 
 end PhysicsDegree.YearFour.FeedbackSystems.Chapter14

@@ -14,7 +14,9 @@ An undergraduate physics curriculum organized by year, book and chapter. Start w
 
 ## Verification status
 
-The inventory check covers 247 modules and 255 theorem declarations. The Lean build and axiom audit are pending. The initial Windows environment blocked the native toolchain. A GitHub Actions workflow is included for a Linux build when the repository is hosted. Run `pwsh -File Verify.ps1 -InventoryOnly` to check the inventory separately.
+The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for all 515 theorem declarations. The [coverage table](Coverage.csv) lists them by module. Its status column describes how much of the source is represented, independently of compilation.
+
+Run `pwsh -File Verify.ps1 -InventoryOnly` to check the inventory separately. This checks names and source structure only.
 
 ## Build and inspect
 
@@ -40,11 +42,19 @@ Exact rational arithmetic keeps the algebra explicit. It does not provide comple
 | [Quantum foundations](PhysicsDegree/YearThree/TopicsInQuantumMechanics/Chapter05QuantumFoundations.lean) | A deterministic binary assignment scores ±2. Summing yields both bounds for any finite list of assignments. | Topics in Quantum Mechanics, §5.1.3, PDF p. 8 |
 | [Special relativity](PhysicsDegree/YearFour/GeneralRelativity/Chapter01SpecialRelativityAndFlatSpacetime.lean) | Normalized rational boosts in one spatial dimension compose and preserve the interval. | General Relativity, ch. 1, PDF pp. 5–6 |
 
-Page numbers refer to the supplied chapter PDFs, counting from one. The table identifies starting points for comparison. The exact statements and proofs are in the linked modules. Other entries in the index establish topic correspondence only.
+Page numbers refer to the supplied chapter PDFs, counting from one. The table identifies starting points for comparison. The exact statements and proofs are in the linked modules. Additional page pointers in module comments locate the topic. Unless explicitly stated, a result may specialize a model or supply an intermediate lemma.
+
+## Longer proof chains
+
+- [Integration](PhysicsDegree/YearOne/CalculusVol1Alternative/Chapter05Integration.lean) proves linearity and exactness of trapezoidal sums on affine functions for arbitrary finite partitions.
+- [Straight-line motion](PhysicsDegree/YearOne/UniversityPhysicsVol1/Chapter03MotionAlongAStraightLine.lean) proves composition, reversibility and conservation for constant acceleration.
+- [Probability](PhysicsDegree/YearTwo/IntroductionToProbability/Chapter08LawOfLargeNumbers.lean) derives a finite Chebyshev bound for arbitrary nonnegative atomic weights. The Markov chapter studies stationary distributions over all time steps.
+- [Quantum foundations](PhysicsDegree/YearThree/TopicsInQuantumMechanics/Chapter05QuantumFoundations.lean) excludes deterministic local ensembles with a specified CHSH violation.
+- [Relativity](PhysicsDegree/YearFour/GeneralRelativity/Chapter01SpecialRelativityAndFlatSpacetime.lean) constructs an inverse boost and derives injectivity.
 
 ## Extending a chapter
 
 1. Locate the file using the English title and SHA-256 digest in the inventory. Check the source assumptions, conventions, domain and boundary cases.
 2. Add definitions and theorems inside the existing namespace. Import earlier chapters directly when using their results. Record the section and any model restrictions.
-3. Add a `#check` and `#print axioms` pair to [Audit.lean](Audit.lean) and run verification. The inventory names the initial theorem of each module.
+3. Run `pwsh -File UpdateIndex.ps1` to regenerate [Audit.lean](Audit.lean) and the coverage table, then run verification. The inventory names the initial theorem of each module.
 4. Prioritize real analysis and dimensional quantities for the next layer. Introduce a pinned compatible Mathlib dependency when extending beyond the current standard-library models.

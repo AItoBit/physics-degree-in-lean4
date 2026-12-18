@@ -45,4 +45,24 @@ theorem boostComposition (c s d t : Rat) (h₁ : c^2-s^2 = 1) (h₂ : d^2-t^2 = 
     _ = (c^2-s^2)*(d^2-t^2) := by grind
     _ = 1 := by rw [h₁, h₂]; simp
 
+/-- Inverse Lorentz transformation, chapter PDF p. 10. -/
+def Boost.inverse (b : Boost) : Boost where
+  c := b.c
+  s := -b.s
+  normalized := by
+    rw [show (-b.s)^2 = b.s^2 by grind]
+    exact b.normalized
+
+theorem undoBoost (b : Boost) (p : Rat × Rat) :
+    b.inverse.act (b.act p) = p := by
+  have hn := b.normalized
+  apply Prod.ext <;> simp only [Boost.inverse, Boost.act] <;> grind
+
+theorem boostInjective (b : Boost) (x y : Rat × Rat)
+    (h : b.act x = b.act y) : x = y := by
+  calc
+    x = b.inverse.act (b.act x) := (undoBoost b x).symm
+    _ = b.inverse.act (b.act y) := by rw [h]
+    _ = y := undoBoost b y
+
 end PhysicsDegree.YearFour.GeneralRelativity.Chapter01

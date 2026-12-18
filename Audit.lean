@@ -26,6 +26,10 @@ set_option pp.width 240
 #print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.rectangleSplit
 #check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.rectangleRefinement
 #print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.rectangleRefinement
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.affineQuadrature
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.affineQuadrature
+#check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.areaLinear
+#print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter05.areaLinear
 #check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06.washerArea
 #print axioms PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06.washerArea
 #check PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06.sliceTranslation
@@ -156,6 +160,12 @@ set_option pp.width 240
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.constantAcceleration
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.meanVelocity
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.meanVelocity
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.advanceComposition
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.advanceComposition
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.reverseMotion
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.reverseMotion
+#check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.kinematicInvariant
+#print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter03.kinematicInvariant
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04.projectileSymmetry
 #print axioms PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04.projectileSymmetry
 #check PhysicsDegree.YearOne.UniversityPhysicsVol1.Chapter04.trajectoryElimination
@@ -494,6 +504,10 @@ set_option pp.width 240
 #print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.meanSquare
 #check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.chebyshevTwoAtoms
 #print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.chebyshevTwoAtoms
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.squareNonnegative
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.squareNonnegative
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.finiteChebyshev
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter08.finiteChebyshev
 #check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter09.centeredCount
 #print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter09.centeredCount
 #check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter09.standardizedSquare
@@ -508,6 +522,10 @@ set_option pp.width 240
 #print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.totalMass
 #check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.stationaryWeights
 #print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.stationaryWeights
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.stationaryAtAllTimes
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.stationaryAtAllTimes
+#check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.stationaryDeviation
+#print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter11.stationaryDeviation
 #check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.harmonicFunction
 #print axioms PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.harmonicFunction
 #check PhysicsDegree.YearTwo.IntroductionToProbability.Chapter12.ruinRecurrence
@@ -790,6 +808,10 @@ set_option pp.width 240
 #print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.ensembleCHSH
 #check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.twoSampleBound
 #print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.twoSampleBound
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.incompatibleCorrelation
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.incompatibleCorrelation
+#check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.pooledCHSH
+#print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05.pooledCHSH
 #check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter06.incoherentCrossSection
 #print axioms PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter06.incoherentCrossSection
 #check PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter06.impenetrableBarrier
@@ -886,6 +908,10 @@ set_option pp.width 240
 #print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter01.composedInterval
 #check PhysicsDegree.YearFour.GeneralRelativity.Chapter01.boostComposition
 #print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter01.boostComposition
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter01.undoBoost
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter01.undoBoost
+#check PhysicsDegree.YearFour.GeneralRelativity.Chapter01.boostInjective
+#print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter01.boostInjective
 #check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionComposition
 #print axioms PhysicsDegree.YearFour.GeneralRelativity.Chapter02.transitionComposition
 #check PhysicsDegree.YearFour.GeneralRelativity.Chapter02.chartInjective

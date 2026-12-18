@@ -43,4 +43,24 @@ after averaging, with denominators cleared (Bell, chapter PDF p. 4). -/
 theorem twoSampleBound (x y : Int) (hx : x = 2 ∨ x = -2)
     (hy : y = 2 ∨ y = -2) : -4 ≤ x+y ∧ x+y ≤ 4 := by omega
 
+/-- Section 5.1.3, PDF p. 8. A deterministic local ensemble admits no
+    observed mean above two, after cross multiplication by its size. -/
+theorem incompatibleCorrelation (observed : Int) (n : Nat)
+    (violation : 2*(n : Int) < observed) :
+    ¬ ∃ xs : List Assignment, xs.length = n ∧ (xs.map score).sum = observed := by
+  rintro ⟨xs, hl, hs⟩
+  have bound := (ensembleCHSH xs).2
+  rw [hl, hs] at bound
+  omega
+
+/-- Two independent ensembles may be pooled without exceeding either bound. -/
+theorem pooledCHSH (xs ys : List Assignment) :
+    let total := (xs.map score).sum + (ys.map score).sum
+    let size := (xs.length : Int) + (ys.length : Int)
+    -2*size ≤ total ∧ total ≤ 2*size := by
+  have a := ensembleCHSH xs
+  have b := ensembleCHSH ys
+  dsimp only
+  omega
+
 end PhysicsDegree.YearThree.TopicsInQuantumMechanics.Chapter05
