@@ -423,7 +423,7 @@ theorem pendulumTorque (m l g θ a : ℝ) (hm : 0 < m) (hl : 0 < l)
   <;> ring
 
 theorem smallAngleError (g l θ : ℝ) :
-    |-(g/l)*Real.sin θ - (-(g/l)*θ)| ≤ |g/l|*(|θ|^3/6) := by
+    |-(g/l)*Real.sin θ - (-(g/l)*θ)| ≤ |g/l| * (|θ|^3/6) := by
   rw [show -(g/l)*Real.sin θ - (-(g/l)*θ) = (g/l)*(θ-Real.sin θ) by ring, abs_mul]
   exact mul_le_mul_of_nonneg_left (Real.abs_sub_sin_le θ) (abs_nonneg _)
 
@@ -487,6 +487,7 @@ theorem drivenSuperposition (m b k c : ℝ) (F G x v y u : ℝ → ℝ)
   obtain ⟨hx,a,hv,eq⟩ := h t
   obtain ⟨hy,d,hu,eq'⟩ := g t
   refine ⟨hx.add (hy.const_mul c), a+c*d, hv.add (hu.const_mul c), ?_⟩
+  change m*(a+c*d)+b*(v t+c*u t)+k*(x t+c*y t) = F t+c*G t
   rw [← eq, ← eq']
   ring
 
