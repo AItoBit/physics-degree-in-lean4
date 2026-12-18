@@ -1904,7 +1904,7 @@ theorem overdampedInitial (m γ d X V : ℝ) (hd : 0 < d) :
 /-- After release from positive displacement and zero velocity, the
 underdamped car model passes beyond equilibrium and then returns past it. -/
 theorem suspensionUnderdampedSigns (γ w X : ℝ) (hw : 0 < w) (hX : 0 < X) :
-    0 < underPosition γ w X 0 ∧
+    0 < underPosition γ w X 0 0 ∧
     underPosition γ w X 0 (Real.pi/w) < 0 ∧
     0 < underPosition γ w X 0 (2*Real.pi/w) := by
   have hp : w*(Real.pi/w) = Real.pi := by field_simp
