@@ -2940,6 +2940,9 @@ both endpoints. The square root stays at least one. -/
 def arcPrimitive (x : ℝ) :=
   x*Real.sqrt (2-x^2)/2 + Real.arctan (x/Real.sqrt (2-x^2))
 
+theorem derivativeValue {f : ℝ → ℝ} {a b x : ℝ} (h : HasDerivAt f a x)
+    (e : b = a) : HasDerivAt f b x := e.symm ▸ h
+
 theorem arcPrimitiveSlope (u : ℝ) (hu : u^2 ≤ 1) :
     HasDerivAt arcPrimitive (Real.sqrt (2-u^2)) u := by
   have hp : 0 < 2-u^2 := by linarith
@@ -2956,12 +2959,13 @@ theorem arcPrimitiveSlope (u : ℝ) (hu : u^2 ≤ 1) :
     field_simp
     <;> ring
   unfold arcPrimitive
-  convert (((hasDerivAt_id' u).mul d).div_const 2).add r using 1
-  try simp only [Function.comp_apply, Pi.div_apply, id_eq]
+  refine derivativeValue ((((hasDerivAt_id' u).mul d).div_const 2).add r) ?_
+  simp only [Function.comp_apply]
   rw [eq]
   field_simp
   <;> nlinarith
 
+set_option maxHeartbeats 800000 in
 theorem workProblem43Exact :
     (∫ x in (0 : ℝ)..10*Real.pi,
       10*Real.sin (x/10)*Real.sqrt (1+Real.sin (x/10)^2)) = 100+50*Real.pi := by
@@ -2973,11 +2977,11 @@ theorem workProblem43Exact :
     have trig := Real.sin_sq_add_cos_sq (x/10)
     have h := arcPrimitiveSlope (Real.cos (x/10)) (by nlinarith [sq_nonneg (Real.sin (x/10))])
     unfold f p
-    convert (h.comp x hc).const_mul (-100 : ℝ) using 1
+    refine derivativeValue ((h.comp x hc).const_mul (-100 : ℝ)) ?_
     rw [show 2-Real.cos (x/10)^2 = 1+Real.sin (x/10)^2 by linarith]
     ring
   have hc : Continuous p := by
-    have hs := Real.continuous_sin.comp (continuous_id.div_const (10 : ℝ))
+    have hs : Continuous (fun t : ℝ => Real.sin (t/10)) := Real.continuous_sin.comp (continuous_id.div_const (10 : ℝ))
     exact (hs.const_mul 10).mul (continuous_const.add (hs.pow 2)).sqrt
   change (∫ x in (0 : ℝ)..10*Real.pi, p x) = _
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -2986,6 +2990,55 @@ theorem workProblem43Exact :
   rw [show 10*Real.pi/10 = Real.pi by ring]
   norm_num [Real.arctan_neg, Real.arctan_one]
   <;> ring
+
+/-- A trajectory continuous at launch is determined by its forward speed.
+No differentiability at the instant of launch is required. -/
+theorem launchUnique (x y : ℝ → ℝ) (cx : Continuous x) (cy : Continuous y)
+    (start : x 0 = y 0) (v : ℝ → ℝ)
+    (dx : ∀ u > 0, HasDerivAt x (v u) u) (dy : ∀ u > 0, HasDerivAt y (v u) u)
+    (t : ℝ) (ht : 0 ≤ t) : x t = y t := by
+  rcases ht.eq_or_lt with he|hp
+  · rw [← he]; exact start
+  let f := fun u => x u - y u
+  have hd : ∀ u ∈ Set.Ioi (0 : ℝ), HasDerivAt f 0 u := by
+    intro u hu
+    simpa only [sub_self] using (dx u hu).sub (dy u hu)
+  have diff : DifferentiableOn ℝ f (Set.Ioi 0) :=
+    fun u hu => (hd u hu).differentiableAt.differentiableWithinAt
+  have hz : Set.EqOn (deriv f) 0 (Set.Ioi 0) := fun u hu => (hd u hu).deriv
+  have eq : Set.EqOn f (fun _ => f t) (Set.Ioi 0) := fun u hu =>
+    isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi diff hz hu hp
+  have bound : (0 : ℝ) ∈ closure (Set.Ioi (0 : ℝ)) := by
+    rw [closure_Ioi]; exact le_rfl
+  have h : f 0 = f t := eq.closure (cx.sub cy) continuous_const bound
+  unfold f at h
+  exact sub_eq_zero.mp (h.symm.trans (sub_eq_zero.mpr start))
+
+/-- Problem 106. Every forward motion satisfying the integrated power
+balance from rest has the claimed distance, including at the origin. -/
+theorem workProblem106Distance (P m : ℝ) (hp : 0 ≤ P) (hm : 0 < m)
+    (x v : ℝ → ℝ) (cx : Continuous x) (start : x 0 = 0)
+    (forward : ∀ u > 0, 0 ≤ v u) (dx : ∀ u > 0, HasDerivAt x (v u) u)
+    (energy : ∀ u > 0, translationalEnergy m (v u) = P*u)
+    (t : ℝ) (ht : 0 ≤ t) :
+    x t = Real.sqrt (8*P/(9*m))*t*Real.sqrt t := by
+  let C := Real.sqrt (8*P/(9*m))
+  apply launchUnique x (fun u => C*u*Real.sqrt u) cx
+    ((continuous_id.const_mul C).mul Real.continuous_sqrt) (by simp [start]) v dx _ t ht
+  intro u hu
+  obtain ⟨hd,he⟩ := workProblem106 P m u hp hm hu
+  have eq := (energy u hu).trans he.symm
+  unfold translationalEnergy at eq
+  have sq : (v u)^2 = (3*C*Real.sqrt u/2)^2 := by
+    apply mul_left_cancel₀ hm.ne'
+    change m*(v u)^2/2 = m*(3*C*Real.sqrt u/2)^2/2 at eq
+    linarith
+  have hv : v u = 3*C*Real.sqrt u/2 := by
+    have root := congrArg Real.sqrt sq
+    rw [Real.sqrt_sq (forward u hu), Real.sqrt_sq (by positivity)] at root
+    exact root
+  rw [hv]
+  exact hd
 
 end PhysicsDegree.RealAnalysis
 

@@ -353,3 +353,5 @@ import RealAnalysis
 #print axioms PhysicsDegree.RealAnalysis.workProblem104
 #print axioms PhysicsDegree.RealAnalysis.arcPrimitiveSlope
 #print axioms PhysicsDegree.RealAnalysis.workProblem43Exact
+#print axioms PhysicsDegree.RealAnalysis.launchUnique
+#print axioms PhysicsDegree.RealAnalysis.workProblem106Distance
