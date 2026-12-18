@@ -1,6 +1,10 @@
 import PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter02Limits
 
-/-! # Derivatives -/
+/-! # Derivatives
+
+The companion Mathlib project develops the [real derivatives](../../../RealAnalysis/Derivatives.lean).
+The [chapter index](../../../docs/coverage/Derivatives.md) links individual exercises to proofs.
+-/
 
 namespace PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter03
 

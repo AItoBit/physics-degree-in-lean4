@@ -1,5 +1,5 @@
 name = "physics-real-analysis"
-defaultTargets = ["RealAnalysis", "FunctionsAndGraphs", "Limits"]
+defaultTargets = ["RealAnalysis", "FunctionsAndGraphs", "Limits", "Derivatives"]
 
 [[lean_lib]]
 name = "RealAnalysis"
@@ -14,3 +14,6 @@ name = "FunctionsAndGraphs"
 
 [[lean_lib]]
 name = "Limits"
+
+[[lean_lib]]
+name = "Derivatives"

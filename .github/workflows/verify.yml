@@ -45,7 +45,7 @@ jobs:
       - name: Fetch the pinned real analysis dependencies
         run: |
           if [ ! -f lake-manifest.json ]; then lake update; fi
-          lake exe cache get Mathlib.Analysis.SpecialFunctions.Sqrt Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc Mathlib.Topology.Algebra.Polynomial Mathlib.NumberTheory.Real.Irrational Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Pow.Continuity Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Topology.Algebra.Order.Field Mathlib.Analysis.Calculus.Deriv.Slope Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.Real.Pi.Bounds Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan Mathlib.Tactic.Positivity Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
+          lake exe cache get Mathlib.Analysis.Calculus.Deriv.ZPow Mathlib.Analysis.Calculus.Deriv.Inverse Mathlib.Analysis.SpecialFunctions.Pow.Deriv Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv Mathlib.Analysis.SpecialFunctions.Sqrt Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc Mathlib.Topology.Algebra.Polynomial Mathlib.NumberTheory.Real.Irrational Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Pow.Continuity Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Topology.Algebra.Order.Field Mathlib.Analysis.Calculus.Deriv.Slope Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.Real.Pi.Bounds Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan Mathlib.Tactic.Positivity Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
       - name: Build and verify analysis
         run: |
           set -eo pipefail
@@ -57,3 +57,5 @@ jobs:
           lake env lean LimitsAudit.lean > limits.log
           python3 check_limits.py verify
           python3 limits_tables.py verify
+          lake env lean DerivativesAudit.lean > derivatives.log
+          python3 check_derivatives.py verify

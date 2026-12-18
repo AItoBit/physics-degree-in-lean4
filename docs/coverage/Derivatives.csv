@@ -1,0 +1,546 @@
+Kind,Number,PDF page,Module,Related declarations
+example,1,6,Definition,example1
+example,2,6,Definition,example2
+example,3,7,Definition,example3
+example,4,8,Definition,example4
+example,5,9,Definition,example5
+example,6,10,Definition,example6
+example,7,11,Definition,example7
+example,8,13,Definition,example8
+example,9,14,Definition,example9
+example,10,15,Definition,example10
+example,11,20,Definition,example11 example11Vertical
+example,12,21,Definition,example12
+example,13,23,Definition,example13
+example,14,27,Definition,example14 example14Coefficients
+example,15,29,Definition,example15
+example,16,30,Definition,example16
+example,17,35,Rules,example17
+example,18,36,Rules,example18
+example,19,38,Rules,example19
+example,20,39,Rules,example20
+example,21,40,Rules,example21
+example,22,40,Rules,example22
+example,23,42,Rules,example23
+example,24,42,Rules,example24 example24Check
+example,25,43,Rules,example25
+example,26,44,Rules,example26
+example,27,45,Rules,example27
+example,28,45,Rules,example28
+example,29,46,Rules,example29
+example,30,46,Rules,example30
+example,31,47,Rules,example31Derivative example31
+example,32,47,Rules,example32 example32Initial
+example,33,55,Rules,example33
+example,34,56,Rules,example34 example34Impact
+example,35,56,Rules,example35 example35Acceleration example35AtOne
+example,36,57,Rules,example36 example36Motion example36Positions
+example,37,58,Rules,example37
+example,38,59,Rules,example38 example38Comparison
+example,39,67,Chain,example39
+example,40,67,Chain,example40
+example,41,68,Chain,example41 example41rest
+example,42,69,Chain,example42
+example,43,69,Chain,example43 example43line
+example,44,70,Chain,example44
+example,45,71,Chain,example45
+example,46,71,Chain,example46
+example,47,72,Chain,example47 example47motion
+example,48,77,Chain,example48
+example,49,77,Chain,example49
+example,50,78,Chain,example50slope example50
+example,51,78,Chain,example51
+example,52,79,Chain,example52
+example,53,79,Chain,example53
+example,54,80,Chain,example54
+example,55,81,Chain,example55
+example,56,81,Chain,example56rate example56
+example,57,83,Chain,example57
+example,58,83,Chain,example58
+example,59,84,Chain,example59
+example,60,88,Inverse,example60 example60Inverse
+example,61,88,Inverse,example61
+example,62,90,Inverse,example62
+example,63,90,Inverse,example63
+example,64,91,Inverse,example64
+example,65,92,Inverse,example65
+example,66,93,Inverse,example66
+example,67,93,Inverse,example67
+example,68,99,Implicit,example68
+example,69,100,Implicit,example69
+example,70,100,Implicit,example70
+example,71,101,Implicit,example71
+example,72,102,Implicit,example72 example72Line
+example,73,103,Implicit,example73 example73Line example73Intercept
+example,74,111,Exponential,example74
+example,75,111,Exponential,example75
+example,76,112,Exponential,example76 example76Ratio
+example,77,113,Exponential,example77
+example,78,114,Exponential,example78
+example,79,115,Exponential,example79
+example,80,115,Exponential,example80
+example,81,116,Exponential,example81
+example,82,117,Exponential,example82
+example,83,117,Exponential,example83
+checkpoint,1,8,Definition,checkpoint1
+checkpoint,2,9,Definition,checkpoint2
+checkpoint,3,10,Definition,checkpoint3
+checkpoint,4,12,Definition,checkpoint4
+checkpoint,5,15,Definition,checkpoint5
+checkpoint,6,21,Definition,checkpoint6
+checkpoint,7,24,Definition,checkpoint7
+checkpoint,8,28,Definition,checkpoint8
+checkpoint,9,30,Definition,checkpoint9
+checkpoint,10,30,Definition,checkpoint10
+checkpoint,11,36,Rules,checkpoint11
+checkpoint,12,37,Rules,checkpoint12
+checkpoint,13,38,Rules,checkpoint13
+checkpoint,14,40,Rules,checkpoint14
+checkpoint,15,41,Rules,checkpoint15
+checkpoint,16,43,Rules,checkpoint16
+checkpoint,17,44,Rules,checkpoint17
+checkpoint,18,45,Rules,checkpoint18
+checkpoint,19,47,Rules,checkpoint19
+checkpoint,20,48,Rules,checkpoint20Derivative checkpoint20
+checkpoint,21,55,Rules,checkpoint21
+checkpoint,22,58,Rules,checkpoint22
+checkpoint,23,59,Rules,checkpoint23
+checkpoint,24,60,Rules,checkpoint24
+checkpoint,25,67,Chain,checkpoint25
+checkpoint,26,68,Chain,checkpoint26
+checkpoint,27,68,Chain,checkpoint27 checkpoint27moving
+checkpoint,28,69,Chain,checkpoint28
+checkpoint,29,70,Chain,checkpoint29
+checkpoint,30,71,Chain,checkpoint30
+checkpoint,31,71,Chain,checkpoint31
+checkpoint,32,72,Chain,checkpoint32
+checkpoint,33,72,Chain,checkpoint33 checkpoint33motion
+checkpoint,34,77,Chain,checkpoint34
+checkpoint,35,78,Chain,checkpoint35slope checkpoint35
+checkpoint,36,79,Chain,checkpoint36
+checkpoint,37,80,Chain,checkpoint37
+checkpoint,38,81,Chain,checkpoint38
+checkpoint,39,82,Chain,checkpoint39rate checkpoint39accel checkpoint39
+checkpoint,40,83,Chain,checkpoint40
+checkpoint,41,84,Chain,checkpoint41
+checkpoint,42,88,Inverse,checkpoint42 checkpoint42Inverse
+checkpoint,43,89,Inverse,checkpoint43
+checkpoint,44,90,Inverse,checkpoint44
+checkpoint,45,92,Inverse,checkpoint45
+checkpoint,46,93,Inverse,checkpoint46
+checkpoint,47,93,Inverse,checkpoint47
+checkpoint,48,101,Implicit,checkpoint48
+checkpoint,49,104,Implicit,checkpoint49
+checkpoint,50,112,Exponential,checkpoint50
+checkpoint,51,112,Exponential,checkpoint51
+checkpoint,52,114,Exponential,checkpoint52
+checkpoint,53,116,Exponential,checkpoint53
+checkpoint,54,118,Exponential,checkpoint54
+checkpoint,55,118,Exponential,checkpoint55
+law,1,25,Definition,law1
+law,2,35,Rules,law2
+law,3,37,Rules,law3
+law,4,38,Rules,law4
+law,5,41,Rules,law5
+law,6,43,Rules,law6
+law,7,44,Rules,law7
+law,8,66,Chain,law8
+law,9,69,Chain,law9
+law,10,80,Chain,law10
+law,11,88,Inverse,law11
+law,12,89,Inverse,law12
+law,13,92,Inverse,law13
+law,14,111,Exponential,law14 law14Chain
+law,15,112,Exponential,law15
+law,16,114,Exponential,law16 law16Log
+exercise,1,16,Definition,exercise1
+exercise,2,16,Definition,exercise2
+exercise,3,16,Definition,exercise3
+exercise,4,16,Definition,exercise4
+exercise,5,16,Definition,exercise5
+exercise,6,16,Definition,exercise6
+exercise,7,16,Definition,exercise7
+exercise,8,16,Definition,exercise8
+exercise,9,16,Definition,exercise9
+exercise,10,16,Definition,exercise10
+exercise,11,16,Definition,exercise11
+exercise,12,16,Definition,exercise12
+exercise,13,16,Definition,exercise13
+exercise,14,16,Definition,exercise14
+exercise,15,16,Definition,exercise15
+exercise,16,16,Definition,exercise16
+exercise,17,16,Definition,exercise17
+exercise,18,16,Definition,exercise18
+exercise,19,16,Definition,exercise19
+exercise,20,16,Definition,exercise20
+exercise,21,16,Definition,exercise21
+exercise,22,16,Definition,exercise22
+exercise,23,16,Definition,exercise23
+exercise,24,16,Definition,exercise24
+exercise,25,16,Definition,exercise25
+exercise,26,16,Definition,exercise26
+exercise,27,16,Definition,exercise27
+exercise,28,16,Definition,exercise28
+exercise,29,16,Definition,exercise29
+exercise,30,16,Definition,exercise30
+exercise,31,17,Definition,exercise31
+exercise,32,17,Definition,exercise32
+exercise,33,17,Definition,exercise33
+exercise,34,17,Definition,exercise34
+exercise,35,18,Definition,exercise35
+exercise,36,18,Definition,exercise36
+exercise,37,18,Definition,exercise37
+exercise,38,18,Definition,exercise38
+exercise,39,18,Definition,exercise39
+exercise,40,18,Definition,exercise40
+exercise,41,18,Definition,exercise41
+exercise,42,18,Definition,exercise42
+exercise,43,18,Definition,exercise43
+exercise,44,18,Definition,exercise44
+exercise,45,18,Definition,exercise45
+exercise,46,18,Definition,exercise46
+exercise,47,18,Definition,exercise47
+exercise,48,19,Definition,exercise48
+exercise,49,19,Definition,exercise49
+exercise,50,19,Definition,exercise50
+exercise,51,19,Definition,exercise51
+exercise,52,19,Definition,exercise52
+exercise,53,19,Definition,exercise53
+exercise,54,31,Definition,exercise54
+exercise,55,31,Definition,exercise55
+exercise,56,31,Definition,exercise56
+exercise,57,31,Definition,exercise57
+exercise,58,31,Definition,exercise58
+exercise,59,31,Definition,exercise59
+exercise,60,31,Definition,exercise60
+exercise,61,31,Definition,exercise61
+exercise,62,31,Definition,exercise62
+exercise,63,31,Definition,exercise63
+exercise,64,31,Definition,exercise64
+exercise,65,31,Definition,exercise65
+exercise,66,31,Definition,exercise66
+exercise,67,32,Definition,exercise67
+exercise,68,32,Definition,exercise68
+exercise,69,32,Definition,exercise69
+exercise,70,32,Definition,exercise70
+exercise,71,32,Definition,exercise71
+exercise,72,32,Definition,exercise72
+exercise,73,32,Definition,exercise73
+exercise,74,32,Definition,exercise74
+exercise,75,32,Definition,exercise75
+exercise,76,32,Definition,exercise76
+exercise,77,32,Definition,exercise77
+exercise,78,32,Definition,exercise78
+exercise,79,32,Definition,exercise79
+exercise,80,33,Definition,exercise80
+exercise,81,33,Definition,exercise81
+exercise,82,33,Definition,exercise82
+exercise,83,33,Definition,exercise83
+exercise,84,33,Definition,exercise84
+exercise,85,33,Definition,exercise85
+exercise,86,33,Definition,exercise86
+exercise,87,33,Definition,exercise87
+exercise,88,33,Definition,exercise88
+exercise,89,33,Definition,exercise89
+exercise,90,33,Definition,exercise90
+exercise,91,33,Definition,exercise91
+exercise,92,33,Definition,exercise92
+exercise,93,33,Definition,exercise93
+exercise,94,33,Definition,exercise94
+exercise,95,33,Definition,exercise95
+exercise,96,33,Definition,exercise96
+exercise,97,33,Definition,exercise97
+exercise,98,33,Definition,exercise98
+exercise,99,34,Definition,exercise99
+exercise,100,34,Definition,exercise100
+exercise,101,34,Definition,exercise101
+exercise,102,34,Definition,exercise102
+exercise,103,34,Definition,exercise103
+exercise,104,34,Definition,exercise104 exercise104Comparison
+exercise,105,34,Definition,exercise105
+exercise,106,51,Rules,exercise106
+exercise,107,51,Rules,exercise107
+exercise,108,51,Rules,exercise108
+exercise,109,51,Rules,exercise109
+exercise,110,51,Rules,exercise110
+exercise,111,51,Rules,exercise111
+exercise,112,51,Rules,exercise112
+exercise,113,51,Rules,exercise113
+exercise,114,51,Rules,exercise114
+exercise,115,51,Rules,exercise115
+exercise,116,51,Rules,exercise116
+exercise,117,51,Rules,exercise117
+exercise,118,51,Rules,exercise118
+exercise,119,51,Rules,exercise119
+exercise,120,51,Rules,exercise120
+exercise,121,51,Rules,exercise121
+exercise,122,51,Rules,exercise122
+exercise,123,51,Rules,exercise123
+exercise,124,51,Rules,exercise124
+exercise,125,51,Rules,exercise125
+exercise,126,51,Rules,exercise126
+exercise,127,51,Rules,exercise127
+exercise,128,51,Rules,exercise128
+exercise,129,51,Rules,exercise129
+exercise,130,52,Rules,exercise130
+exercise,131,52,Rules,exercise131
+exercise,132,52,Rules,exercise132
+exercise,133,52,Rules,exercise133
+exercise,134,52,Rules,exercise134
+exercise,135,52,Rules,exercise135
+exercise,136,52,Rules,exercise136
+exercise,137,52,Rules,exercise137
+exercise,138,52,Rules,exercise138
+exercise,139,52,Rules,exercise139
+exercise,140,52,Rules,exercise140 exercise140Unique
+exercise,141,52,Rules,exercise141 exercise141Unique
+exercise,142,52,Rules,exercise142 exercise142Points
+exercise,143,52,Rules,exercise143 exercise143Second exercise143Data
+exercise,144,52,Rules,exercise144 exercise144Acceleration exercise144Stops
+exercise,145,52,Rules,exercise145
+exercise,146,52,Rules,exercise146 exercise146Initial
+exercise,147,52,Rules,exercise147 exercise147Samples
+exercise,148,52,Rules,exercise148
+exercise,149,53,Rules,exercise149 exercise149Numeric
+exercise,150,61,Rules,exercise150 exercise150Acceleration exercise150Intervals
+exercise,151,61,Rules,exercise151 exercise151Acceleration exercise151Intervals
+exercise,152,61,Rules,exercise152 exercise152Acceleration exercise152Intervals
+exercise,153,61,Rules,exercise153 exercise153Acceleration exercise153AtThree
+exercise,154,61,Rules,exercise154 exercise154Impact
+exercise,155,61,Rules,exercise155 exercise155Crossings
+exercise,156,61,Rules,exercise156 exercise156Acceleration exercise156Values
+exercise,157,61,Rules,exercise157 exercise157Acceleration exercise157Values exercise157Peak exercise157Impact
+exercise,158,61,Rules,exercise158 exercise158Acceleration exercise158Directions
+exercise,159,61,Rules,exercise159 exercise159Signs
+exercise,160,62,Rules,exercise160 exercise160Costs
+exercise,161,62,Rules,exercise161 exercise161Marginal
+exercise,162,62,Rules,exercise162 exercise162Comparison
+exercise,163,62,Rules,exercise163Cost exercise163 exercise163Profit exercise163Rates
+exercise,164,62,Rules,exercise164 exercise164Second exercise164Rates
+exercise,165,62,Rules,exercise165 exercise165Second exercise165Rates
+exercise,166,62,Rules,exercise166 exercise166Numeric
+exercise,167,63,Rules,exercise167 exercise167Rate exercise167Second
+exercise,168,63,Rules,exercise168 exercise168Rate exercise168Second
+exercise,169,63,Rules,exercise169 exercise169Rate exercise169Second
+exercise,170,63,Rules,exercise170 exercise170Rate exercise170Second exercise170Comparison
+exercise,171,63,Rules,exercise171 exercise171Second exercise171Unbounded
+exercise,172,64,Rules,exercise172 exercise172Second exercise172Half exercise172Shape
+exercise,173,64,Rules,exercise173 exercise173Second exercise173Shape exercise173Graphs
+exercise,174,64,Rules,exercise174Linear exercise174Saturating exercise174
+exercise,175,73,Chain,exercise175
+exercise,176,73,Chain,exercise176
+exercise,177,73,Chain,exercise177
+exercise,178,73,Chain,exercise178
+exercise,179,73,Chain,exercise179
+exercise,180,73,Chain,exercise180
+exercise,181,73,Chain,exercise181
+exercise,182,73,Chain,exercise182
+exercise,183,73,Chain,exercise183
+exercise,184,73,Chain,exercise184
+exercise,185,73,Chain,exercise185
+exercise,186,73,Chain,exercise186
+exercise,187,73,Chain,exercise187
+exercise,188,73,Chain,exercise188
+exercise,189,73,Chain,exercise189
+exercise,190,73,Chain,exercise190
+exercise,191,73,Chain,exercise191first exercise191second exercise191
+exercise,192,73,Chain,exercise192second exercise192
+exercise,193,73,Chain,exercise193first exercise193second exercise193
+exercise,194,73,Chain,exercise194first exercise194second exercise194
+exercise,195,73,Chain,exercise195first exercise195second exercise195
+exercise,196,73,Chain,exercise196first exercise196second exercise196
+exercise,197,73,Chain,exercise197slope exercise197
+exercise,198,73,Chain,exercise198slope exercise198
+exercise,199,73,Chain,exercise199 exercise199ordinates
+exercise,200,73,Chain,exercise200 exercise200value
+exercise,201,73,Chain,exercise201slope exercise201
+exercise,202,73,Chain,exercise202velocity exercise202acceleration exercise202 exercise202samples exercise202bounds exercise202period
+exercise,203,74,Chain,exercise203rate exercise203
+exercise,204,74,Chain,exercise204rate exercise204
+exercise,205,74,Chain,exercise205
+exercise,206,74,Chain,exercise206
+exercise,207,74,Chain,exercise207
+exercise,208,74,Chain,exercise208
+exercise,209,74,Chain,exercise209first exercise209second exercise209third exercise209
+exercise,210,74,Chain,exercise210first exercise210second exercise210
+exercise,211,74,Chain,exercise211first exercise211second exercise211third exercise211fourth exercise211
+exercise,212,74,Chain,exercise212first exercise212second exercise212
+exercise,213,74,Chain,exercise213first exercise213second exercise213third exercise213
+exercise,214,85,Chain,exercise214
+exercise,215,85,Chain,exercise215
+exercise,216,85,Chain,exercise216
+exercise,217,85,Chain,exercise217
+exercise,218,85,Chain,exercise218
+exercise,219,85,Chain,exercise219
+exercise,220,85,Chain,exercise220parts exercise220
+exercise,221,85,Chain,exercise221parts exercise221
+exercise,222,85,Chain,exercise222parts exercise222
+exercise,223,85,Chain,exercise223parts exercise223
+exercise,224,85,Chain,exercise224parts exercise224
+exercise,225,85,Chain,exercise225parts exercise225
+exercise,226,85,Chain,exercise226parts exercise226
+exercise,227,85,Chain,exercise227parts exercise227
+exercise,228,85,Chain,exercise228
+exercise,229,85,Chain,exercise229
+exercise,230,85,Chain,exercise230
+exercise,231,85,Chain,exercise231
+exercise,232,85,Chain,exercise232
+exercise,233,85,Chain,exercise233
+exercise,234,85,Chain,exercise234
+exercise,235,85,Chain,exercise235
+exercise,236,85,Chain,exercise236
+exercise,237,85,Chain,exercise237
+exercise,238,85,Chain,exercise238
+exercise,239,85,Chain,exercise239
+exercise,240,85,Chain,exercise240
+exercise,241,85,Chain,exercise241
+exercise,242,85,Chain,exercise242
+exercise,243,85,Chain,exercise243
+exercise,244,85,Chain,exercise244
+exercise,245,86,Chain,exercise245
+exercise,246,86,Chain,exercise246
+exercise,247,86,Chain,exercise247
+exercise,248,86,Chain,exercise248
+exercise,249,86,Chain,exercise249
+exercise,250,86,Chain,exercise250
+exercise,251,86,Chain,exercise251
+exercise,252,86,Chain,exercise252
+exercise,253,86,Chain,exercise253velocity exercise253acceleration exercise253
+exercise,254,86,Chain,exercise254velocity exercise254
+exercise,255,86,Chain,exercise255marginal exercise255 exercise255value
+exercise,256,86,Chain,exercise256 exercise256value
+exercise,257,86,Chain,exercise257 exercise257value
+exercise,258,86,Chain,exercise258rate exercise258
+exercise,259,86,Chain,exercise259rate exercise259
+exercise,260,94,Inverse,exercise260
+exercise,261,94,Inverse,exercise261
+exercise,262,94,Inverse,exercise262 exercise262Reflection
+exercise,263,94,Inverse,exercise263
+exercise,264,94,Inverse,exercise264Forward exercise264 exercise264Formula
+exercise,265,94,Inverse,exercise265Forward exercise265 exercise265Formula
+exercise,266,94,Inverse,exercise266Forward exercise266 exercise266Formula
+exercise,267,94,Inverse,exercise267Forward exercise267 exercise267Formula
+exercise,268,94,Inverse,exercise268Forward exercise268
+exercise,269,94,Inverse,exercise269Forward exercise269
+exercise,270,94,Inverse,exercise270Forward exercise270
+exercise,271,94,Inverse,exercise271Forward exercise271
+exercise,272,94,Inverse,exercise272Forward exercise272
+exercise,273,94,Inverse,exercise273Forward exercise273
+exercise,274,95,Inverse,exercise274Forward exercise274
+exercise,275,95,Inverse,exercise275Forward exercise275
+exercise,276,95,Inverse,exercise276Forward exercise276
+exercise,277,95,Inverse,exercise277Forward exercise277
+exercise,278,95,Inverse,exercise278Forward exercise278
+exercise,279,95,Inverse,exercise279
+exercise,280,95,Inverse,exercise280
+exercise,281,95,Inverse,exercise281
+exercise,282,95,Inverse,exercise282
+exercise,283,95,Inverse,exercise283
+exercise,284,95,Inverse,exercise284
+exercise,285,95,Inverse,exercise285
+exercise,286,95,Inverse,exercise286
+exercise,287,95,Inverse,exercise287
+exercise,288,95,Inverse,exercise288
+exercise,289,95,Inverse,exercise289
+exercise,290,95,Inverse,exercise290
+exercise,291,95,Inverse,exercise291
+exercise,292,95,Inverse,exercise292
+exercise,293,95,Inverse,exercise293
+exercise,294,95,Inverse,exercise294
+exercise,295,95,Inverse,exercise295 exercise295Acceleration exercise295Times
+exercise,296,95,Inverse,exercise296 exercise296Rate
+exercise,297,95,Inverse,exercise297 exercise297Rate
+exercise,298,96,Inverse,exercise298 exercise298Rate
+exercise,299,96,Inverse,exercise299 exercise299Rate exercise299Samples exercise299Signs
+exercise,300,105,Implicit,exercise300
+exercise,301,105,Implicit,exercise301
+exercise,302,105,Implicit,exercise302
+exercise,303,105,Implicit,exercise303
+exercise,304,105,Implicit,exercise304
+exercise,305,105,Implicit,exercise305
+exercise,306,105,Implicit,exercise306
+exercise,307,105,Implicit,exercise307
+exercise,308,105,Implicit,exercise308
+exercise,309,105,Implicit,exercise309
+exercise,310,105,Implicit,exercise310 exercise310Line
+exercise,311,105,Implicit,exercise311 exercise311Line
+exercise,312,105,Implicit,exercise312 exercise312Line
+exercise,313,105,Implicit,exercise313 exercise313Line
+exercise,314,105,Implicit,exercise314 exercise314Line
+exercise,315,105,Implicit,exercise315 exercise315Line
+exercise,316,105,Implicit,exercise316 exercise316Line exercise316Normal
+exercise,317,105,Implicit,exercise317 exercise317Line exercise317Intersection
+exercise,318,105,Implicit,exercise318 exercise318Vertical
+exercise,319,105,Implicit,exercise319 exercise319Intercepts
+exercise,320,105,Implicit,exercise320 exercise320Line
+exercise,321,105,Implicit,exercise321 exercise321Line
+exercise,322,105,Implicit,exercise322 exercise322Second
+exercise,323,106,Implicit,exercise323 exercise323Rate
+exercise,324,106,Implicit,exercise324 exercise324Rate
+exercise,325,106,Implicit,exercise325 exercise325Data
+exercise,326,106,Implicit,exercise326
+exercise,327,106,Implicit,exercise327 exercise327Rate
+exercise,328,106,Implicit,exercise328
+exercise,329,106,Implicit,exercise329
+exercise,330,106,Implicit,exercise330
+exercise,331,119,Exponential,exercise331
+exercise,332,119,Exponential,exercise332
+exercise,333,119,Exponential,exercise333
+exercise,334,119,Exponential,exercise334
+exercise,335,119,Exponential,exercise335
+exercise,336,119,Exponential,exercise336
+exercise,337,119,Exponential,exercise337
+exercise,338,119,Exponential,exercise338
+exercise,339,119,Exponential,exercise339
+exercise,340,119,Exponential,exercise340
+exercise,341,119,Exponential,exercise341
+exercise,342,119,Exponential,exercise342
+exercise,343,119,Exponential,exercise343
+exercise,344,119,Exponential,exercise344
+exercise,345,119,Exponential,exercise345
+exercise,346,119,Exponential,exercise346
+exercise,347,119,Exponential,exercise347
+exercise,348,119,Exponential,exercise348
+exercise,349,119,Exponential,exercise349
+exercise,350,119,Exponential,exercise350
+exercise,351,119,Exponential,exercise351
+exercise,352,119,Exponential,exercise352
+exercise,353,119,Exponential,exercise353
+exercise,354,119,Exponential,exercise354 exercise354Line
+exercise,355,119,Exponential,exercise355 exercise355Normal
+exercise,356,119,Exponential,exercise356 exercise356Line
+exercise,357,119,Exponential,exercise357 exercise357Signs
+exercise,358,120,Exponential,exercise358 exercise358Table exercise358Horizontal
+exercise,359,120,Exponential,exercise359 exercise359Ten
+exercise,360,120,Exponential,exercise360 exercise360Four
+exercise,361,120,Exponential,exercise361 exercise361Values
+exercise,362,120,Exponential,exercise362 exercise362Value
+exercise,363,121,Exponential,exercise363 exercise363Model
+exercise,364,121,Exponential,exercise364
+exercise,365,121,Exponential,exercise365
+exercise,366,121,Exponential,exercise366 exercise366Extrapolation
+exercise,367,127,Review,exercise367
+exercise,368,127,Review,exercise368
+exercise,369,127,Review,exercise369
+exercise,370,127,Review,exercise370
+exercise,371,127,Review,exercise371Derivative exercise371
+exercise,372,127,Review,exercise372Derivative exercise372
+exercise,373,127,Review,exercise373
+exercise,374,127,Review,exercise374
+exercise,375,127,Review,exercise375
+exercise,376,127,Review,exercise376
+exercise,377,127,Review,exercise377
+exercise,378,127,Review,exercise378
+exercise,379,127,Review,exercise379
+exercise,380,127,Review,exercise380
+exercise,381,127,Review,exercise381
+exercise,382,127,Review,exercise382 exercise382Second exercise382Third
+exercise,383,127,Review,exercise383 exercise383Second
+exercise,384,127,Review,exercise384 exercise384Line
+exercise,385,127,Review,exercise385 exercise385Line
+exercise,386,127,Review,exercise386
+exercise,387,127,Review,exercise387 exercise387Corner
+exercise,388,127,Review,exercise388
+exercise,389,128,Review,exercise389
+exercise,390,128,Review,exercise390
+exercise,391,128,Review,exercise391
