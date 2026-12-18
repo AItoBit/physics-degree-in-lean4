@@ -623,8 +623,12 @@ theorem exercise49 (n : ℕ) (hn : 0 < n) :
       push_cast [Nat.cast_sub (show i ≤ n-1 by omega),Nat.cast_sub (show 1 ≤ n by omega)]
       field_simp
       <;> ring
+    change Real.cos (π*node 0 1 n (n-1-i+1))*mesh 0 1 n = -(Real.cos (π*node 0 1 n i)*mesh 0 1 n)
     rw [ha,Real.cos_pi_sub,neg_mul]
-  constructor <;> linarith
+  rw [hr] at hg ⊢
+  have hn' : (n:ℝ) ≠ 0 := by positivity
+  field_simp at hg
+  constructor <;> field_simp <;> linarith
 
 theorem exercise13 : rightSum (fun x => Real.cos (π*x)) 0 1 4 = -1/4 := by
   simpa using (exercise49 4 (by decide)).2
@@ -736,7 +740,7 @@ theorem unitQuarter : (∫ x in (0:ℝ)..1, Real.sqrt (1-x^2)) = π/4 := by
 theorem scaledCircle (r a b : ℝ) (hr : 0 < r) :
     (∫ x in a..b, Real.sqrt (r^2-x^2)) = r^2*(∫ x in a/r..b/r, Real.sqrt (1-x^2)) := by
   have e (x : ℝ) : Real.sqrt (r^2-x^2) = r*Real.sqrt (1-(x/r)^2) := by
-    rw [show r^2-x^2 = r^2*(1-(x/r)^2) by field_simp; ring,Real.sqrt_mul (sq_nonneg _),Real.sqrt_sq hr.le]
+    rw [show r^2-x^2 = r^2*(1-(x/r)^2) by field_simp <;> ring,Real.sqrt_mul (sq_nonneg _),Real.sqrt_sq hr.le]
   simp_rw [e]
   rw [intervalIntegral.integral_const_mul,
     intervalIntegral.integral_comp_div (fun y : ℝ => Real.sqrt (1-y^2)) hr.ne',smul_eq_mul]
@@ -826,7 +830,7 @@ theorem example13 : (∫ x in (0:ℝ)..1, 1+x^2) ≤ ∫ x in (0:ℝ)..1, 1+x :=
 
 theorem example14 : average (fun x => x+1) 0 5 = 7/2 := by
   have h := affineIntegral 1 1 0 5
-  norm_num at h
+  simp only [one_mul] at h
   unfold average
   rw [h]
   norm_num
@@ -871,7 +875,10 @@ theorem exercise68 : Tendsto (leftSum (fun x => x*Real.cos x) 0 (2*π)) atTop (�
 theorem exercise69 : Tendsto (rightSum (fun x => x*Real.log (x^2)) 1 2) atTop (𝓝 (∫ x in (1:ℝ)..2, x*Real.log (x^2))) := by
   apply rightLimit (by norm_num <;> positivity)
   apply continuousOn_id.mul
-  exact (continuousOn_id.pow 2).log (by intro x hx; change x^2 ≠ 0; have hp : 0 < x := by linarith [hx.1]; positivity)
+  apply (continuousOn_id.pow 2).log
+  intro x hx
+  change x^2 ≠ 0
+  exact pow_ne_zero 2 (show x ≠ 0 by linarith [hx.1])
 
 def semicircle (r : ℝ) := π*r^2/2
 def triangle (r : ℝ) := 2*r*r/2
@@ -896,11 +903,13 @@ theorem exercise75 : triangle 1-semicircle 2+triangle 3 = 10-2*π := by
 
 theorem tent (c a b : ℝ) (ha : a ≤ 0) (hb : 0 ≤ b) :
     (∫ x in a..b, c-|x|) = (b-a)*c-(a^2+b^2)/2 := by
-  rw [intervalIntegral.integral_sub intervalIntegrable_const (continuous_id.abs.intervalIntegrable _ _),
+  have hi : IntervalIntegrable (fun x : ℝ => |x|) volume a b := continuous_id.abs.intervalIntegrable _ _
+  rw [intervalIntegral.integral_sub intervalIntegrable_const hi,
     absoluteIntegral ha hb, intervalIntegral.integral_const,smul_eq_mul]
 
 theorem decreasingLine (a b : ℝ) : (∫ x in a..b, 3-x) = 3*(b-a)-(b^2-a^2)/2 := by
-  rw [intervalIntegral.integral_sub intervalIntegrable_const (continuous_id.intervalIntegrable _ _),
+  have hi : IntervalIntegrable (fun x : ℝ => x) volume a b := continuous_id.intervalIntegrable _ _
+  rw [intervalIntegral.integral_sub intervalIntegrable_const hi,
     integral_id,intervalIntegral.integral_const,smul_eq_mul]
   ring
 
@@ -1142,7 +1151,10 @@ theorem exercise119 : leftSum (fun x => (x+1)/Real.sqrt (4-x^2)) (-1) 1 100/(1-(
   apply meanBracket (by norm_num <;> positivity)
   have hp (x : ℝ) (hx : x ∈ Set.Icc (-1:ℝ) 1) : 0 < 4-x^2 := by nlinarith [hx.1,hx.2]
   apply increasingBounds (by norm_num) (by decide)
-  · apply ContinuousOn.div (by fun_prop) (by fun_prop)
+  · have hc : ContinuousOn (fun x : ℝ => x+1) (Set.Icc (-1) 1) :=
+      continuousOn_id.add continuousOn_const
+    have hd : ContinuousOn (fun x : ℝ => Real.sqrt (4-x^2)) (Set.Icc (-1) 1) := by fun_prop
+    apply hc.div hd
     exact fun x hx => (Real.sqrt_pos.mpr (hp x hx)).ne'
   · intro x hx y hy h
     apply (div_le_div_iff₀ (Real.sqrt_pos.mpr (hp x hx)) (Real.sqrt_pos.mpr (hp y hy))).2
@@ -1232,8 +1244,10 @@ theorem exercise128 (a b c d k : ℝ) (h : k < 0) (ha : a ≤ c) (hc : c < d) (h
     simp [mul_eq_zero,h.ne,sub_eq_zero]
   · have hh := intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt
       (f:=fun _ => (0:ℝ)) (g:=fun x => k*(x-a)*(x-b)) hc continuousOn_const (by fun_prop)
-      (by intro x hx; exact mul_nonneg_of_nonpos_of_nonpos
-        (mul_nonpos_of_nonpos_of_nonneg h.le (by linarith [hx.1])) (by linarith [hx.2]))
+      (by
+        intro x hx
+        exact mul_nonneg_of_nonpos_of_nonpos
+          (mul_nonpos_of_nonpos_of_nonneg h.le (by linarith [hx.1])) (by linarith [hx.2]))
       ⟨(c+d)/2,⟨by linarith,by linarith⟩,mul_pos_of_neg_of_neg
         (mul_neg_of_neg_of_pos h (by linarith)) (by linarith)⟩
     simpa using hh

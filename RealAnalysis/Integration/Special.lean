@@ -86,7 +86,7 @@ theorem basePrimitive (b x : ℝ) (hb : 1 < b) :
   field_simp
 
 theorem example37 (x : ℝ) : HasDerivAt (fun t => -exp (-t)) (exp (-x)) x := by
-  exact (hasDerivAt_id' x).neg.exp.neg.congr_deriv (by ring)
+  exact (hasDerivAt_id' x).neg.exp.neg.congr_deriv (by simp only [Pi.neg_apply]; ring)
 
 theorem checkpoint31 (x : ℝ) :
     HasDerivAt (fun t : ℝ => -exp (-2*t^3)/6) (x^2*exp (-2*x^3)) x := by
@@ -172,7 +172,7 @@ theorem example44 : (∫ x in (1:ℝ)..2, exp (1/x)/x^2)=exp 1-exp (1/2) := by
   · intro x hx
     have p : 0 < x := by linarith [hx.1]
     refine ((hasDerivAt_const x (1:ℝ)).div (hasDerivAt_id' x) p.ne').exp.neg.congr_deriv ?_
-    ring
+    simp only [Pi.div_apply]; ring
   · intro x hx
     have p : 0 < x := by linarith [hx.1]
     fun_prop (disch := positivity)
@@ -183,9 +183,9 @@ theorem checkpoint37 :
   refine (integrate (fun x => -exp (4/x^2)/8) (by norm_num : (1:ℝ) ≤ 2) ?_ ?_).trans ?_
   · intro x hx
     have p : 0 < x := by linarith [hx.1]
-    have d := (hasDerivAt_const x (4:ℝ)).div ((hasDerivAt_id' x).pow 2) (by positivity)
+    have d := (hasDerivAt_const x (4:ℝ)).div ((hasDerivAt_id' x).pow 2) (pow_ne_zero 2 p.ne')
     refine (d.exp.neg.div_const 8).congr_deriv ?_
-    norm_num <;> field_simp <;> ring
+    norm_num [Pi.div_apply,Pi.pow_apply] <;> field_simp <;> ring
   · intro x hx
     have p : 0 < x := by linarith [hx.1]
     fun_prop (disch := positivity)
@@ -403,13 +403,14 @@ theorem exercise352 (x : ℝ) (hc : 0 < cos x) :
 
 theorem exercise353 (x : ℝ) (hs : 0 < sin x) :
     HasDerivAt (fun t : ℝ => -((log (1/sin t))^2)/2) (log (1/sin x)*(cos x/sin x)) x := by
-  refine (((((hasDerivAt_const x (1:ℝ)).div (hasDerivAt_sin x) hs.ne').log (by positivity)).pow 2).neg.div_const 2).congr_deriv ?_
-  norm_num <;> field_simp <;> ring
+  refine (((((hasDerivAt_const x (1:ℝ)).div (hasDerivAt_sin x) hs.ne').log (one_div_ne_zero hs.ne')).pow 2).neg.div_const 2).congr_deriv ?_
+  norm_num [Pi.div_apply] <;> field_simp <;> ring
 
 theorem exercise354 (x : ℝ) :
     HasDerivAt (fun t : ℝ => log (exp t+exp (-t))) ((exp x-exp (-x))/(exp x+exp (-x))) x := by
-  refine (((hasDerivAt_exp x).add (hasDerivAt_id' x).neg.exp).log (by positivity)).congr_deriv ?_
-  norm_num <;> ring_nf <;> simp
+  refine (((hasDerivAt_exp x).add (hasDerivAt_id' x).neg.exp).log
+    (by positivity : exp x + exp (-x) ≠ 0)).congr_deriv ?_
+  simp only [Pi.add_apply,Pi.neg_apply]; ring
 
 theorem exercise355 :
     (∫ x in (1:ℝ)..2, (1+2*x+x^2)/(3*x+3*x^2+x^3))=(log 26-log 7)/3 := by
@@ -418,8 +419,8 @@ theorem exercise355 :
     have p : 0 < x := by linarith [hx.1]
     have d := hasDerivAt_id' x
     have h := ((d.const_mul 3).add ((d.pow 2).const_mul 3)).add (d.pow 3)
-    refine ((h.log (by positivity)).div_const 3).congr_deriv ?_
-    norm_num <;> ring
+    refine ((h.log (by positivity : 3*x+3*x^2+x^3 ≠ 0)).div_const 3).congr_deriv ?_
+    norm_num [Pi.add_apply,Pi.pow_apply] <;> ring
   · intro x hx
     have p : 0 < x := by linarith [hx.1]
     fun_prop (disch := positivity)
@@ -442,7 +443,7 @@ theorem exercise357 :
     ?_ ?_).trans ?_
   · intro x hx
     refine (((hasDerivAt_sin x).add (hasDerivAt_cos x)).log (p x hx).ne').neg.congr_deriv ?_
-    ring
+    simp only [Pi.add_apply]; ring
   · intro x hx
     exact (continuous_sin.sub continuous_cos).continuousAt.div
       (continuous_sin.add continuous_cos).continuousAt (p x hx).ne'
@@ -514,7 +515,7 @@ theorem upperRight (f F : ℝ → ℝ) (a d : ℝ) (n : ℕ) (hd : 0 < d)
   | zero => simp [rightSum]
   | succ n ih =>
     rw [Nat.cast_succ] at df m ⊢
-    have low : a ≤ a+n*d := by have : 0 ≤ (n:ℝ)*d := by positivity; linarith
+    have low : a ≤ a+n*d := le_add_of_nonneg_right (by positivity)
     have high : a+n*d < a+(n+1:ℝ)*d := by linarith
     have sub : Set.Icc a (a+n*d) ⊆ Set.Icc a (a+(n+1:ℝ)*d) :=
       fun x hx => ⟨hx.1,hx.2.trans high.le⟩
@@ -546,7 +547,7 @@ theorem exercise366 :
   have h := upperRight exp exp 0 (1/50) 50 (by norm_num)
     (fun x _ => hasDerivAt_exp x) (fun _ _ _ _ h => exp_le_exp.mpr h)
   norm_num at h
-  exact h
+  linarith
 
 theorem exercise367 :
     (∫ x in (0:ℝ)..1, exp (-x))=1-exp (-1) ∧
@@ -588,7 +589,8 @@ theorem exercise369 :
       nlinarith [hx.1,hx.2,hy.1,hy.2,mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.2)]
     nlinarith only [mul_nonneg (sub_nonneg.mpr h) b]
   constructor
-  · rw [integrateGlobal (f:=rationalRate) _ 0 1 d (by unfold rationalRate; fun_prop (disch := exact (p _).ne'))]
+  · rw [integrateGlobal (f:=rationalRate) _ 0 1 d
+      (by unfold rationalRate; fun_prop (disch := intro x; exact (p x).ne'))]
     norm_num <;> ring
   · have h := upperRight rationalRate _ 0 (1/50) 50 (by norm_num) (fun x _ => d x)
       (by norm_num; exact m)
@@ -709,21 +711,28 @@ theorem exercise378Moving :
     filter_upwards [eventually_ge_atTop b,eventually_ge_atTop (1:ℝ)] with x hx h1
     nlinarith
   simp only [gaussianArea]
-  simpa [Function.comp_def] using ((tendsto_exp_atBot.comp a.neg_atTop).sub
-    (tendsto_exp_atBot.comp d.neg_atTop)).div_const 2
+  have neg (g : ℝ → ℝ) (hg : Tendsto g atTop atTop) :
+      Tendsto (fun t => -(g t)) atTop atBot := by
+    apply tendsto_atBot.2
+    intro b
+    filter_upwards [hg.eventually (eventually_ge_atTop (-b))] with t ht
+    have bnd : -b ≤ g t := ht
+    linarith
+  simpa [Function.comp_def] using! ((tendsto_exp_atBot.comp (neg _ a)).sub
+    (tendsto_exp_atBot.comp (neg _ d))).div_const 2
 
 theorem exercise379 (a b : ℝ) (ha : 0 < a) (hb : a ≤ b) :
     (∫ x in a..b, 1/x) = ∫ x in (1/b)..(1/a), 1/x := by
   have hp := ha.trans_le hb
   rw [integral_one_div_of_pos ha hp,integral_one_div_of_pos (by positivity) (by positivity)]
-  simp
+  simp [div_eq_mul_inv,mul_comm]
 
 theorem exercise380 {f g : ℝ → ℝ} {a b x : ℝ} (hf : HasDerivAt f a x)
     (hg : HasDerivAt g b x) (h : 0 < f x) :
     HasDerivAt (fun t => f t ^ g t) (f x ^ g x*(b*log (f x)+g x*(a/f x))) x := by
   have d := (hg.mul (hf.log h.ne')).exp
   have e : exp (g x*log (f x)) = f x ^ g x := by rw [mul_comm,← rpow_def_of_pos h]
-  rw [e] at d
+  simp only [Pi.mul_apply,e] at d
   apply d.congr_of_eventuallyEq
   filter_upwards [hf.continuousAt.eventually (lt_mem_nhds h)] with t ht
   rw [rpow_def_of_pos ht,mul_comm (log (f t))]
@@ -844,7 +853,7 @@ theorem exercise389 (n : ℕ) (hn : n=10 ∨ n=100) :
   intro k _
   unfold normalDensity
   rw [show (-1+(k:ℝ)*(2/n)-0)^2=(1-k*(2/(n:ℝ)))^2 by ring]
-  norm_num <;> ring
+  norm_num <;> ring_nf <;> simp
 
 theorem exercise390 (n : ℕ) (hn : n=50 ∨ n=100) :
     rightSum (normalDensity 1 2) (-3) (8/n) n =
@@ -853,7 +862,7 @@ theorem exercise390 (n : ℕ) (hn : n=50 ∨ n=100) :
   intro k _
   unfold normalDensity
   rw [show -3+(k+1:ℝ)*(8/n)-1= -4+(k+1:ℝ)*(8/n) by ring]
-  norm_num <;> ring
+  norm_num <;> ring_nf <;> simp
 
 /-! ### 5.7 Inverse trigonometric primitives -/
 
@@ -958,7 +967,7 @@ theorem example54 : (∫ x in √3/3..√3, 1/(1+x^2))=π/6 := by
 
 theorem checkpoint44 : (∫ x in (0:ℝ)..2, 1/(4+x^2))=π/8 := by
   rw [integrateGlobal (f:=fun x => 1/(4+x^2)) _ 0 2 checkpoint44Rate
-    (by fun_prop (disch := positivity))]
+    (by fun_prop (disch := intro x; positivity))]
   norm_num [arctan_one] <;> ring
 
 theorem exercise391 : (∫ x in (0:ℝ)..√3/2, 1/√(1-x^2))=π/3 := example51
@@ -976,19 +985,20 @@ theorem exercise394 : (∫ x in (1/√3)..√3, 1/(1+x^2))=π/6 := by
   rw [integral_one_div_one_add_sq,one_div,arctan_inv_sqrt_three,arctan_sqrt_three]; ring
 
 theorem secantD (a x : ℝ) (ha : 0 < a) (h : a^2 < x^2) :
-    HasDerivAt (fun t => arccos (a/t)) (a/(|x|*√(x^2-a^2))) x := by
+    HasDerivAt (fun t => arccos (a/t)) (a/(|x| * √(x^2-a^2))) x := by
   have p : x ≠ 0 := by intro e; rw [e] at h; nlinarith
   have q : (a/x)^2 < 1 := by rw [div_pow,div_lt_iff₀ (by positivity)]; linarith
   refine (acosD ((hasDerivAt_const x a).div (hasDerivAt_id' x) p) q).congr_deriv ?_
+  simp only [Pi.div_apply]
   rw [show 1-(a/x)^2=(x^2-a^2)/x^2 by field_simp <;> ring,
     sqrt_div (sub_nonneg.mpr h.le),sqrt_sq_eq_abs]
   have s := sqrt_pos.2 (sub_pos.mpr h)
   have r := abs_pos.mpr p
   field_simp
-  <;> nlinarith [sq_abs x]
+  <;> nlinarith [sq_abs x,congrArg (fun z : ℝ => a*z) (sq_abs x)]
 
 theorem secantArea (a b : ℝ) (p : 0 < a) (h : a ≤ b) :
-    (∫ x in a..b, 1/(|x|*√(x^2-a^2)))=arccos (a/b)/a := by
+    (∫ x in a..b, 1/(|x| * √(x^2-a^2)))=arccos (a/b)/a := by
   refine (integratePositive (fun t => arccos (a/t)/a) h ?_ ?_ (fun _ _ => by positivity)).trans ?_
   · intro x hx
     have q := p.trans_le hx.1
@@ -1001,7 +1011,7 @@ theorem secantArea (a b : ℝ) (p : 0 < a) (h : a ≤ b) :
     field_simp
   · rw [div_self p.ne',arccos_one,zero_div,sub_zero]
 
-theorem exercise395 : (∫ x in (1:ℝ)..√2, 1/(|x|*√(x^2-1)))=π/4 := by
+theorem exercise395 : (∫ x in (1:ℝ)..√2, 1/(|x| * √(x^2-1)))=π/4 := by
   have q : (√2)^2=2 := sq_sqrt (by norm_num)
   have p := sqrt_pos.2 (by norm_num : (0:ℝ)<2)
   have e : 1/√2=√2/2 := by field_simp; linarith
@@ -1009,7 +1019,7 @@ theorem exercise395 : (∫ x in (1:ℝ)..√2, 1/(|x|*√(x^2-1)))=π/4 := by
   rw [one_pow,div_one,e,← cos_pi_div_four,arccos_cos (by positivity) (by linarith [pi_pos])] at d
   exact d
 
-theorem exercise396 : (∫ x in (1:ℝ)..(2/√3), 1/(|x|*√(x^2-1)))=π/6 := by
+theorem exercise396 : (∫ x in (1:ℝ)..(2/√3), 1/(|x| * √(x^2-1)))=π/6 := by
   have q : (√3)^2=3 := sq_sqrt (by norm_num)
   have p := sqrt_pos.2 (by norm_num : (0:ℝ)<3)
   have e : 1/(2/√3)=√3/2 := by field_simp
@@ -1027,12 +1037,12 @@ theorem exercise399 (x : ℝ) :
     HasDerivAt (fun t => arctan (t/3)/3) (1/(9+x^2)) x := example53 x
 
 theorem exercise401 (x : ℝ) (h : 9 < x^2) :
-    HasDerivAt (fun t => arccos (3/t)/3) (1/(|x|*√(x^2-9))) x := by
+    HasDerivAt (fun t => arccos (3/t)/3) (1/(|x| * √(x^2-9))) x := by
   refine ((secantD 3 x (by norm_num) (by nlinarith)).div_const 3).congr_deriv ?_
   norm_num <;> ring
 
 theorem exercise402 (x : ℝ) (h : 4 < x^2) :
-    HasDerivAt (fun t => arccos (2/t)/4) (1/(|x|*√(4*x^2-16))) x := by
+    HasDerivAt (fun t => arccos (2/t)/4) (1/(|x| * √(4*x^2-16))) x := by
   refine ((secantD 2 x (by norm_num) (by nlinarith)).div_const 4).congr_deriv ?_
   rw [show 4*x^2-16=2^2*(x^2-2^2) by ring,sqrt_mul (by positivity),sqrt_sq (by norm_num)]
   ring
@@ -1057,8 +1067,8 @@ theorem exercise406 (x : ℝ) (h : x ∈ Set.Ioo (-1:ℝ) 1) : x^2-1 < 0 := by
 theorem exercise407 (x : ℝ) (hx : x ∈ Set.Icc (-3:ℝ) 3) :
     (∫ t in (-3:ℝ)..x, 1/√(9-t^2))=arcsin (x/3)+π/2 := by
   refine (integratePositive (fun t => arcsin (t/3)) hx.1 (by fun_prop)
-    (fun t ht => exercise397 t (by nlinarith [ht.1,ht.2.trans_le hx.2,
-      mul_pos (sub_pos.mpr ht.1) (sub_pos.mpr (ht.2.trans_le hx.2))]))
+    (fun t ht => exercise397 t (by
+      nlinarith [mul_pos (sub_pos.mpr ht.1) (sub_pos.mpr (ht.2.trans_le hx.2))]))
     (fun _ _ => by positivity)).trans ?_
   rw [show (-3:ℝ)/3= -1 by norm_num,arcsin_neg_one]; ring
 
@@ -1067,7 +1077,7 @@ theorem exercise408 (x : ℝ) :
   have d (t : ℝ) : HasDerivAt (fun s => 3*arctan (s/3)) (9/(9+t^2)) t := by
     refine ((((hasDerivAt_id' t).div_const 3).arctan).const_mul 3).congr_deriv ?_
     field_simp <;> ring
-  rw [integrateGlobal (f:=fun t => 9/(9+t^2)) _ (-6) x d (by fun_prop (disch := positivity))]
+  rw [integrateGlobal (f:=fun t => 9/(9+t^2)) _ (-6) x d (by fun_prop (disch := intro x; positivity))]
   rw [show (-6:ℝ)/3= -2 by norm_num,arctan_neg]; ring
 
 theorem exercise409 (x : ℝ) :
@@ -1076,7 +1086,7 @@ theorem exercise409 (x : ℝ) :
   have d (t : ℝ) := (checkpoint44Rate (sin t)).comp t (hasDerivAt_sin t)
   refine (integrateGlobal (f:=fun t => cos t/(4+(sin t)^2))
     (fun t => arctan (sin t/2)/2) (-6) x (fun t => (d t).congr_deriv (by ring))
-    (by fun_prop (disch := positivity))).trans ?_
+    (by fun_prop (disch := intro x; positivity))).trans ?_
   rw [sin_neg,neg_div,arctan_neg]; ring
 
 theorem doubleExp (x : ℝ) : exp (2*x)=(exp x)^2 := by
@@ -1089,7 +1099,7 @@ theorem exercise424 (x : ℝ) :
 
 theorem exercise410 (x : ℝ) :
     (∫ t in (-6:ℝ)..x, exp t/(1+exp (2*t)))=arctan (exp x)-arctan (exp (-6)) :=
-  integrateGlobal _ _ _ exercise424 (by fun_prop (disch := positivity))
+  integrateGlobal _ _ _ exercise424 (by fun_prop (disch := intro x; positivity))
 
 theorem unitAsin (x : ℝ) (h : x^2 < 1) :
     HasDerivAt arcsin (1/√(1-x^2)) x := asinD (hasDerivAt_id' x) h
@@ -1115,7 +1125,7 @@ theorem exercise414 (x : ℝ) :
   norm_num [← pow_mul] <;> ring
 
 theorem exercise415 (x : ℝ) (h : 4 < x^2) :
-    HasDerivAt (fun t : ℝ => (arccos (2/t))^2/4) (arccos (2/x)/(|x|*√(x^2-4))) x := by
+    HasDerivAt (fun t : ℝ => (arccos (2/t))^2/4) (arccos (2/x)/(|x| * √(x^2-4))) x := by
   refine (((secantD 2 x (by norm_num) (by nlinarith)).pow 2).div_const 4).congr_deriv ?_
   norm_num <;> ring_nf <;> simp
 
@@ -1123,7 +1133,7 @@ theorem exercise416 (x : ℝ) (h : 1 < x^4) :
     HasDerivAt (fun t : ℝ => (arccos (1/t^2))^2/4) (x*arccos (1/x^2)/(x^2*√(x^4-1))) x := by
   refine ((((secantD 1 (x^2) one_pos (by nlinarith)).comp x ((hasDerivAt_id' x).pow 2)).pow 2).div_const 4).congr_deriv ?_
   rw [abs_of_nonneg (sq_nonneg x)]
-  norm_num [← pow_mul] <;> ring
+  norm_num [Pi.pow_apply,← pow_mul] <;> ring
 
 theorem exercise417 (x : ℝ) (hx : 2 ≤ x) :
     (∫ t in (2:ℝ)..x, 1/(t*√(t^2-4)))=arccos (2/x)/2 := by
@@ -1158,9 +1168,9 @@ theorem exercise419 (x : ℝ) :
   have d (t : ℝ) : HasDerivAt (fun u => arctan (u*sin u))
       ((sin t+t*cos t)/(1+t^2*(sin t)^2)) t := by
     refine ((hasDerivAt_id' t).mul (hasDerivAt_sin t)).arctan.congr_deriv ?_
-    rw [mul_pow]; ring
+    simp only [Pi.mul_apply,mul_pow]; ring
   rw [integrateGlobal (f:=fun t => (sin t+t*cos t)/(1+t^2*(sin t)^2))
-    _ (-6) x d (by fun_prop (disch := positivity)),sin_neg,neg_mul_neg]
+    _ (-6) x d (by fun_prop (disch := intro x; positivity)),sin_neg,neg_mul_neg]
 
 theorem exercise420 (x : ℝ) (hx : 0 ≤ x) :
     (∫ t in (0:ℝ)..x, 2*exp (-2*t)/√(1-exp (-4*t)))=π/2-arcsin (exp (-2*x)) := by
@@ -1175,7 +1185,7 @@ theorem exercise420 (x : ℝ) (hx : 0 ≤ x) :
 
 theorem exercise426 (x : ℝ) (hx : 0 < x) :
     HasDerivAt (fun t => arctan (log t)) (1/(x*(1+(log x)^2))) x := by
-  exact (hasDerivAt_log hx.ne').arctan.congr_deriv (by ring)
+  exact (hasDerivAt_log hx.ne').arctan.congr_deriv (by field_simp <;> ring)
 
 /-- At zero the lower endpoint is interpreted by a right-hand limit. -/
 theorem exercise421 (x : ℝ) (hx : 0 < x) :
@@ -1263,7 +1273,7 @@ theorem exercise431 :
   refine (integrateGlobal (f:=fun x => sin (arctan x)/(1+x^2))
     (fun x => -cos (arctan x)) 0 (1/2)
     (fun x => (hasDerivAt_arctan x).cos.neg.congr_deriv (by ring))
-    (by fun_prop (disch := positivity))).trans ?_
+    (by fun_prop (disch := intro x; positivity))).trans ?_
   rw [arctan_zero,cos_zero]; ring
 
 theorem exercise432 :
@@ -1271,7 +1281,7 @@ theorem exercise432 :
   refine (integrateGlobal (f:=fun x => cos (arctan x)/(1+x^2))
     (fun x => sin (arctan x)) 0 (1/2)
     (fun x => (hasDerivAt_arctan x).sin.congr_deriv (by ring))
-    (by fun_prop (disch := positivity))).trans ?_
+    (by fun_prop (disch := intro x; positivity))).trans ?_
   rw [arctan_zero,sin_zero,sub_zero]
 
 theorem exercise433 (A : ℝ) :
@@ -1282,7 +1292,9 @@ theorem exercise433 (A : ℝ) :
   refine ⟨h A,?_⟩
   simp only [h]
   have d : Tendsto arctan atTop (𝓝 (π/2)) := tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds
-  simpa using d.const_mul 2
+  have e := d.const_mul 2
+  rw [show 2*(π/2)=π by ring] at e
+  exact e
 
 theorem exercise434 (B : ℝ) (h : 1 ≤ B) :
     (∫ t in (1:ℝ)..B, 1/(t*√(t^2-1)))=arccos (1/B) := by
@@ -1314,7 +1326,7 @@ theorem exercise435 (x : ℝ) (h : sin x ≠ 0) :
   have d := (hasDerivAt_cos x).div (hasDerivAt_sin x) h
   refine (((d.const_mul (√2)).arctan.neg).div_const (√2)).congr_deriv ?_
   have e : (√2)^2=2 := sq_sqrt (by norm_num)
-  rw [mul_pow,e]
+  rw [mul_pow,e,Pi.div_apply]
   field_simp
   <;> nlinarith [sin_sq_add_cos_sq x,congrArg (fun z : ℝ => z*(cos x)^2) (sin_sq_add_cos_sq x)]
 
@@ -1356,7 +1368,7 @@ theorem exercise436Area (t : ℝ) :
       norm_num <;> ring
     exact a.sub b
   rw [integrateGlobal (f:=fun x => 1/(√(1+4*x^2))^3-(2*x^2-1)) F (-t) t d
-    (by fun_prop (disch := positivity))]
+    (by fun_prop (disch := intro x; positivity))]
   unfold F
   rw [neg_sq]; ring
 
@@ -1388,7 +1400,8 @@ theorem exercise436Bounds (t : ℝ) (ht : t ∈ Set.Icc (0.763092:ℝ) 0.763093)
   have e : t/√(1+4*t^2) = t*(1+4*t^2)*(2*t^2-1) := by
     rw [eq]
     field_simp
-    <;> nlinarith [sq_sqrt (show (0:ℝ) ≤ 1+4*t^2 by positivity)]
+    <;> nlinarith [sq_sqrt (show (0:ℝ) ≤ 1+t^2*4 by positivity),
+      sq_sqrt (show (0:ℝ) ≤ 1+4*t^2 by positivity)]
   have poly (x : ℝ) :
       2*(x*(1+4*x^2)*(2*x^2-1)-2*x^3/3+x)=16*x^5-16*x^3/3 := by ring
   rw [exercise436Area,e,poly]
@@ -1417,6 +1430,7 @@ theorem exercise388Difference (k : ℕ) (hk : 1 ≤ k) :
     rw [Set.uIcc_of_le pi_pos.le]
     intro t ht
     have q := ht.1
+    change sinc (t+a)+sinc (t+(a+π)) = sin t/(t+a)-sin t/(t+a+π)
     rw [sinc_of_ne_zero (show t+a ≠ 0 by positivity),← add_assoc,
       sinc_of_ne_zero (show t+a+π ≠ 0 by positivity),sin_add_pi,s,neg_div,sub_eq_add_neg]
   have c (z : ℝ) : IntervalIntegrable (fun t => sinc (t+z)) volume 0 π :=

@@ -1,6 +1,6 @@
 """Plot chapter examples without using the plots as proof inputs."""
 from pathlib import Path
-from math import cos, pi, sin, sqrt, exp, log, atan, tan
+from math import cos, pi, sin, sqrt, exp, log, atan, tan, asin, acos, erf
 import csv
 import sys
 from html import escape
@@ -121,6 +121,23 @@ for i,f,a,b,target in [
         assert abs(right-left-(b-a)/scale/n*(f(b)-f(a))) < 1e-10
         accuracy.append([str(i),"Average" if i>=116 else "Integral",str(n)]+
                         [f"{(0 if abs(x)<1e-10 else x):.8f}" for x in [left,right,target,abs(left-target),abs(right-target)]])
+for i,f,a,b,v in [
+    (366,exp,0,1,exp(1)-1),
+    (367,lambda x:exp(-x),0,1,1-exp(-1)),
+    (368,log,1,2,2*log(2)-1),
+    (369,lambda x:(x+1)/(x*x+2*x+6),0,1,log(1.5)/2),
+    (370,lambda x:2**x,-1,0,.5/log(2)),
+    (371,lambda x:-2**(-x),0,1,-.5/log(2)),
+    (389,lambda x:exp(-x*x/2)/sqrt(2*pi),-1,1,erf(1/sqrt(2))),
+    (390,lambda x:exp(-(x-1)**2/8)/(2*sqrt(2*pi)),-3,5,erf(sqrt(2)))
+]:
+    for n in ([10,100] if i == 389 else [50,100] if i == 390 else [50]):
+        left,right = [rectangle(f,a,b,n,r) for r in [False,True]]
+        if i < 389:
+            assert (right > v) == (i != 367)
+        assert abs(right-left-(b-a)/n*(f(b)-f(a))) < 1e-10
+        accuracy.append([str(i),"Integral",str(n)]+
+                        [f"{(0 if abs(x)<1e-10 else x):.8f}" for x in [left,right,v,abs(left-v),abs(right-v)]])
 detail = table.with_name("IntegrationAccuracy.csv")
 if "verify" in sys.argv:
     if list(csv.reader(detail.open(encoding="utf8"))) != accuracy:
@@ -156,4 +173,13 @@ sheet("IntegrationModels", [
 sheet("IntegrationRectangles",[
     (str(i)+"    Endpoint estimates",(a,b,c,d),[(a,b,f,"area")],[])
     for (i,f,a,b,s,v),(c,d) in zip(results(),[(-1,5),(0,1),(0,1),(-1,1),(0,1),(0,8)])
+])
+
+sheet("IntegrationInverse", [
+    pair("417    C = 0",2,6,0,1.5,lambda x:1/(x*sqrt(x*x-4)) if x>2 else float("inf"),lambda x:acos(2/x)/2),
+    pair("418    C = 0",0,6,0,2,lambda x:1/((2*x+2)*sqrt(x)) if x>0 else float("inf"),lambda x:atan(sqrt(x))),
+    pair("419    C = −arctan(6 sin 6)",-6,6,-5,5,lambda x:(sin(x)+x*cos(x))/(1+x*x*sin(x)**2),lambda x:atan(x*sin(x))),
+    pair("420    C = π/2",0,2,-2,4,lambda x:2*exp(-2*x)/sqrt(1-exp(-4*x)) if x>0 else float("inf"),lambda x:-asin(exp(-2*x))),
+    pair("421    C = π/2",0,2,-2,4,lambda x:1/(x+x*log(x)**2) if x>0 else float("inf"),lambda x:atan(log(x)) if x>0 else -pi/2),
+    pair("422    C = −π²/8",-1,1,-4,4,lambda x:asin(x)/sqrt(1-x*x) if abs(x)<1 else float("inf"),lambda x:asin(x)**2/2)
 ])

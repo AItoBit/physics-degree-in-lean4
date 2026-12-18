@@ -415,7 +415,7 @@ theorem exercise213Primitive (x : ℝ) :
   norm_num <;> ring
 
 theorem exercise213 :
-    (∫ t in (2)..(4), 4) = 8 := by
+    (∫ _ in (2)..(4), (4:ℝ)) = 8 := by
   rw [primitive (fun u => 4*u) (fun t => 4) (by fun_prop) (exercise213Primitive ) (2) (4)]
   norm_num <;> ring
 
@@ -567,7 +567,8 @@ theorem example17 (x : ℝ) (hx : -1 < x) :
     rw [show t^3+1 = (t+1)*(t^2-t+1) by ring]
     exact mul_ne_zero (by linarith) (by nlinarith [sq_nonneg (t-1/2)])
   have hc : ContinuousOn (fun t : ℝ => 1/(t^3+1)) (uIcc 1 x) := by
-    refine continuousOn_const.div (by fun_prop) ?_
+    have hd : ContinuousOn (fun t : ℝ => t^3+1) (uIcc 1 x) := by fun_prop
+    refine continuousOn_const.div hd ?_
     intro t ht
     exact hn t ((lt_min (by norm_num : (-1:ℝ) < 1) hx).trans_le ht.1)
   apply intervalIntegral.integral_hasDerivAt_right hc.intervalIntegrable
@@ -617,14 +618,34 @@ theorem exercise150 (x : ℝ) (hx : |x| ≤ 3) :
     HasDerivAt (fun u => ∫ t in (3:ℝ)..u, Real.sqrt (9-t^2)) (Real.sqrt (9-x^2)) x :=
   law4 (fun t => Real.sqrt (9-t^2)) (by fun_prop) 3 x
 
-/-- At the improper endpoint the integrable singularity is isolated in the
-interval-integrability hypothesis. Interior differentiation is a local claim. -/
-theorem exercise151 (x : ℝ) (hx : |x| < 4)
-    (hi : IntervalIntegrable (fun t : ℝ => 1/Real.sqrt (16-t^2)) volume 4 x) :
+/-- The nonnegative derivative of arcsin(t/4) is integrable even at the
+singular endpoint, because its primitive is continuous on the closed segment. -/
+theorem exercise151Integrable (x : ℝ) (hx : |x| < 4) :
+    IntervalIntegrable (fun t : ℝ => 1/Real.sqrt (16-t^2)) volume 4 x := by
+  have hh := abs_lt.mp hx
+  have hc : ContinuousOn (fun t : ℝ => Real.arcsin (t/4)) (uIcc 4 x) := by fun_prop
+  apply intervalIntegral.intervalIntegrable_deriv_of_nonneg hc
+  · rw [min_eq_right hh.2.le,max_eq_left hh.2.le]
+    rintro t ⟨hl,hr⟩
+    have d : HasDerivAt (fun u : ℝ => u/4) (1/4) t := by
+      apply (ddiv (hasDerivAt_id' t) (hasDerivAt_const t (4:ℝ)) (by norm_num)).congr_deriv
+      norm_num
+    have ha := Real.hasDerivAt_arcsin (by linarith [hh.1] : t/4 ≠ -1) (by linarith)
+    apply (ha.comp t d).congr_deriv
+    have hs : Real.sqrt (1-(t/4)^2) = Real.sqrt (16-t^2)/4 := by
+      rw [show 1-(t/4)^2 = (16-t^2)/16 by ring,
+        Real.sqrt_div' _ (by norm_num : (0:ℝ) ≤ 16),
+        show Real.sqrt 16 = 4 from (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).mpr (by norm_num)]
+    rw [hs]
+    ring
+  · intro t _
+    positivity
+
+theorem exercise151 (x : ℝ) (hx : |x| < 4) :
     HasDerivAt (fun u => ∫ t in (4:ℝ)..u, 1/Real.sqrt (16-t^2)) (1/Real.sqrt (16-x^2)) x := by
   have h := abs_lt.mp hx
   have hp : 0 < 16-x^2 := by nlinarith [mul_pos (sub_pos.mpr h.1) (sub_pos.mpr h.2)]
-  apply intervalIntegral.integral_hasDerivAt_right hi
+  apply intervalIntegral.integral_hasDerivAt_right (exercise151Integrable x hx)
   · have hm : Measurable (fun t : ℝ => 1/Real.sqrt (16-t^2)) := by fun_prop
     exact hm.aestronglyMeasurable.stronglyMeasurableAtFilter
   · have hd : ContinuousAt (fun t : ℝ => Real.sqrt (16-t^2)) x := by fun_prop
@@ -656,8 +677,7 @@ theorem exercise155 (x : ℝ) :
 theorem exercise156 (x : ℝ) (hx : 0 < x) :
     HasDerivAt (fun u => ∫ t in (1:ℝ)..Real.sqrt u, t^2/(1+t^4))
       ((Real.sqrt x)^2/(1+(Real.sqrt x)^4)*(1/(2*Real.sqrt x))) x := by
-  have hc : Continuous (fun t : ℝ => t^2/(1+t^4)) :=
-    (continuous_id.pow 2).div (by fun_prop) (by intro t; positivity)
+  have hc : Continuous (fun t : ℝ => t^2/(1+t^4)) := by fun_prop (disch := positivity)
   exact upper _ hc 1 (Real.hasDerivAt_sqrt hx.ne')
 
 theorem exercise157 (x : ℝ) :
@@ -855,6 +875,7 @@ theorem exercise166 : (∫ t in (0:ℝ)..6, Real.sqrt (t^3)) =
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le (by norm_num : (0:ℝ) ≤ 6)]
     intro x hx
+    change Real.sqrt (x^3) = x^((3:ℝ)/2)
     rw [Real.sqrt_eq_rpow,← Real.rpow_natCast_mul hx.1]
     norm_num
   rw [he,integral_rpow (Or.inl (by norm_num : (-1:ℝ) < 3/2)),
@@ -877,13 +898,13 @@ theorem exercise176 :
     integral_rpow (Or.inl (by norm_num : (-1:ℝ) < 5/2)),
     integral_rpow (Or.inl (by norm_num : (-1:ℝ) < 3/2))]
   have h7 : (4:ℝ)^((7:ℝ)/2) = 128 := by
-    have h := halfPower 2 (by norm_num) 7
-    norm_num at h
-    exact h
+    rw [show (4:ℝ) = 2^2 by norm_num, show (7:ℝ)/2 = ((7:ℕ):ℝ)/2 by norm_num,
+      halfPower 2 (by norm_num) 7]
+    norm_num
   have h5 : (4:ℝ)^((5:ℝ)/2) = 32 := by
-    have h := halfPower 2 (by norm_num) 5
-    norm_num at h
-    exact h
+    rw [show (4:ℝ) = 2^2 by norm_num, show (5:ℝ)/2 = ((5:ℕ):ℝ)/2 by norm_num,
+      halfPower 2 (by norm_num) 5]
+    norm_num
   rw [show (5:ℝ)/2+1 = 7/2 by norm_num,show (3:ℝ)/2+1 = 5/2 by norm_num,h7,h5]
   ring
 
@@ -894,7 +915,8 @@ theorem exercise181 :
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le (by norm_num : (1:ℝ) ≤ 16)]
     intro x hx
-    rw [Real.rpow_neg (by linarith [hx.1]),one_div]
+    change 1/x^((1:ℝ)/4) = x^(-((1:ℝ)/4))
+    rw [Real.rpow_neg (by linarith [hx.1] : 0 ≤ x),one_div]
   rw [he,integral_rpow (Or.inl (by norm_num : (-1:ℝ) < -(1/4))),
     show -((1:ℝ)/4)+1 = 3/4 by norm_num,Real.one_rpow]
   have hr : (16:ℝ)^((3:ℝ)/4) = 8 := by
@@ -1455,8 +1477,7 @@ theorem exercise226 :
       (by intro x hx; rw [fac]; exact div_nonneg (mul_nonneg_of_nonpos_of_nonpos
         (sub_nonpos.mpr hx.2) (sub_nonpos.mpr (hx.2.trans h₂))) (by norm_num)),
     absNegative (fun x => x^2/2-3*x+3) a b h₂
-      (by intro x hx; rw [fac]; exact div_nonpos_of_nonpos_of_nonneg
-        (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hx.1) (sub_nonpos.mpr hx.2)) (by norm_num)),
+      (by intro x hx; rw [fac]; linarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hx.1) (sub_nonpos.mpr hx.2)]),
     absPositive (fun x => x^2/2-3*x+3) b 6 h₃
       (by intro x hx; rw [fac]; exact div_nonneg (mul_nonneg
         (sub_nonneg.mpr (h₂.trans hx.1)) (sub_nonneg.mpr hx.1)) (by norm_num)),
@@ -1541,7 +1562,8 @@ theorem exercise198Complement (A B : ℝ) :
   have he := annual A B
   rw [splitIntegral _ hc 0 3 12,splitIntegral _ hc 3 9 12,halfYear] at he
   constructor
-  · linarith
+  · rw [show 12*B/π = 6*(2*B/π) by ring] at he
+    linarith
   · rw [meanValue,halfYear]
     ring
 
@@ -1595,6 +1617,7 @@ theorem exercise205 (G m M a b c : ℝ) :
   congr 1
   apply intervalIntegral.integral_congr
   intro t _
+  change G*m*M/(b^2/(a+c*Real.cos t))^2 = G*m*M*(a+c*Real.cos t)^2/b^4
   rw [div_pow,div_div_eq_mul_div]
   ring
 
@@ -1940,21 +1963,34 @@ theorem periodicMagnitude (f : ℝ → ℝ)
   field_simp <;> ring
 
 theorem exercise206Magnitudes (A w p : ℝ) (hw : 0 < w) :
-    meanValue (fun x => |-A*w*Real.sin (w*x-p)|) 0 (2*π/w) = 2*|A|*w/π ∧
+    meanValue (fun x => |-A*w*Real.sin (w*x-p)|) 0 (2*π/w) = 2 * |A| * w/π ∧
     meanValue (fun x => |A*Real.cos (w*x-p)|) 0 (2*π/w) = 2*|A|/π := by
   constructor
   · have hs : ∀ t : ℝ, (∫ x in t..(t+2*π), |Real.sin x|) = 4 := by
       apply twoHalfPeriods (fun x => |Real.sin x|) (by fun_prop)
-        (by intro x; rw [Real.sin_add_pi,abs_neg]) (-(π/2))
+        (by intro x; change |Real.sin (x+π)| = |Real.sin x|; rw [Real.sin_add_pi,abs_neg]) (-(π/2))
       rw [show -(π/2)+π = π/2 by ring]
       exact exercise197
     rw [periodicMagnitude Real.sin hs (-A*w) w p hw,abs_mul,abs_neg,abs_of_pos hw]
     ring
   · refine periodicMagnitude Real.cos ?_ A w p hw
     apply twoHalfPeriods (fun x => |Real.cos x|) (by fun_prop)
-      (by intro x; rw [Real.cos_add_pi,abs_neg]) 0
+      (by intro x; change |Real.cos (x+π)| = |Real.cos x|; rw [Real.cos_add_pi,abs_neg]) 0
     rw [zero_add]
     exact exercise196
+
+/-- Literal repeated cubic term in the typeset formula, before the fit correction. -/
+theorem exercise252Printed :
+    meanValue (fun x => 0.12*x^3-2.13*x^3+12.13*x+3.91) 0 12 = -791.63 := by
+  have hd (x : ℝ) : HasDerivAt (fun t : ℝ => -2.01*t^4/4+12.13*t^2/2+3.91*t)
+      (0.12*x^3-2.13*x^3+12.13*x+3.91) x := by
+    apply (((((hasDerivAt_pow 4 x).const_mul (-2.01)).div_const 4).add
+      (((hasDerivAt_pow 2 x).const_mul 12.13).div_const 2)).add
+      ((hasDerivAt_id' x).const_mul 3.91)).congr_deriv
+    norm_num
+    <;> ring
+  rw [meanValue,primitive (fun t => -2.01*t^4/4+12.13*t^2/2+3.91*t) (fun x => 0.12*x^3-2.13*x^3+12.13*x+3.91) (by fun_prop) hd 0 12]
+  norm_num
 
 end PhysicsDegree.Integration.Fundamental
 end

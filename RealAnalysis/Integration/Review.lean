@@ -190,9 +190,9 @@ theorem exercise444 :
   · simp [leftFour]
     <;> ring_nf
   · have h := endpointGap (fun x : ℝ => log (x^2+1)) 0 (exp 1)
-    simp at h
+    simp only [zero_pow (by decide : 2 ≠ 0),zero_add,Real.log_one,sub_zero] at h
     linarith
-  · rw [primitive (fun x => exercise444Primitive x (by positivity)) (by fun_prop (disch := positivity))]
+  · rw [primitive (fun x => exercise444Primitive x (by positivity)) (by fun_prop (disch := intros; positivity))]
     simp
 
 theorem exercise445 :
@@ -222,7 +222,7 @@ theorem exercise446 :
   refine ⟨?_,?_,?_⟩
   · norm_num [leftFour]
   · have h := endpointGap (fun x : ℝ => √x+1/x) 1 4
-    norm_num [hs] at h
+    norm_num [hs] at h ⊢
     linarith
   · have hp (x : ℝ) (hx : x ∈ uIcc (1:ℝ) 4) : 0 < x := by
       rw [uIcc_of_le (by norm_num : (1:ℝ) ≤ 4)] at hx
@@ -239,7 +239,7 @@ theorem exercise447 : (∫ x : ℝ in (-1)..1, x^3-2*x^2+4*x) = -4/3 := by
   norm_num
 
 theorem exercise448 : (∫ x : ℝ in 0..4, 3*x/√(1+6*x^2)) = (√97-1)/2 := by
-  rw [primitive (fun x => exercise448Primitive x (by positivity)) (by fun_prop (disch := positivity))]
+  rw [primitive (fun x => exercise448Primitive x (by positivity)) (by fun_prop (disch := intros; positivity))]
   norm_num
   <;> ring
 
@@ -254,7 +254,7 @@ theorem exercise449 : (∫ x : ℝ in π/3..π/2, 2/cos (2*x)*tan (2*x)) = 1 := 
     intro x hx
     have h : ContinuousAt (fun t : ℝ => 2*t) x := by fun_prop
     exact ((continuousAt_const.div (Real.continuous_cos.continuousAt.comp h) (hp x hx)).mul
-      ((Real.continuousAt_tan (hp x hx)).comp h)).continuousWithinAt
+      ((Real.continuousAt_tan.mpr (hp x hx)).comp h)).continuousWithinAt
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x hx => exercise449Primitive x (hp x hx))
     c.intervalIntegrable,show 2*(π/2) = π by ring,show 2*(π/3) = π-π/3 by ring,
     Real.cos_pi_sub,Real.cos_pi_div_three,Real.cos_pi]
@@ -268,13 +268,13 @@ theorem exercise450 : (∫ x : ℝ in 0..π/4, exp (cos x^2)*sin x*cos x) =
 
 theorem exercise455 (x : ℝ) :
     HasDerivAt (fun y => ∫ t : ℝ in 0..y, sin t/√(1+t^2)) (sin x/√(1+x^2)) x :=
-  accumulated (f := fun t => sin t/√(1+t^2)) (by fun_prop (disch := positivity)) 0 x
+  accumulated (f := fun t => sin t/√(1+t^2)) (by fun_prop (disch := intros; positivity)) 0 x
 
 theorem exercise456 (x : ℝ) (hx : |x^3| < 2) :
     HasDerivAt (fun y => ∫ t : ℝ in 1..y^3, √(4-t^2)) (√(4-x^6)*(3*x^2)) x := by
   apply ((accumulated (f := fun t => √(4-t^2)) (by fun_prop) 1 (x^3)).comp x (hasDerivAt_pow 3 x)).congr_deriv
   norm_num
-  <;> ring_nf
+  <;> ring_nf <;> simp
 
 theorem exercise457 (x : ℝ) (h : 0 < x) :
     HasDerivAt (fun y => ∫ t : ℝ in 1..log y, 4*t+exp t) ((4*log x+x)/x) x := by
@@ -306,7 +306,7 @@ theorem ramAverage (a b : ℝ) :
     apply ((((hasDerivAt_id' x).const_mul (log 0.65)).exp.const_mul 8500000).div_const _).congr_deriv
     field_simp
   rw [primitive h (by unfold ramCost; fun_prop)]
-  ring
+  rw [← sub_div,div_div]
 
 theorem exercise460 : (∫ x : ℝ in 0..30, ramCost x)/30 =
     (ramCost 30-8500000)/(log 0.65*30) := by

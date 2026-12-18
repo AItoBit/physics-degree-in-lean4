@@ -108,7 +108,7 @@ theorem example33 (x : ℝ) (hp : 0 < (x - 1)) :
   have hs := Real.sqrt_pos.mpr hp
   have he := Real.sq_sqrt hp.le
   convert ((((hasDerivAt_const x (2 : ℝ)).mul (((hasDerivAt_id' x).sub (hasDerivAt_const x (1 : ℝ))).sqrt hp.ne')).mul ((hasDerivAt_id' x).add (hasDerivAt_const x (2 : ℝ)))).div (hasDerivAt_const x (3 : ℝ)) (by norm_num)) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> ring_nf <;> nlinarith [congrArg (fun z : ℝ => z*x) he,congrArg (fun z : ℝ => z*x^2) he,congrArg (fun z : ℝ => z*x^3) he,congrArg (fun z : ℝ => z^2) he,congrArg (fun z : ℝ => z*√((x - 1))) he])
+    first | rfl | (norm_num <;> field_simp <;> nlinarith [congrArg (fun z : ℝ => z*x) he,congrArg (fun z : ℝ => z*x^2) he,congrArg (fun z : ℝ => z*x^3) he,congrArg (fun z : ℝ => z^2) he,congrArg (fun z : ℝ => z*√((x - 1))) he])
 
 theorem checkpoint28 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((-((cos t) ^ 4)) / 4))
@@ -137,7 +137,7 @@ theorem example35Primitive (x : ℝ) :
 theorem checkpoint30Primitive (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((2 * (sin ((π / 2) * (t ^ 3)))) / (3 * π)))
       (x^2*cos (π/2*x^3)) x := by
-  convert (((hasDerivAt_const x (2 : ℝ)).mul ((((hasDerivAt_const x (π : ℝ)).div (hasDerivAt_const x (2 : ℝ)) (by positivity)).mul ((hasDerivAt_id' x).pow 3)).sin)).div ((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_const x (π : ℝ))) (by positivity)) using 1 <;>
+  convert (((hasDerivAt_const x (2 : ℝ)).mul ((((hasDerivAt_const x (π : ℝ)).div (hasDerivAt_const x (2 : ℝ)) (by positivity)).mul ((hasDerivAt_id' x).pow 3)).sin)).div ((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_const x (π : ℝ))) (show (3:ℝ)*π ≠ 0 by positivity)) using 1 <;>
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise256 (x : ℝ) (hp : 0 < (x + 1)) :
@@ -146,7 +146,7 @@ theorem exercise256 (x : ℝ) (hp : 0 < (x + 1)) :
   have hs := Real.sqrt_pos.mpr hp
   have he := Real.sq_sqrt hp.le
   convert ((((hasDerivAt_const x (2 : ℝ)).mul ((((hasDerivAt_id' x).add (hasDerivAt_const x (1 : ℝ))).sqrt hp.ne').pow 3)).mul (((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_id' x)).sub (hasDerivAt_const x (2 : ℝ)))).div (hasDerivAt_const x (15 : ℝ)) (by norm_num)) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> ring_nf <;> nlinarith [congrArg (fun z : ℝ => z*x) he,congrArg (fun z : ℝ => z*x^2) he,congrArg (fun z : ℝ => z*x^3) he,congrArg (fun z : ℝ => z^2) he,congrArg (fun z : ℝ => z*√((x + 1))) he])
+    first | rfl | (norm_num <;> field_simp <;> nlinarith [congrArg (fun z : ℝ => z*x) he,congrArg (fun z : ℝ => z*x^2) he,congrArg (fun z : ℝ => z*x^3) he,congrArg (fun z : ℝ => z^2) he,congrArg (fun z : ℝ => z*√((x + 1))) he])
 
 theorem exercise257 (x : ℝ) (hp : 0 < (x - 1)) :
     HasDerivAt (fun t : ℝ => (((2 * (sqrt (t - 1))) * (((3 * (t ^ 2)) + (4 * t)) + 8)) / 15))
@@ -154,7 +154,7 @@ theorem exercise257 (x : ℝ) (hp : 0 < (x - 1)) :
   have hs := Real.sqrt_pos.mpr hp
   have he := Real.sq_sqrt hp.le
   convert ((((hasDerivAt_const x (2 : ℝ)).mul (((hasDerivAt_id' x).sub (hasDerivAt_const x (1 : ℝ))).sqrt hp.ne')).mul ((((hasDerivAt_const x (3 : ℝ)).mul ((hasDerivAt_id' x).pow 2)).add ((hasDerivAt_const x (4 : ℝ)).mul (hasDerivAt_id' x))).add (hasDerivAt_const x (8 : ℝ)))).div (hasDerivAt_const x (15 : ℝ)) (by norm_num)) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> ring_nf <;> nlinarith [congrArg (fun z : ℝ => z*x) he,congrArg (fun z : ℝ => z*x^2) he,congrArg (fun z : ℝ => z*x^3) he,congrArg (fun z : ℝ => z^2) he,congrArg (fun z : ℝ => z*√((x - 1))) he])
+    first | rfl | (norm_num <;> field_simp <;> nlinarith [congrArg (fun z : ℝ => z*x) he,congrArg (fun z : ℝ => z*x^2) he,congrArg (fun z : ℝ => z*x^3) he,congrArg (fun z : ℝ => z^2) he,congrArg (fun z : ℝ => z*√((x - 1))) he])
 
 theorem exercise258 (x : ℝ) (hp : 0 < ((4 * (x ^ 2)) + 9)) :
     HasDerivAt (fun t : ℝ => (((sqrt ((4 * (t ^ 2)) + 9)) ^ 3) / 12))
@@ -278,7 +278,7 @@ theorem exercise276 (x : ℝ) :
 theorem exercise277 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((-((cos (π * t)) ^ 3)) / (3 * π)))
       (cos (π*x)^2*sin (π*x)) x := by
-  convert ((((((hasDerivAt_const x (π : ℝ)).mul (hasDerivAt_id' x)).cos).pow 3).neg).div ((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_const x (π : ℝ))) (by positivity)) using 1 <;>
+  convert ((((((hasDerivAt_const x (π : ℝ)).mul (hasDerivAt_id' x)).cos).pow 3).neg).div ((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_const x (π : ℝ))) (show (3:ℝ)*π ≠ 0 by positivity)) using 1 <;>
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise278 (x : ℝ) :
@@ -369,11 +369,15 @@ theorem affinePower (u : ℝ → ℝ) (x v : ℝ) (h : HasDerivAt u v x) :
   norm_num
   <;> ring
 
+set_option maxRecDepth 4096 in
 theorem exercise271 (x : ℝ) :
     HasDerivAt (fun t : ℝ => (1-t)^101/101 - (1-t)^100/100) (x*(1-x)^99) x := by
   have h := (affinePower (fun t => 1-t) x (-1) ((hasDerivAt_id' x).const_sub 1)).neg
-  change HasDerivAt (fun t : ℝ => -((1-t)^100/100 - (1-t)^101/101)) _ _ at h
-  simp only [neg_sub, sub_sub_cancel, mul_neg_one, neg_neg] at h
+  have hn : (fun t : ℝ => (1-t)^101/101 - (1-t)^100/100) = -(fun t : ℝ => (1-t)^100/100 - (1-t)^101/101) := by
+    funext t
+    rw [Pi.neg_apply,neg_sub]
+  rw [hn]
+  simp only [sub_sub_cancel,mul_neg_one,neg_neg] at h
   exact h
 
 theorem exercise284 (x : ℝ) :
@@ -389,7 +393,7 @@ theorem exercise288Primitive (x : ℝ) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise288 : (∫ x : ℝ in 0..2, 3*(1-x)^2) = 2 := by
-  rw [evaluate exercise288Primitive (by fun_prop (disch := positivity))]
+  rw [evaluate exercise288Primitive (by fun_prop (disch := intros; positivity))]
   norm_num
   <;> ring
 
@@ -400,7 +404,7 @@ theorem exercise289Primitive (x : ℝ) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise289 : (∫ x : ℝ in (-1)..2, x*(1-x^2)^3) = -81/8 := by
-  rw [evaluate exercise289Primitive (by fun_prop (disch := positivity))]
+  rw [evaluate exercise289Primitive (by fun_prop (disch := intros; positivity))]
   norm_num
   <;> ring
 
@@ -411,7 +415,7 @@ theorem exercise290Primitive (x : ℝ) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise290 : (∫ x : ℝ in 0..π, sin x*(1-cos x)^2) = 8/3 := by
-  rw [evaluate exercise290Primitive (by fun_prop (disch := positivity))]
+  rw [evaluate exercise290Primitive (by fun_prop (disch := intros; positivity))]
   norm_num
   <;> ring
 
@@ -422,7 +426,7 @@ theorem exercise291Primitive (x : ℝ) (h1 : (2 * ((x ^ 2) + 1)) ≠ 0) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise291 : (∫ x : ℝ in (-1)..1, x/(x^2+1)^2) = 0 := by
-  rw [evaluate (fun x => exercise291Primitive x (by positivity)) (by fun_prop (disch := positivity))]
+  rw [evaluate (fun x => exercise291Primitive x (by positivity)) (by fun_prop (disch := intros; positivity))]
   norm_num
   <;> ring
 
@@ -443,7 +447,7 @@ theorem exercise293Primitive (x : ℝ) (hp : 0 < (1 + (x ^ 2))) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise293 : (∫ x : ℝ in 0..1, x/√(1+x^2)) = √2-1 := by
-  rw [evaluate (fun x => exercise293Primitive x (by positivity)) (by fun_prop (disch := positivity))]
+  rw [evaluate (fun x => exercise293Primitive x (by positivity)) (by fun_prop (disch := intros; positivity))]
   norm_num
   <;> ring
 
@@ -456,7 +460,7 @@ theorem exercise294Primitive (x : ℝ) (hp : 0 < (5 + (x ^ 2))) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise294 : (∫ x : ℝ in 0..2, x/√(5+x^2)) = 3-√5 := by
-  rw [evaluate (fun x => exercise294Primitive x (by positivity)) (by fun_prop (disch := positivity))]
+  rw [evaluate (fun x => exercise294Primitive x (by positivity)) (by fun_prop (disch := intros; positivity))]
   have hs : √(9:ℝ) = 3 := (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)
   norm_num [hs]
   <;> ring
@@ -529,7 +533,7 @@ theorem exercise306Primitive (x : ℝ) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise306 : (∫ x : ℝ in 0..π, cos (2*x)^2*sin (2*x)) = 0 := by
-  rw [evaluate exercise306Primitive (by fun_prop (disch := positivity))]
+  rw [evaluate exercise306Primitive (by fun_prop (disch := intros; positivity))]
   rw [show 2*π = π+π by ring,Real.cos_add_pi]
   norm_num
   <;> ring
@@ -541,7 +545,7 @@ theorem exercise307Primitive (x : ℝ) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise307 : (∫ x : ℝ in 0..√π, x*cos (x^2)*sin (x^2)) = 0 := by
-  rw [evaluate exercise307Primitive (by fun_prop (disch := positivity))]
+  rw [evaluate exercise307Primitive (by fun_prop (disch := intros; positivity))]
   rw [Real.sq_sqrt Real.pi_pos.le]
   norm_num
   <;> ring
@@ -553,7 +557,7 @@ theorem exercise308Primitive (x : ℝ) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise308 : (∫ x : ℝ in 0..1, 1-2*x) = 0 := by
-  rw [evaluate exercise308Primitive (by fun_prop (disch := positivity))]
+  rw [evaluate exercise308Primitive (by fun_prop (disch := intros; positivity))]
   norm_num
   <;> ring
 
@@ -564,7 +568,7 @@ theorem exercise309Primitive (x : ℝ) (h2 : (1 + ((x - (1 / 2)) ^ 2)) ≠ 0) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise309 : (∫ x : ℝ in 0..1, (1-2*x)/(1+(x-1/2)^2)) = 0 := by
-  rw [evaluate (fun x => exercise309Primitive x (by positivity)) (by fun_prop (disch := positivity))]
+  rw [evaluate (fun x => exercise309Primitive x (by positivity)) (by fun_prop (disch := intros; positivity))]
   norm_num
   <;> ring
 
@@ -575,7 +579,7 @@ theorem exercise312Primitive (x : ℝ) :
     first | rfl | (norm_num <;> field_simp <;> ring)
 
 theorem exercise312 : (∫ x : ℝ in π/4..3*π/4, sin x^2*cos x) = 0 := by
-  rw [evaluate exercise312Primitive (by fun_prop (disch := positivity))]
+  rw [evaluate exercise312Primitive (by fun_prop (disch := intros; positivity))]
   rw [show 3*π/4 = π-π/4 by ring,Real.sin_pi_sub]
   norm_num
   <;> ring
@@ -602,7 +606,7 @@ theorem exercise295 : (∫ x : ℝ in 0..1, x^2/√(1+x^3)) = 2*(√2-1)/3 := by
     have := hx.1
     positivity
   have c : ∀ x ∈ Icc (0:ℝ) 1, ContinuousAt (fun t : ℝ => t^2/√(1+t^3)) x :=
-    fun x hx => ContinuousAt.div (by fun_prop) (by fun_prop) (Real.sqrt_pos.mpr (hp x hx)).ne'
+    fun x hx => (show ContinuousAt (fun t : ℝ => t^2) x by fun_prop).div (show ContinuousAt (fun t : ℝ => √(1+t^3)) x by fun_prop) (Real.sqrt_pos.mpr (hp x hx)).ne'
   rw [onSegment zero_le_one (fun x hx => exercise295Primitive x (hp x hx)) c]
   norm_num
   <;> ring
@@ -615,7 +619,7 @@ theorem exercise296 : (∫ x : ℝ in 0..π/4, 1/cos x^2*tan x) = 1/2 := by
     intro x hx
     have hp := (cosPositive x hx).ne'
     exact (continuousAt_const.div (Real.continuous_cos.continuousAt.pow 2)
-      (pow_ne_zero 2 hp)).mul (Real.continuousAt_tan hp)
+      (pow_ne_zero 2 hp)).mul (Real.continuousAt_tan.mpr hp)
   rw [onSegment (by positivity) (fun x hx => exercise296Primitive x (cosPositive x hx).ne') c]
   simp [Real.tan_pi_div_four]
 
@@ -639,6 +643,7 @@ theorem exercise299Oscillation (n : ℕ) :
     rw [show 2*(exp (x-2*n*π)/2) = exp (x-2*n*π) by ring,Real.log_exp,
         show x-2*n*π = x-n*(2*π) by ring,Real.sin_sub_nat_mul_two_pi]
   rw [h,h,Real.sin_neg,Real.sin_pi_div_two]
+  exact ⟨rfl,rfl⟩
 
 theorem exercise300Constant : log ((-1:ℝ)^3+(-1)^2+(-1)+4) - log 3 = 0 := by norm_num
 theorem exercise301Constant : 1/(2*cos (-(π/3))^2) - 2 = 0 := by
@@ -688,7 +693,7 @@ theorem exercise313 (f : ℝ → ℝ) (a b c : ℝ) (hc : 0 < c) :
     (∫ t : ℝ in a/c..b/c, f (c*t))/(b/c-a/c) = (∫ t in a..b, f t)/(b-a) := by
   rw [intervalIntegral.integral_comp_mul_left f hc.ne',smul_eq_mul,
     show c*(a/c) = a by field_simp,show c*(b/c) = b by field_simp,← sub_div]
-  ring
+  rw [div_div_eq_mul_div,mul_comm (c⁻¹),mul_assoc,inv_mul_cancel₀ hc.ne',mul_one]
 
 /-- Both improper-integral families use this differentiated primitive. -/
 theorem powerPrimitive (a s x : ℝ) (ha : a ≠ 1) (hs : s ≠ 0) (hx : 0 < 1+s*x^2) :
@@ -712,8 +717,8 @@ theorem powerArea (a s x : ℝ) (ha : a ≠ 1) (hs : s ≠ 0) (hx : 0 ≤ x)
       ((show ContinuousAt (fun u : ℝ => 1+s*u^2) t by fun_prop).rpow_const (Or.inl hu.ne'))
       (Real.rpow_pos_of_pos hu a).ne'
   rw [onSegment hx (fun t ht => powerPrimitive a s t ha hs (hp t ht)) hc]
-  simp
-  <;> ring
+  rw [zero_pow (by decide : 2 ≠ 0),mul_zero,add_zero,Real.one_rpow,← sub_div]
+
 
 theorem exercise314 (a x : ℝ) (ha : 0 < a) (hn : a ≠ 1) (hx : 0 ≤ x) :
     (∫ t : ℝ in 0..x, t/(1+t^2)^a) = ((1+x^2)^(1-a)-1)/(2*(1-a)) := by
@@ -724,8 +729,8 @@ theorem exercise315 (a x : ℝ) (ha : 0 < a) (hn : a ≠ 1) (hx : 0 ≤ x) (hk :
   have h := powerArea a (-1) x hn (by norm_num) hx
     (by intro t ht; nlinarith [ht.1,ht.2])
   simp only [neg_one_mul,← sub_eq_add_neg] at h
-  rw [h]
-  ring
+  rw [h,show 2*(-1:ℝ)*(1-a) = -(2*(1-a)) by ring,div_neg,← neg_div,neg_sub]
+
 
 theorem exercise315Log (x : ℝ) (hx : 0 ≤ x) (hk : x < 1) :
     (∫ t : ℝ in 0..x, t/(1-t^2)) = -log (1-x^2)/2 := by
@@ -737,7 +742,7 @@ theorem exercise315Log (x : ℝ) (hx : 0 ≤ x) (hk : x < 1) :
     norm_num
     <;> field_simp <;> ring
   have hc : ∀ t ∈ Icc 0 x, ContinuousAt (fun u : ℝ => u/(1-u^2)) t :=
-    fun t ht => continuousAt_id.div (by fun_prop) (hp t ht).ne'
+    fun t ht => continuousAt_id.div (show ContinuousAt (fun x : ℝ => 1-x^2) t by fun_prop) (hp t ht).ne'
   rw [onSegment hx hd hc]
   simp
 
@@ -750,7 +755,9 @@ theorem exercise314Converges (a : ℝ) (ha : 1 < a) :
     nlinarith [sq_nonneg (x-1)]
   have v := (tendsto_rpow_neg_atTop (sub_pos.mpr ha)).comp u
   have h : Tendsto (fun x : ℝ => ((1+x^2)^(1-a)-1)/(2*(1-a))) atTop (𝓝 (1/(2*(a-1)))) := by
-    rw [show 1/(2*(a-1)) = (0-1)/(2*(1-a)) by ring]
+    rw [show 1/(2*(a-1)) = (0-1)/(2*(1-a)) by
+      have hn : 1-a ≠ 0 := by linarith
+      field_simp <;> ring]
     simpa only [Function.comp_def,neg_sub] using (v.sub_const 1).div_const (2*(1-a))
   apply h.congr'
   filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
@@ -766,14 +773,14 @@ theorem exercise315Converges (a : ℝ) (ha : 0 < a) (hk : a < 1) :
   apply h.congr'
   filter_upwards [mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds (show (0:ℝ) < 1 by norm_num)),
     self_mem_nhdsWithin] with x hx hy
-  exact (exercise315 a x ha hk (le_of_lt (show 0 < x from hx)) hy).symm
+  exact (exercise315 a x ha hk.ne (le_of_lt (show 0 < x from hx)) hy).symm
 
 theorem exercise317 (a b : ℝ) (ha : 0 < a) :
     (∫ x : ℝ in (-a)..a, b*√(1-x^2/a^2)) = ∫ t : ℝ in 0..π, a*b*sin t^2 := by
   have h := law8 (a := 0) (b := π) (u := fun t => a*cos t) (v := fun t => a*(-sin t))
     (f := fun x => b*√(1-x^2/a^2)) (fun t _ => (Real.hasDerivAt_cos t).const_mul a)
     (by fun_prop) (by fun_prop)
-  rw [Real.cos_zero,Real.cos_pi,mul_one,mul_neg_one,intervalIntegral.integral_symm a (-a)] at h
+  rw [Real.cos_zero,Real.cos_pi,mul_one,mul_neg_one,intervalIntegral.integral_symm (-a) a] at h
   rw [show (∫ x in (-a)..a, b*√(1-x^2/a^2)) = -(∫ t in (0:ℝ)..π, b*√(1-(a*cos t)^2/a^2)*(a*(-sin t))) by rw [h, neg_neg],← intervalIntegral.integral_neg]
   apply intervalIntegral.integral_congr
   intro t ht
@@ -830,8 +837,8 @@ theorem exercise289Signs (x : ℝ) :
 
 theorem exercise291Area :
     -(∫ x : ℝ in (-1)..0, x/(x^2+1)^2) + (∫ x : ℝ in 0..1, x/(x^2+1)^2) = 1/2 := by
-  rw [evaluate (fun x => exercise291Primitive x (by positivity)) (by fun_prop (disch := positivity)),
-    evaluate (fun x => exercise291Primitive x (by positivity)) (by fun_prop (disch := positivity))]
+  rw [evaluate (fun x => exercise291Primitive x (by positivity)) (by fun_prop (disch := intros; positivity)),
+    evaluate (fun x => exercise291Primitive x (by positivity)) (by fun_prop (disch := intros; positivity))]
   norm_num
 
 theorem exercise291Signs (x : ℝ) : 0 ≤ x/(x^2+1)^2 ↔ 0 ≤ x := by
@@ -899,7 +906,7 @@ theorem exercise259Substitution (x : ℝ) :
     x/√(4*x^2+9) = (1/(8*√(4*x^2+9)))*(8*x) := by ring
 
 theorem exercise260Substitution (x : ℝ) :
-    x/(4*x^2+9)^2 = (1/(8*(4*x^2+9)^2))*(8*x) := by ring
+    x/(4*x^2+9)^2 = (1/(8*(4*x^2+9)^2))*(8*x) := by field_simp <;> ring
 
 theorem logarithmicSequence (p : ℝ) :
     Tendsto (fun n : ℕ => exp (p-2*n*π)/2) atTop (𝓝[>] 0) := by

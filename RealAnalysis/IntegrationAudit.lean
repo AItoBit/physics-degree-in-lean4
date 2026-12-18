@@ -99,6 +99,7 @@ import Integration
 #print axioms PhysicsDegree.Integration.Fundamental.exercise148
 #print axioms PhysicsDegree.Integration.Fundamental.exercise149
 #print axioms PhysicsDegree.Integration.Fundamental.exercise150
+#print axioms PhysicsDegree.Integration.Fundamental.exercise151Integrable
 #print axioms PhysicsDegree.Integration.Fundamental.exercise151
 #print axioms PhysicsDegree.Integration.Fundamental.exercise152
 #print axioms PhysicsDegree.Integration.Fundamental.exercise153
@@ -273,6 +274,7 @@ import Integration
 #print axioms PhysicsDegree.Integration.Fundamental.twoHalfPeriods
 #print axioms PhysicsDegree.Integration.Fundamental.periodicMagnitude
 #print axioms PhysicsDegree.Integration.Fundamental.exercise206Magnitudes
+#print axioms PhysicsDegree.Integration.Fundamental.exercise252Printed
 #print axioms PhysicsDegree.Integration.Review.primitive
 #print axioms PhysicsDegree.Integration.Review.accumulated
 #print axioms PhysicsDegree.Integration.Review.exercise439
