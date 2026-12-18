@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -266,12 +267,12 @@ theorem speedPeriodic (A φ : ℝ) {w : ℝ} (hw : 0 < w) :
 theorem displacementBound (A φ w t : ℝ) :
     |displacement A w φ t| ≤ |A| := by
   rw [displacement, abs_mul]
-  exact mul_le_of_le_one_right₀ (abs_nonneg A) (Real.abs_cos_le_one _)
+  simpa using mul_le_mul_of_nonneg_left (Real.abs_cos_le_one (w*t+φ)) (abs_nonneg A)
 
 theorem speedBound (A φ w t : ℝ) :
     |speedComponent A w φ t| ≤ |A*w| := by
   rw [speedComponent, abs_mul, abs_neg]
-  exact mul_le_of_le_one_right₀ (abs_nonneg _) (Real.abs_sin_le_one _)
+  simpa using mul_le_mul_of_nonneg_left (Real.abs_sin_le_one (w*t+φ)) (abs_nonneg (A*w))
 
 theorem phaseCircle (A φ w t : ℝ) :
     (speedComponent A w φ t)^2+w^2*(displacement A w φ t)^2=(A*w)^2 := by
@@ -304,7 +305,11 @@ theorem mechanicalPower (m k : ℝ) (x v : ℝ → ℝ) (t a : ℝ)
     HasDerivAt (mechanicalEnergy m k x v) ((m*a+k*x t)*v t) t := by
   have h := (((hv.pow 2).const_mul m).div_const 2).add
     (((hx.pow 2).const_mul k).div_const 2)
-  convert h using 1 <;> norm_num <;> ring
+  convert h using 1
+  · funext y
+    simp [mechanicalEnergy]
+  · norm_num
+    ring
 
 theorem zeroPowerConservation (E : ℝ → ℝ) (h : ∀ t, HasDerivAt E 0 t)
     (s t : ℝ) : E s = E t := by
@@ -360,11 +365,15 @@ theorem initialSolution {w : ℝ} (hw : w ≠ 0) (x₀ v₀ : ℝ) :
   constructor
   · have g := (h.cos.const_mul x₀).add (h.sin.const_mul (v₀/w))
     convert g using 1
+    · funext y
+      simp [initialPosition]
     unfold initialVelocity
     field_simp
     <;> ring
   · have g := (h.sin.const_mul (-(x₀*w))).add (h.cos.const_mul v₀)
     convert g using 1
+    · funext y
+      simp [initialVelocity]
     unfold initialPosition
     field_simp
     <;> ring
@@ -398,6 +407,170 @@ theorem forcedEnergyRate (m k b F : ℝ) (x v : ℝ → ℝ) (t a : ℝ)
   rw [show m*a+k*x t= F-b*v t by linarith] at h
   convert h using 1
   ring
+
+/-! ## More on pendulums, damping and forcing
+
+The pendulum acceleration error is an instantaneous bound. It does not
+claim a uniform bound on the difference of the two trajectories.
+-/
+
+theorem pendulumTorque (m l g θ a : ℝ) (hm : 0 < m) (hl : 0 < l)
+    (balance : m*l^2*a = -(m*g*l)*Real.sin θ) :
+    a = -(g/l)*Real.sin θ := by
+  apply mul_left_cancel₀ (show m*l^2 ≠ 0 from mul_ne_zero hm.ne' (pow_ne_zero _ hl.ne'))
+  rw [balance]
+  field_simp
+  <;> ring
+
+theorem smallAngleError (g l θ : ℝ) :
+    |-(g/l)*Real.sin θ - (-(g/l)*θ)| ≤ |g/l|*(|θ|^3/6) := by
+  rw [show -(g/l)*Real.sin θ - (-(g/l)*θ) = (g/l)*(θ-Real.sin θ) by ring, abs_mul]
+  exact mul_le_mul_of_nonneg_left (Real.abs_sub_sin_le θ) (abs_nonneg _)
+
+theorem pendulumLinearSolution (A φ g l : ℝ) (hg : 0 < g) (hl : 0 < l) (t : ℝ) :
+    HasDerivAt (speedComponent A (angularFrequency l g) φ)
+      (-(g/l)*displacement A (angularFrequency l g) φ t) t := by
+  have h := velocitySlope A (angularFrequency l g) φ t
+  rw [pendulumLinearFrequency hg hl] at h
+  exact h
+
+theorem springPeriodSquared {m k : ℝ} (hm : 0 < m) (hk : 0 < k) :
+    period (angularFrequency m k)^2 = 4*Real.pi^2*m/k := by
+  rw [period, div_pow, angularFrequency, Real.sq_sqrt (div_pos hk hm).le]
+  field_simp
+  <;> ring
+
+theorem pendulumPeriodSquared {g l : ℝ} (hg : 0 < g) (hl : 0 < l) :
+    period (angularFrequency l g)^2 = 4*Real.pi^2*l/g :=
+  springPeriodSquared hl hg
+
+theorem physicalPendulumPeriod {I m g d : ℝ}
+    (hi : 0 < I) (hm : 0 < m) (hg : 0 < g) (hd : 0 < d) :
+    period (angularFrequency I (m*g*d))^2 = 4*Real.pi^2*I/(m*g*d) :=
+  springPeriodSquared hi (mul_pos (mul_pos hm hg) hd)
+
+theorem torsionPeriod {I κ : ℝ} (hi : 0 < I) (hk : 0 < κ) :
+    period (angularFrequency I κ)^2 = 4*Real.pi^2*I/κ :=
+  springPeriodSquared hi hk
+
+/-- An equation with an externally prescribed drive. -/
+def Driven (m b k : ℝ) (force x v : ℝ → ℝ) : Prop :=
+  ∀ t, HasDerivAt x (v t) t ∧
+    ∃ a : ℝ, HasDerivAt v a t ∧ m*a+b*v t+k*x t=force t
+
+theorem powerForDriven (m b k : ℝ) (force x v : ℝ → ℝ) (h : Driven m b k force x v)
+    (t : ℝ) : HasDerivAt (mechanicalEnergy m k x v)
+      (force t*v t-b*(v t)^2) t := by
+  obtain ⟨hx,a,hv,law⟩ := h t
+  exact forcedEnergyRate m k b (force t) x v t a hx hv law
+
+theorem dampedNonpositivePower (m b k : ℝ) (hb : 0 ≤ b) (x v : ℝ → ℝ)
+    (h : Driven m b k (fun _ => 0) x v) (t : ℝ) :
+    deriv (mechanicalEnergy m k x v) t ≤ 0 := by
+  rw [(powerForDriven _ _ _ _ _ _ h t).deriv, zero_mul, zero_sub]
+  exact neg_nonpos.mpr (mul_nonneg hb (sq_nonneg _))
+
+/-- Real characteristic roots give pure exponential modes. -/
+theorem exponentialMode (m b k r : ℝ) (root : m*r^2+b*r+k=0) :
+    Driven m b k (fun _ => 0) (fun t => Real.exp (r*t))
+      (fun t => Real.exp (r*t)*r) := by
+  intro t
+  refine ⟨exponentialGrowth r t, _, (exponentialGrowth r t).mul_const r, ?_⟩
+  calc
+    _ = Real.exp (r*t) * (m*r^2+b*r+k) := by ring
+    _ = _ := by rw [root, mul_zero]
+
+theorem drivenSuperposition (m b k c : ℝ) (F G x v y u : ℝ → ℝ)
+    (h : Driven m b k F x v) (g : Driven m b k G y u) :
+    Driven m b k (fun t => F t+c*G t) (fun t => x t+c*y t) (fun t => v t+c*u t) := by
+  intro t
+  obtain ⟨hx,a,hv,eq⟩ := h t
+  obtain ⟨hy,d,hu,eq'⟩ := g t
+  refine ⟨hx.add (hy.const_mul c), a+c*d, hv.add (hu.const_mul c), ?_⟩
+  rw [← eq, ← eq']
+  ring
+
+/-- Removing the exponential envelope turns a damped oscillator into
+    an undamped one. Substituting b=2*m*γ and k=m*(γ²+w²) recovers
+    the underdamped frequency relation (15.26). -/
+theorem dampedEnvelope (m γ w : ℝ) (x v : ℝ → ℝ) (h : Oscillator w x v) :
+    Driven m (2*m*γ) (m*(γ^2+w^2)) (fun _ => 0)
+      (fun t => Real.exp (-γ*t)*x t)
+      (fun t => Real.exp (-γ*t)*(-γ)*x t+Real.exp (-γ*t)*v t) := by
+  intro t
+  have he := exponentialGrowth (-γ) t
+  have hx := (h t).1
+  have hv := (h t).2
+  refine ⟨he.mul hx, _, ((he.mul_const (-γ)).mul hx).add (he.mul hv), ?_⟩
+  ring
+
+theorem dampedCosine (m γ w A φ : ℝ) :
+    Driven m (2*m*γ) (m*(γ^2+w^2)) (fun _ => 0)
+      (fun t => Real.exp (-γ*t)*displacement A w φ t)
+      (fun t => Real.exp (-γ*t)*(-γ)*displacement A w φ t+
+        Real.exp (-γ*t)*speedComponent A w φ t) :=
+  dampedEnvelope m γ w _ _ (phaseSolution A w φ)
+
+theorem criticalMode (m γ : ℝ) :
+    Driven m (2*m*γ) (m*γ^2) (fun _ => 0)
+      (fun t => t*Real.exp (-γ*t))
+      (fun t => 1*Real.exp (-γ*t)+t*(Real.exp (-γ*t)*(-γ))) := by
+  intro t
+  have h := hasDerivAt_id' t
+  have e := exponentialGrowth (-γ) t
+  refine ⟨h.mul e, _, (e.const_mul 1).add (h.mul (e.mul_const (-γ))), ?_⟩
+  ring
+
+theorem overdampedMode (m γ d : ℝ) :
+    Driven m (2*m*γ) (m*(γ^2-d^2)) (fun _ => 0)
+      (fun t => Real.exp ((-γ+d)*t)) (fun t => Real.exp ((-γ+d)*t)*(-γ+d)) :=
+  exponentialMode _ _ _ _ (by ring)
+
+/-- Forced steady response in sine and cosine coordinates. The linear
+    equations on the two coefficients encode amplitude and phase. -/
+theorem forcedHarmonic (m b k F w u v : ℝ)
+    (hs : (k-m*w^2)*u-b*w*v=F) (hc : (k-m*w^2)*v+b*w*u=0) :
+    Driven m b k (fun t => F*Real.sin (w*t))
+      (fun t => u*Real.sin (w*t)+v*Real.cos (w*t))
+      (fun t => u*(Real.cos (w*t)*w)+v*(-Real.sin (w*t)*w)) := by
+  intro t
+  have h : HasDerivAt (fun s : ℝ => w*s) w t := by
+    simpa only [mul_one] using (hasDerivAt_id' t).const_mul w
+  have ds := h.sin
+  have dc := h.cos
+  refine ⟨(ds.const_mul u).add (dc.const_mul v), _,
+    ((dc.mul_const w).const_mul u).add ((ds.neg.mul_const w).const_mul v), ?_⟩
+  calc
+    _ = ((k-m*w^2)*u-b*w*v)*Real.sin (w*t) +
+        ((k-m*w^2)*v+b*w*u)*Real.cos (w*t) := by ring
+    _ = _ := by rw [hs, hc, zero_mul, add_zero]
+
+theorem forcedAmplitude (m b k F w u v : ℝ)
+    (hs : (k-m*w^2)*u-b*w*v=F) (hc : (k-m*w^2)*v+b*w*u=0) :
+    ((k-m*w^2)^2+(b*w)^2)*(u^2+v^2)=F^2 := by
+  calc
+    _ = ((k-m*w^2)*u-b*w*v)^2+((k-m*w^2)*v+b*w*u)^2 := by ring
+    _ = _ := by rw [hs, hc]; ring
+
+/-- Completion of the square in squared frequency identifies the location
+    of the amplitude peak whenever the indicated frequency exists. -/
+def responseDenominator (m b k w : ℝ) := (k-m*w^2)^2 + (b*w)^2
+
+theorem peakDifference (m b k w r : ℝ) (hr : 2*m^2*r^2=2*m*k-b^2) :
+    responseDenominator m b k w - responseDenominator m b k r =
+      (m*(w^2-r^2))^2 := by
+  unfold responseDenominator
+  have h : b^2=2*m*k-2*m^2*r^2 := by linarith
+  calc
+    _ = (w^2-r^2)*(m^2*(w^2+r^2)-2*m*k+b^2) := by ring
+    _ = _ := by rw [h]; ring
+
+theorem peakMinimum (m b k w r : ℝ) (hr : 2*m^2*r^2=2*m*k-b^2) :
+    responseDenominator m b k r ≤ responseDenominator m b k w := by
+  apply sub_nonneg.mp
+  rw [peakDifference m b k w r hr]
+  exact sq_nonneg _
+
 
 end PhysicsDegree.RealAnalysis
 

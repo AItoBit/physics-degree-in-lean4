@@ -16,7 +16,7 @@ The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines o
 
 ## Verification status
 
-The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 62 real analysis theorems. The [coverage table](Coverage.csv) lists them by module. Its status column describes how much of the source is represented, independently of compilation.
+The [Linux verification workflow](https://github.com/AItoBit/physics-degree-in-lean4/actions/workflows/verify.yml) runs on pushes and pull requests. Check the run for the specific commit you use. Each run builds the library and checks axiom reports for the 708 core declarations and 81 real analysis theorems. The [coverage table](Coverage.csv) lists them by module. Its status column describes how much of the source is represented, independently of compilation.
 
 Run `pwsh -File Verify.ps1 -InventoryOnly` to check the inventory separately. This checks names and source structure only.
 
@@ -38,7 +38,7 @@ The [companion Lean package](RealAnalysis/RealAnalysis.lean) pins Lean and Mathl
 ```sh
 cd RealAnalysis
 lake update
-lake exe cache get Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
 lake build
 lake env lean Audit.lean > audit.log
 python3 verify.py
