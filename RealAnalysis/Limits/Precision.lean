@@ -120,9 +120,9 @@ theorem checkpoint28 : Precise Real.sqrt 9 3 := by
   intro x _ hx
   obtain ⟨u,v⟩ := lt_min_iff.mp hx
   have sx := Real.sq_sqrt (show 0 ≤ x by linarith [(abs_lt.mp u).1])
-  have t : |√x-3|*3 ≤ |x-9| := by
+  have t : |√x-3| * 3 ≤ |x-9| := by
     calc
-      _ ≤ |√x-3|*|√x+3| := mul_le_mul_of_nonneg_left (by
+      _ ≤ |√x-3| * |√x+3| := mul_le_mul_of_nonneg_left (by
         linarith [Real.sqrt_nonneg x, le_abs_self (√x+3)]) (abs_nonneg _)
       _ = _ := by rw [← abs_mul, show (√x-3)*(√x+3) = x-9 by nlinarith]
   linarith
@@ -252,6 +252,7 @@ theorem exercise189 : Precise (fun x => (x^2-9)/(x-3)) 3 6 := by
   refine ⟨ε, he, ?_⟩
   intro x h hx
   have hn := abs_pos.mp h
+  dsimp only
   rw [show (x^2-9)/(x-3) = x+3 by field_simp; ring, show x+3-6 = x-3 by ring]
   exact hx
 
@@ -260,6 +261,7 @@ theorem exercise190 : Precise (fun x => (2*x^2-3*x-2)/(x-2)) 2 5 := by
   refine ⟨ε/2, by positivity, ?_⟩
   intro x h hx
   have hn := abs_pos.mp h
+  dsimp only
   rw [show (2*x^2-3*x-2)/(x-2) = 2*x+1 by field_simp; ring,
     show 2*x+1-5 = 2*(x-2) by ring, abs_mul, abs_of_pos (by norm_num : (0:ℝ)<2)]
   linarith
@@ -286,6 +288,7 @@ theorem exercise194 : FromRight (fun x => if x < 0 then 8*x-3 else 4*x-2) 0 (-2)
   intro ε he
   refine ⟨ε/4, by positivity, ?_⟩
   intro x h hx
+  dsimp only
   rw [if_neg (by linarith : ¬ x < 0)]
   apply abs_lt.mpr
   constructor <;> linarith
@@ -294,6 +297,7 @@ theorem exercise195 : FromLeft (fun x => if x < 1 then 5*x-2 else 7*x-1) 1 3 := 
   intro ε he
   refine ⟨ε/5, by positivity, ?_⟩
   intro x h hx
+  dsimp only
   rw [if_pos (by linarith : x < 1)]
   apply abs_lt.mpr
   constructor <;> linarith

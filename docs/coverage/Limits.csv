@@ -6,15 +6,15 @@ example,4,15,FunctionLimit,example4
 example,5,16,FunctionLimit,example5
 example,6,18,FunctionLimit,example6
 example,7,20,FunctionLimit,example7
-example,8,22,FunctionLimit,example8
-example,9,25,FunctionLimit,example9
+example,8,22,FunctionLimit,example8 example8Table
+example,9,25,FunctionLimit,example9 example9Table
 example,10,27,FunctionLimit,example10
 example,11,28,FunctionLimit,example11 example11Jump example11Pole
-example,12,30,FunctionLimit,example12
+example,12,30,FunctionLimit,example12 example12Mass
 example,13,38,Laws,example13
 example,14,39,Laws,example14
 example,15,39,Laws,example15
-example,16,40,Laws,example16
+example,16,41,Laws,example16
 example,17,43,Laws,example17
 example,18,43,Laws,example18
 example,19,44,Laws,example19
@@ -50,7 +50,7 @@ checkpoint,4,17,FunctionLimit,checkpoint4
 checkpoint,5,19,FunctionLimit,checkpoint5
 checkpoint,6,21,FunctionLimit,checkpoint6
 checkpoint,7,23,FunctionLimit,checkpoint7
-checkpoint,8,26,FunctionLimit,checkpoint8
+checkpoint,8,26,FunctionLimit,checkpoint8 checkpoint8Table
 checkpoint,9,28,FunctionLimit,checkpoint9
 checkpoint,10,29,FunctionLimit,checkpoint10
 checkpoint,11,40,Laws,checkpoint11
@@ -118,17 +118,17 @@ exercise,31,32,FunctionLimit,exercise31
 exercise,32,32,FunctionLimit,exercise32
 exercise,33,32,FunctionLimit,exercise33
 exercise,34,32,FunctionLimit,exercise34
-exercise,35,32,FunctionLimit,exercise35
-exercise,36,32,FunctionLimit,exercise36
+exercise,35,32,FunctionLimit,exercise35 exercise35Table
+exercise,36,32,FunctionLimit,exercise36 exercise36Table
 exercise,37,32,FunctionLimit,exercise37
-exercise,38,33,FunctionLimit,exercise38
-exercise,39,33,FunctionLimit,exercise39
-exercise,40,33,FunctionLimit,exercise40
-exercise,41,33,FunctionLimit,exercise41
-exercise,42,33,FunctionLimit,exercise42
-exercise,43,33,FunctionLimit,exercise43
+exercise,38,33,FunctionLimit,exercise38 exercise38Table
+exercise,39,33,FunctionLimit,exercise39 exercise39Table
+exercise,40,33,FunctionLimit,exercise40 exercise40Table
+exercise,41,33,FunctionLimit,exercise41 exercise41Table
+exercise,42,33,FunctionLimit,exercise42 exercise42Table
+exercise,43,33,FunctionLimit,exercise43 exercise43Table
 exercise,44,34,FunctionLimit,exercise44
-exercise,45,34,FunctionLimit,exercise45
+exercise,45,34,FunctionLimit,exercise45 exercise45Table
 exercise,46,34,FunctionLimit,exercise46
 exercise,47,34,FunctionLimit,exercise47
 exercise,48,34,FunctionLimit,exercise48

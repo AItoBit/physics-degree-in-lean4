@@ -281,7 +281,7 @@ theorem example10 :
     let f := fun x : ℝ => 1/(x+3)^4
     Tendsto f (𝓝[<] (-3)) atTop ∧ Tendsto f (𝓝[>] (-3)) atTop ∧
     Tendsto f (𝓝[≠] (-3)) atTop ∧ VerticalAsymptote f (-3) := by
-  have h := law3Even (-3) 4 (by norm_num) (by norm_num)
+  have h := law3Even (-3) 4 (by norm_num) ⟨2,rfl⟩
   simp only [sub_neg_eq_add] at h
   have hs := (law2 _ _ _).mp h
   exact ⟨hs.1,hs.2,h,Or.inl hs.1⟩
@@ -290,7 +290,7 @@ theorem checkpoint9 :
     let f := fun x : ℝ => 1/(x-2)^3
     Tendsto f (𝓝[<] 2) atBot ∧ Tendsto f (𝓝[>] 2) atTop ∧
     NoLimit f 2 ∧ VerticalAsymptote f 2 := by
-  have h := law3Odd 2 3 (by norm_num)
+  have h := law3Odd 2 3 ⟨1,rfl⟩
   exact ⟨h.1,h.2,noFiniteRight h.2,Or.inr (Or.inl h.1)⟩
 
 /-- Figure 2.21. A continuous interpolation on the first branch and a
@@ -344,7 +344,8 @@ theorem example12 :
     Tendsto (fun r : ℝ => 1/Real.sqrt (1-r^2)) (𝓝[<] 1) atTop := by
   apply inversePositive
   · have hc : ContinuousAt (fun r : ℝ => Real.sqrt (1-r^2)) 1 := by fun_prop
-    simpa using (hc.continuousWithinAt : ContinuousWithinAt _ (Set.Iio 1) 1).tendsto
+    simpa using (hc.continuousWithinAt :
+      ContinuousWithinAt (fun r : ℝ => Real.sqrt (1-r^2)) (Set.Iio 1) 1).tendsto
   · filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds
       (Ioi_mem_nhds (by norm_num : (0:ℝ)<1))] with r hr hp
     exact Real.sqrt_pos.mpr (by nlinarith [show r < 1 from hr, show 0 < r from hp])
@@ -427,7 +428,8 @@ theorem exercise40 : Tendsto steep (𝓝[<] 0) (𝓝 5) ∧
     Tendsto steep (𝓝[>] 0) (𝓝 0) ∧ NoLimit steep 0 := by
   have hl : Tendsto steep (𝓝[<] 0) (𝓝 5) := by
     have hc : ContinuousAt (fun t : ℝ => 5/(1-t)) 0 := by fun_prop (disch := norm_num)
-    simpa [Function.comp_def,steep] using
+    unfold steep
+    simpa [Function.comp_def] using
       hc.tendsto.comp (Real.tendsto_exp_atBot.comp example9.1)
   have hr : Tendsto steep (𝓝[>] 0) (𝓝 0) := by
     have he := Real.tendsto_exp_atTop.comp example9.2.1
@@ -445,7 +447,9 @@ theorem exercise41 :
   have hc : ContinuousAt (fun z : ℝ => (z-1)/(z+3)) 0 := by fun_prop (disch := norm_num)
   have h := (hc.continuousWithinAt : ContinuousWithinAt _ {(0:ℝ)}ᶜ 0).tendsto
   apply (h.neg_mul_atTop (by norm_num) checkpoint8.2.2).congr'
-  exact Filter.Eventually.of_forall fun z => by ring
+  exact Filter.Eventually.of_forall fun z => by
+    change (z-1)/(z+3)*(1/z^2) = (z-1)/(z^2*(z+3))
+    rw [div_mul_div_comm, mul_one, mul_comm (z+3) (z^2)]
 
 theorem exercise42 : Tendsto (fun x : ℝ => Real.cos x/x) (𝓝[>] 0) atTop := by
   have h : Tendsto Real.cos (𝓝[>] 0) (𝓝 (Real.cos 0)) :=
@@ -646,7 +650,8 @@ theorem exercise59 : Tendsto graph59 (𝓝[<] (-2)) (𝓝 0) := by
 
 theorem exercise60 : Tendsto graph59 (𝓝[>] (-2)) (𝓝 2) := by
   have h : ContinuousAt (fun x : ℝ => -x) (-2) := by fun_prop
-  have hc := (h.continuousWithinAt : ContinuousWithinAt _ (Set.Ioi (-2)) (-2)).tendsto
+  have hc := (h.continuousWithinAt :
+    ContinuousWithinAt (fun x : ℝ => -x) (Set.Ioi (-2)) (-2)).tendsto
   norm_num at hc
   apply hc.congr'
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds
@@ -657,7 +662,8 @@ theorem exercise61 : NoLimit graph59 (-2) := jump exercise59 exercise60 (by norm
 
 theorem exercise62 : Tendsto graph59 (𝓝[<] 2) (𝓝 (-2)) := by
   have h : ContinuousAt (fun x : ℝ => -x) 2 := by fun_prop
-  apply (h.continuousWithinAt : ContinuousWithinAt _ (Set.Iio 2) 2).tendsto.congr'
+  apply (h.continuousWithinAt :
+    ContinuousWithinAt (fun x : ℝ => -x) (Set.Iio 2) 2).tendsto.congr'
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds
     (Ioi_mem_nhds (by norm_num : (-2:ℝ)<2))] with x hx hu
   simp [graph59, (show -2<x from hu).not_gt, (show x<2 from hx).le]
@@ -716,7 +722,8 @@ def pole (a : ℝ) (x : ℝ) := 1/(x-a)
 
 theorem poleSides (a : ℝ) : Tendsto (pole a) (𝓝[<] a) atBot ∧
     Tendsto (pole a) (𝓝[>] a) atTop := by
-  simpa only [pow_one,pole] using law3Odd a 1 (by norm_num)
+  unfold pole
+  simpa only [pow_one] using law3Odd a 1 (by norm_num)
 
 def graph77 := window (-2) 1 (fun _ => 0) (pole (-1)) (fun x => -x)
 
@@ -825,6 +832,85 @@ theorem exercise82Ambiguity (L : ℝ) :
   filter_upwards [mem_nhdsWithin_of_mem_nhds (Ioo_mem_nhds
     (by norm_num : (1.99:ℝ)<2) (by norm_num : (2:ℝ)<2.01))] with x hx
   exact (if_pos (show 1.99<x ∧ x<2.01 from hx)).symm
+
+
+/-! Exact table entries and identities for converting small arguments into
+reciprocal integer samples. Numerical display precision is handled separately. -/
+
+theorem example8Table :
+    samples breakAtTwo 2 =
+      [(2.9,0.41),(2.99,0.0401),(2.999,0.004001),(2.9999,0.00040001)] ∧
+    breakAtTwo 1.99999 = 2.99999 ∧ breakAtTwo 2.00001 = 0.0000400001 := by
+  norm_num [samples, offsets, breakAtTwo, splitAt]
+
+theorem example9Table (n : ℝ) :
+    1/(-1/n) = -n ∧ 1/(1/n) = n := by simp [one_div, neg_div]
+
+theorem checkpoint8Table (n : ℝ) :
+    1/(-1/n)^2 = n^2 ∧ 1/(1/n)^2 = n^2 := by simp [one_div, neg_div, inv_pow]
+
+theorem example12Mass :
+    7070 < 100/√(1-(0.9999:ℝ)^2) ∧ 100/√(1-(0.9999:ℝ)^2) < 7072 := by
+  have p := Real.sqrt_pos.mpr (by norm_num : (0:ℝ) < 1-0.9999^2)
+  have s := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 1-0.9999^2)
+  rw [lt_div_iff₀ p, div_lt_iff₀ p]
+  constructor <;> nlinarith
+
+theorem sineTable (k n : ℝ) :
+    Real.sin (k*(-1/n))/(-1/n) = n*Real.sin (k/n) ∧
+    Real.sin (k*(1/n))/(1/n) = n*Real.sin (k/n) := by
+  rw [show k*(-1/n) = -(k/n) by ring, show k*(1/n) = k/n by ring, Real.sin_neg]
+  simp [neg_div, div_div_eq_mul_div, mul_comm]
+
+theorem exercise35Table (n : ℝ) :
+    Real.sin (2*(-1/n))/(-1/n) = n*Real.sin (2/n) ∧
+    Real.sin (2*(1/n))/(1/n) = n*Real.sin (2/n) := sineTable 2 n
+
+theorem exercise36Table (n : ℝ) :
+    Real.sin (3*(-1/n))/(-1/n) = n*Real.sin (3/n) ∧
+    Real.sin (3*(1/n))/(1/n) = n*Real.sin (3/n) := sineTable 3 n
+
+theorem exercise38Table :
+    samples (fun x => (x^2-4)/(x^2+x-6)) 2 =
+      [(39/49,41/51),(399/499,401/501),(3999/4999,4001/5001),(39999/49999,40001/50001)] := by
+  norm_num [samples,offsets]
+
+theorem exercise39Table :
+    samples (fun x => 1-2*x) 1 =
+      [(-0.8,-1.2),(-0.98,-1.02),(-0.998,-1.002),(-0.9998,-1.0002)] := by
+  norm_num [samples,offsets]
+
+theorem exercise40Table (n : ℝ) :
+    steep (-1/n) = 5/(1-Real.exp (-n)) ∧ steep (1/n) = 5/(1-Real.exp n) := by
+  simp [steep,neg_div,one_div]
+
+theorem exercise41Table :
+    samples (fun x => (x-1)/(x^2*(x+3))) 0 =
+      [(-1100/29,-900/31),
+       (-1010000/299,-990000/301),
+       (-1001000000/2999,-999000000/3001),
+       (-1000100000000/29999,-999900000000/30001)] := by
+  norm_num [samples,offsets]
+
+theorem exercise42Table (n : ℝ) :
+    Real.cos (1/n)/(1/n) = n*Real.cos (1/n) := by simp [div_div_eq_mul_div,mul_comm]
+
+theorem exercise43Table :
+    samples (fun x => (1-2/x)/(x^2-4)) 2 =
+      [(100/741,100/861),
+       (10000/79401,10000/80601),
+       (1000000/7994001,1000000/8006001),
+       (100000000/799940001,100000000/800060001)] := by
+  norm_num [samples,offsets]
+
+theorem exercise45Table (n : ℕ) :
+    weightedCos (1/(2*(n:ℝ))) = 2*n := by
+  unfold weightedCos
+  have he : π/(1/(2*(n:ℝ))) = n*(2*π) := by
+    rw [div_div_eq_mul_div, div_one]
+    ring
+  rw [he, Real.cos_nat_mul_two_pi]
+  simp [one_div]
 
 end PhysicsDegree.Limits.FunctionLimit
 end

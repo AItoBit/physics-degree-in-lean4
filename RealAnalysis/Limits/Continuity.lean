@@ -158,7 +158,8 @@ theorem example29 (a : ℝ) :
   constructor
   · exact fun h => sub_ne_zero.mp h.1
   · intro h
-    exact ⟨sub_ne_zero.mpr h, ContinuousAt.div (by fun_prop) (by fun_prop) (sub_ne_zero.mpr h)⟩
+    exact ⟨sub_ne_zero.mpr h, ContinuousAt.div (show ContinuousAt (fun t : ℝ => t+1) a by fun_prop)
+      (show ContinuousAt (fun t : ℝ => t-5) a by fun_prop) (sub_ne_zero.mpr h)⟩
 
 theorem checkpoint22 : Continuous (fun x : ℝ => 3*x^4-4*x^2) := by fun_prop
 
@@ -205,7 +206,8 @@ theorem example33 (a : ℝ) :
     exact d
   · rintro ⟨hl, hr⟩
     have d : a^2+2*a ≠ 0 := by rw [fact]; exact mul_ne_zero (sub_ne_zero.mpr hl) hr
-    exact ⟨d, ContinuousAt.div (by fun_prop) (by fun_prop) d⟩
+    exact ⟨d, ContinuousAt.div (show ContinuousAt (fun t : ℝ => t-1) a by fun_prop)
+      (show ContinuousAt (fun t : ℝ => t^2+2*t) a by fun_prop) d⟩
 
 theorem example34 :
     ContinuousOn (fun x : ℝ => √(4-x^2)) (Icc (-2) 2) ∧
@@ -299,7 +301,8 @@ theorem exercise131 :
     simpa only [one_div, Function.comp_def] using tendsto_inv_nhdsGT_zero.comp h
 
 theorem exercise132 : Continuous (fun x : ℝ => 2/(x^2+1)) :=
-  continuous_const.div (by fun_prop) (fun x => by positivity)
+  continuous_const.div (show Continuous (fun t : ℝ => t^2+1) by fun_prop)
+    (fun x => (show 0 < x^2+1 by positivity).ne')
 
 theorem exercise133 :
     ContinuousOn (fun x : ℝ => x/(x^2-x)) {x | x ≠ 0 ∧ x ≠ 1} ∧
@@ -311,9 +314,9 @@ theorem exercise133 :
     exact mul_ne_zero h (sub_ne_zero.mpr g)
   refine ⟨?_, ?_, ?_⟩
   · intro x hx
-    exact (continuousAt_id.div (by fun_prop) (d x hx.1 hx.2)).continuousWithinAt
+    exact (continuousAt_id.div (show ContinuousAt (fun t : ℝ => t^2-t) x by fun_prop) (d x hx.1 hx.2)).continuousWithinAt
   · have c : ContinuousAt (fun x : ℝ => 1/(x-1)) 0 :=
-      continuousAt_const.div (by fun_prop) (by norm_num)
+      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t-1) 0 by fun_prop) (by norm_num)
     have same : ∀ᶠ x in 𝓝[≠] (0 : ℝ), 1/(x-1) = x/(x^2-x) := by
       filter_upwards [self_mem_nhdsWithin] with x hx
       change x ≠ 0 at hx
@@ -322,7 +325,7 @@ theorem exercise133 :
   · apply quotientPole (u := id) (v := fun x => x^2-x)
       (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
     filter_upwards [self_mem_nhdsWithin,
-      mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds (show (0 : ℝ) < 1))] with x hx xp
+      mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds (show (0 : ℝ) < 1 by norm_num))] with x hx xp
     exact d x (show 0 < x from xp).ne' hx
 
 theorem exercise134 :
@@ -345,7 +348,7 @@ theorem exercise135 :
     exact hx (by rw [← eq, log_exp])
   constructor
   · intro x hx
-    exact (continuousAt_const.div (by fun_prop) (d x hx)).continuousWithinAt
+    exact (continuousAt_const.div (show ContinuousAt (fun t : ℝ => exp t-2) x by fun_prop) (d x hx)).continuousWithinAt
   · apply quotientPole (u := fun _ => 5) (v := fun x => exp x-2)
       (by fun_prop) (by fun_prop) (by norm_num) (by rw [exp_log (by norm_num), sub_self])
     filter_upwards [self_mem_nhdsWithin] with x hx using d x hx
@@ -356,7 +359,8 @@ theorem exercise136 :
   refine ⟨?_, ?_, ?_, by norm_num⟩
   · intro x hx
     apply ContinuousAt.continuousWithinAt
-    exact ContinuousAt.div (by fun_prop) (by fun_prop) (sub_ne_zero.mpr hx)
+    exact ContinuousAt.div (show ContinuousAt (fun t : ℝ => |t-2|) x by fun_prop)
+      (show ContinuousAt (fun t : ℝ => t-2) x by fun_prop) (sub_ne_zero.mpr hx)
   · apply leftBranch (g := fun _ => -1) continuousAt_const
     intro x hx
     rw [abs_of_neg (sub_neg.mpr hx), neg_div, div_self (sub_ne_zero.mpr hx.ne)]
@@ -408,9 +412,10 @@ theorem exercise138 :
   refine ⟨?_, ?_, ?_⟩
   · intro x hx
     apply ContinuousAt.continuousWithinAt
-    exact ContinuousAt.div (by fun_prop) (by fun_prop) (nz x hx.1 hx.2)
+    exact ContinuousAt.div (show ContinuousAt (fun t : ℝ => t+3) x by fun_prop)
+      (show ContinuousAt (fun t : ℝ => t^2+5*t+6) x by fun_prop) (nz x hx.1 hx.2)
   · have c : ContinuousAt (fun x : ℝ => 1/(x+2)) (-3) :=
-      continuousAt_const.div (by fun_prop) (by norm_num)
+      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t+2) (-3) by fun_prop) (by norm_num)
     have same : ∀ᶠ x in 𝓝[≠] (-3 : ℝ), 1/(x+2) = (x+3)/(x^2+5*x+6) := by
       filter_upwards [self_mem_nhdsWithin] with x hx
       change x ≠ -3 at hx
@@ -487,7 +492,10 @@ theorem joinAt {f g : ℝ → ℝ} {a : ℝ} (hf : ContinuousAt f a)
   have hr := continuousAt_iff_punctured_nhds.mp hg
   rw [← eq] at hr
   intro s hs
-  filter_upwards [hl hs, hr hs] with x hx hy
+  have left : ∀ᶠ x in 𝓝[≠] a, f x ∈ s := hl hs
+  have right : ∀ᶠ x in 𝓝[≠] a, g x ∈ s := hr hs
+  change ∀ᶠ x in 𝓝[≠] a, (if x ≤ a then f x else g x) ∈ s
+  filter_upwards [left, right] with x hx hy
   change (if x ≤ a then f x else g x) ∈ s
   split
   · exact hx
@@ -814,7 +822,7 @@ theorem exercise158 :
     filter_upwards [Ioo_mem_nhdsLT (by norm_num : (1 : ℝ) < 2)] with x h
     simp [graph158, h.1.ne', h.2.le]
   · have c : ContinuousAt (fun x : ℝ => 1/(x-3)) 2 :=
-      continuousAt_const.div (by fun_prop) (by norm_num)
+      continuousAt_const.div (show ContinuousAt (fun t : ℝ => t-3) 2 by fun_prop) (by norm_num)
     have lim := c.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (2 : ℝ)))
     norm_num at lim
     apply lim.congr'
@@ -826,7 +834,9 @@ theorem exercise158 :
       constructor
       · have c : ContinuousAt (fun x : ℝ => x-3) 3 := by fun_prop
         simpa using c.tendsto.mono_left (nhdsWithin_le_nhds (s := Iio (3 : ℝ)))
-      · filter_upwards [self_mem_nhdsWithin] with x hx using sub_neg.mpr hx
+      · filter_upwards [self_mem_nhdsWithin] with x hx
+        change x-3 < 0
+        exact sub_neg.mpr (show x < 3 from hx)
     apply (tendsto_inv_nhdsLT_zero.comp h).congr'
     filter_upwards [Ioo_mem_nhdsLT (by norm_num : (2 : ℝ) < 3)] with x hx
     have l := hx.1
@@ -838,7 +848,7 @@ theorem exercise158 :
 theorem exercise159 :
     ∃ f : ℝ → ℝ, ¬ ContinuousAt f 1 ∧
       Tendsto f (𝓝[≠] (-1)) (𝓝 (-1)) ∧ Tendsto f (𝓝[≠] 2) (𝓝 4) := by
-  let f := fun x : ℝ => if x ≤ 1 then -1 else 4
+  let f : ℝ → ℝ := fun x : ℝ => if x ≤ 1 then -1 else 4
   have j : jump f 1 (-1) 4 := by
     refine ⟨leftBranch (g := fun _ => -1) continuousAt_const ?_,
       rightBranch (g := fun _ => 4) continuousAt_const ?_, by norm_num⟩
@@ -856,7 +866,7 @@ theorem exercise159 :
 
 theorem exercise160 :
     ∃ f : ℝ → ℝ, (∀ a, ContinuousAt f a ↔ a ≠ 2) ∧ Tendsto f (𝓝[≠] 0) (𝓝 (1/2)) := by
-  let f := fun x : ℝ => if x = 2 then 1 else 1/2
+  let f : ℝ → ℝ := fun x : ℝ => if x = 2 then 1 else 1/2
   have criterion : ∀ a, ContinuousAt f a ↔ a ≠ 2 := by
     intro a
     by_cases h : a = 2
@@ -941,7 +951,7 @@ def cutoff (C R B x : ℝ) := if x < R then C/x^2 else B
 theorem cutoffCriterion (C R B : ℝ) (hr : 0 < R) :
     ContinuousAt (cutoff C R B) R ↔ C/R^2 = B := by
   have c : ContinuousAt (fun x : ℝ => C/x^2) R :=
-    continuousAt_const.div (by fun_prop) (pow_ne_zero 2 hr.ne')
+    continuousAt_const.div (show ContinuousAt (fun t : ℝ => t^2) R by fun_prop) (pow_ne_zero 2 hr.ne')
   constructor
   · intro hc
     have h := leftBranch (a := R) (f := cutoff C R B) c
@@ -997,7 +1007,7 @@ theorem exercise172 (m₁ m₂ k D : ℝ) (hk : 0 < k) (hd : 0 < D) (shed : m₁
     ¬ ContinuousAt (fun x => if x < D then -(m₁*k)/x^2 else -(m₂*k)/x^2) D := by
   intro hc
   have c : ContinuousAt (fun x : ℝ => -(m₁*k)/x^2) D :=
-    continuousAt_const.div (by fun_prop) (pow_ne_zero 2 hd.ne')
+    continuousAt_const.div (show ContinuousAt (fun t : ℝ => t^2) D by fun_prop) (pow_ne_zero 2 hd.ne')
   have left := leftBranch (a := D)
     (f := fun x => if x < D then -(m₁*k)/x^2 else -(m₂*k)/x^2)
     c (fun x hx => by simp [hx])
@@ -1005,7 +1015,6 @@ theorem exercise172 (m₁ m₂ k D : ℝ) (hk : 0 < k) (hd : 0 < D) (shed : m₁
   simp only [lt_self_iff_false, if_false] at e
   field_simp at e
   apply shed
-  apply mul_right_cancel₀ hk.ne'
   linarith
 
 theorem exercise173 : Continuous Real.sin := Real.continuous_sin

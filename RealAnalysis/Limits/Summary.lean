@@ -59,7 +59,7 @@ theorem exercise210 : ∃ f : ℝ → ℝ, f 0 = 0 ∧ Tendsto f (𝓝[≠] 0) a
     refine ⟨evaluate (by fun_prop) (by norm_num), ?_⟩
     filter_upwards [excluded 0] with x hx
     exact sq_pos_of_ne_zero hx
-  simpa only [one_div] using tendsto_inv_nhdsGT_zero.comp h
+  simpa only [one_div, Function.comp_def] using tendsto_inv_nhdsGT_zero.comp h
 
 theorem noFiniteRatio {f g : ℝ → ℝ} {a : ℝ} (hf : ContinuousAt f a)
     (hg : ContinuousAt g a) (hn : f a ≠ 0) (hz : g a = 0)
@@ -116,8 +116,7 @@ theorem exercise212B : Tendsto graph (𝓝[≠] 1) (𝓝 1) ∧ graph 1 = -1 := 
   rw [if_neg (by linarith : ¬ x < -1), if_neg (not_le.mpr hp)]
   split
   · exact min_eq_left (by nlinarith)
-  · rw [if_neg hx]
-    exact min_eq_right (by nlinarith [Real.sqrt_nonneg x])
+  · exact min_eq_right (by nlinarith [Real.sqrt_nonneg x])
 
 theorem exercise212C : Tendsto graph (𝓝[>] 0) (𝓝 0) := by
   have h : Tendsto Real.sqrt (𝓝[>] 0) (𝓝 0) := by
@@ -171,6 +170,8 @@ theorem exercise217 : ¬ ∃ L, Tendsto (fun x : ℝ => (x^2+25)/(x+5)) (𝓝[�
   apply noFiniteRatio (f := fun x => x^2+25) (g := fun x => x+5)
     (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
   filter_upwards [excluded (-5)] with x hx
+  intro e
+  apply hx
   linarith
 
 theorem exercise218 : Tendsto (fun x : ℝ => (3*x^2-2*x-8)/(x^2-4)) (𝓝[≠] 2) (𝓝 (5/2)) := by

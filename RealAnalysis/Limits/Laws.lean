@@ -303,7 +303,7 @@ theorem positivePole {F : Filter ℝ} {u d : ℝ → ℝ} {L : ℝ}
     (hd : Tendsto d F (𝓝 0)) (hp : ∀ᶠ x in F, 0 < d x) :
     Tendsto (fun x => u x/d x) F atTop := by
   have h : Tendsto d F (𝓝[>] 0) :=
-    tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within hd hp
+    tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within d hd hp
   simpa only [Pi.inv_apply, div_eq_mul_inv, mul_comm] using
     h.inv_tendsto_nhdsGT_zero.atTop_mul_pos hl hu
 
@@ -321,7 +321,9 @@ theorem example23 :
   have h := positivePole (hu.mono_left (nhdsLT_le_nhdsNE 2)) zero_lt_one
     (hd.mono_left (nhdsLT_le_nhdsNE 2)) hp
   apply h.congr'
-  exact Eventually.of_forall fun x => by rw [show 3-x = -(x-3) by ring]; simp
+  exact Eventually.of_forall fun x => by
+    change (3-x)/(-(x^2-2*x)) = (x-3)/(x^2-2*x)
+    rw [show 3-x = -(x-3) by ring, div_neg, neg_div, neg_neg]
 
 theorem checkpoint18 :
     Tendsto (fun x : ℝ => (x+2)/(x-1)^2) (𝓝[≠] 1) atTop := by
@@ -410,7 +412,7 @@ theorem project5 (r : ℝ) :
     Tendsto (polygonArea r) atTop (𝓝 (Real.pi*r^2)) := by
   have hθ : Tendsto (fun n : ℕ => 2*Real.pi/(n : ℝ)) atTop (𝓝[≠] 0) := by
     apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-      (tendsto_const_div_atTop_nhds_zero_nat (2*Real.pi))
+      (fun n : ℕ => 2*Real.pi/(n : ℝ)) (tendsto_const_div_atTop_nhds_zero_nat (2*Real.pi))
     filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
     change 2*Real.pi/(n : ℝ) ≠ 0
     positivity
@@ -650,13 +652,14 @@ theorem exercise107 (f g : ℝ → ℝ) (hf : Tendsto f (𝓝[≠] 6) (𝓝 4))
 theorem exercise108 (f g : ℝ → ℝ) (hf : Tendsto f (𝓝[≠] 6) (𝓝 4))
     (hg : Tendsto g (𝓝[≠] 6) (𝓝 9)) :
     Tendsto (fun x => (g x-1)/f x) (𝓝[≠] 6) (𝓝 2) := by
-  simpa only [show ((9 : ℝ)-1)/4 = 2 by norm_num] using
-    (hg.sub_const 1).div hf (by norm_num)
+  rw [← show ((9 : ℝ)-1)/4 = 2 by norm_num]
+  exact (hg.sub_const 1).div hf (by norm_num)
 
 theorem exercise109 (f g : ℝ → ℝ) (hf : Tendsto f (𝓝[≠] 6) (𝓝 4))
     (hg : Tendsto g (𝓝[≠] 6) (𝓝 9)) :
     Tendsto (fun x => f x+1/3*g x) (𝓝[≠] 6) (𝓝 7) := by
-  simpa only [show (4 : ℝ)+1/3*9 = 7 by norm_num] using hf.add (hg.const_mul (1/3))
+  rw [← show (4 : ℝ)+1/3*9 = 7 by norm_num]
+  exact hf.add (hg.const_mul ((1 : ℝ)/3))
 
 theorem exercise110 (h : ℝ → ℝ) (hh : Tendsto h (𝓝[≠] 6) (𝓝 6)) :
     Tendsto (fun x => h x^3/2) (𝓝[≠] 6) (𝓝 108) := by

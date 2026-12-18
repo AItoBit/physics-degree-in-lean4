@@ -40,7 +40,7 @@ theorem example1 :
     secant (fun x => x^2) 1 2 = 3 ∧ secant (fun x => x^2) 1 (3/2) = 5/2 ∧
     rate (fun x => x^2) 1 2 := by
   refine ⟨by norm_num [secant], by norm_num [secant], rateOfDerivative ?_⟩
-  convert (hasDerivAt_id' (1:ℝ)).pow 2 using 1 <;> norm_num
+  convert (hasDerivAt_id' (1:ℝ)).pow 2 using 1 <;> first | rfl | norm_num
 
 theorem checkpoint1 : secant (fun x => x^2) 1 (5/4) = 9/4 := by norm_num [secant]
 
@@ -49,12 +49,12 @@ def rock (t : ℝ) := -16*t^2+64
 theorem example2 : secant rock 0.49 0.5 = -15.84 ∧ secant rock 0.5 0.51 = -16.16 ∧
     rate rock 0.5 (-16) := by
   refine ⟨by norm_num [secant, rock], by norm_num [secant, rock], rateOfDerivative ?_⟩
-  convert (((hasDerivAt_id' (0.5:ℝ)).pow 2).const_mul (-16)).add_const 64 using 1 <;> norm_num
+  convert (((hasDerivAt_id' (0.5:ℝ)).pow 2).const_mul (-16)).add_const 64 using 1 <;> first | rfl | norm_num
 
 theorem checkpoint2 : secant (fun t => t^3) 2 2.001 = 12.006001 ∧
     rate (fun t => t^3) 2 12 := by
   refine ⟨by norm_num [secant], rateOfDerivative ?_⟩
-  convert (hasDerivAt_id' (2:ℝ)).pow 3 using 1 <;> norm_num
+  convert (hasDerivAt_id' (2:ℝ)).pow 3 using 1 <;> first | rfl | norm_num
 
 def parabola (x : ℝ) := x^2+1
 
@@ -70,7 +70,7 @@ theorem exercise1 :
 
 theorem exercise2 : rate parabola 1 2 := by
   apply rateOfDerivative
-  convert ((hasDerivAt_id' (1:ℝ)).pow 2).add_const 1 using 1 <;> norm_num
+  convert ((hasDerivAt_id' (1:ℝ)).pow 2).add_const 1 using 1 <;> first | rfl | norm_num
 
 theorem exercise3 (x : ℝ) : tangent parabola 1 2 x = 2*x ∧ parabola x - 2*x = (x-1)^2 := by
   unfold tangent parabola
@@ -84,7 +84,7 @@ theorem exercise4 : row cube 1 1.1 1.331 3.31 ∧ row cube 1 1.01 1.030301 3.030
 
 theorem exercise5 : rate cube 1 3 := by
   apply rateOfDerivative
-  convert (hasDerivAt_id' (1:ℝ)).pow 3 using 1 <;> norm_num
+  convert (hasDerivAt_id' (1:ℝ)).pow 3 using 1 <;> first | rfl | norm_num
 
 theorem exercise6 (x : ℝ) : tangent cube 1 3 x = 3*x-2 ∧ cube x - (3*x-2) = (x-1)^2*(x+2) := by
   unfold tangent cube
@@ -137,6 +137,7 @@ theorem exercise10 :
 theorem exercise11 : rate wave 1.5 π := by
   apply rateOfDerivative
   convert ((hasDerivAt_id' (1.5:ℝ)).const_mul π).cos using 1
+  · rfl
   rw [phase.2]
   ring
 
@@ -154,7 +155,7 @@ theorem exercise13 :
 
 theorem exercise14 : rate reciprocal (-1) (-1) := by
   apply rateOfDerivative
-  convert (hasDerivAt_const (-1:ℝ) (1:ℝ)).div (hasDerivAt_id' (-1:ℝ)) (by norm_num) using 1 <;> norm_num
+  convert (hasDerivAt_const (-1:ℝ) (1:ℝ)).div (hasDerivAt_id' (-1:ℝ)) (by norm_num) using 1 <;> first | rfl | norm_num
 
 theorem exercise15 (x : ℝ) : tangent reciprocal (-1) (-1) x = -x-2 := by
   unfold tangent reciprocal
@@ -175,7 +176,7 @@ theorem exercise16 :
 theorem exercise17 : rate ball 5 (-49) := by
   have h := hasDerivAt_id' (5:ℝ)
   apply rateOfDerivative
-  convert (hasDerivAt_const (5:ℝ) (200:ℝ)).sub ((h.pow 2).const_mul 4.9) using 1 <;> norm_num
+  convert (hasDerivAt_const (5:ℝ) (200:ℝ)).sub ((h.pow 2).const_mul 4.9) using 1 <;> first | rfl | norm_num
 
 theorem exercise18 :
     secant stone 1 1.05 = 4.955 ∧
@@ -187,7 +188,7 @@ theorem exercise18 :
 theorem exercise19 : rate stone 1 (5.2) := by
   have h := hasDerivAt_id' (1:ℝ)
   apply rateOfDerivative
-  convert (h.const_mul 15).sub ((h.pow 2).const_mul 4.9) using 1 <;> norm_num
+  convert (h.const_mul 15).sub ((h.pow 2).const_mul 4.9) using 1 <;> first | rfl | norm_num
 
 theorem exercise20 :
     secant rocket 9 9.01 = -9.849 ∧
@@ -199,7 +200,7 @@ theorem exercise20 :
 theorem exercise21 : rate rocket 9 (-9.8) := by
   have h := hasDerivAt_id' (9:ℝ)
   apply rateOfDerivative
-  convert ((h.const_mul 78.4).const_add 600).sub ((h.pow 2).const_mul 4.9) using 1 <;> norm_num
+  convert ((h.const_mul 78.4).const_add 600).sub ((h.pow 2).const_mul 4.9) using 1 <;> first | rfl | norm_num
 
 theorem exercise22 :
     secant runner 1.95 2.05 = 6+1/2400 ∧
@@ -211,7 +212,7 @@ theorem exercise22 :
 theorem exercise23 : rate runner 2 (6) := by
   have h := hasDerivAt_id' (2:ℝ)
   apply rateOfDerivative
-  convert ((h.pow 3).div_const 6).add (h.const_mul 4) using 1 <;> norm_num
+  convert ((h.pow 3).div_const 6).add (h.const_mul 4) using 1 <;> first | rfl | norm_num
 
 theorem exercise24 (x y : ℝ) :
     (x ∈ Set.Icc (-1:ℝ) 2 ∧ 0 ≤ y ∧ y ≤ |x|) ↔
@@ -266,8 +267,8 @@ theorem exercise28 (x : ℝ) : 0 ≤ -x^2+1 ↔ x ∈ Set.Icc (-1:ℝ) 1 := by
 theorem exercise29 : (∫ x in (-1:ℝ)..1, -x^2+1) = 4/3 ∧ |(4/3:ℝ)-1.333| < 0.001 := by
   refine ⟨?_, by norm_num⟩
   simp_rw [show ∀ x : ℝ, -x^2+1 = 1-x^2 by intro x; ring]
-  rw [intervalIntegral.integral_sub (intervalIntegrable_const)
-    ((continuous_id.pow 2).intervalIntegrable _ _), intervalIntegral.integral_const, integral_pow]
+  rw [intervalIntegral.integral_sub (f := fun _ : ℝ => (1:ℝ)) (g := fun x => x^2) intervalIntegrable_const
+    ((show Continuous (fun x : ℝ => x^2) by fun_prop).intervalIntegrable _ _), intervalIntegral.integral_const, integral_pow]
   norm_num
 
 end PhysicsDegree.Limits.Preview

@@ -56,6 +56,7 @@ lake env lean FunctionsAudit.lean > functions.log
 python3 check_functions.py verify
 lake env lean LimitsAudit.lean > limits.log
 python3 check_limits.py verify
+python3 limits_tables.py verify
 ```
 
 ## Reading the mathematics
