@@ -1493,7 +1493,7 @@ Volume,Chapter,Item,PDF page,Related analysis declarations
 1,15,13,41,longerPeriod
 1,15,14,41,phaseConventions phaseAccelerations
 1,15,15,41,strictDissipation
-1,15,16,41,dampedInitialExistence
+1,15,16,41,dampedInitialExistence suspensionUnderdampedSigns suspensionCriticalSigns suspensionOverdampedSigns
 1,15,17,41,allFreePositionsDecay
 1,15,18,41,oppositeLoads
 1,15,19,41,energyCannotBeConstant
