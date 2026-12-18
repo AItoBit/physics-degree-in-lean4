@@ -1006,5 +1006,131 @@ theorem exercise304Rounded :
   constructor <;> linarith [Real.log_two_gt_d9, Real.log_two_lt_d9,
     Real.log_five_gt_d9, Real.log_five_lt_d9]
 
+/-! ### Numerical conclusions in the final applications -/
+
+theorem exercise300Endpoints :
+    0.5 < 150*(2.7:ℝ)^(-5:ℝ) ∧ 150*(2.7:ℝ)^(-5:ℝ) < 1.5 ∧
+    3.5 < 150*(2.7:ℝ)^(-3.75:ℝ) ∧ 150*(2.7:ℝ)^(-3.75:ℝ) < 4.5 := by
+  let z := 150*(2.7:ℝ)^(-3.75:ℝ)
+  have hz : 0 < z := by unfold z; positivity
+  have he : z^4 = (150:ℝ)^4/(2.7:ℝ)^15 := by
+    unfold z
+    rw [mul_pow, ← Real.rpow_mul_natCast (by norm_num : (0:ℝ) ≤ 2.7)]
+    norm_num [Real.rpow_neg,Real.rpow_ofNat]
+  refine ⟨by norm_num [Real.rpow_neg,Real.rpow_ofNat],
+    by norm_num [Real.rpow_neg,Real.rpow_ofNat], ?_, ?_⟩
+  · by_contra! h
+    have e := pow_le_pow_left₀ hz.le h 4
+    rw [he] at e
+    norm_num at e
+  · by_contra! h
+    have e := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 4.5) h 4
+    rw [he] at e
+    norm_num at e
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 8192 in
+theorem exercise302Rounded :
+    |compounded 365-119123.62| < 0.005 ∧ |compounded 12-119094.28| < 0.005 ∧
+    |compounded 4-119033.98| < 0.005 ∧ |compounded 1-118768.63| < 0.005 := by
+  rw [exercise302.1, exercise302.2.1, exercise302.2.2.1, exercise302.2.2.2]
+  norm_num [abs_lt]
+
+theorem exercise305Rounded :
+    |316*Real.exp 0.0518-332.8| < 0.05 ∧ |Real.log 2/0.0074-93.67| < 0.005 := by
+  have e := (expWindow (0.0518) 1.0032427462 1.0032427466 (by norm_num) (by norm_num)
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial]))
+  constructor
+  · apply abs_lt.mpr
+    constructor <;> linarith [e.1,e.2]
+  · rw [show Real.log 2/0.0074 = (5000/37)*Real.log 2 by ring]
+    apply abs_lt.mpr
+    constructor <;> linarith [Real.log_two_gt_d9,Real.log_two_lt_d9]
+
+set_option maxHeartbeats 800000 in
+theorem exercise306Rounded :
+    28.005 < Real.logb 1.04 3 ∧ Real.logb 1.04 3 < 28.015 := by
+  obtain ⟨hl,hu⟩ := logWindow 1.04 0.0392205 0.039221 _ _ (by norm_num)
+    (expWindow (0.0392205) 1.0024542879 1.0024542883 (by norm_num) (by norm_num)
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])).2
+    (expWindow (0.039221) 1.0024543192 1.0024543196 (by norm_num) (by norm_num)
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])).1
+    (by norm_num) (by norm_num)
+  have hp := Real.log_pos (by norm_num : (1:ℝ) < 1.04)
+  unfold Real.logb
+  rw [lt_div_iff₀ hp,div_lt_iff₀ hp]
+  constructor <;> linarith [Real.log_three_gt_d9,Real.log_three_lt_d9]
+
+theorem exercise307Rounded :
+    |Real.log 2/12-0.0578| < 0.00005 ∧ |12*Real.log 200/Real.log 2-91.73| < 0.005 := by
+  have hp := Real.log_pos (by norm_num : (1:ℝ) < 2)
+  have e : Real.log 200 = 3*Real.log 2+2*Real.log 5 := by
+    rw [show (200:ℝ) = 2^3*5^2 by norm_num,Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow,Real.log_pow]
+    norm_num
+  constructor
+  · exact abs_lt.mpr ⟨by linarith [Real.log_two_gt_d9],by linarith [Real.log_two_lt_d9]⟩
+  · rw [e,abs_lt,lt_sub_iff_add_lt, sub_lt_iff_lt_add,lt_div_iff₀ hp,div_lt_iff₀ hp]
+    exact ⟨by linarith [Real.log_two_lt_d9,Real.log_five_gt_d9],
+      by linarith [Real.log_two_gt_d9,Real.log_five_lt_d9]⟩
+
+set_option maxHeartbeats 900000 in
+theorem exercise308Rounded (a : ℝ) (ha : 0 < a) (doubling : 120*a^6 = 240) :
+    (1.12245 < a ∧ a < 1.12255) ∧
+    (29.195 < 6*Real.log (3500/120)/Real.log 2 ∧
+      6*Real.log (3500/120)/Real.log 2 < 29.205) := by
+  have e : a^6 = 2 := by linarith
+  constructor
+  · constructor
+    · by_contra! h
+      have l := pow_le_pow_left₀ ha.le h 6
+      rw [e] at l
+      norm_num at l
+    · by_contra! h
+      have l := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1.12255) h 6
+      rw [e] at l
+      norm_num at l
+  · obtain ⟨l,u⟩ := logWindow (3500/120) 3.373 3.3731 _ _ (by norm_num)
+      (expWindow (3.373) 1.2346808305 1.2346808309 (by norm_num) (by norm_num)
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])).2
+      (expWindow (3.3731) 1.2346885473 1.2346885477 (by norm_num) (by norm_num)
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])
+    (by norm_num [series10, error10, Finset.sum_range_succ, Nat.factorial])).1
+      (by norm_num) (by norm_num)
+    have hp := Real.log_pos (by norm_num : (1:ℝ) < 2)
+    rw [lt_div_iff₀ hp,div_lt_iff₀ hp]
+    constructor <;> linarith [Real.log_two_gt_d9,Real.log_two_lt_d9]
+
+theorem exercise309Rounded :
+    (2511.5 < (10:ℝ)^(3.4:ℝ) ∧ (10:ℝ)^(3.4:ℝ) < 2512.5) ∧
+    (125892.5 < (10:ℝ)^(5.1:ℝ) ∧ (10:ℝ)^(5.1:ℝ) < 125893.5) := by
+  have a : ((10:ℝ)^(3.4:ℝ))^5 = 10^17 := by
+    rw [← Real.rpow_mul_natCast (by norm_num : (0:ℝ) ≤ 10)]
+    norm_num [Real.rpow_ofNat]
+  have b : ((10:ℝ)^(5.1:ℝ))^10 = 10^51 := by
+    rw [← Real.rpow_mul_natCast (by norm_num : (0:ℝ) ≤ 10)]
+    norm_num [Real.rpow_ofNat]
+  refine ⟨⟨?_,?_⟩,⟨?_,?_⟩⟩
+  · by_contra! h
+    have e := pow_le_pow_left₀ (by positivity) h 5
+    rw [a] at e
+    norm_num at e
+  · by_contra! h
+    have e := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2512.5) h 5
+    rw [a] at e
+    norm_num at e
+  · by_contra! h
+    have e := pow_le_pow_left₀ (by positivity) h 10
+    rw [b] at e
+    norm_num at e
+  · by_contra! h
+    have e := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 125893.5) h 10
+    rw [b] at e
+    norm_num at e
+
 end PhysicsDegree.Calculus.Logs
 end

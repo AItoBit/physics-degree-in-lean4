@@ -361,6 +361,13 @@ import FunctionsAndGraphs
 #print axioms PhysicsDegree.Calculus.Logs.acidityBin
 #print axioms PhysicsDegree.Calculus.Logs.exercise303Rounded
 #print axioms PhysicsDegree.Calculus.Logs.exercise304Rounded
+#print axioms PhysicsDegree.Calculus.Logs.exercise300Endpoints
+#print axioms PhysicsDegree.Calculus.Logs.exercise302Rounded
+#print axioms PhysicsDegree.Calculus.Logs.exercise305Rounded
+#print axioms PhysicsDegree.Calculus.Logs.exercise306Rounded
+#print axioms PhysicsDegree.Calculus.Logs.exercise307Rounded
+#print axioms PhysicsDegree.Calculus.Logs.exercise308Rounded
+#print axioms PhysicsDegree.Calculus.Logs.exercise309Rounded
 #print axioms PhysicsDegree.Calculus.Review.functionGraph
 #print axioms PhysicsDegree.Calculus.Review.piecewiseEvaluation
 #print axioms PhysicsDegree.Calculus.Review.example1
