@@ -225,7 +225,7 @@ theorem oscillatorVelocityDerivative (ω A B t : ℝ) :
   convert (ht.sin.const_mul (-(A*ω))).add (ht.cos.const_mul (B*ω)) using 1 <;>
     simp only [oscillatorPosition, oscillatorVelocity, id_eq] <;> ring
 
-/-- §15.1: a motion with prescribed position and velocity at time zero. -/
+/-- §15.1: existence of a motion with arbitrary prescribed position and velocity at time zero. -/
 theorem springSolution (m k ω x₀ v₀ : ℝ) (hm : 0 < m) (hk : k = m * ω^2)
     (hω : ω ≠ 0) :
     let x := oscillatorPosition ω x₀ (v₀/ω)
