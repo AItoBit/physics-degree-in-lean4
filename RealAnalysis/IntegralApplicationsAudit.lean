@@ -740,7 +740,6 @@ import IntegralApplications
 #print axioms PhysicsDegree.IntegralApplications.Solids.exercise161
 #print axioms PhysicsDegree.IntegralApplications.Solids.exercise163BasePrimitive
 #print axioms PhysicsDegree.IntegralApplications.Solids.exercise163Base
-#print axioms PhysicsDegree.IntegralApplications.Solids.permits
 #print axioms PhysicsDegree.IntegralApplications.Solids.reparametrize
 #print axioms PhysicsDegree.IntegralApplications.Solids.cubeIntegral
 #print axioms PhysicsDegree.IntegralApplications.Solids.cubicInverseSpec

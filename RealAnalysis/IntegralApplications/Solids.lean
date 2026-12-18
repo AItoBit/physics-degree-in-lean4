@@ -512,7 +512,7 @@ theorem exercise163Base (a : ℝ) :
 /-! ### Horizontal slices, inverse profiles and removable singularities -/
 
 /-- Change variables along an increasing parametrization. The change-of-variables
-theorem permits an integrand singular at a single endpoint. -/
+result allows an integrand singular at a single endpoint. -/
 theorem reparametrize (p d g : ℝ → ℝ) (a b : ℝ) (h : a ≤ b)
     (hc : Continuous p) (hd : ∀ x ∈ Ioo a b, HasDerivAt p (d x) x)
     (hp : ∀ x ∈ Ioo a b, 0 ≤ d x) :
