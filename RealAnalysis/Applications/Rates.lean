@@ -1290,7 +1290,11 @@ theorem exercise132Extrema :
 
 theorem exercise133Attainment (u : ℝ) (h : u^2 = 8) :
     ((1+u)^2+(1+u)+6)/((1+u)-1) = 3+2*u := by
-  apply (div_eq_iff (by intro k; have : u = 0 := by linarith; subst u; norm_num at h)).2
+  apply (div_eq_iff (by
+    intro k
+    have hu : u = 0 := by linarith
+    rw [hu] at h
+    norm_num at h)).2
   nlinarith
 
 def polynomial137 (x : ℝ) : ℝ := 12*x^5+45*x^4+20*x^3-90*x^2-120*x+3

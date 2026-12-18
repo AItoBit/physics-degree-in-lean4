@@ -108,6 +108,7 @@ theorem alternating (F : ℝ → ℝ) (a b : ℝ) (u : F a = b) (v : F b = a) (n
   | zero => simp [orbit,u]
   | succ n ih =>
     rw [show 2*(n+1) = 2*n+1+1 by omega, orbit,ih.2,v,orbit,orbit,ih.2,v,u]
+    exact ⟨rfl,rfl⟩
 
 theorem noCycleLimit (F : ℝ → ℝ) (a b : ℝ) (u : F a = b) (v : F b = a) (hne : a ≠ b) :
     ¬ ∃ x : ℝ, Tendsto (orbit F a) atTop (𝓝 x) := by
@@ -384,9 +385,13 @@ theorem exercise459 : ∃ x ∈ Set.Ioo (-1.17951:ℝ) (-1.17950), x^3+2*x+4 = 0
 
 set_option maxHeartbeats 1500000 in
 theorem exercise462 : ∃ x ∈ Set.Ioo (0.0449243:ℝ) (0.0449244), (1+x)^25 = 3 := by
-  apply intermediate_value_Ioo (a := 0.0449243) (b := 0.0449244) (f := fun x : ℝ => (1+x)^25)
-    (by norm_num) ((continuous_const.add continuous_id).pow 25).continuousOn
-  constructor <;> norm_num
+  have hc : Continuous (fun x : ℝ => (1+x)^25) :=
+    ((show Continuous (fun _ : ℝ => (1:ℝ)) from continuous_const).add
+      (show Continuous (fun x : ℝ => x) from continuous_id)).pow 25
+  have h : (0.0449243:ℝ) ≤ 0.0449244 := by norm_num
+  have bounds : (3:ℝ) ∈ Set.Ioo ((1+0.0449243)^25) ((1+0.0449244)^25) := by
+    constructor <;> norm_num
+  exact intermediate_value_Ioo (f := fun x : ℝ => (1+x)^25) h hc.continuousOn bounds
 
 theorem exercise464 : ∃ x ∈ Set.Ioo (5.0208:ℝ) (5.021), 8*x^3-x^2/2 = 1000 := by
   apply intermediate_value_Ioo (a := 5.0208) (b := 5.021) (f := fun x : ℝ => 8*x^3-x^2/2)

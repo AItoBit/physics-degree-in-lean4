@@ -60,10 +60,10 @@ For 549 the side length changes at −0.25 m/s. In 552 no passenger-dependent co
 | 31 | 93 | [example31](../../RealAnalysis/Applications/Shape.lean#L1686) |
 | 32 | 99 | [example32](../../RealAnalysis/Applications/Optimization.lean#L52) |
 | 33 | 101 | [example33](../../RealAnalysis/Applications/Optimization.lean#L81) |
-| 34 | 103 | [example34](../../RealAnalysis/Applications/Optimization.lean#L109), [example34Attained](../../RealAnalysis/Applications/Optimization.lean#L1065) |
+| 34 | 103 | [example34](../../RealAnalysis/Applications/Optimization.lean#L109), [example34Attained](../../RealAnalysis/Applications/Optimization.lean#L1066) |
 | 35 | 105 | [example35](../../RealAnalysis/Applications/Optimization.lean#L120) |
 | 36 | 106 | [example36](../../RealAnalysis/Applications/Optimization.lean#L126) |
-| 37 | 109 | [example37](../../RealAnalysis/Applications/Optimization.lean#L142), [example37Attained](../../RealAnalysis/Applications/Optimization.lean#L1081) |
+| 37 | 109 | [example37](../../RealAnalysis/Applications/Optimization.lean#L142), [example37Attained](../../RealAnalysis/Applications/Optimization.lean#L1082) |
 | 38 | 116 | [example38](../../RealAnalysis/Applications/Optimization.lean#L561), [example38b](../../RealAnalysis/Applications/Optimization.lean#L564), [example38c](../../RealAnalysis/Applications/Optimization.lean#L585), [example38d](../../RealAnalysis/Applications/Optimization.lean#L589) |
 | 39 | 118 | [example39](../../RealAnalysis/Applications/Optimization.lean#L598), [example39b](../../RealAnalysis/Applications/Optimization.lean#L611) |
 | 40 | 119 | [example40](../../RealAnalysis/Applications/Optimization.lean#L630) |
@@ -74,8 +74,8 @@ For 549 the side length changes at −0.25 m/s. In 552 no passenger-dependent co
 | 45 | 126 | [example45](../../RealAnalysis/Applications/Optimization.lean#L704), [example45b](../../RealAnalysis/Applications/Optimization.lean#L707) |
 | 46 | 134 | [example46](../../RealAnalysis/Applications/Newton.lean#L62), [example46Bracket](../../RealAnalysis/Applications/Newton.lean#L93) |
 | 47 | 135 | [example47](../../RealAnalysis/Applications/Newton.lean#L75), [example47Bracket](../../RealAnalysis/Applications/Newton.lean#L98) |
-| 48 | 137 | [example48](../../RealAnalysis/Applications/Newton.lean#L125) |
-| 49 | 138 | [example49](../../RealAnalysis/Applications/Newton.lean#L141) |
+| 48 | 137 | [example48](../../RealAnalysis/Applications/Newton.lean#L126) |
+| 49 | 138 | [example49](../../RealAnalysis/Applications/Newton.lean#L142) |
 | 50 | 146 | [example50A](../../RealAnalysis/Applications/Antiderivatives.lean#L65), [example50B](../../RealAnalysis/Applications/Antiderivatives.lean#L71), [example50C](../../RealAnalysis/Applications/Antiderivatives.lean#L77), [example50D](../../RealAnalysis/Applications/Antiderivatives.lean#L83) |
 | 51 | 150 | [example51A](../../RealAnalysis/Applications/Antiderivatives.lean#L95), [example51B](../../RealAnalysis/Applications/Antiderivatives.lean#L101) |
 | 52 | 151 | [example52A](../../RealAnalysis/Applications/Antiderivatives.lean#L113), [example52C](../../RealAnalysis/Applications/Antiderivatives.lean#L119), [example52D](../../RealAnalysis/Applications/Antiderivatives.lean#L125), [example52B](../../RealAnalysis/Applications/Antiderivatives.lean#L365) |
@@ -133,7 +133,7 @@ For 549 the side length changes at −0.25 m/s. In 552 no passenger-dependent co
 | 45 | 135 | [checkpoint45](../../RealAnalysis/Applications/Newton.lean#L70) |
 | 46 | 136 | [checkpoint46](../../RealAnalysis/Applications/Newton.lean#L83) |
 | 47 | 138 | [checkpoint47](../../RealAnalysis/Applications/Newton.lean#L88) |
-| 48 | 140 | [checkpoint48](../../RealAnalysis/Applications/Newton.lean#L150) |
+| 48 | 140 | [checkpoint48](../../RealAnalysis/Applications/Newton.lean#L151) |
 | 49 | 147 | [checkpoint49](../../RealAnalysis/Applications/Antiderivatives.lean#L89) |
 | 50 | 151 | [checkpoint50](../../RealAnalysis/Applications/Antiderivatives.lean#L107) |
 | 51 | 153 | [checkpoint51](../../RealAnalysis/Applications/Antiderivatives.lean#L131) |
@@ -165,11 +165,11 @@ For 549 the side length changes at −0.25 m/s. In 552 no passenger-dependent co
 
 | Number | PDF page | Lean declarations |
 | ---: | ---: | --- |
-| 1 | 142 | [project1](../../RealAnalysis/Applications/Newton.lean#L169) |
-| 2 | 142 | [project2](../../RealAnalysis/Applications/Newton.lean#L183) |
-| 3 | 142 | [project3](../../RealAnalysis/Applications/Newton.lean#L190) |
-| 4 | 142 | [project4](../../RealAnalysis/Applications/Newton.lean#L194) |
-| 5 | 142 | [project5](../../RealAnalysis/Applications/Newton.lean#L199) |
+| 1 | 142 | [project1](../../RealAnalysis/Applications/Newton.lean#L170) |
+| 2 | 142 | [project2](../../RealAnalysis/Applications/Newton.lean#L184) |
+| 3 | 142 | [project3](../../RealAnalysis/Applications/Newton.lean#L191) |
+| 4 | 142 | [project4](../../RealAnalysis/Applications/Newton.lean#L195) |
+| 5 | 142 | [project5](../../RealAnalysis/Applications/Newton.lean#L200) |
 
 ### Exercises
 
@@ -311,7 +311,7 @@ For 549 the side length changes at −0.25 m/s. In 552 no passenger-dependent co
 | 134 | 37 | [exercise134](../../RealAnalysis/Applications/Rates.lean#L1140) |
 | 135 | 37 | [exercise135](../../RealAnalysis/Applications/Rates.lean#L1144) |
 | 136 | 37 | [exercise136](../../RealAnalysis/Applications/Rates.lean#L1148) |
-| 137 | 37 | [exercise137](../../RealAnalysis/Applications/Rates.lean#L1153), [exercise137Extrema](../../RealAnalysis/Applications/Rates.lean#L1298) |
+| 137 | 37 | [exercise137](../../RealAnalysis/Applications/Rates.lean#L1153), [exercise137Extrema](../../RealAnalysis/Applications/Rates.lean#L1302) |
 | 138 | 37 | [exercise138](../../RealAnalysis/Applications/Rates.lean#L1157) |
 | 139 | 37 | [exercise139](../../RealAnalysis/Applications/Rates.lean#L1161) |
 | 140 | 37 | [exercise140](../../RealAnalysis/Applications/Rates.lean#L1166) |
@@ -497,15 +497,15 @@ For 549 the side length changes at −0.25 m/s. In 552 no passenger-dependent co
 | 320 | 111 | [exercise320](../../RealAnalysis/Applications/Optimization.lean#L210) |
 | 321 | 111 | [exercise321](../../RealAnalysis/Applications/Optimization.lean#L213) |
 | 322 | 111 | [exercise322](../../RealAnalysis/Applications/Optimization.lean#L221) |
-| 323 | 111 | [exercise323](../../RealAnalysis/Applications/Optimization.lean#L235), [exercise323Attained](../../RealAnalysis/Applications/Optimization.lean#L1091) |
+| 323 | 111 | [exercise323](../../RealAnalysis/Applications/Optimization.lean#L235), [exercise323Attained](../../RealAnalysis/Applications/Optimization.lean#L1092) |
 | 324 | 111 | [exercise324](../../RealAnalysis/Applications/Optimization.lean#L251) |
 | 325 | 112 | [exercise325](../../RealAnalysis/Applications/Optimization.lean#L254) |
-| 326 | 112 | [exercise326](../../RealAnalysis/Applications/Optimization.lean#L258), [exercise326Attained](../../RealAnalysis/Applications/Optimization.lean#L1110) |
+| 326 | 112 | [exercise326](../../RealAnalysis/Applications/Optimization.lean#L258), [exercise326Attained](../../RealAnalysis/Applications/Optimization.lean#L1111) |
 | 327 | 112 | [exercise327](../../RealAnalysis/Applications/Optimization.lean#L264) |
 | 328 | 112 | [exercise328](../../RealAnalysis/Applications/Optimization.lean#L270) |
 | 329 | 112 | [exercise329](../../RealAnalysis/Applications/Optimization.lean#L280) |
 | 330 | 112 | [exercise330](../../RealAnalysis/Applications/Optimization.lean#L290) |
-| 331 | 112 | [exercise331](../../RealAnalysis/Applications/Optimization.lean#L297), [exercise331Speed](../../RealAnalysis/Applications/Optimization.lean#L1126) |
+| 331 | 112 | [exercise331](../../RealAnalysis/Applications/Optimization.lean#L297), [exercise331Speed](../../RealAnalysis/Applications/Optimization.lean#L1127) |
 | 332 | 112 | [exercise332](../../RealAnalysis/Applications/Optimization.lean#L312) |
 | 333 | 112 | [exercise333](../../RealAnalysis/Applications/Optimization.lean#L319) |
 | 334 | 112 | [exercise334](../../RealAnalysis/Applications/Optimization.lean#L322) |
@@ -523,8 +523,8 @@ For 549 the side length changes at −0.25 m/s. In 552 no passenger-dependent co
 | 346 | 112 | [exercise346](../../RealAnalysis/Applications/Optimization.lean#L400) |
 | 347 | 113 | [exercise347](../../RealAnalysis/Applications/Optimization.lean#L414) |
 | 348 | 113 | [exercise348](../../RealAnalysis/Applications/Optimization.lean#L417) |
-| 349 | 113 | [exercise349](../../RealAnalysis/Applications/Optimization.lean#L421), [exercise349Attained](../../RealAnalysis/Applications/Optimization.lean#L1137) |
-| 350 | 113 | [exercise350](../../RealAnalysis/Applications/Optimization.lean#L426), [exercise350BothMinima](../../RealAnalysis/Applications/Optimization.lean#L1145) |
+| 349 | 113 | [exercise349](../../RealAnalysis/Applications/Optimization.lean#L421), [exercise349Attained](../../RealAnalysis/Applications/Optimization.lean#L1138) |
+| 350 | 113 | [exercise350](../../RealAnalysis/Applications/Optimization.lean#L426), [exercise350BothMinima](../../RealAnalysis/Applications/Optimization.lean#L1146) |
 | 351 | 113 | [exercise351](../../RealAnalysis/Applications/Optimization.lean#L429) |
 | 352 | 113 | [exercise352](../../RealAnalysis/Applications/Optimization.lean#L433) |
 | 353 | 113 | [exercise353](../../RealAnalysis/Applications/Optimization.lean#L435) |
@@ -569,76 +569,76 @@ For 549 the side length changes at −0.25 m/s. In 552 no passenger-dependent co
 | 392 | 131 | [exercise392](../../RealAnalysis/Applications/Optimization.lean#L949) |
 | 393 | 131 | [exercise393](../../RealAnalysis/Applications/Optimization.lean#L954) |
 | 394 | 131 | [exercise394](../../RealAnalysis/Applications/Optimization.lean#L958) |
-| 395 | 131 | [exercise395](../../RealAnalysis/Applications/Optimization.lean#L973) |
+| 395 | 131 | [exercise395](../../RealAnalysis/Applications/Optimization.lean#L974) |
 | 396 | 131 | [exercise396](../../RealAnalysis/Applications/Optimization.lean#L576) |
-| 397 | 131 | [exercise397](../../RealAnalysis/Applications/Optimization.lean#L981) |
-| 398 | 131 | [exercise398](../../RealAnalysis/Applications/Optimization.lean#L991) |
-| 399 | 131 | [exercise399](../../RealAnalysis/Applications/Optimization.lean#L1000) |
-| 400 | 131 | [exercise400](../../RealAnalysis/Applications/Optimization.lean#L1004) |
-| 401 | 131 | [exercise401](../../RealAnalysis/Applications/Optimization.lean#L1011) |
-| 402 | 131 | [exercise402](../../RealAnalysis/Applications/Optimization.lean#L1022) |
-| 403 | 131 | [exercise403](../../RealAnalysis/Applications/Optimization.lean#L1036) |
-| 404 | 131 | [exercise404](../../RealAnalysis/Applications/Optimization.lean#L1043) |
-| 405 | 131 | [exercise405](../../RealAnalysis/Applications/Optimization.lean#L1056) |
-| 406 | 143 | [exercise406Slope](../../RealAnalysis/Applications/Newton.lean#L200), [exercise406](../../RealAnalysis/Applications/Newton.lean#L206) |
-| 407 | 143 | [exercise407Slope](../../RealAnalysis/Applications/Newton.lean#L212), [exercise407](../../RealAnalysis/Applications/Newton.lean#L218) |
-| 408 | 143 | [exercise408Slope](../../RealAnalysis/Applications/Newton.lean#L224), [exercise408](../../RealAnalysis/Applications/Newton.lean#L230) |
-| 409 | 143 | [exercise409Slope](../../RealAnalysis/Applications/Newton.lean#L236), [exercise409](../../RealAnalysis/Applications/Newton.lean#L242) |
-| 410 | 143 | [exercise410Slope](../../RealAnalysis/Applications/Newton.lean#L248), [exercise410](../../RealAnalysis/Applications/Newton.lean#L254) |
-| 411 | 143 | [exercise411](../../RealAnalysis/Applications/Newton.lean#L263) |
-| 412 | 143 | [exercise412](../../RealAnalysis/Applications/Newton.lean#L273) |
-| 413 | 143 | [exercise413](../../RealAnalysis/Applications/Newton.lean#L282) |
-| 414 | 143 | [exercise414](../../RealAnalysis/Applications/Newton.lean#L285) |
-| 415 | 143 | [exercise415](../../RealAnalysis/Applications/Newton.lean#L290) |
-| 416 | 143 | [exercise416](../../RealAnalysis/Applications/Newton.lean#L295) |
-| 417 | 143 | [exercise417](../../RealAnalysis/Applications/Newton.lean#L300) |
-| 418 | 143 | [exercise418](../../RealAnalysis/Applications/Newton.lean#L305) |
-| 419 | 143 | [exercise419](../../RealAnalysis/Applications/Newton.lean#L310) |
-| 420 | 143 | [exercise420](../../RealAnalysis/Applications/Newton.lean#L315) |
-| 421 | 143 | [exercise421](../../RealAnalysis/Applications/Newton.lean#L320) |
-| 422 | 143 | [exercise422](../../RealAnalysis/Applications/Newton.lean#L325) |
-| 423 | 143 | [exercise423](../../RealAnalysis/Applications/Newton.lean#L329) |
-| 424 | 143 | [exercise424](../../RealAnalysis/Applications/Newton.lean#L334) |
-| 425 | 143 | [exercise425](../../RealAnalysis/Applications/Newton.lean#L337) |
-| 426 | 143 | [exercise426](../../RealAnalysis/Applications/Newton.lean#L340) |
-| 427 | 143 | [exercise427](../../RealAnalysis/Applications/Newton.lean#L345) |
-| 428 | 143 | [exercise428](../../RealAnalysis/Applications/Newton.lean#L348) |
-| 429 | 143 | [exercise429](../../RealAnalysis/Applications/Newton.lean#L350) |
-| 430 | 143 | [exercise430](../../RealAnalysis/Applications/Newton.lean#L355) |
-| 431 | 143 | [exercise431](../../RealAnalysis/Applications/Newton.lean#L396) |
-| 432 | 143 | [exercise432](../../RealAnalysis/Applications/Newton.lean#L398) |
-| 433 | 143 | [exercise433](../../RealAnalysis/Applications/Newton.lean#L400) |
-| 434 | 143 | [exercise434](../../RealAnalysis/Applications/Newton.lean#L405) |
-| 435 | 143 | [exercise435](../../RealAnalysis/Applications/Newton.lean#L406) |
-| 436 | 143 | [exercise436](../../RealAnalysis/Applications/Newton.lean#L408) |
-| 437 | 143 | [exercise437](../../RealAnalysis/Applications/Newton.lean#L411) |
-| 438 | 144 | [exercise438](../../RealAnalysis/Applications/Newton.lean#L415) |
-| 439 | 144 | [exercise439](../../RealAnalysis/Applications/Newton.lean#L418) |
-| 440 | 144 | [exercise440](../../RealAnalysis/Applications/Newton.lean#L421) |
-| 441 | 144 | [exercise441](../../RealAnalysis/Applications/Newton.lean#L423) |
-| 442 | 144 | [exercise442](../../RealAnalysis/Applications/Newton.lean#L360), [exercise442Maximum](../../RealAnalysis/Applications/Newton.lean#L527) |
-| 443 | 144 | [exercise443](../../RealAnalysis/Applications/Newton.lean#L429) |
-| 444 | 144 | [exercise444](../../RealAnalysis/Applications/Newton.lean#L365) |
-| 445 | 144 | [exercise445](../../RealAnalysis/Applications/Newton.lean#L370), [exercise445Minimum](../../RealAnalysis/Applications/Newton.lean#L539) |
-| 446 | 144 | [exercise446](../../RealAnalysis/Applications/Newton.lean#L434) |
-| 447 | 144 | [exercise447](../../RealAnalysis/Applications/Newton.lean#L436) |
-| 448 | 144 | [exercise448](../../RealAnalysis/Applications/Newton.lean#L439) |
-| 449 | 144 | [exercise449](../../RealAnalysis/Applications/Newton.lean#L443) |
-| 450 | 144 | [exercise450](../../RealAnalysis/Applications/Newton.lean#L375) |
-| 451 | 144 | [exercise451](../../RealAnalysis/Applications/Newton.lean#L448) |
-| 452 | 144 | [exercise452](../../RealAnalysis/Applications/Newton.lean#L449) |
-| 453 | 144 | [exercise453](../../RealAnalysis/Applications/Newton.lean#L450) |
-| 454 | 144 | [exercise454](../../RealAnalysis/Applications/Newton.lean#L452) |
-| 455 | 144 | [exercise455](../../RealAnalysis/Applications/Newton.lean#L459) |
-| 456 | 144 | [exercise456](../../RealAnalysis/Applications/Newton.lean#L466) |
-| 457 | 144 | [exercise457](../../RealAnalysis/Applications/Newton.lean#L472) |
-| 458 | 144 | [exercise458](../../RealAnalysis/Applications/Newton.lean#L475) |
-| 459 | 144 | [exercise459](../../RealAnalysis/Applications/Newton.lean#L380), [exercise459First](../../RealAnalysis/Applications/Newton.lean#L482) |
-| 460 | 144 | [exercise460](../../RealAnalysis/Applications/Newton.lean#L493) |
-| 461 | 144 | [exercise461](../../RealAnalysis/Applications/Newton.lean#L503) |
-| 462 | 144 | [exercise462](../../RealAnalysis/Applications/Newton.lean#L386) |
-| 463 | 144 | [exercise463](../../RealAnalysis/Applications/Newton.lean#L512) |
-| 464 | 144 | [exercise464](../../RealAnalysis/Applications/Newton.lean#L391), [exercise464Books](../../RealAnalysis/Applications/Newton.lean#L516) |
+| 397 | 131 | [exercise397](../../RealAnalysis/Applications/Optimization.lean#L982) |
+| 398 | 131 | [exercise398](../../RealAnalysis/Applications/Optimization.lean#L992) |
+| 399 | 131 | [exercise399](../../RealAnalysis/Applications/Optimization.lean#L1001) |
+| 400 | 131 | [exercise400](../../RealAnalysis/Applications/Optimization.lean#L1005) |
+| 401 | 131 | [exercise401](../../RealAnalysis/Applications/Optimization.lean#L1012) |
+| 402 | 131 | [exercise402](../../RealAnalysis/Applications/Optimization.lean#L1023) |
+| 403 | 131 | [exercise403](../../RealAnalysis/Applications/Optimization.lean#L1037) |
+| 404 | 131 | [exercise404](../../RealAnalysis/Applications/Optimization.lean#L1044) |
+| 405 | 131 | [exercise405](../../RealAnalysis/Applications/Optimization.lean#L1057) |
+| 406 | 143 | [exercise406Slope](../../RealAnalysis/Applications/Newton.lean#L201), [exercise406](../../RealAnalysis/Applications/Newton.lean#L207) |
+| 407 | 143 | [exercise407Slope](../../RealAnalysis/Applications/Newton.lean#L213), [exercise407](../../RealAnalysis/Applications/Newton.lean#L219) |
+| 408 | 143 | [exercise408Slope](../../RealAnalysis/Applications/Newton.lean#L225), [exercise408](../../RealAnalysis/Applications/Newton.lean#L231) |
+| 409 | 143 | [exercise409Slope](../../RealAnalysis/Applications/Newton.lean#L237), [exercise409](../../RealAnalysis/Applications/Newton.lean#L243) |
+| 410 | 143 | [exercise410Slope](../../RealAnalysis/Applications/Newton.lean#L249), [exercise410](../../RealAnalysis/Applications/Newton.lean#L255) |
+| 411 | 143 | [exercise411](../../RealAnalysis/Applications/Newton.lean#L264) |
+| 412 | 143 | [exercise412](../../RealAnalysis/Applications/Newton.lean#L274) |
+| 413 | 143 | [exercise413](../../RealAnalysis/Applications/Newton.lean#L283) |
+| 414 | 143 | [exercise414](../../RealAnalysis/Applications/Newton.lean#L286) |
+| 415 | 143 | [exercise415](../../RealAnalysis/Applications/Newton.lean#L291) |
+| 416 | 143 | [exercise416](../../RealAnalysis/Applications/Newton.lean#L296) |
+| 417 | 143 | [exercise417](../../RealAnalysis/Applications/Newton.lean#L301) |
+| 418 | 143 | [exercise418](../../RealAnalysis/Applications/Newton.lean#L306) |
+| 419 | 143 | [exercise419](../../RealAnalysis/Applications/Newton.lean#L311) |
+| 420 | 143 | [exercise420](../../RealAnalysis/Applications/Newton.lean#L316) |
+| 421 | 143 | [exercise421](../../RealAnalysis/Applications/Newton.lean#L321) |
+| 422 | 143 | [exercise422](../../RealAnalysis/Applications/Newton.lean#L326) |
+| 423 | 143 | [exercise423](../../RealAnalysis/Applications/Newton.lean#L330) |
+| 424 | 143 | [exercise424](../../RealAnalysis/Applications/Newton.lean#L335) |
+| 425 | 143 | [exercise425](../../RealAnalysis/Applications/Newton.lean#L338) |
+| 426 | 143 | [exercise426](../../RealAnalysis/Applications/Newton.lean#L341) |
+| 427 | 143 | [exercise427](../../RealAnalysis/Applications/Newton.lean#L346) |
+| 428 | 143 | [exercise428](../../RealAnalysis/Applications/Newton.lean#L349) |
+| 429 | 143 | [exercise429](../../RealAnalysis/Applications/Newton.lean#L351) |
+| 430 | 143 | [exercise430](../../RealAnalysis/Applications/Newton.lean#L356) |
+| 431 | 143 | [exercise431](../../RealAnalysis/Applications/Newton.lean#L401) |
+| 432 | 143 | [exercise432](../../RealAnalysis/Applications/Newton.lean#L403) |
+| 433 | 143 | [exercise433](../../RealAnalysis/Applications/Newton.lean#L405) |
+| 434 | 143 | [exercise434](../../RealAnalysis/Applications/Newton.lean#L410) |
+| 435 | 143 | [exercise435](../../RealAnalysis/Applications/Newton.lean#L411) |
+| 436 | 143 | [exercise436](../../RealAnalysis/Applications/Newton.lean#L413) |
+| 437 | 143 | [exercise437](../../RealAnalysis/Applications/Newton.lean#L416) |
+| 438 | 144 | [exercise438](../../RealAnalysis/Applications/Newton.lean#L420) |
+| 439 | 144 | [exercise439](../../RealAnalysis/Applications/Newton.lean#L423) |
+| 440 | 144 | [exercise440](../../RealAnalysis/Applications/Newton.lean#L426) |
+| 441 | 144 | [exercise441](../../RealAnalysis/Applications/Newton.lean#L428) |
+| 442 | 144 | [exercise442](../../RealAnalysis/Applications/Newton.lean#L361), [exercise442Maximum](../../RealAnalysis/Applications/Newton.lean#L532) |
+| 443 | 144 | [exercise443](../../RealAnalysis/Applications/Newton.lean#L434) |
+| 444 | 144 | [exercise444](../../RealAnalysis/Applications/Newton.lean#L366) |
+| 445 | 144 | [exercise445](../../RealAnalysis/Applications/Newton.lean#L371), [exercise445Minimum](../../RealAnalysis/Applications/Newton.lean#L544) |
+| 446 | 144 | [exercise446](../../RealAnalysis/Applications/Newton.lean#L439) |
+| 447 | 144 | [exercise447](../../RealAnalysis/Applications/Newton.lean#L441) |
+| 448 | 144 | [exercise448](../../RealAnalysis/Applications/Newton.lean#L444) |
+| 449 | 144 | [exercise449](../../RealAnalysis/Applications/Newton.lean#L448) |
+| 450 | 144 | [exercise450](../../RealAnalysis/Applications/Newton.lean#L376) |
+| 451 | 144 | [exercise451](../../RealAnalysis/Applications/Newton.lean#L453) |
+| 452 | 144 | [exercise452](../../RealAnalysis/Applications/Newton.lean#L454) |
+| 453 | 144 | [exercise453](../../RealAnalysis/Applications/Newton.lean#L455) |
+| 454 | 144 | [exercise454](../../RealAnalysis/Applications/Newton.lean#L457) |
+| 455 | 144 | [exercise455](../../RealAnalysis/Applications/Newton.lean#L464) |
+| 456 | 144 | [exercise456](../../RealAnalysis/Applications/Newton.lean#L471) |
+| 457 | 144 | [exercise457](../../RealAnalysis/Applications/Newton.lean#L477) |
+| 458 | 144 | [exercise458](../../RealAnalysis/Applications/Newton.lean#L480) |
+| 459 | 144 | [exercise459](../../RealAnalysis/Applications/Newton.lean#L381), [exercise459First](../../RealAnalysis/Applications/Newton.lean#L487) |
+| 460 | 144 | [exercise460](../../RealAnalysis/Applications/Newton.lean#L498) |
+| 461 | 144 | [exercise461](../../RealAnalysis/Applications/Newton.lean#L508) |
+| 462 | 144 | [exercise462](../../RealAnalysis/Applications/Newton.lean#L387) |
+| 463 | 144 | [exercise463](../../RealAnalysis/Applications/Newton.lean#L517) |
+| 464 | 144 | [exercise464](../../RealAnalysis/Applications/Newton.lean#L396), [exercise464Books](../../RealAnalysis/Applications/Newton.lean#L521) |
 | 465 | 157 | [exercise465](../../RealAnalysis/Applications/Antiderivatives.lean#L149) |
 | 466 | 157 | [exercise466](../../RealAnalysis/Applications/Antiderivatives.lean#L155) |
 | 467 | 157 | [exercise467](../../RealAnalysis/Applications/Antiderivatives.lean#L161) |

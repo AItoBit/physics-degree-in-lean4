@@ -214,7 +214,7 @@ theorem exercise148 (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
     deriv f x ≠ (f 1 - f 0)/(1-0) := by
   have he : (fun t : ℝ => if t = 0 then (1:ℝ) else 0) =ᶠ[𝓝 x] fun _ => 0 := by
     filter_upwards [Ioi_mem_nhds hx.1] with t ht
-    simp [ne_of_gt ht]
+    simp [ne_of_gt (show 0 < t from ht)]
   dsimp
   rw [he.deriv_eq, (hasDerivAt_const x (0:ℝ)).deriv]
   norm_num
@@ -231,7 +231,7 @@ theorem exercise151 :
     deriv f (1/2) = (f 1 - f (-1))/(1-(-1)) := by
   have he : (fun t : ℝ => if t = 0 then (1:ℝ) else 0) =ᶠ[𝓝 ((1:ℝ)/2)] fun _ => 0 := by
     filter_upwards [Ioi_mem_nhds (by norm_num : (0:ℝ) < 1/2)] with t ht
-    simp [ne_of_gt ht]
+    simp [ne_of_gt (show 0 < t from ht)]
   dsimp
   rw [he.deriv_eq, (hasDerivAt_const _ (0:ℝ)).deriv]
   norm_num
@@ -684,8 +684,8 @@ theorem exercise197 (d : ℝ → ℝ) (c : ℝ) (hc : d c = 0)
     ∀ x ≠ c, 0 < d x := by
   intro x hx
   rcases lt_or_gt_of_ne hx with h|h
-  · exact hc.symm.trans_lt (hl h.le (show c ∈ Iic c from le_rfl) h)
-  · exact hc.symm.trans_lt (hr (show c ∈ Ici c from le_rfl) h.le h)
+  · exact hc.symm.trans_lt (hl h.le (show c ∈ Iic c by simp) h)
+  · exact hc.symm.trans_lt (hr (show c ∈ Ici c by simp) h.le h)
 
 /-- Redefining the peak of a downward parabola creates a strict minimum. -/
 theorem exercise198 : IsLocalMin (fun x : ℝ => if x = 0 then -1 else -x^2) 0 := by
@@ -1673,8 +1673,8 @@ theorem checkpoint26 :
 
 theorem checkpoint26Left :
     Tendsto (fun x : ℝ => (3*Real.exp x-4)/(5*Real.exp x+2)) atBot (𝓝 (-2)) := by
-  have hc : ContinuousAt (fun t : ℝ => (3*t-4)/(5+2*t)) 0 :=
-    continuousQuotient (fun t => (3*t-4)) (fun t => (5+2*t)) 0 (by fun_prop) (by fun_prop) (by norm_num)
+  have hc : ContinuousAt (fun t : ℝ => (3*t-4)/(5*t+2)) 0 :=
+    continuousQuotient (fun t => (3*t-4)) (fun t => (5*t+2)) 0 (by fun_prop) (by fun_prop) (by norm_num)
   have he := hc.tendsto.comp Real.tendsto_exp_atBot
   norm_num [Function.comp_def] at he
   exact he
@@ -1798,10 +1798,10 @@ theorem exercise253 :
   refine ⟨?_,?_⟩
   · apply pole (a := -1) (p := fun x => 1) (q := fun x => (x+1)^2*(x-2)) (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
     filter_upwards [avoid (-1) (-1), avoid (-1) (2)] with x h0 h1
-    repeat' first | apply mul_ne_zero | apply pow_ne_zero | assumption | (intro h; first | (apply h0; linarith) | (apply h1; linarith))
+    exact mul_ne_zero (pow_ne_zero 2 (by intro h; apply h0; linarith)) (sub_ne_zero.mpr h1)
   · apply pole (a := 2) (p := fun x => 1) (q := fun x => (x+1)^2*(x-2)) (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
     filter_upwards [avoid (2) (-1), avoid (2) (2)] with x h0 h1
-    repeat' first | apply mul_ne_zero | apply pow_ne_zero | assumption | (intro h; first | (apply h0; linarith) | (apply h1; linarith))
+    exact mul_ne_zero (pow_ne_zero 2 (by intro h; apply h0; linarith)) (sub_ne_zero.mpr h1)
 
 theorem exercise254 :
     Vertical (fun x : ℝ => (1)/(x*(1-x)*(x-2)^2)) (0) ∧
@@ -1810,13 +1810,13 @@ theorem exercise254 :
   refine ⟨?_,?_,?_⟩
   · apply pole (a := 0) (p := fun x => 1) (q := fun x => x*(1-x)*(x-2)^2) (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
     filter_upwards [avoid (0) (0), avoid (0) (1), avoid (0) (2)] with x h0 h1 h2
-    repeat' first | apply mul_ne_zero | apply pow_ne_zero | assumption | (intro h; first | (apply h0; linarith) | (apply h1; linarith) | (apply h2; linarith))
+    exact mul_ne_zero (mul_ne_zero h0 (sub_ne_zero.mpr h1.symm)) (pow_ne_zero 2 (sub_ne_zero.mpr h2))
   · apply pole (a := 1) (p := fun x => 1) (q := fun x => x*(1-x)*(x-2)^2) (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
     filter_upwards [avoid (1) (0), avoid (1) (1), avoid (1) (2)] with x h0 h1 h2
-    repeat' first | apply mul_ne_zero | apply pow_ne_zero | assumption | (intro h; first | (apply h0; linarith) | (apply h1; linarith) | (apply h2; linarith))
+    exact mul_ne_zero (mul_ne_zero h0 (sub_ne_zero.mpr h1.symm)) (pow_ne_zero 2 (sub_ne_zero.mpr h2))
   · apply pole (a := 2) (p := fun x => 1) (q := fun x => x*(1-x)*(x-2)^2) (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
     filter_upwards [avoid (2) (0), avoid (2) (1), avoid (2) (2)] with x h0 h1 h2
-    repeat' first | apply mul_ne_zero | apply pow_ne_zero | assumption | (intro h; first | (apply h0; linarith) | (apply h1; linarith) | (apply h2; linarith))
+    exact mul_ne_zero (mul_ne_zero h0 (sub_ne_zero.mpr h1.symm)) (pow_ne_zero 2 (sub_ne_zero.mpr h2))
 
 theorem exercise255 :
     Vertical (fun x : ℝ => (x^2+1)/(x)) (0) := by
@@ -1865,10 +1865,10 @@ theorem exercise279Poles :
   refine ⟨?_,?_⟩
   · apply pole (a := -1) (p := fun x => 1) (q := fun x => x^2*(x+1)) (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
     filter_upwards [avoid (-1) (-1), avoid (-1) (0)] with x h0 h1
-    repeat' first | apply mul_ne_zero | apply pow_ne_zero | assumption | (intro h; first | (apply h0; linarith) | (apply h1; linarith))
+    exact mul_ne_zero (pow_ne_zero 2 h1) (by intro h; apply h0; linarith)
   · apply pole (a := 0) (p := fun x => 1) (q := fun x => x^2*(x+1)) (by fun_prop) (by fun_prop) (by norm_num) (by norm_num)
     filter_upwards [avoid (0) (-1), avoid (0) (0)] with x h0 h1
-    repeat' first | apply mul_ne_zero | apply pow_ne_zero | assumption | (intro h; first | (apply h0; linarith) | (apply h1; linarith))
+    exact mul_ne_zero (pow_ne_zero 2 h1) (by intro h; apply h0; linarith)
 
 theorem exercise280Pole :
     Vertical (fun x : ℝ => (1-2*x*(x-1))/(x-1)) (1) := by
@@ -1932,7 +1932,7 @@ theorem exercise260 : Tendsto (fun t : ℝ => 1+1/t^2) (𝓝 1) (𝓝 2) := by
     (show ContinuousAt (fun _ : ℝ => (1:ℝ)) 1 from continuousAt_const).add (continuousQuotient (fun t => 1) (fun t => t^2) 1 (by fun_prop) (by fun_prop) (by norm_num))
   have he := hc.tendsto
   norm_num at he
-  exact he
+  simpa only [one_div] using he
 
 theorem exercise271 (l : Filter ℝ) (hl : EndFilter l) :
     Tendsto (fun x : ℝ => (x-9/x)-x) l (𝓝 0) := by
@@ -2538,7 +2538,7 @@ theorem exercise230Turning1 : IsLocalMin (fun u : ℝ => u^3+u^4) (-3/4) := by
 
 theorem exercise234Turning1 : IsLocalMin (fun u : ℝ => (u-2)^2*(u-4)^2) (2) := by
   apply law9Min (f := fun u : ℝ => (u-2)^2*(u-4)^2) (a := (2)-1) (c := 2) (b := 3)
-    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+    (by norm_num) (by norm_num) (fun x _ => (exercise234 x).continuousAt.continuousWithinAt) (fun x _ => (exercise234 x).continuousAt.continuousWithinAt)
   · rintro x ⟨hl,hr⟩
     rw [(exercise234 x).deriv]
     have hp0 : 0 < ((2)-x) := by linarith
@@ -2555,7 +2555,7 @@ theorem exercise234Turning1 : IsLocalMin (fun u : ℝ => (u-2)^2*(u-4)^2) (2) :=
 
 theorem exercise234Turning2 : IsLocalMax (fun u : ℝ => (u-2)^2*(u-4)^2) (3) := by
   apply law9 (f := fun u : ℝ => (u-2)^2*(u-4)^2) (a := 2) (c := 3) (b := 4)
-    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+    (by norm_num) (by norm_num) (fun x _ => (exercise234 x).continuousAt.continuousWithinAt) (fun x _ => (exercise234 x).continuousAt.continuousWithinAt)
   · rintro x ⟨hl,hr⟩
     rw [(exercise234 x).deriv]
     have hp0 : 0 < (x-(2)) := by linarith
@@ -2572,7 +2572,7 @@ theorem exercise234Turning2 : IsLocalMax (fun u : ℝ => (u-2)^2*(u-4)^2) (3) :=
 
 theorem exercise234Turning3 : IsLocalMin (fun u : ℝ => (u-2)^2*(u-4)^2) (4) := by
   apply law9Min (f := fun u : ℝ => (u-2)^2*(u-4)^2) (a := 3) (c := 4) (b := (4)+1)
-    (by norm_num) (by norm_num) (by fun_prop) (by fun_prop)
+    (by norm_num) (by norm_num) (fun x _ => (exercise234 x).continuousAt.continuousWithinAt) (fun x _ => (exercise234 x).continuousAt.continuousWithinAt)
   · rintro x ⟨hl,hr⟩
     rw [(exercise234 x).deriv]
     have hp0 : 0 < (x-(2)) := by linarith

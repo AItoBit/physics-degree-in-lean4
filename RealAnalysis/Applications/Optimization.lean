@@ -967,8 +967,9 @@ theorem exercise394 : Tendsto (fun x : ℝ => (1-1/x)^x) (𝓝[<] 0) (𝓝 1) :=
   rw [mul_zero,sub_zero] at h
   apply h.congr'
   filter_upwards [self_mem_nhdsWithin] with x (hx : x < 0)
+  have hne : x ≠ 0 := hx.ne
   rw [show 1-1/x=(x-1)/x by field_simp <;> ring,
-    log_div (by linarith : x-1 ≠ 0) hx.ne',sub_mul]
+    log_div (by linarith : x-1 ≠ 0) hne,sub_mul]
 
 theorem exercise395 : Tendsto (fun x : ℝ => (1-1/x)^x) atTop (𝓝 (exp (-1))) := by
   apply logPowerLimit
