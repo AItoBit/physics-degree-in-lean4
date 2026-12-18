@@ -16,6 +16,10 @@ The [section map](CalculusAndPhysicsSections.csv) covers the numbered outlines o
 
 The [University Physics exercise index](docs/coverage/UniversityPhysicsExercises.csv) records 4,647 end-of-chapter item numbers in 44 chapters. Page numbers start at one in each chapter PDF. The 181 nonempty rows in the last column link to related proofs for volume 1 chapters 7 and 15. Empty cells indicate no mapping yet. Subparts are grouped under the printed number. These links do not certify every subpart.
 
+## Calculus Volume 1 · Applications of Integration
+
+The [chapter guide](docs/coverage/IntegralApplications.md) links the [seven modules](RealAnalysis/IntegralApplications.lean) to the source by page. From `RealAnalysis`, run `python3 check_integral_applications.py generate` to refresh links and the [axiom audit](RealAnalysis/IntegralApplicationsAudit.lean).
+
 ## Calculus Volume 1 · Integration
 
 The [numbered guide](docs/coverage/Integration.md) links the [five analysis modules](RealAnalysis/Integration.lean) to the PDF. Run `python3 check_integration.py generate` from `RealAnalysis` after changing the proofs to regenerate the links and the [axiom audit](RealAnalysis/IntegrationAudit.lean).
@@ -78,6 +82,8 @@ python3 iterations.py verify
 lake env lean IntegrationAudit.lean > integration.log
 python3 check_integration.py verify
 python3 integration_estimates.py verify
+lake env lean IntegralApplicationsAudit.lean > integral_applications.log
+python3 check_integral_applications.py verify
 ```
 
 ## Reading the mathematics
