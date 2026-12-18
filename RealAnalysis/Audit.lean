@@ -178,3 +178,8 @@ import RealAnalysis
 #print axioms PhysicsDegree.RealAnalysis.problem71Hooke
 #print axioms PhysicsDegree.RealAnalysis.problem72
 #print axioms PhysicsDegree.RealAnalysis.problem73
+#print axioms PhysicsDegree.RealAnalysis.drivenAmbiguity
+#print axioms PhysicsDegree.RealAnalysis.phaseAccelerations
+#print axioms PhysicsDegree.RealAnalysis.energyCannotBeConstant
+#print axioms PhysicsDegree.RealAnalysis.problem70Exponential
+#print axioms PhysicsDegree.RealAnalysis.buoyancyRoot

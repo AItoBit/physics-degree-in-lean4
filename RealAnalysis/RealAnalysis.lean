@@ -30,7 +30,7 @@ theorem affineSurjective (m c : ℝ) (hm : m ≠ 0) : Function.Surjective (affin
   refine ⟨(y-c)/m, ?_⟩
   unfold affine
   field_simp
-  <;> ring
+  ring
 
 theorem affineBijective (m c : ℝ) (hm : m ≠ 0) : Function.Bijective (affine m c) :=
   ⟨affineInjective m c hm, affineSurjective m c hm⟩
@@ -83,7 +83,7 @@ theorem quadraticDerivative (a b c x : ℝ) :
     HasDerivAt (fun y : ℝ => a*y^2+b*y+c) (2*a*x+b) x := by
   have h := ((((hasDerivAt_id' x).pow 2).const_mul a).add
     ((hasDerivAt_id' x).const_mul b)).add_const c
-  convert h using 1 <;> norm_num <;> ring
+  convert h using 1; norm_num; ring
 
 theorem derivativeUnique (f : ℝ → ℝ) (x u v : ℝ)
     (hu : HasDerivAt f u x) (hv : HasDerivAt f v x) : u = v :=
@@ -119,7 +119,7 @@ theorem completedSquare (a b c x : ℝ) :
 
 theorem quadraticMinimum (a b c x : ℝ) (ha : 0 < a) :
     a*(-b/(2*a))^2 + b*(-b/(2*a)) + c ≤ a*x^2+b*x+c := by
-  have hv : 2*a*(-b/(2*a))+b=0 := by field_simp <;> ring
+  have hv : 2*a*(-b/(2*a))+b=0 := by field_simp; ring
   apply le_of_mul_le_mul_left _ (show (0:ℝ) < 4*a by linarith)
   rw [completedSquare, completedSquare, hv]
   nlinarith [sq_nonneg (2*a*x+b)]
@@ -369,14 +369,14 @@ theorem initialSolution {w : ℝ} (hw : w ≠ 0) (x₀ v₀ : ℝ) :
       simp [initialPosition]
     unfold initialVelocity
     field_simp
-    <;> ring
+
   · have g := (h.sin.const_mul (-(x₀*w))).add (h.cos.const_mul v₀)
     convert g using 1
     · funext y
       simp [initialVelocity]
     unfold initialPosition
     field_simp
-    <;> ring
+    ring
 
 theorem solutionFormula {w : ℝ} (hw : w ≠ 0) (x v : ℝ → ℝ) (h : Oscillator w x v) :
     x = initialPosition w (x 0) (v 0) ∧ v = initialVelocity w (x 0) (v 0) := by
@@ -420,7 +420,7 @@ theorem pendulumTorque (m l g θ a : ℝ) (hm : 0 < m) (hl : 0 < l)
   apply mul_left_cancel₀ (show m*l^2 ≠ 0 from mul_ne_zero hm.ne' (pow_ne_zero _ hl.ne'))
   rw [balance]
   field_simp
-  <;> ring
+
 
 theorem smallAngleError (g l θ : ℝ) :
     |-(g/l)*Real.sin θ - (-(g/l)*θ)| ≤ |g/l| * (|θ|^3/6) := by
@@ -438,7 +438,7 @@ theorem springPeriodSquared {m k : ℝ} (hm : 0 < m) (hk : 0 < k) :
     period (angularFrequency m k)^2 = 4*Real.pi^2*m/k := by
   rw [period, div_pow, angularFrequency, Real.sq_sqrt (div_pos hk hm).le]
   field_simp
-  <;> ring
+  ring
 
 theorem pendulumPeriodSquared {g l : ℝ} (hg : 0 < g) (hl : 0 < l) :
     period (angularFrequency l g)^2 = 4*Real.pi^2*l/g :=
@@ -576,7 +576,7 @@ theorem peakMinimum (m b k w r : ℝ) (hr : 2*m^2*r^2=2*m*k-b^2) :
 theorem phaseAtTime (w φ θ : ℝ) (hw : 0 < w) :
     w*((θ-φ)/w)+φ=θ := by
   field_simp
-  <;> ring
+  ring
 
 theorem amplitudeAttained (A w φ : ℝ) (hw : 0 < w) :
     ∃ t, displacement A w φ t = A ∧ speedComponent A w φ t = 0 := by
@@ -648,7 +648,7 @@ theorem forcedCoefficients (m b k F w : ℝ) (hb : 0 < b) (hw : 0 < w) :
     unfold responseDenominator
     ring
   · field_simp
-    <;> ring
+    ring
 
 theorem undampedResonance (m w F : ℝ) (hf : F ≠ 0) :
     ¬ ∃ u v : ℝ, (m*w^2-m*w^2)*u-0*w*v=F := by
@@ -701,8 +701,8 @@ theorem blockTrajectory (t : ℝ) :
   have h : HasDerivAt (fun s : ℝ => 4*s) 4 t := by
     simpa only [mul_one] using (hasDerivAt_id' t).const_mul 4
   constructor
-  · convert h.cos.const_mul (0.02 : ℝ) using 1 <;> ring
-  · convert h.sin.const_mul (-0.08 : ℝ) using 1 <;> ring
+  · convert h.cos.const_mul (0.02 : ℝ) using 1; ring
+  · convert h.sin.const_mul (-0.08 : ℝ) using 1; ring
 
 /-- In SI units the energy for the initial displacement is 0.0064 joule. -/
 theorem blockEnergy (t : ℝ) :
@@ -734,7 +734,7 @@ theorem rodInertia (M L : ℝ) (hl : 0 < L) :
   rw [intervalIntegral.integral_const_mul, integratePower]
   norm_num
   field_simp
-  <;> ring
+  ring
 
 /-- Example 15.4, PDF pp. 26–27. Shift the pivot from center to end. -/
 theorem rodEndInertia (M L : ℝ) : M*L^2/12 + M*(L/2)^2 = M*L^2/3 := by ring
@@ -1022,7 +1022,7 @@ theorem exercise37Stretch (k x : ℝ) (hk : 0 < k) (hx : 0 ≤ x)
     x = (882 + Real.sqrt (882^2 + 3528*k))/k := by
   have hs : (k*x-882)^2 = 882^2+3528*k := by
     have hc := congrArg (fun y : ℝ => k*y) he
-    dsimp only at hc
+
     linarith
   have hp : 0 ≤ k*x-882 := by
     by_contra! h
@@ -1054,8 +1054,8 @@ theorem exercise38 (A w : ℝ) (ha : 0 < A) (hw : 0 < w) :
   have h : HasDerivAt (fun s : ℝ => w*s) w t := by
     simpa only [mul_one] using (hasDerivAt_id' t).const_mul w
   constructor
-  · convert h.sin.const_mul A using 1 <;> ring
-  · convert h.cos.const_mul (A*w) using 1 <;> ring
+  · convert h.sin.const_mul A using 1; ring
+  · convert h.cos.const_mul (A*w) using 1; ring
 
 /-- 39. Peak speed (m/s) attained in every phase and kinetic energy (J). -/
 theorem exercise39 (φ : ℝ) :
@@ -1107,6 +1107,7 @@ theorem problem42 (l : ℝ) (hl : 0 < l)
   have h := recoverGravity 9.8 l 0.5 (by norm_num) hl ht
   apply (eq_div_iff (by positivity : Real.pi^2 ≠ 0)).2
   rw [mul_comm l]
+  field_simp at h
   linarith
 
 /-- Problem 43, PDF p. 43. Length in m for a one-second small-angle
@@ -1139,7 +1140,7 @@ theorem problem46 : frequency (angularFrequency 0.05 9.8) = 7/Real.pi := by
   have hw : angularFrequency 0.05 9.8 = 14 := by nlinarith
   rw [frequency, hw]
   have hpi := Real.pi_pos
-  field_simp <;> ring
+  field_simp; ring
 
 /-- Problem 47, PDF p. 43. Replace both birds by a point mass at
 the combined center, 0.1 m from the pivot. Frequency in Hz at g = 9.80 m/s². -/
@@ -1162,6 +1163,7 @@ theorem problem48 (l : ℝ) (hl : 0 < l)
   have e : T^2 = 9*9.79/9.82 := by
     unfold T
     rw [pendulumPeriodSquared (by norm_num) hl]
+    field_simp at h ⊢
     linarith
   change T = Real.sqrt (9*9.79/9.82) ∧ 2.995 < T ∧ T < 2.996
   refine ⟨?_, ?_, ?_⟩
@@ -1268,6 +1270,7 @@ theorem problem57 (m k : ℝ) (hm : 0 < m) (hk : 0 < k)
   have h₁ := recoverGravity k 55 0.8 hk (by norm_num) first
   have h₂ := recoverGravity k m 1.05 hk hm second
   apply mul_left_cancel₀ (by positivity : Real.pi^2 ≠ 0)
+  field_simp at h₁ h₂
   linarith
 
 /-! ## University Physics Volume 1, chapter 15, PDF pp. 44–45
@@ -1312,7 +1315,7 @@ theorem problem60 :
     linarith [springFrequencyLaw (m := 5) (k := 100) (by norm_num) (by norm_num)]
   have h := velocitySlope 0.04 (angularFrequency 5 100) 0 3
   rw [hw, displacement, add_zero] at h
-  convert h using 1 <;> ring
+  convert h using 1; ring
 
 /-- Problem 61. At fixed length the squared Moon/Earth period ratio
 is the inverse gravity ratio. The positive root gives the period ratio. -/
@@ -1409,6 +1412,7 @@ theorem problem71 (U R r : ℝ) (hr : 0 < r) :
   have d := ((h.pow 12).sub ((h.pow 6).const_mul 2)).const_mul U
   convert d using 1
   unfold molecularForce
+  simp only [Pi.div_apply]
   field_simp
   <;> ring
 
@@ -1424,6 +1428,7 @@ theorem problem71Hooke (U R : ℝ) (hR : 0 < R) :
       (hasDerivAt_id' R) hR.ne'
     unfold molecularForce
     convert d using 1
+    simp only [Pi.div_apply, Pi.pow_apply]
     field_simp
     <;> ring
 
@@ -1448,6 +1453,52 @@ identical parallel spring in N/m. -/
 theorem problem73 (x k : ℝ) (balance : 130000*x = 1000*9.8)
     (parallel : 4*k = 130000) : x = 49/650 ∧ k = 32500 := by
   constructor <;> linarith
+
+/-- Q9. A daily signal can solve either a stable or an unstable forced
+linear equation. Observing the signal alone cannot determine the sign of
+the stiffness. The input below is allowed to vary with the model. -/
+theorem drivenAmbiguity (A w φ k : ℝ) :
+    Driven 1 0 k (fun t => (k-w^2)*displacement A w φ t)
+      (displacement A w φ) (speedComponent A w φ) := by
+  intro t
+  obtain ⟨hx,hv⟩ := phaseSolution A w φ t
+  refine ⟨hx, _, hv, ?_⟩
+  ring
+
+/-- Q14. Initial accelerations for zero-phase cosine and sine. -/
+theorem phaseAccelerations (A w : ℝ) :
+    HasDerivAt (speedComponent A w 0) (-(w^2)*A) 0 ∧
+    HasDerivAt (fun t : ℝ => A*(Real.cos (w*t)*w)) 0 0 := by
+  constructor
+  · simpa [displacement] using (phaseSolution A w 0 0).2
+  · simpa using ((((hasDerivAt_id' (0 : ℝ)).const_mul w).cos).mul_const w).const_mul A
+
+/-- Q19. At fixed stiffness and mass, free viscous motion with nonzero
+velocity cannot conserve energy at all times. -/
+theorem energyCannotBeConstant (m b k : ℝ) (hb : 0 < b) (x v : ℝ → ℝ)
+    (h : Driven m b k (fun _ => 0) x v) (t : ℝ) (ht : v t ≠ 0) :
+    ¬ ∃ c : ℝ, ∀ s, mechanicalEnergy m k x v s = c := by
+  rintro ⟨c,hc⟩
+  have hn := strictDissipation m b k hb x v h t ht
+  have he : mechanicalEnergy m k x v = (fun _ => c) := funext hc
+  rw [he, (hasDerivAt_const t c).deriv] at hn
+  exact lt_irrefl _ hn
+
+/-- Problem 70. The exponential mode for either characteristic root,
+analytically continued to complex time. -/
+theorem problem70Exponential (z r N t : ℂ) (root : r^2 = -(N^2)) :
+    HasDerivAt (fun s : ℂ => z*Complex.exp (r*s)) (z*Complex.exp (r*t)*r) t ∧
+    HasDerivAt (fun s : ℂ => z*Complex.exp (r*s)*r)
+      (-(N^2)*(z*Complex.exp (r*t))) t := by
+  have h : HasDerivAt (fun s : ℂ => z*Complex.exp (r*s)) (z*Complex.exp (r*t)*r) t := by
+    simpa [mul_assoc] using (((hasDerivAt_id' t).const_mul r).cexp.const_mul z)
+  refine ⟨h, ?_⟩
+  rw [← root]
+  convert h.mul_const r using 1
+  ring
+
+theorem buoyancyRoot (N : ℂ) : (Complex.I*N)^2 = -(N^2) := by
+  rw [mul_pow, Complex.I_sq, neg_one_mul]
 
 end PhysicsDegree.RealAnalysis
 

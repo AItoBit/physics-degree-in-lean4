@@ -36,7 +36,24 @@ This pass uses the chapter PDF with the SHA-256 digest recorded in Sources.csv. 
 | 23–24 | Example 15.3 | `recoverGravity`, `pendulumMeasurement` |
 | 26–27 | Example 15.4 | `rodInertia`, `rodEndInertia`, `tunedBeam` |
 | 28 | Example 15.5 | `torsionMeasurement` |
-| 40–45 | Questions and problems 1–72 | Pending individual translation and review. |
+| 40–41 | Questions 1–3 | `hookeInitialData`, `commonPeriod`, `leastPositivePeriod`. With fixed linear dynamics, changing amplitude preserves the period. A large-angle pendulum lies outside this model. |
+| 40 | 4–6 | `stifferFaster`, `heavierSlower`, `reducedSag`. Hold the remaining parameters fixed. Slow bouncing alone cannot identify truck mass if stiffness is unknown. |
+| 40 | 7–8 | `springPotentialPositive`, `strictDissipation`, `compensatedLoss`. Instantaneous compensation is stronger than balance averaged over a clock cycle. |
+| 40 | 9 | `drivenAmbiguity`. The same daily variation is compatible with either sign of stiffness under different external forcing. A stability diagnosis requires a perturbation model. |
+| 41 | 10–11 | `verticalProjection`, `verticalEquilibrium`, `largerRadiusFaster`. A zero-phase cosine suits release from rest. Increasing radius at fixed angular speed increases peak speed. |
+| 41 | 12–14 | `retunePendulum`, `longerPeriod`, `phaseConventions`, `phaseAccelerations`. Increase length with gravity. Thermal expansion slows the clock and contraction speeds it up. |
+| 41 | 15–17 | `dampedCosine`, `criticalMode`, `overdampedMode`, `strictDissipation`. In the suspension model the damper removes mechanical energy. The comparison of full settling times remains open. |
+| 41 | 18 | `oppositeLoads`. Perfect phase cancellation illustrates why reducing synchronization reduces coherent forcing. Actual walking loads are more general. |
+| 41 | 19 | `energyCannotBeConstant`, `conservedEnergy`. Five ideal models and corresponding losses are a spring with internal friction, a pendulum with air drag, a torsion fiber with hysteresis, an LC circuit with resistance and a tuning fork with acoustic radiation. Whether a loss is detectable requires measurement. |
+| 41 | 20 | `detune`. Changing effective stiffness moves an undamped part away from resonance at a fixed engine frequency. |
+| 41–42 | 21–39 | `exercise21` through `exercise39`, with `exercise30Calibration` and `exercise37Stretch`. |
+| 42–44 | 40–57 | `problem40` through `problem57`, splitting 55 into a and b and 56 into a and bcd. |
+| 44–45 | 58–69 | `problem58` through `problem69`. Some theorems assume the applicable physical balance or period law. |
+| 45 | 70 | `problem70`, `problem70Exponential`, `buoyancyRoot`. Real trajectory and complex mode with characteristic root iN. |
+| 45 | 71 | `problem71`, `problem71Hooke`. Differentiation gives the tangent stiffness directly. The suggested binomial expansion is not included. |
+| 45 | 72–73 | `problem72`, `problem73`. Clock rounding intervals and static compression of parallel springs. |
+
+Use 9.80 m/s² for unspecified terrestrial gravity in numerical models. In 55(b) sticking at the first turning point can leave elastic energy. In 56 interpret the printed spring constant unit as N/m and use downward-positive displacement for a vertical spring. Each entry identifies mathematical evidence. A row can cover only part of a multi-part question.
 
 Quantities here are real numerical values in compatible SI units. The example derivations retain exact expressions involving π. Explicit rounding certificates and a dimensional type system remain pending.
 
