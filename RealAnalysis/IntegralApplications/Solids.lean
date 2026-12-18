@@ -781,7 +781,7 @@ theorem exercise144 : shells (fun x => 4-x) (fun x => 1/(4-x)) 1 2 = 2*π := by
 theorem example16 :
     shells (fun x => x) (fun x => Real.sqrt x-1/x) 1 4 = 94*π/5 := by
   rw [shellReduction _ _ (fun x => x*Real.sqrt x-1) 1 4 (by norm_num)
-    (by intro x hx; have hp : 0 < x := by linarith [hx.1]; field_simp; ring)]
+    (by intro x hx; have hp : 0 < x := (by linarith [hx.1]); field_simp <;> ring)]
   have he := squareIntegral (fun x => x*Real.sqrt x-1) 1 2 (by norm_num) (by norm_num)
   rw [one_pow,show (2:ℝ)^2 = 4 by norm_num] at he
   have hu : (∫ x in (1:ℝ)..2, (x^2*Real.sqrt (x^2)-1)*(2*x)) = 47/5 := by
@@ -807,7 +807,7 @@ theorem exercise135 :
 theorem exercise147 :
     shells (fun y => y) (fun y => y^3-1/y) 1 2 = 52*π/5 := by
   rw [shellReduction _ _ (fun y => y^4-1) 1 2 (by norm_num)
-    (by intro y hy; have hp : 0 < y := by linarith [hy.1]; field_simp; ring),exercise147Integral]
+    (by intro y hy; have hp : 0 < y := (by linarith [hy.1]); field_simp <;> ring),exercise147Integral]
   ring
 
 theorem exercise163 (f : ℝ → ℝ) (a : ℝ) :
@@ -921,7 +921,7 @@ theorem logarithmicShells (a b : ℝ) :
     apply (ddiv ((dadd (hasDerivAt_const x (1:ℝ)) (dpow (hasDerivAt_id' x) 2)).log
       (by positivity)) (hasDerivAt_const x (2:ℝ)) (by norm_num)).congr_deriv
     norm_num <;> field_simp <;> ring
-  rw [shellPrimitive (fun x => x) (fun x => 1/(1+x^2)) (fun t => Real.log (1+t^2)/2) a b (by fun_prop (disch := positivity)) hd]
+  rw [shellPrimitive (fun x => x) (fun x => 1/(1+x^2)) (fun t => Real.log (1+t^2)/2) a b (by fun_prop (disch := intro x; positivity)) hd]
   ring
 
 theorem exercise124 :
@@ -1072,7 +1072,7 @@ theorem oscMoment (a b : ℝ) :
 theorem exercise139 :
     shells (fun y => y) (fun y => Real.cos y*Real.exp y) 0 (π/2) +
     shells (fun y => y) (fun y => -(Real.cos y*Real.exp y)) (π/2) π =
-      π^2*Real.exp π/2 + π*(π-2)*Real.exp (π/2) := by
+      π^2*Real.exp π + π*(π-2)*Real.exp (π/2) := by
   unfold shells
   simp only [mul_neg,intervalIntegral.integral_neg,oscMoment,Real.sin_zero,Real.cos_zero,
     Real.sin_pi,Real.cos_pi,Real.sin_pi_div_two,Real.cos_pi_div_two]
@@ -2188,7 +2188,7 @@ theorem exercise182 :
       ((Real.exp x+Real.exp (-x))/2) x := by
     apply (ddiv (dsub (Real.hasDerivAt_exp x) (hasDerivAt_id' x).neg.exp)
       (hasDerivAt_const x (2:ℝ)) (by norm_num)).congr_deriv
-    ring
+    simp only [Pi.neg_apply] <;> ring
   rw [primitive _ _ (by fun_prop) hd,neg_neg]
   ring
 
@@ -2268,7 +2268,7 @@ theorem strictSupport (m z : ℝ) (h : z ≠ m) :
 theorem support (m z : ℝ) : 1+m*z ≤ Real.sqrt (1+m^2)*Real.sqrt (1+z^2) := by
   by_cases h : z = m
   · subst z
-    rw [← sq,Real.sq_sqrt (by positivity)]
+    rw [← sq (Real.sqrt (1+m^2)),Real.sq_sqrt (by positivity)]
     exact le_of_eq (by ring)
   exact (strictSupport m z h).le
 
@@ -2311,7 +2311,7 @@ theorem reciprocalPrimitive (a b : ℝ) (ha : 0 < a) (hab : a ≤ b) :
   have hp (x : ℝ) (hx : x ∈ Icc a b) : 0 < x := ha.trans_le hx.1
   apply evaluate (fun x => 1/x) (fun x => -1/x^2) _ _ hab
   · exact continuousOn_const.div continuousOn_id (fun x hx => (hp x hx).ne')
-  · exact continuousOn_const.div (continuousOn_id.pow 2) (fun x hx => pow_ne_zero _ (hp x hx).ne')
+  · exact continuousOn_const.div (continuousOn_id.pow 2) (fun x hx => show x^2 ≠ 0 from pow_ne_zero 2 (hp x hx).ne')
   intro x hx
   exact exercise216HyperbolaDerivative x (ha.trans hx.1)
 
@@ -2322,7 +2322,7 @@ theorem exercise216 :
   · rw [reciprocalPrimitive _ _ (by norm_num) (by norm_num)]
     norm_num
   · exact continuousOn_const.div (continuousOn_id.pow 2)
-      (fun x hx => pow_ne_zero _ (ne_of_gt (by linarith [hx.1])))
+      (fun x hx => show x^2 ≠ 0 from pow_ne_zero 2 (ne_of_gt (by linarith [hx.1] : 0 < x)))
 
 
 /-- Gabriel's horn truncated at the abscissa b. -/
@@ -2341,7 +2341,7 @@ theorem exercise217Area (b : ℝ) (hb : 1 ≤ b) :
   have hc : ContinuousOn (fun x => 1/x) (Icc 1 b) :=
     continuousOn_const.div continuousOn_id (fun x hx => (hp x hx).ne')
   have hd : ContinuousOn (fun x => -1/x^2) (Icc 1 b) :=
-    continuousOn_const.div (continuousOn_id.pow 2) (fun x hx => pow_ne_zero _ (hp x hx).ne')
+    continuousOn_const.div (continuousOn_id.pow 2) (fun x hx => show x^2 ≠ 0 from pow_ne_zero 2 (hp x hx).ne')
   have hf : ContinuousOn (fun x => 1/x*Real.sqrt (1+(-1/x^2)^2)) (Icc 1 b) := by fun_prop
   have hi : (∫ x in (1:ℝ)..b, 1/x) ≤ ∫ x in (1:ℝ)..b, 1/x*Real.sqrt (1+(-1/x^2)^2) := by
     apply intervalIntegral.integral_mono_on hb (hc.intervalIntegrable_of_Icc hb)
@@ -2367,6 +2367,106 @@ theorem exercise217 :
     exact (eventually_ge_atTop (1:ℝ)).mono fun b hb => (exercise217Volume b hb).symm
   · exact tendsto_atTop_mono' atTop
       ((eventually_ge_atTop (1:ℝ)).mono fun b hb => exercise217Area b hb) Real.tendsto_log_atTop
+
+/-- The derivative of the unit tangent's vertical component. -/
+theorem normalizedSlope {u : ℝ → ℝ} {a x : ℝ} (hd : HasDerivAt u a x) :
+    HasDerivAt (fun t => u t/Real.sqrt (1+(u t)^2))
+      (a/(Real.sqrt (1+(u x)^2))^3) x := by
+  have hp : 0 < 1+(u x)^2 := by positivity
+  apply (ddiv hd ((dadd (hasDerivAt_const x (1:ℝ)) (dpow hd 2)).sqrt hp.ne')
+    (Real.sqrt_pos.mpr hp).ne').congr_deriv
+  have h := Real.sqrt_pos.mpr hp
+  calc
+    _ = a*((Real.sqrt (1+(u x)^2))^2-(u x)^2)/(Real.sqrt (1+(u x)^2))^3 := by
+      norm_num <;> field_simp <;> ring
+    _ = _ := by rw [Real.sq_sqrt hp.le]; ring
+
+/-- A convex graph is shorter than a lower graph joining the same endpoints,
+if their terminal slopes differ. The auxiliary derivative integrates to zero. -/
+theorem convexArc (f g u v w : ℝ → ℝ)
+    (hu : Continuous u) (hv : Continuous v) (hw : Continuous w)
+    (hf : ∀ x, HasDerivAt f (u x) x) (hg : ∀ x, HasDerivAt g (v x) x)
+    (hd : ∀ x, HasDerivAt u (w x) x) (h0 : f 0 = g 0) (h1 : f 1 = g 1)
+    (hfg : ∀ x ∈ Ioc (0:ℝ) 1, g x ≤ f x)
+    (hw' : ∀ x ∈ Ioc (0:ℝ) 1, 0 ≤ w x) (hne : v 1 ≠ u 1) :
+    arc f 0 1 < arc g 0 1 := by
+  have hfc : Continuous f := continuous_iff_continuousAt.mpr fun x => (hf x).continuousAt
+  have hgc : Continuous g := continuous_iff_continuousAt.mpr fun x => (hg x).continuousAt
+  let F := fun x => (g x-f x)*(u x/Real.sqrt (1+(u x)^2))
+  let D := fun x => (v x-u x)*(u x/Real.sqrt (1+(u x)^2)) +
+    (g x-f x)*(w x/(Real.sqrt (1+(u x)^2))^3)
+  have hc : Continuous D := by unfold D; fun_prop (disch := intro x; positivity)
+  have hD (x : ℝ) : HasDerivAt F (D x) x :=
+    dmul (dsub (hg x) (hf x)) (normalizedSlope (hd x))
+  have hz : (∫ x in (0:ℝ)..1, D x) = 0 := by
+    rw [primitive F D hc hD]
+    simp [F,h0,h1]
+  have ha : Continuous (fun x => Real.sqrt (1+(u x)^2)) := by fun_prop
+  rw [law5 f u 0 1 (by norm_num) (fun x _ => hf x),law5 g v 0 1 (by norm_num)
+    (fun x _ => hg x)]
+  calc
+    _ = ∫ x in (0:ℝ)..1, Real.sqrt (1+(u x)^2)+D x := by
+      rw [intervalIntegral.integral_add (ha.intervalIntegrable _ _) (hc.intervalIntegrable _ _),
+        hz,add_zero]
+    _ < _ := by
+      apply intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt
+        (by norm_num) (ha.add hc).continuousOn (by fun_prop)
+      · intro x hx
+        have hp : 0 < Real.sqrt (1+(u x)^2) := by positivity
+        have hs := support (u x) (v x)
+        have hn : (g x-f x)*(w x/(Real.sqrt (1+(u x)^2))^3) ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (hfg x hx))
+            (div_nonneg (hw' x hx) (by positivity))
+        dsimp only [D]
+        apply le_trans (b := Real.sqrt (1+(u x)^2) +
+          (v x-u x)*(u x/Real.sqrt (1+(u x)^2))) (by linarith)
+        rw [← mul_div_assoc,add_comm,← le_sub_iff_add_le,div_le_iff₀ hp]
+        nlinarith [Real.sq_sqrt (by positivity : 0 ≤ 1+(u x)^2)]
+      · refine ⟨1,⟨by norm_num,le_rfl⟩,?_⟩
+        have hs := strictSupport (u 1) (v 1) hne
+        have hp : 0 < Real.sqrt (1+(u 1)^2) := by positivity
+        dsimp only [D]
+        rw [h1,sub_self,zero_mul,add_zero,← mul_div_assoc,
+          add_comm,← lt_sub_iff_add_lt,div_lt_iff₀ hp]
+        nlinarith [Real.sq_sqrt (by positivity : 0 ≤ 1+(u 1)^2)]
+
+theorem exercise213Ordering :
+    arc (fun x => x^2) 0 1 < arc (fun x => x^6) 0 1 ∧
+    arc (fun x => x^6) 0 1 < arc (fun x => x^10) 0 1 := by
+  constructor
+  · apply convexArc _ _ (fun x => 2*x) (fun x => 6*x^5) (fun _ => 2)
+      (by fun_prop) (by fun_prop) (by fun_prop)
+      exercise213SquareDerivative exercise213SixthDerivative
+    · intro x
+      apply (dmul (hasDerivAt_const x (2:ℝ)) (hasDerivAt_id' x)).congr_deriv
+      ring
+    · norm_num
+    · norm_num
+    · intro x hx
+      have hu := mul_le_mul_of_nonneg_left hx.2 hx.1.le
+      have hh : x^2 ≤ 1 := by nlinarith [hx.2]
+      have h4 : x^4 ≤ 1 := by nlinarith [mul_le_mul_of_nonneg_left hh (sq_nonneg x)]
+      nlinarith [mul_le_mul_of_nonneg_left h4 (sq_nonneg x)]
+    · intro x _
+      norm_num
+    · norm_num
+  · apply convexArc _ _ (fun x => 6*x^5) (fun x => 10*x^9) (fun x => 30*x^4)
+      (by fun_prop) (by fun_prop) (by fun_prop)
+      exercise213SixthDerivative exercise213Derivative
+    · intro x
+      apply (dmul (hasDerivAt_const x (6:ℝ)) (dpow (hasDerivAt_id' x) 5)).congr_deriv
+      norm_num <;> ring
+    · norm_num
+    · norm_num
+    · intro x hx
+      have hu := mul_le_mul_of_nonneg_left hx.2 hx.1.le
+      have hh : x^2 ≤ 1 := by nlinarith [hx.2]
+      have h4 : x^4 ≤ 1 := by nlinarith [mul_le_mul_of_nonneg_left hh (sq_nonneg x)]
+      nlinarith [mul_le_mul_of_nonneg_left h4 (by positivity : 0 ≤ x^6)]
+    · intro x _
+      positivity
+    · norm_num
+
 
 end PhysicsDegree.IntegralApplications.Solids
 end

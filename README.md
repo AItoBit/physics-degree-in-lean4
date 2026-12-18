@@ -84,6 +84,7 @@ python3 check_integration.py verify
 python3 integration_estimates.py verify
 lake env lean IntegralApplicationsAudit.lean > integral_applications.log
 python3 check_integral_applications.py verify
+python3 integral_models.py verify
 ```
 
 ## Reading the mathematics

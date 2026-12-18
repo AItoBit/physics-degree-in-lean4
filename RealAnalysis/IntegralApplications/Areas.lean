@@ -256,7 +256,10 @@ theorem exercise4 : (∫ x in (0:ℝ)..π/3, Real.cos x-1/2) + (∫ x in π/3..�
 theorem exercise8 : (∫ x in (1:ℝ)..3, 1/x-(1/x)^2) = Real.log 3-2/3 := by
   have hi := reciprocalContinuous (a:=1) (b:=3) (by norm_num) (by norm_num)
   have hc : ContinuousOn (fun x : ℝ => 1/x) (Set.Icc 1 3) := continuousOn_const.div continuousOn_id (by intro x hx; change x ≠ 0; linarith [hx.1])
-  rw [intervalIntegral.integral_sub hi ((hc.pow 2).intervalIntegrable_of_Icc (by norm_num)),integral_one_div_of_pos (by norm_num) (by norm_num),reciprocalSquare (by norm_num) (by norm_num),div_one]
+  have hs : IntervalIntegrable (fun x : ℝ => (1/x)^2) volume 1 3 :=
+    (hc.pow 2).intervalIntegrable_of_Icc (by norm_num)
+  rw [intervalIntegral.integral_sub hi hs,integral_one_div_of_pos (by norm_num) (by norm_num),
+    reciprocalSquare (by norm_num) (by norm_num),div_one]
   ring
 
 theorem exercise9 : 2*((∫ x in (0:ℝ)..π/2, Real.cos x-Real.cos x^2) + (∫ x in π/2..π, Real.cos x^2-Real.cos x)) = 4 := by
@@ -490,8 +493,10 @@ theorem trigPiece {a b : ℝ} (ha : -1.5 ≤ a) (hb : b ≤ 1.5) (hab : a ≤ b)
   · rw [Set.uIcc_of_le hab]
     exact fun x hx => trigPrimitiveDerivative x (hc x hx)
   · apply ContinuousOn.intervalIntegrable_of_Icc hab
-    apply ContinuousOn.sub (by fun_prop)
-    exact fun x hx => (Real.hasDerivAt_tan (hc x hx)).continuousAt.continuousWithinAt
+    have hs : ContinuousOn (fun x : ℝ => Real.sin x ^ 3 + 2) (Set.Icc a b) := by fun_prop
+    have ht : ContinuousOn Real.tan (Set.Icc a b) :=
+      fun x hx => (Real.hasDerivAt_tan (hc x hx)).continuousAt.continuousWithinAt
+    exact hs.sub ht
 
 /-- Use the crossing c as a parameter to avoid rounding in the integral. -/
 theorem exercise43 (c : ℝ) (ha : -1.5 ≤ c) (hb : c ≤ 1.5) :
@@ -560,7 +565,7 @@ theorem leadDerivative (t : ℝ) :
   apply ((ht.sub (((ht.const_mul (π/2)).sin).div_const (π/2))).sub
     (((ht.div_const 2).mul ((Real.hasDerivAt_arctan (t/4)).comp t h)).sub
       (((h.pow 2).const_add 1).log hp))).congr_deriv
-  simp only [Pi.pow_apply]
+  simp only [Pi.pow_apply,Function.comp_apply]
   field_simp
   <;> ring
 
@@ -672,9 +677,13 @@ theorem inverseWasher (a b : ℝ) (ha : 0 < a) (hab : a ≤ b) :
     washerVolume (fun x => x) (fun x => 1/x) a b = π*((b^3-a^3)/3-(1/a-1/b)) := by
   have hc : ContinuousOn (fun x : ℝ => 1/x) (Set.Icc a b) :=
     continuousOn_const.div continuousOn_id (by intro x hx; change x ≠ 0; linarith [hx.1])
+  have hs : IntervalIntegrable (fun x : ℝ => (1/x)^2) volume a b :=
+    (hc.pow 2).intervalIntegrable_of_Icc hab
+  have hp : IntervalIntegrable (fun x : ℝ => x^2) volume a b := by
+    apply Continuous.intervalIntegrable
+    fun_prop
   unfold washerVolume
-  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_sub
-    (by apply Continuous.intervalIntegrable; fun_prop) ((hc.pow 2).intervalIntegrable_of_Icc hab),
+  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_sub hp hs,
     reciprocalSquare ha hab,integral_pow]
   norm_num
 
@@ -885,9 +894,11 @@ theorem exercise79 : washerVolume Real.cos Real.sin 0 (π/4) = π/2 := by
 theorem exercise80 : washerVolume (fun _ => 3) (fun x => 1/x) (1/3) 2 = 25*π/2 := by
   have hc : ContinuousOn (fun x : ℝ => 1/x) (Set.Icc (1/3) 2) :=
     continuousOn_const.div continuousOn_id (by intro x hx; change x ≠ 0; linarith [hx.1])
+  have hs : IntervalIntegrable (fun x : ℝ => (1/x)^2) volume (1/3) 2 :=
+    (hc.pow 2).intervalIntegrable_of_Icc (by norm_num)
   unfold washerVolume
-  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_sub intervalIntegrable_const
-    ((hc.pow 2).intervalIntegrable_of_Icc (by norm_num)),reciprocalSquare (by norm_num) (by norm_num),
+  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_sub intervalIntegrable_const hs,
+    reciprocalSquare (by norm_num) (by norm_num),
     intervalIntegral.integral_const,smul_eq_mul]
   ring
 

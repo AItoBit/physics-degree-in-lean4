@@ -166,7 +166,7 @@ theorem checkpoint40B (x : ℝ) (h1 : ((x ^ 2) + 1) ≠ 0) (h2 : (sqrt ((x ^ 2) 
       (x/((x^2+1)*log 3)) x := by
   have hr := Real.sq_sqrt (show 0 ≤ x^2+1 by positivity)
   convert ((((((hasDerivAt_id' x).pow 2).add (hasDerivAt_const x (1 : ℝ))).sqrt h1).log h2).div ((hasDerivAt_const x (3 : ℝ)).log (by norm_num)) h4) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> first | ring | nlinarith [congrArg (fun z : ℝ => z*x) hr])
+    first | rfl | (norm_num <;> field_simp <;> ring_nf <;> rw [Real.sq_sqrt (show 0 ≤ 1+x^2 by positivity)] <;> ring)
 
 theorem example37 : log 9 - 2*log 3 + log (1/3) = log (1/3) := by
   have h := Real.log_pow 3 2
@@ -195,6 +195,7 @@ theorem example41 (x : ℝ) :
   have k := Real.log_pos (by norm_num : (1:ℝ)<2)
   have p := Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<2) (3*x)
   apply ((hasDerivAt_const x (-1:ℝ)).div (h.mul_const (log 2)) (mul_pos p k).ne').congr_deriv
+  simp only [Function.comp_apply]
   field_simp
   <;> ring
 
@@ -283,8 +284,8 @@ theorem exercise306 (x : ℝ) (h1 : ((4 * x) ^ 7) ≠ 0) :
 theorem exercise307 (x : ℝ) (h1 : cos x ≠ 0) (h2 : (tan x) ≠ 0) :
     HasDerivAt (fun t : ℝ => (log (tan t)))
       (1/(cos x^2*tan x)) x := by
-  convert (((Real.hasDerivAt_tan (x := x) h1).comp x (hasDerivAt_id' x)).log h2) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> ring)
+  apply ((Real.hasDerivAt_tan h1).log h2).congr_deriv
+  rw [div_div]
 
 theorem exercise308 (x : ℝ) (h1 : cos (3 * x) ≠ 0) (h2 : (tan (3 * x)) ≠ 0) :
     HasDerivAt (fun t : ℝ => (log (tan (3 * t))))
@@ -447,12 +448,12 @@ theorem exercise313 : (∫ x : ℝ in 0..2, x^3/(x^2+1)) = (4-log 5)/2 := by
 
 theorem exercise314 : (∫ x : ℝ in 2..exp 1, 1/(x*log x)) = -log (log 2) := by
   simp_rw [show ∀ x y : ℝ, 1/(x*y) = x⁻¹/y by intros; rw [← div_div,one_div]]
-  rw [integral_inv_div_log (by norm_num) (by linarith [Real.exp_one_gt_d9])]
+  rw [integral_inv_div_log (by norm_num) (by linarith [Real.add_one_le_exp (1:ℝ)])]
   simp
 
 theorem exercise315 : (∫ x : ℝ in 2..exp 1, 1/(x*log x^2)) = (log 2)⁻¹-1 := by
   simp_rw [show ∀ x y : ℝ, 1/(x*y) = x⁻¹/y by intros; rw [← div_div,one_div]]
-  rw [integral_inv_div_log_sq (by norm_num) (by linarith [Real.exp_one_gt_d9])]
+  rw [integral_inv_div_log_sq (by norm_num) (by linarith [Real.add_one_le_exp (1:ℝ)])]
   simp
 
 theorem exercise317 : (∫ x : ℝ in 0..π/4, tan x) = -log (√2/2) := by
@@ -475,7 +476,7 @@ theorem logDifferentiation (f : ℝ → ℝ) (x v : ℝ) (hx : 0 < x)
   have hd := (((Real.hasDerivAt_log hx.ne').mul h).exp)
   have he : HasDerivAt (fun t => exp (log t*f t)) (x^(f x)*(f x/x+log x*v)) x := by
     apply hd.congr_deriv
-    rw [Real.rpow_def_of_pos hx]
+    simp only [Pi.mul_apply,Real.rpow_def_of_pos hx]
     ring
   apply he.congr_of_eventuallyEq
   filter_upwards [Ioi_mem_nhds hx] with t ht
@@ -542,6 +543,7 @@ theorem exercise334 (x : ℝ) (h : cos x ≠ 0) (k : 1/cos x + tan x ≠ 0) :
     HasDerivAt (fun t => log (1/cos t + tan t)) (1/cos x) x := by
   apply ((((hasDerivAt_const x (1:ℝ)).div (Real.hasDerivAt_cos x) h).add
     (Real.hasDerivAt_tan h)).log k).congr_deriv
+  simp only [Pi.add_apply, Pi.div_apply]
   rw [Real.tan_eq_sin_div_cos] at k ⊢
   field_simp
   <;> ring
@@ -586,12 +588,14 @@ theorem exercise342 : (∫ x : ℝ in 1..4, 1/x) = log 4 := by
   rw [integral_one_div_of_pos one_pos (by norm_num),div_one]
 
 theorem exercise343 (x : ℝ) : HasDerivAt (fun t => log (t+√(t^2+1))) (1/√(x^2+1)) x := by
-  simpa only [Real.arsinh,add_comm (1:ℝ),one_div] using Real.hasDerivAt_arsinh x
+  rw [show (fun t : ℝ => log (t+√(t^2+1))) = arsinh by funext t; rw [Real.arsinh,add_comm (1:ℝ)]]
+  simpa only [add_comm (1:ℝ),one_div] using Real.hasDerivAt_arsinh x
 
 theorem exercise344 (x a : ℝ) (h : x+a ≠ 0) (k : x-a ≠ 0) :
     HasDerivAt (fun t => log ((t-a)/(t+a))) (2*a/(x^2-a^2)) x := by
   apply (((((hasDerivAt_id' x).sub_const a).div ((hasDerivAt_id' x).add_const a) h).log
     (div_ne_zero k h))).congr_deriv
+  simp only [Pi.div_apply]
   rw [sq_sub_sq]
   field_simp <;> ring
 
@@ -624,6 +628,7 @@ theorem exercise339 :
   apply intervalIntegral.integral_congr
   rw [uIcc_of_le (by norm_num : (1:ℝ) ≤ 2)]
   intro t ht
+  dsimp only
   rw [logSpeed t (by linarith [ht.1])]
 
 theorem exercise341 : (∫ x : ℝ in 1..4, speed (fun t => 1/t) x) =

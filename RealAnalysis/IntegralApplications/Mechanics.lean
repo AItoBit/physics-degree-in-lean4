@@ -100,7 +100,7 @@ theorem example23 : (∫ x in π/2..π, sin x)=1 := by
 theorem checkpoint23 :
     (∫ t in (1:ℝ)..3, 2*t^2+3) = 70/3 := by
   rw [primitiveIntegral (fun t => 2*t^2+3)
-    (fun t => (3)*t^1/1 + (2)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (3)*t/1 + (2)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((hasDerivAt_id' x).const_mul (3)).div_const 1).add ((((hasDerivAt_id' x).pow 3).const_mul (2)).div_const 3)).congr_deriv ?_
@@ -187,7 +187,7 @@ theorem checkpoint26 :
 theorem hydrostaticForce (ρ w s a b : ℝ) :
     (∫ t in a..b, ρ*(w-s*t)*(t-a)) = ρ*((w-s*a)*(b-a)^2/2-s*(b-a)^3/3) := by
   rw [primitiveIntegral (fun t => ρ*(w-s*t)*(t-a))
-    (fun t => (-ρ*w*a)*t^1/1 + (ρ*(w+s*a))*t^2/2 + (-ρ*s)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (-ρ*w*a)*t/1 + (ρ*(w+s*a))*t^2/2 + (-ρ*s)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((((hasDerivAt_id' x).const_mul (-ρ*w*a)).div_const 1).add ((((hasDerivAt_id' x).pow 2).const_mul (ρ*(w+s*a))).div_const 2)).add ((((hasDerivAt_id' x).pow 3).const_mul (-ρ*s)).div_const 3)).congr_deriv ?_
@@ -266,7 +266,7 @@ theorem exercise224 :
 theorem exercise225 :
     (∫ t in (0:ℝ)..3, 3*t+2) = 39/2 := by
   rw [primitiveIntegral (fun t => 3*t+2)
-    (fun t => (2)*t^1/1 + (3)*t^2/2) _ _ ?_ (by fun_prop)]
+    (fun t => (2)*t/1 + (3)*t^2/2) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((hasDerivAt_id' x).const_mul (2)).div_const 1).add ((((hasDerivAt_id' x).pow 2).const_mul (3)).div_const 2)).congr_deriv ?_
@@ -471,7 +471,8 @@ theorem exercise246 :
   rw [sub_zero,show rocketScale/6400=56250000000 by norm_num [rocketScale]] at h
   apply h.congr'
   filter_upwards [eventually_ge_atTop (6400:ℝ)] with x hx
-  rw [inverseSquare _ _ _ (by norm_num) hx]
+  rw [inverseSquare _ _ _ (by norm_num) hx,
+    show rocketScale/6400=56250000000 by norm_num [rocketScale]]
 
 theorem exercise247 :
     (∫ x in (0:ℝ)..40, 62.4*60*x)=2995200 ∧
@@ -727,7 +728,7 @@ theorem checkpoint31 :
 theorem example32Area :
     (∫ t in (-2:ℝ)..1, (1-t^2)-(t-1)) = 9/2 := by
   rw [primitiveIntegral (fun t => (1-t^2)-(t-1))
-    (fun t => (2)*t^1/1 + (-1)*t^2/2 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (2)*t/1 + (-1)*t^2/2 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((((hasDerivAt_id' x).const_mul (2)).div_const 1).add ((((hasDerivAt_id' x).pow 2).const_mul (-1)).div_const 2)).add ((((hasDerivAt_id' x).pow 3).const_mul (-1)).div_const 3)).congr_deriv ?_
@@ -762,7 +763,7 @@ theorem example32 :
 theorem checkpoint32Area :
     (∫ t in (-1:ℝ)..3, (6-t^2)-(3-2*t)) = 32/3 := by
   rw [primitiveIntegral (fun t => (6-t^2)-(3-2*t))
-    (fun t => (3)*t^1/1 + (2)*t^2/2 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (3)*t/1 + (2)*t^2/2 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((((hasDerivAt_id' x).const_mul (3)).div_const 1).add ((((hasDerivAt_id' x).pow 2).const_mul (2)).div_const 2)).add ((((hasDerivAt_id' x).pow 3).const_mul (-1)).div_const 3)).congr_deriv ?_
@@ -780,7 +781,7 @@ theorem checkpoint32FirstX :
 theorem checkpoint32FirstY :
     (∫ t in (-1:ℝ)..3, ((6-t^2)^2-(3-2*t)^2)/2) = 416/15 := by
   rw [primitiveIntegral (fun t => ((6-t^2)^2-(3-2*t)^2)/2)
-    (fun t => (27/2)*t^1/1 + (6)*t^2/2 + (-8)*t^3/3 + (1/2)*t^5/5) _ _ ?_ (by fun_prop)]
+    (fun t => (27/2)*t/1 + (6)*t^2/2 + (-8)*t^3/3 + (1/2)*t^5/5) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((((hasDerivAt_id' x).const_mul (27/2)).div_const 1).add ((((hasDerivAt_id' x).pow 2).const_mul (6)).div_const 2)).add ((((hasDerivAt_id' x).pow 3).const_mul (-8)).div_const 3)).add ((((hasDerivAt_id' x).pow 5).const_mul (1/2)).div_const 5)).congr_deriv ?_
@@ -797,7 +798,7 @@ theorem checkpoint32 :
 theorem example33Area :
     (∫ t in (-2:ℝ)..2, (4-t^2)-(0)) = 32/3 := by
   rw [primitiveIntegral (fun t => (4-t^2)-(0))
-    (fun t => (4)*t^1/1 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (4)*t/1 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((hasDerivAt_id' x).const_mul (4)).div_const 1).add ((((hasDerivAt_id' x).pow 3).const_mul (-1)).div_const 3)).congr_deriv ?_
@@ -815,7 +816,7 @@ theorem example33FirstX :
 theorem example33FirstY :
     (∫ t in (-2:ℝ)..2, ((4-t^2)^2-(0)^2)/2) = 256/15 := by
   rw [primitiveIntegral (fun t => ((4-t^2)^2-(0)^2)/2)
-    (fun t => (8)*t^1/1 + (-4)*t^3/3 + (1/2)*t^5/5) _ _ ?_ (by fun_prop)]
+    (fun t => (8)*t/1 + (-4)*t^3/3 + (1/2)*t^5/5) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((((hasDerivAt_id' x).const_mul (8)).div_const 1).add ((((hasDerivAt_id' x).pow 3).const_mul (-4)).div_const 3)).add ((((hasDerivAt_id' x).pow 5).const_mul (1/2)).div_const 5)).congr_deriv ?_
@@ -832,7 +833,7 @@ theorem example33 :
 theorem checkpoint33Area :
     (∫ t in (-1:ℝ)..1, (1-t^2)-(0)) = 4/3 := by
   rw [primitiveIntegral (fun t => (1-t^2)-(0))
-    (fun t => (1)*t^1/1 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (1)*t/1 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((hasDerivAt_id' x).const_mul (1)).div_const 1).add ((((hasDerivAt_id' x).pow 3).const_mul (-1)).div_const 3)).congr_deriv ?_
@@ -850,7 +851,7 @@ theorem checkpoint33FirstX :
 theorem checkpoint33FirstY :
     (∫ t in (-1:ℝ)..1, ((1-t^2)^2-(0)^2)/2) = 8/15 := by
   rw [primitiveIntegral (fun t => ((1-t^2)^2-(0)^2)/2)
-    (fun t => (1/2)*t^1/1 + (-1)*t^3/3 + (1/2)*t^5/5) _ _ ?_ (by fun_prop)]
+    (fun t => (1/2)*t/1 + (-1)*t^3/3 + (1/2)*t^5/5) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((((hasDerivAt_id' x).const_mul (1/2)).div_const 1).add ((((hasDerivAt_id' x).pow 3).const_mul (-1)).div_const 3)).add ((((hasDerivAt_id' x).pow 5).const_mul (1/2)).div_const 5)).congr_deriv ?_
@@ -984,9 +985,9 @@ theorem exercise269 : linearCenter log 1 (exp 1)=((exp 1)^2+1)/4 := by
   ring
 
 theorem exercise270PlateArea :
-    (∫ t in (0:ℝ)..1, (1)-(0)) = 1 := by
+    (∫ t in (0:ℝ)..1, (1:ℝ)-0) = 1 := by
   rw [primitiveIntegral (fun t => (1)-(0))
-    (fun t => (1)*t^1/1) _ _ ?_ (by fun_prop)]
+    (fun t => (1)*t/1) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((hasDerivAt_id' x).const_mul (1)).div_const 1).congr_deriv ?_
@@ -1002,9 +1003,9 @@ theorem exercise270PlateFirstX :
     norm_num <;> ring_nf <;> simp
 
 theorem exercise270PlateFirstY :
-    (∫ t in (0:ℝ)..1, ((1)^2-(0)^2)/2) = 1/2 := by
+    (∫ t in (0:ℝ)..1, ((1:ℝ)^2-0^2)/2) = 1/2 := by
   rw [primitiveIntegral (fun t => ((1)^2-(0)^2)/2)
-    (fun t => (1/2)*t^1/1) _ _ ?_ (by fun_prop)]
+    (fun t => (1/2)*t/1) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((hasDerivAt_id' x).const_mul (1/2)).div_const 1).congr_deriv ?_
@@ -1165,7 +1166,7 @@ theorem exercise274 :
 theorem exercise275Area :
     (∫ t in (-2:ℝ)..2, (5)-(5/4*t^2)) = 40/3 := by
   rw [primitiveIntegral (fun t => (5)-(5/4*t^2))
-    (fun t => (5)*t^1/1 + (-5/4)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (5)*t/1 + (-5/4)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((hasDerivAt_id' x).const_mul (5)).div_const 1).add ((((hasDerivAt_id' x).pow 3).const_mul (-5/4)).div_const 3)).congr_deriv ?_
@@ -1183,7 +1184,7 @@ theorem exercise275FirstX :
 theorem exercise275FirstY :
     (∫ t in (-2:ℝ)..2, ((5)^2-(5/4*t^2)^2)/2) = 40 := by
   rw [primitiveIntegral (fun t => ((5)^2-(5/4*t^2)^2)/2)
-    (fun t => (25/2)*t^1/1 + (-25/32)*t^5/5) _ _ ?_ (by fun_prop)]
+    (fun t => (25/2)*t/1 + (-25/32)*t^5/5) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((hasDerivAt_id' x).const_mul (25/2)).div_const 1).add ((((hasDerivAt_id' x).pow 5).const_mul (-25/32)).div_const 5)).congr_deriv ?_
@@ -1231,7 +1232,8 @@ theorem exercise276 :
       h.intervalIntegrable,rootMass _ _ zero_le_one (by norm_num),integral_log,s,sqrt_one,log_one]
     ring
   · rw [show (fun x : ℝ => x*(√x-log x))=(fun x => x*√x-x*log x) by funext x; ring,
-      intervalIntegral.integral_sub ((continuous_id.mul continuous_sqrt).intervalIntegrable _ _)
+      intervalIntegral.integral_sub (f:=fun t : ℝ => t*√t) (g:=fun t => t*log t)
+        ((continuous_id.mul continuous_sqrt).intervalIntegrable _ _)
         (continuousOn_id.mul h).intervalIntegrable,
       firstLogMoment _ (by norm_num),rootMoment _ _ zero_le_one (by norm_num),s,sqrt_one]
     ring
@@ -1242,7 +1244,8 @@ theorem exercise276 :
       intro x hx
       simp only [sq_sqrt (zero_le_one.trans hx.1)]
     rw [e,intervalIntegral.integral_div,
-      intervalIntegral.integral_sub (continuous_id.intervalIntegrable _ _)
+      intervalIntegral.integral_sub (f:=fun t : ℝ => t) (g:=fun t => (log t)^2)
+        (continuous_id.intervalIntegrable _ _)
         (h.pow 2).intervalIntegrable,integral_id,logSquareArea]
     ring
 
@@ -1256,7 +1259,7 @@ theorem quarterArea : (∫ x in (0:ℝ)..1, cap x)=π/4 := by
   have c : Continuous cap := by unfold cap; fun_prop
   have s := intervalIntegral.integral_comp_neg (a:=0) (b:=1) cap
   simp only [capEven,neg_zero] at s
-  have h := intervalIntegral.integral_add_adjacent_intervals
+  have h := intervalIntegral.integral_add_adjacent_intervals (μ:=volume)
     (c.intervalIntegrable (-1) 0) (c.intervalIntegrable 0 1)
   have f : (∫ x in (-1:ℝ)..1, cap x)=π/2 := integral_sqrt_one_sub_sq
   linarith
@@ -1409,7 +1412,7 @@ theorem exercise286Left :
 theorem exercise286RightArea :
     (∫ t in (1:ℝ)..2, (2-t)-(0)) = 1/2 := by
   rw [primitiveIntegral (fun t => (2-t)-(0))
-    (fun t => (2)*t^1/1 + (-1)*t^2/2) _ _ ?_ (by fun_prop)]
+    (fun t => (2)*t/1 + (-1)*t^2/2) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((hasDerivAt_id' x).const_mul (2)).div_const 1).add ((((hasDerivAt_id' x).pow 2).const_mul (-1)).div_const 2)).congr_deriv ?_
@@ -1427,7 +1430,7 @@ theorem exercise286RightFirstX :
 theorem exercise286RightFirstY :
     (∫ t in (1:ℝ)..2, ((2-t)^2-(0)^2)/2) = 1/6 := by
   rw [primitiveIntegral (fun t => ((2-t)^2-(0)^2)/2)
-    (fun t => (2)*t^1/1 + (-2)*t^2/2 + (1/2)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (2)*t/1 + (-2)*t^2/2 + (1/2)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((((hasDerivAt_id' x).const_mul (2)).div_const 1).add ((((hasDerivAt_id' x).pow 2).const_mul (-2)).div_const 2)).add ((((hasDerivAt_id' x).pow 3).const_mul (1/2)).div_const 3)).congr_deriv ?_
@@ -1593,7 +1596,7 @@ theorem powerMoments (a : ℝ) (ha : 0 ≤ a) :
       change (t^a)^2=t^(2*a)
       rw [two_mul,rpow_add_of_nonneg ht.1 ha ha,pow_two]
     rw [intervalIntegral.integral_div,e,unitPowerIntegral _ (by positivity)]
-    ring
+    field_simp <;> ring
 
 /-- On [0,1] the smaller nonnegative exponent is the upper graph. -/
 theorem exercise290 (a b : ℝ) (hb : 0 ≤ b) (h : b < a) :
@@ -1616,13 +1619,15 @@ theorem exercise290 (a b : ℝ) (hb : 0 ≤ b) (h : b < a) :
   have u : firstX (fun x => x^b) (fun x => x^a) 0 1=(a-b)/((b+2)*(a+2)) := by
     unfold firstX
     simp only [mul_sub]
-    rw [intervalIntegral.integral_sub ((continuous_id.mul cb).intervalIntegrable _ _)
+    rw [intervalIntegral.integral_sub (f:=fun t : ℝ => t*t^b) (g:=fun t => t*t^a)
+      ((continuous_id.mul cb).intervalIntegrable _ _)
       ((continuous_id.mul ca).intervalIntegrable _ _),B.2.1,A.2.1]
     field_simp <;> ring
   have v : firstY (fun x => x^b) (fun x => x^a) 0 1=(a-b)/((2*a+1)*(2*b+1)) := by
     unfold firstY
     simp only [sub_div]
-    rw [intervalIntegral.integral_sub (((cb.pow 2).div_const 2).intervalIntegrable _ _)
+    rw [intervalIntegral.integral_sub (f:=fun t : ℝ => (t^b)^2/2) (g:=fun t => (t^a)^2/2)
+      (((cb.pow 2).div_const 2).intervalIntegrable _ _)
       (((ca.pow 2).div_const 2).intervalIntegrable _ _),B.2.2,A.2.2]
     field_simp <;> ring
   refine ⟨m,?_,?_⟩
@@ -1636,7 +1641,7 @@ theorem exercise290 (a b : ℝ) (hb : 0 ≤ b) (h : b < a) :
 theorem exercise291UnitArea :
     (∫ t in (0:ℝ)..1, (1-t^2)-(0)) = 2/3 := by
   rw [primitiveIntegral (fun t => (1-t^2)-(0))
-    (fun t => (1)*t^1/1 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
+    (fun t => (1)*t/1 + (-1)*t^3/3) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine ((((hasDerivAt_id' x).const_mul (1)).div_const 1).add ((((hasDerivAt_id' x).pow 3).const_mul (-1)).div_const 3)).congr_deriv ?_
@@ -1654,7 +1659,7 @@ theorem exercise291UnitFirstX :
 theorem exercise291UnitFirstY :
     (∫ t in (0:ℝ)..1, ((1-t^2)^2-(0)^2)/2) = 4/15 := by
   rw [primitiveIntegral (fun t => ((1-t^2)^2-(0)^2)/2)
-    (fun t => (1/2)*t^1/1 + (-1)*t^3/3 + (1/2)*t^5/5) _ _ ?_ (by fun_prop)]
+    (fun t => (1/2)*t/1 + (-1)*t^3/3 + (1/2)*t^5/5) _ _ ?_ (by fun_prop)]
   · norm_num <;> ring
   · intro x
     refine (((((hasDerivAt_id' x).const_mul (1/2)).div_const 1).add ((((hasDerivAt_id' x).pow 3).const_mul (-1)).div_const 3)).add ((((hasDerivAt_id' x).pow 5).const_mul (1/2)).div_const 5)).congr_deriv ?_

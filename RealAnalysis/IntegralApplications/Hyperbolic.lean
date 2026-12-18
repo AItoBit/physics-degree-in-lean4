@@ -94,8 +94,9 @@ theorem example47B (x : ℝ) :
 theorem checkpoint47A (x : ℝ) :
     HasDerivAt (fun t : ℝ => (tanh ((t ^ 2) + (3 * t))))
       ((2*x+3)/cosh (x^2+3*x)^2) x := by
-  convert ((tanhD ((x ^ 2) + (3 * x))).comp x (((hasDerivAt_id' x).pow 2).add ((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_id' x)))) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> ring)
+  have h := ((hasDerivAt_id' x).pow 2).add ((hasDerivAt_const x (3 : ℝ)).mul (hasDerivAt_id' x))
+  apply ((tanhD (x^2+3*x)).comp x h).congr_deriv
+  norm_num <;> ring
 
 theorem checkpoint47B (x : ℝ) (h1 : ((sinh x) ^ 2) ≠ 0) :
     HasDerivAt (fun t : ℝ => (1 / ((sinh t) ^ 2)))
@@ -168,14 +169,17 @@ theorem exercise390 (x : ℝ) :
 theorem exercise391 (x : ℝ) (h1 : ((x ^ 2) + 1) ≠ 0) :
     HasDerivAt (fun t : ℝ => (tanh (sqrt ((t ^ 2) + 1))))
       (x/(√(x^2+1)*cosh (√(x^2+1))^2)) x := by
-  convert ((tanhD (sqrt ((x ^ 2) + 1))).comp x ((((hasDerivAt_id' x).pow 2).add (hasDerivAt_const x (1 : ℝ))).sqrt h1)) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> ring)
+  have h := (((hasDerivAt_id' x).pow 2).add (hasDerivAt_const x (1 : ℝ))).sqrt h1
+  apply ((tanhD (sqrt (x^2+1))).comp x h).congr_deriv
+  norm_num <;> ring
 
 theorem exercise392 (x : ℝ) (h1 : (1 - (tanh x)) ≠ 0) :
     HasDerivAt (fun t : ℝ => ((1 + (tanh t)) / (1 - (tanh t))))
       (2/(cosh x^2*(1-tanh x)^2)) x := by
-  convert (((hasDerivAt_const x (1 : ℝ)).add ((tanhD x).comp x (hasDerivAt_id' x))).div ((hasDerivAt_const x (1 : ℝ)).sub ((tanhD x).comp x (hasDerivAt_id' x))) h1) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> ring)
+  apply (((hasDerivAt_const x (1:ℝ)).add (tanhD x)).div ((hasDerivAt_const x (1:ℝ)).sub (tanhD x)) h1).congr_deriv
+  simp only [Pi.add_apply, Pi.sub_apply]
+  have hc := Real.cosh_pos x
+  field_simp <;> ring
 
 theorem exercise393 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((sinh t) ^ 6))
@@ -183,11 +187,11 @@ theorem exercise393 (x : ℝ) :
   convert (((hasDerivAt_id' x).sinh).pow 6) using 1 <;>
     first | rfl | (norm_num <;> field_simp <;> ring)
 
-theorem exercise394 (x : ℝ) (h1 : (cosh x) ≠ 0) (h2 : (1 / (cosh x)) ≠ 0) :
-    HasDerivAt (fun t : ℝ => ((log (1 / (cosh t))) + (tanh t)))
-      (-sinh x/cosh x+1/cosh x^2) x := by
-  convert ((((hasDerivAt_const x (1 : ℝ)).div ((hasDerivAt_id' x).cosh) h1).log h2).add ((tanhD x).comp x (hasDerivAt_id' x))) using 1 <;>
-    first | rfl | (norm_num <;> field_simp <;> ring)
+theorem exercise394 (x : ℝ) (h1 : (cosh x) ≠ 0) (h2 : ((1 / (cosh x)) + (tanh x)) ≠ 0) :
+    HasDerivAt (fun t : ℝ => (log ((1 / (cosh t)) + (tanh t))))
+      ((-sinh x/cosh x^2+1/cosh x^2)/(1/cosh x+tanh x)) x := by
+  apply ((((hasDerivAt_const x (1:ℝ)).div (Real.hasDerivAt_cosh x) h1).add (tanhD x)).log h2).congr_deriv
+  simp only [Pi.add_apply, Pi.div_apply, zero_mul, one_mul, zero_sub, neg_div]
 
 theorem exercise395 (x : ℝ) :
     HasDerivAt (fun t : ℝ => ((sinh ((2 * t) + 1)) / 2))
@@ -290,6 +294,7 @@ theorem inverseCothD (x : ℝ) (h : 1-x ≠ 0) (k : 1+x ≠ 0) :
   have d := (((hasDerivAt_id' x).const_add 1).div ((hasDerivAt_id' x).const_sub 1) h).log
     (div_ne_zero k h)
   apply (d.const_mul (1/2)).congr_deriv
+  simp only [Pi.div_apply]
   rw [show 1-x^2 = (1+x)*(1-x) by ring]
   field_simp <;> ring
 
@@ -301,7 +306,7 @@ theorem artanhD (x : ℝ) (h : x ∈ Ioo (-1:ℝ) 1) : HasDerivAt artanh (1/(1-x
 theorem example49A (x : ℝ) :
     HasDerivAt (fun t : ℝ => arsinh (t/3)) (1/√(9+x^2)) x := by
   apply ((hasDerivAt_id' x).div_const 3).arsinh.congr_deriv
-  simp only [smul_eq_mul,show 1+(x/3)^2 = (9+x^2)/9 by ring,Real.sqrt_div (by positivity),
+  simp only [smul_eq_mul,show 1+(x/3)^2 = (9+x^2)/9 by ring,Real.sqrt_div (show 0 ≤ 9+x^2 by positivity),
     show √(9:ℝ) = 3 by exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)]
   field_simp
 
@@ -395,12 +400,15 @@ theorem exercise413 (x a : ℝ) (ha : a ≠ 0) (hu : a+x ≠ 0) (hv : a-x ≠ 0)
     HasDerivAt (fun t => log ((a+t)/(a-t))/(2*a)) (1/(a^2-x^2)) x := by
   have d := (((hasDerivAt_id' x).const_add a).div ((hasDerivAt_id' x).const_sub a) hv).log (div_ne_zero hu hv)
   apply (d.div_const (2*a)).congr_deriv
+  simp only [Pi.div_apply]
   rw [sq_sub_sq]
   field_simp <;> ring
 
 theorem exercise412 (x : ℝ) (hu : 2+x ≠ 0) (hv : 2-x ≠ 0) :
     HasDerivAt (fun t : ℝ => log ((2+t)/(2-t))/4) (1/(4-x^2)) x := by
-  simpa using exercise413 x 2 (by norm_num) hu hv
+  have d := exercise413 x 2 (by norm_num) hu hv
+  norm_num at d
+  exact d
 
 theorem exercise414 (x : ℝ) : HasDerivAt arsinh (1/√(x^2+1)) x := by
   rw [add_comm]
@@ -421,6 +429,7 @@ theorem exercise418 (x : ℝ) (h : 1-x^2 ≠ 0) :
   have d := (inverseCothD (x^2) h (by positivity)).comp x (hasDerivAt_pow 2 x)
   apply d.congr_deriv
   rw [show 1-(x^2)^2 = -(x^4-1) by ring]
+  rw [div_neg]
   norm_num <;> ring
 
 theorem exercise419 (g t : ℝ) (hg : 0 ≤ g) :

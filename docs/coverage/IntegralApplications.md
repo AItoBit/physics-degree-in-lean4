@@ -12,6 +12,14 @@ The source index checks for a declaration for each item. The Lean audit checks t
 - In 444 the printed vertical line and parabola have just one common point. The additional evaluations close the region along the horizontal axis. In 449 the radial model measures distance from the center. In 456 the coordinate starts at the narrow bottom of the triangular dam and gravitational acceleration is 9.8 m/s².
 - The two integrals for 459 and 460 give the volume and curved surface area of the catenoid, excluding end caps.
 
+## Numerical work and figures
+
+[Estimates](ChapterSixEstimates.csv) include both interpretations of exercise 449. The [script](../../RealAnalysis/integral_models.py) bisects sign changes and compares Simpson sums at 2048 and 8192 subdivisions per interval. Agreement is a consistency check. It does not certify the rounding or isolate every possible root. The decimal results and illustrations are separate from the Lean proofs.
+
+- [Regions for exercises 150–157](ChapterSixRegions.svg). For 156 and 157 the horizontal coordinate is y.
+- [Logarithmic functions and derivatives](ChapterSixLog.svg) and [hyperbolic functions and derivatives](ChapterSixHyperbolic.svg). Teal shows the function and orange shows its derivative on a sample interval.
+- [Population models with first and second derivatives](ChapterSixGrowth.svg). Time is in years since 1950 and 1850 respectively. Orange dots mark the data. Both exponential models predict unbounded increases in the growth rate. The finite data do not establish that the same rate law holds indefinitely.
+
 <!-- generated links -->
 
 ### Examples
@@ -23,12 +31,12 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 3 | 6 | [example3](../../RealAnalysis/IntegralApplications/Areas.lean#L131) |
 | 4 | 7 | [example4](../../RealAnalysis/IntegralApplications/Areas.lean#L139) |
 | 5 | 9 | [example5](../../RealAnalysis/IntegralApplications/Areas.lean#L147) |
-| 6 | 16 | [example6](../../RealAnalysis/IntegralApplications/Areas.lean#L632) |
-| 7 | 19 | [example7](../../RealAnalysis/IntegralApplications/Areas.lean#L738) |
-| 8 | 22 | [example8](../../RealAnalysis/IntegralApplications/Areas.lean#L654) |
-| 9 | 23 | [example9](../../RealAnalysis/IntegralApplications/Areas.lean#L663) |
-| 10 | 27 | [example10](../../RealAnalysis/IntegralApplications/Areas.lean#L681) |
-| 11 | 28 | [example11](../../RealAnalysis/IntegralApplications/Areas.lean#L742) |
+| 6 | 16 | [example6](../../RealAnalysis/IntegralApplications/Areas.lean#L637) |
+| 7 | 19 | [example7](../../RealAnalysis/IntegralApplications/Areas.lean#L747) |
+| 8 | 22 | [example8](../../RealAnalysis/IntegralApplications/Areas.lean#L659) |
+| 9 | 23 | [example9](../../RealAnalysis/IntegralApplications/Areas.lean#L668) |
+| 10 | 27 | [example10](../../RealAnalysis/IntegralApplications/Areas.lean#L690) |
+| 11 | 28 | [example11](../../RealAnalysis/IntegralApplications/Areas.lean#L751) |
 | 12 | 37 | [example12](../../RealAnalysis/IntegralApplications/Solids.lean#L765) |
 | 13 | 38 | [example13Primitive](../../RealAnalysis/IntegralApplications/Solids.lean#L171), [example13](../../RealAnalysis/IntegralApplications/Solids.lean#L176) |
 | 14 | 39 | [example14IntegralPrimitive](../../RealAnalysis/IntegralApplications/Solids.lean#L583), [example14Integral](../../RealAnalysis/IntegralApplications/Solids.lean#L588), [example14](../../RealAnalysis/IntegralApplications/Solids.lean#L693) |
@@ -46,12 +54,12 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 26 | 70 | [example26](../../RealAnalysis/IntegralApplications/Mechanics.lean#L177) |
 | 27 | 74 | [example27](../../RealAnalysis/IntegralApplications/Mechanics.lean#L196) |
 | 28 | 76 | [example28](../../RealAnalysis/IntegralApplications/Mechanics.lean#L207) |
-| 29 | 82 | [example29](../../RealAnalysis/IntegralApplications/Mechanics.lean#L558) |
-| 30 | 84 | [example30](../../RealAnalysis/IntegralApplications/Mechanics.lean#L568) |
-| 31 | 87 | [example31](../../RealAnalysis/IntegralApplications/Mechanics.lean#L671) |
-| 32 | 89 | [example32Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L727), [example32FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L736), [example32FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L745), [example32](../../RealAnalysis/IntegralApplications/Mechanics.lean#L754) |
-| 33 | 91 | [example33Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L797), [example33FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L806), [example33FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L815), [example33](../../RealAnalysis/IntegralApplications/Mechanics.lean#L824) |
-| 34 | 95 | [example34](../../RealAnalysis/IntegralApplications/Mechanics.lean#L666) |
+| 29 | 82 | [example29](../../RealAnalysis/IntegralApplications/Mechanics.lean#L559) |
+| 30 | 84 | [example30](../../RealAnalysis/IntegralApplications/Mechanics.lean#L569) |
+| 31 | 87 | [example31](../../RealAnalysis/IntegralApplications/Mechanics.lean#L672) |
+| 32 | 89 | [example32Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L728), [example32FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L737), [example32FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L746), [example32](../../RealAnalysis/IntegralApplications/Mechanics.lean#L755) |
+| 33 | 91 | [example33Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L798), [example33FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L807), [example33FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L816), [example33](../../RealAnalysis/IntegralApplications/Mechanics.lean#L825) |
+| 34 | 95 | [example34](../../RealAnalysis/IntegralApplications/Mechanics.lean#L667) |
 | 35 | 101 | [example35A](../../RealAnalysis/IntegralApplications/Logarithms.lean#L84), [example35B](../../RealAnalysis/IntegralApplications/Logarithms.lean#L90) |
 | 36 | 102 | [example36](../../RealAnalysis/IntegralApplications/Logarithms.lean#L110) |
 | 37 | 103 | [example37](../../RealAnalysis/IntegralApplications/Logarithms.lean#L171) |
@@ -65,10 +73,10 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 45 | 117 | [example45](../../RealAnalysis/IntegralApplications/Growth.lean#L237) |
 | 46 | 119 | [example46](../../RealAnalysis/IntegralApplications/Growth.lean#L137), [example46Remaining](../../RealAnalysis/IntegralApplications/Growth.lean#L221) |
 | 47 | 124 | [example47A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L82), [example47B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L88) |
-| 48 | 125 | [example48A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L107), [example48B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L113) |
-| 49 | 128 | [example49A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L301), [example49B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L308) |
-| 50 | 129 | [example50A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L326), [example50B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L332) |
-| 51 | 131 | [example51](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L493) |
+| 48 | 125 | [example48A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L108), [example48B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L114) |
+| 49 | 128 | [example49A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L306), [example49B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L313) |
+| 50 | 129 | [example50A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L331), [example50B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L337) |
+| 51 | 131 | [example51](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L502) |
 
 ### Checkpoints
 
@@ -79,12 +87,12 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 3 | 7 | [checkpoint3](../../RealAnalysis/IntegralApplications/Areas.lean#L135) |
 | 4 | 8 | [checkpoint4](../../RealAnalysis/IntegralApplications/Areas.lean#L143) |
 | 5 | 10 | [checkpoint5](../../RealAnalysis/IntegralApplications/Areas.lean#L151) |
-| 6 | 17 | [checkpoint6](../../RealAnalysis/IntegralApplications/Areas.lean#L639) |
-| 7 | 20 | [checkpoint7](../../RealAnalysis/IntegralApplications/Areas.lean#L666) |
-| 8 | 23 | [checkpoint8](../../RealAnalysis/IntegralApplications/Areas.lean#L658) |
-| 9 | 25 | [checkpoint9](../../RealAnalysis/IntegralApplications/Areas.lean#L664) |
-| 10 | 27 | [checkpoint10](../../RealAnalysis/IntegralApplications/Areas.lean#L685) |
-| 11 | 29 | [checkpoint11](../../RealAnalysis/IntegralApplications/Areas.lean#L746) |
+| 6 | 17 | [checkpoint6](../../RealAnalysis/IntegralApplications/Areas.lean#L644) |
+| 7 | 20 | [checkpoint7](../../RealAnalysis/IntegralApplications/Areas.lean#L671) |
+| 8 | 23 | [checkpoint8](../../RealAnalysis/IntegralApplications/Areas.lean#L663) |
+| 9 | 25 | [checkpoint9](../../RealAnalysis/IntegralApplications/Areas.lean#L669) |
+| 10 | 27 | [checkpoint10](../../RealAnalysis/IntegralApplications/Areas.lean#L694) |
+| 11 | 29 | [checkpoint11](../../RealAnalysis/IntegralApplications/Areas.lean#L755) |
 | 12 | 37 | [checkpoint12Primitive](../../RealAnalysis/IntegralApplications/Solids.lean#L161), [checkpoint12](../../RealAnalysis/IntegralApplications/Solids.lean#L166) |
 | 13 | 38 | [checkpoint13Primitive](../../RealAnalysis/IntegralApplications/Solids.lean#L181), [checkpoint13](../../RealAnalysis/IntegralApplications/Solids.lean#L186) |
 | 14 | 39 | [checkpoint14](../../RealAnalysis/IntegralApplications/Solids.lean#L769) |
@@ -102,29 +110,29 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 26 | 72 | [checkpoint26](../../RealAnalysis/IntegralApplications/Mechanics.lean#L183) |
 | 27 | 75 | [checkpoint27](../../RealAnalysis/IntegralApplications/Mechanics.lean#L200) |
 | 28 | 78 | [checkpoint28](../../RealAnalysis/IntegralApplications/Mechanics.lean#L212) |
-| 29 | 83 | [checkpoint29](../../RealAnalysis/IntegralApplications/Mechanics.lean#L563) |
-| 30 | 85 | [checkpoint30](../../RealAnalysis/IntegralApplications/Mechanics.lean#L572) |
-| 31 | 88 | [checkpoint31Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L692), [checkpoint31FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L701), [checkpoint31FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L710), [checkpoint31](../../RealAnalysis/IntegralApplications/Mechanics.lean#L719) |
-| 32 | 91 | [checkpoint32Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L762), [checkpoint32FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L771), [checkpoint32FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L780), [checkpoint32](../../RealAnalysis/IntegralApplications/Mechanics.lean#L789) |
-| 33 | 92 | [checkpoint33Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L832), [checkpoint33FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L841), [checkpoint33FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L850), [checkpoint33](../../RealAnalysis/IntegralApplications/Mechanics.lean#L859) |
-| 34 | 96 | [checkpoint34](../../RealAnalysis/IntegralApplications/Mechanics.lean#L668) |
+| 29 | 83 | [checkpoint29](../../RealAnalysis/IntegralApplications/Mechanics.lean#L564) |
+| 30 | 85 | [checkpoint30](../../RealAnalysis/IntegralApplications/Mechanics.lean#L573) |
+| 31 | 88 | [checkpoint31Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L693), [checkpoint31FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L702), [checkpoint31FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L711), [checkpoint31](../../RealAnalysis/IntegralApplications/Mechanics.lean#L720) |
+| 32 | 91 | [checkpoint32Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L763), [checkpoint32FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L772), [checkpoint32FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L781), [checkpoint32](../../RealAnalysis/IntegralApplications/Mechanics.lean#L790) |
+| 33 | 92 | [checkpoint33Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L833), [checkpoint33FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L842), [checkpoint33FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L851), [checkpoint33](../../RealAnalysis/IntegralApplications/Mechanics.lean#L860) |
+| 34 | 96 | [checkpoint34](../../RealAnalysis/IntegralApplications/Mechanics.lean#L669) |
 | 35 | 101 | [checkpoint35A](../../RealAnalysis/IntegralApplications/Logarithms.lean#L97), [checkpoint35B](../../RealAnalysis/IntegralApplications/Logarithms.lean#L103) |
 | 36 | 102 | [checkpoint36](../../RealAnalysis/IntegralApplications/Logarithms.lean#L116) |
 | 37 | 103 | [checkpoint37](../../RealAnalysis/IntegralApplications/Logarithms.lean#L176) |
 | 38 | 106 | [checkpoint38A](../../RealAnalysis/IntegralApplications/Logarithms.lean#L134), [checkpoint38B](../../RealAnalysis/IntegralApplications/Logarithms.lean#L140) |
 | 39 | 107 | [checkpoint39](../../RealAnalysis/IntegralApplications/Logarithms.lean#L152) |
 | 40 | 108 | [checkpoint40B](../../RealAnalysis/IntegralApplications/Logarithms.lean#L164), [checkpoint40A](../../RealAnalysis/IntegralApplications/Logarithms.lean#L186) |
-| 41 | 109 | [checkpoint41](../../RealAnalysis/IntegralApplications/Logarithms.lean#L201) |
+| 41 | 109 | [checkpoint41](../../RealAnalysis/IntegralApplications/Logarithms.lean#L202) |
 | 42 | 114 | [checkpoint42](../../RealAnalysis/IntegralApplications/Growth.lean#L80) |
 | 43 | 115 | [checkpoint43](../../RealAnalysis/IntegralApplications/Growth.lean#L95) |
 | 44 | 116 | [checkpoint44](../../RealAnalysis/IntegralApplications/Growth.lean#L130) |
 | 45 | 118 | [checkpoint45](../../RealAnalysis/IntegralApplications/Growth.lean#L244) |
 | 46 | 120 | [checkpoint46](../../RealAnalysis/IntegralApplications/Growth.lean#L144), [checkpoint46Remaining](../../RealAnalysis/IntegralApplications/Growth.lean#L225) |
-| 47 | 125 | [checkpoint47A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L94), [checkpoint47B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L100) |
-| 48 | 126 | [checkpoint48A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L120), [checkpoint48B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L126) |
-| 49 | 129 | [checkpoint49A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L313), [checkpoint49B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L319) |
-| 50 | 129 | [checkpoint50A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L339), [checkpoint50B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L348) |
-| 51 | 131 | [checkpoint51](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L497) |
+| 47 | 125 | [checkpoint47A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L94), [checkpoint47B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L101) |
+| 48 | 126 | [checkpoint48A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L121), [checkpoint48B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L127) |
+| 49 | 129 | [checkpoint49A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L318), [checkpoint49B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L324) |
+| 50 | 129 | [checkpoint50A](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L344), [checkpoint50B](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L353) |
+| 51 | 131 | [checkpoint51](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L506) |
 
 ### Laws
 
@@ -138,12 +146,12 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 6 | 57 | [law6](../../RealAnalysis/IntegralApplications/Solids.lean#L1184) |
 | 7 | 64 | [law7](../../RealAnalysis/IntegralApplications/Mechanics.lean#L68) |
 | 8 | 65 | [law8](../../RealAnalysis/IntegralApplications/Mechanics.lean#L79) |
-| 9 | 82 | [law9](../../RealAnalysis/IntegralApplications/Mechanics.lean#L541) |
-| 10 | 84 | [law10](../../RealAnalysis/IntegralApplications/Mechanics.lean#L552) |
-| 11 | 85 | [law11](../../RealAnalysis/IntegralApplications/Mechanics.lean#L599) |
-| 12 | 86 | [law12](../../RealAnalysis/IntegralApplications/Mechanics.lean#L650) |
-| 13 | 89 | [law13](../../RealAnalysis/IntegralApplications/Mechanics.lean#L637) |
-| 14 | 95 | [law14](../../RealAnalysis/IntegralApplications/Mechanics.lean#L659) |
+| 9 | 82 | [law9](../../RealAnalysis/IntegralApplications/Mechanics.lean#L542) |
+| 10 | 84 | [law10](../../RealAnalysis/IntegralApplications/Mechanics.lean#L553) |
+| 11 | 85 | [law11](../../RealAnalysis/IntegralApplications/Mechanics.lean#L600) |
+| 12 | 86 | [law12](../../RealAnalysis/IntegralApplications/Mechanics.lean#L651) |
+| 13 | 89 | [law13](../../RealAnalysis/IntegralApplications/Mechanics.lean#L638) |
+| 14 | 95 | [law14](../../RealAnalysis/IntegralApplications/Mechanics.lean#L660) |
 | 15 | 100 | [law15](../../RealAnalysis/IntegralApplications/Logarithms.lean#L46) |
 | 16 | 100 | [law16](../../RealAnalysis/IntegralApplications/Logarithms.lean#L49) |
 | 17 | 101 | [law17](../../RealAnalysis/IntegralApplications/Logarithms.lean#L52) |
@@ -156,12 +164,12 @@ The source index checks for a declaration for each item. The Lean audit checks t
 
 | Number | PDF page | Lean declarations |
 | ---: | ---: | --- |
-| 1 | 94 | [project1](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1795) |
-| 2 | 94 | [project2](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1803) |
-| 3 | 94 | [project3](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1820) |
-| 4 | 94 | [project4](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1832) |
-| 5 | 94 | [project5](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1849) |
-| 6 | 94 | [project6](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1860) |
+| 1 | 94 | [project1](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1800) |
+| 2 | 94 | [project2](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1808) |
+| 3 | 94 | [project3](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1825) |
+| 4 | 94 | [project4](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1837) |
+| 5 | 94 | [project5](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1854) |
+| 6 | 94 | [project6](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1865) |
 
 ### Exercises
 
@@ -175,111 +183,111 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 6 | 11 | [exercise6](../../RealAnalysis/IntegralApplications/Areas.lean#L207) |
 | 7 | 11 | [exercise7](../../RealAnalysis/IntegralApplications/Areas.lean#L211) |
 | 8 | 11 | [exercise8](../../RealAnalysis/IntegralApplications/Areas.lean#L256) |
-| 9 | 11 | [exercise9](../../RealAnalysis/IntegralApplications/Areas.lean#L262) |
-| 10 | 11 | [exercise10](../../RealAnalysis/IntegralApplications/Areas.lean#L266) |
-| 11 | 11 | [exercise11](../../RealAnalysis/IntegralApplications/Areas.lean#L275) |
-| 12 | 12 | [exercise12](../../RealAnalysis/IntegralApplications/Areas.lean#L279) |
-| 13 | 12 | [exercise13](../../RealAnalysis/IntegralApplications/Areas.lean#L283) |
-| 14 | 12 | [exercise14](../../RealAnalysis/IntegralApplications/Areas.lean#L286) |
+| 9 | 11 | [exercise9](../../RealAnalysis/IntegralApplications/Areas.lean#L265) |
+| 10 | 11 | [exercise10](../../RealAnalysis/IntegralApplications/Areas.lean#L269) |
+| 11 | 11 | [exercise11](../../RealAnalysis/IntegralApplications/Areas.lean#L278) |
+| 12 | 12 | [exercise12](../../RealAnalysis/IntegralApplications/Areas.lean#L282) |
+| 13 | 12 | [exercise13](../../RealAnalysis/IntegralApplications/Areas.lean#L286) |
+| 14 | 12 | [exercise14](../../RealAnalysis/IntegralApplications/Areas.lean#L289) |
 | 15 | 12 | [exercise15](../../RealAnalysis/IntegralApplications/Areas.lean#L216) |
-| 16 | 12 | [exercise16](../../RealAnalysis/IntegralApplications/Areas.lean#L290) |
-| 17 | 12 | [exercise17](../../RealAnalysis/IntegralApplications/Areas.lean#L294) |
-| 18 | 12 | [exercise18](../../RealAnalysis/IntegralApplications/Areas.lean#L299) |
-| 19 | 12 | [exercise19](../../RealAnalysis/IntegralApplications/Areas.lean#L305) |
+| 16 | 12 | [exercise16](../../RealAnalysis/IntegralApplications/Areas.lean#L293) |
+| 17 | 12 | [exercise17](../../RealAnalysis/IntegralApplications/Areas.lean#L297) |
+| 18 | 12 | [exercise18](../../RealAnalysis/IntegralApplications/Areas.lean#L302) |
+| 19 | 12 | [exercise19](../../RealAnalysis/IntegralApplications/Areas.lean#L308) |
 | 20 | 12 | [exercise20](../../RealAnalysis/IntegralApplications/Areas.lean#L220) |
-| 21 | 12 | [exercise21](../../RealAnalysis/IntegralApplications/Areas.lean#L309) |
+| 21 | 12 | [exercise21](../../RealAnalysis/IntegralApplications/Areas.lean#L312) |
 | 22 | 12 | [exercise22](../../RealAnalysis/IntegralApplications/Areas.lean#L224) |
 | 23 | 12 | [exercise23](../../RealAnalysis/IntegralApplications/Areas.lean#L228) |
-| 24 | 12 | [exercise24](../../RealAnalysis/IntegralApplications/Areas.lean#L314) |
-| 25 | 12 | [exercise25](../../RealAnalysis/IntegralApplications/Areas.lean#L319) |
-| 26 | 12 | [exercise26](../../RealAnalysis/IntegralApplications/Areas.lean#L323) |
-| 27 | 12 | [exercise27](../../RealAnalysis/IntegralApplications/Areas.lean#L327) |
-| 28 | 12 | [exercise28](../../RealAnalysis/IntegralApplications/Areas.lean#L332) |
+| 24 | 12 | [exercise24](../../RealAnalysis/IntegralApplications/Areas.lean#L317) |
+| 25 | 12 | [exercise25](../../RealAnalysis/IntegralApplications/Areas.lean#L322) |
+| 26 | 12 | [exercise26](../../RealAnalysis/IntegralApplications/Areas.lean#L326) |
+| 27 | 12 | [exercise27](../../RealAnalysis/IntegralApplications/Areas.lean#L330) |
+| 28 | 12 | [exercise28](../../RealAnalysis/IntegralApplications/Areas.lean#L335) |
 | 29 | 12 | [exercise29](../../RealAnalysis/IntegralApplications/Areas.lean#L232) |
-| 30 | 12 | [exercise30](../../RealAnalysis/IntegralApplications/Areas.lean#L336) |
-| 31 | 12 | [exercise31](../../RealAnalysis/IntegralApplications/Areas.lean#L341) |
-| 32 | 12 | [exercise32](../../RealAnalysis/IntegralApplications/Areas.lean#L345) |
-| 33 | 12 | [exercise33](../../RealAnalysis/IntegralApplications/Areas.lean#L349) |
-| 34 | 12 | [exercise34](../../RealAnalysis/IntegralApplications/Areas.lean#L353) |
-| 35 | 12 | [exercise35](../../RealAnalysis/IntegralApplications/Areas.lean#L360) |
-| 36 | 12 | [exercise36](../../RealAnalysis/IntegralApplications/Areas.lean#L364) |
-| 37 | 12 | [exercise37](../../RealAnalysis/IntegralApplications/Areas.lean#L402) |
-| 38 | 12 | [exercise38](../../RealAnalysis/IntegralApplications/Areas.lean#L424) |
-| 39 | 12 | [exercise39](../../RealAnalysis/IntegralApplications/Areas.lean#L430) |
-| 40 | 12 | [exercise40](../../RealAnalysis/IntegralApplications/Areas.lean#L441) |
-| 41 | 12 | [exercise41](../../RealAnalysis/IntegralApplications/Areas.lean#L449), [exercise41Branches](../../RealAnalysis/IntegralApplications/Areas.lean#L460) |
-| 42 | 12 | [exercise42](../../RealAnalysis/IntegralApplications/Areas.lean#L462) |
-| 43 | 12 | [exercise43](../../RealAnalysis/IntegralApplications/Areas.lean#L497) |
-| 44 | 12 | [exercise44](../../RealAnalysis/IntegralApplications/Areas.lean#L504) |
-| 45 | 12 | [exercise45](../../RealAnalysis/IntegralApplications/Areas.lean#L517) |
-| 46 | 12 | [exercise46](../../RealAnalysis/IntegralApplications/Areas.lean#L523) |
-| 47 | 12 | [exercise47](../../RealAnalysis/IntegralApplications/Areas.lean#L530) |
-| 48 | 13 | [exercise48](../../RealAnalysis/IntegralApplications/Areas.lean#L538) |
+| 30 | 12 | [exercise30](../../RealAnalysis/IntegralApplications/Areas.lean#L339) |
+| 31 | 12 | [exercise31](../../RealAnalysis/IntegralApplications/Areas.lean#L344) |
+| 32 | 12 | [exercise32](../../RealAnalysis/IntegralApplications/Areas.lean#L348) |
+| 33 | 12 | [exercise33](../../RealAnalysis/IntegralApplications/Areas.lean#L352) |
+| 34 | 12 | [exercise34](../../RealAnalysis/IntegralApplications/Areas.lean#L356) |
+| 35 | 12 | [exercise35](../../RealAnalysis/IntegralApplications/Areas.lean#L363) |
+| 36 | 12 | [exercise36](../../RealAnalysis/IntegralApplications/Areas.lean#L367) |
+| 37 | 12 | [exercise37](../../RealAnalysis/IntegralApplications/Areas.lean#L405) |
+| 38 | 12 | [exercise38](../../RealAnalysis/IntegralApplications/Areas.lean#L427) |
+| 39 | 12 | [exercise39](../../RealAnalysis/IntegralApplications/Areas.lean#L433) |
+| 40 | 12 | [exercise40](../../RealAnalysis/IntegralApplications/Areas.lean#L444) |
+| 41 | 12 | [exercise41](../../RealAnalysis/IntegralApplications/Areas.lean#L452), [exercise41Branches](../../RealAnalysis/IntegralApplications/Areas.lean#L463) |
+| 42 | 12 | [exercise42](../../RealAnalysis/IntegralApplications/Areas.lean#L465) |
+| 43 | 12 | [exercise43](../../RealAnalysis/IntegralApplications/Areas.lean#L502) |
+| 44 | 12 | [exercise44](../../RealAnalysis/IntegralApplications/Areas.lean#L509) |
+| 45 | 12 | [exercise45](../../RealAnalysis/IntegralApplications/Areas.lean#L522) |
+| 46 | 12 | [exercise46](../../RealAnalysis/IntegralApplications/Areas.lean#L528) |
+| 47 | 12 | [exercise47](../../RealAnalysis/IntegralApplications/Areas.lean#L535) |
+| 48 | 13 | [exercise48](../../RealAnalysis/IntegralApplications/Areas.lean#L543) |
 | 49 | 13 | [exercise49](../../RealAnalysis/IntegralApplications/Areas.lean#L237) |
-| 50 | 13 | [exercise50](../../RealAnalysis/IntegralApplications/Areas.lean#L542) |
-| 51 | 13 | [exercise51](../../RealAnalysis/IntegralApplications/Areas.lean#L575) |
-| 52 | 13 | [exercise52](../../RealAnalysis/IntegralApplications/Areas.lean#L582) |
+| 50 | 13 | [exercise50](../../RealAnalysis/IntegralApplications/Areas.lean#L547) |
+| 51 | 13 | [exercise51](../../RealAnalysis/IntegralApplications/Areas.lean#L580) |
+| 52 | 13 | [exercise52](../../RealAnalysis/IntegralApplications/Areas.lean#L587) |
 | 53 | 13 | [exercise53](../../RealAnalysis/IntegralApplications/Areas.lean#L241) |
-| 54 | 13 | [exercise54](../../RealAnalysis/IntegralApplications/Areas.lean#L591) |
-| 55 | 13 | [exercise55](../../RealAnalysis/IntegralApplications/Areas.lean#L604) |
-| 56 | 13 | [exercise56](../../RealAnalysis/IntegralApplications/Areas.lean#L610) |
-| 57 | 13 | [exercise57](../../RealAnalysis/IntegralApplications/Areas.lean#L615) |
-| 58 | 30 | [exercise58](../../RealAnalysis/IntegralApplications/Areas.lean#L750) |
-| 59 | 30 | [exercise59](../../RealAnalysis/IntegralApplications/Areas.lean#L689) |
-| 60 | 30 | [exercise60](../../RealAnalysis/IntegralApplications/Areas.lean#L692) |
-| 61 | 30 | [exercise61](../../RealAnalysis/IntegralApplications/Areas.lean#L702) |
-| 62 | 30 | [exercise62](../../RealAnalysis/IntegralApplications/Areas.lean#L710) |
-| 63 | 30 | [exercise63](../../RealAnalysis/IntegralApplications/Areas.lean#L714) |
-| 64 | 30 | [exercise64](../../RealAnalysis/IntegralApplications/Areas.lean#L718) |
-| 65 | 30 | [exercise65](../../RealAnalysis/IntegralApplications/Areas.lean#L722) |
-| 66 | 30 | [exercise66](../../RealAnalysis/IntegralApplications/Areas.lean#L727) |
-| 67 | 30 | [exercise67](../../RealAnalysis/IntegralApplications/Areas.lean#L732) |
-| 68 | 30 | [exercise68](../../RealAnalysis/IntegralApplications/Areas.lean#L754) |
-| 69 | 30 | [exercise69](../../RealAnalysis/IntegralApplications/Areas.lean#L758) |
-| 70 | 30 | [exercise70](../../RealAnalysis/IntegralApplications/Areas.lean#L762) |
-| 71 | 30 | [exercise71](../../RealAnalysis/IntegralApplications/Areas.lean#L766) |
-| 72 | 31 | [exercise72](../../RealAnalysis/IntegralApplications/Areas.lean#L771) |
-| 73 | 31 | [exercise73](../../RealAnalysis/IntegralApplications/Areas.lean#L775) |
-| 74 | 31 | [exercise74](../../RealAnalysis/IntegralApplications/Areas.lean#L779) |
-| 75 | 31 | [exercise75](../../RealAnalysis/IntegralApplications/Areas.lean#L783) |
-| 76 | 31 | [exercise76](../../RealAnalysis/IntegralApplications/Areas.lean#L853) |
-| 77 | 31 | [exercise77](../../RealAnalysis/IntegralApplications/Areas.lean#L866) |
-| 78 | 31 | [exercise78](../../RealAnalysis/IntegralApplications/Areas.lean#L874) |
-| 79 | 31 | [exercise79](../../RealAnalysis/IntegralApplications/Areas.lean#L878) |
-| 80 | 31 | [exercise80](../../RealAnalysis/IntegralApplications/Areas.lean#L885) |
-| 81 | 31 | [exercise81](../../RealAnalysis/IntegralApplications/Areas.lean#L894) |
-| 82 | 31 | [exercise82](../../RealAnalysis/IntegralApplications/Areas.lean#L787) |
-| 83 | 31 | [exercise83](../../RealAnalysis/IntegralApplications/Areas.lean#L900) |
-| 84 | 31 | [exercise84](../../RealAnalysis/IntegralApplications/Areas.lean#L791) |
-| 85 | 31 | [exercise85](../../RealAnalysis/IntegralApplications/Areas.lean#L795) |
-| 86 | 31 | [exercise86](../../RealAnalysis/IntegralApplications/Areas.lean#L910) |
-| 87 | 31 | [exercise87](../../RealAnalysis/IntegralApplications/Areas.lean#L932) |
-| 88 | 31 | [exercise88](../../RealAnalysis/IntegralApplications/Areas.lean#L945) |
-| 89 | 31 | [exercise89](../../RealAnalysis/IntegralApplications/Areas.lean#L966) |
-| 90 | 31 | [exercise90](../../RealAnalysis/IntegralApplications/Areas.lean#L799) |
-| 91 | 31 | [exercise91](../../RealAnalysis/IntegralApplications/Areas.lean#L803) |
-| 92 | 31 | [exercise92](../../RealAnalysis/IntegralApplications/Areas.lean#L978) |
-| 93 | 31 | [exercise93](../../RealAnalysis/IntegralApplications/Areas.lean#L807) |
-| 94 | 31 | [exercise94](../../RealAnalysis/IntegralApplications/Areas.lean#L982) |
-| 95 | 31 | [exercise95](../../RealAnalysis/IntegralApplications/Areas.lean#L811) |
-| 96 | 31 | [exercise96](../../RealAnalysis/IntegralApplications/Areas.lean#L995) |
-| 97 | 31 | [exercise97](../../RealAnalysis/IntegralApplications/Areas.lean#L1003) |
-| 98 | 31 | [exercise98](../../RealAnalysis/IntegralApplications/Areas.lean#L815) |
-| 99 | 31 | [exercise99](../../RealAnalysis/IntegralApplications/Areas.lean#L1009) |
-| 100 | 31 | [exercise100](../../RealAnalysis/IntegralApplications/Areas.lean#L1017) |
-| 101 | 31 | [exercise101](../../RealAnalysis/IntegralApplications/Areas.lean#L1021) |
-| 102 | 31 | [exercise102](../../RealAnalysis/IntegralApplications/Areas.lean#L1049), [exercise102Crossing](../../RealAnalysis/IntegralApplications/Areas.lean#L1056) |
-| 103 | 32 | [exercise103](../../RealAnalysis/IntegralApplications/Areas.lean#L819) |
-| 104 | 32 | [exercise104](../../RealAnalysis/IntegralApplications/Areas.lean#L823) |
-| 105 | 32 | [exercise105](../../RealAnalysis/IntegralApplications/Areas.lean#L827) |
-| 106 | 32 | [exercise106](../../RealAnalysis/IntegralApplications/Areas.lean#L1068) |
-| 107 | 32 | [exercise107](../../RealAnalysis/IntegralApplications/Areas.lean#L1073) |
-| 108 | 33 | [exercise108](../../RealAnalysis/IntegralApplications/Areas.lean#L1083) |
-| 109 | 33 | [exercise109](../../RealAnalysis/IntegralApplications/Areas.lean#L831) |
-| 110 | 33 | [exercise110](../../RealAnalysis/IntegralApplications/Areas.lean#L836) |
-| 111 | 33 | [exercise111](../../RealAnalysis/IntegralApplications/Areas.lean#L840) |
-| 112 | 33 | [exercise112](../../RealAnalysis/IntegralApplications/Areas.lean#L845) |
-| 113 | 33 | [exercise113](../../RealAnalysis/IntegralApplications/Areas.lean#L849) |
+| 54 | 13 | [exercise54](../../RealAnalysis/IntegralApplications/Areas.lean#L596) |
+| 55 | 13 | [exercise55](../../RealAnalysis/IntegralApplications/Areas.lean#L609) |
+| 56 | 13 | [exercise56](../../RealAnalysis/IntegralApplications/Areas.lean#L615) |
+| 57 | 13 | [exercise57](../../RealAnalysis/IntegralApplications/Areas.lean#L620) |
+| 58 | 30 | [exercise58](../../RealAnalysis/IntegralApplications/Areas.lean#L759) |
+| 59 | 30 | [exercise59](../../RealAnalysis/IntegralApplications/Areas.lean#L698) |
+| 60 | 30 | [exercise60](../../RealAnalysis/IntegralApplications/Areas.lean#L701) |
+| 61 | 30 | [exercise61](../../RealAnalysis/IntegralApplications/Areas.lean#L711) |
+| 62 | 30 | [exercise62](../../RealAnalysis/IntegralApplications/Areas.lean#L719) |
+| 63 | 30 | [exercise63](../../RealAnalysis/IntegralApplications/Areas.lean#L723) |
+| 64 | 30 | [exercise64](../../RealAnalysis/IntegralApplications/Areas.lean#L727) |
+| 65 | 30 | [exercise65](../../RealAnalysis/IntegralApplications/Areas.lean#L731) |
+| 66 | 30 | [exercise66](../../RealAnalysis/IntegralApplications/Areas.lean#L736) |
+| 67 | 30 | [exercise67](../../RealAnalysis/IntegralApplications/Areas.lean#L741) |
+| 68 | 30 | [exercise68](../../RealAnalysis/IntegralApplications/Areas.lean#L763) |
+| 69 | 30 | [exercise69](../../RealAnalysis/IntegralApplications/Areas.lean#L767) |
+| 70 | 30 | [exercise70](../../RealAnalysis/IntegralApplications/Areas.lean#L771) |
+| 71 | 30 | [exercise71](../../RealAnalysis/IntegralApplications/Areas.lean#L775) |
+| 72 | 31 | [exercise72](../../RealAnalysis/IntegralApplications/Areas.lean#L780) |
+| 73 | 31 | [exercise73](../../RealAnalysis/IntegralApplications/Areas.lean#L784) |
+| 74 | 31 | [exercise74](../../RealAnalysis/IntegralApplications/Areas.lean#L788) |
+| 75 | 31 | [exercise75](../../RealAnalysis/IntegralApplications/Areas.lean#L792) |
+| 76 | 31 | [exercise76](../../RealAnalysis/IntegralApplications/Areas.lean#L862) |
+| 77 | 31 | [exercise77](../../RealAnalysis/IntegralApplications/Areas.lean#L875) |
+| 78 | 31 | [exercise78](../../RealAnalysis/IntegralApplications/Areas.lean#L883) |
+| 79 | 31 | [exercise79](../../RealAnalysis/IntegralApplications/Areas.lean#L887) |
+| 80 | 31 | [exercise80](../../RealAnalysis/IntegralApplications/Areas.lean#L894) |
+| 81 | 31 | [exercise81](../../RealAnalysis/IntegralApplications/Areas.lean#L905) |
+| 82 | 31 | [exercise82](../../RealAnalysis/IntegralApplications/Areas.lean#L796) |
+| 83 | 31 | [exercise83](../../RealAnalysis/IntegralApplications/Areas.lean#L911) |
+| 84 | 31 | [exercise84](../../RealAnalysis/IntegralApplications/Areas.lean#L800) |
+| 85 | 31 | [exercise85](../../RealAnalysis/IntegralApplications/Areas.lean#L804) |
+| 86 | 31 | [exercise86](../../RealAnalysis/IntegralApplications/Areas.lean#L921) |
+| 87 | 31 | [exercise87](../../RealAnalysis/IntegralApplications/Areas.lean#L943) |
+| 88 | 31 | [exercise88](../../RealAnalysis/IntegralApplications/Areas.lean#L956) |
+| 89 | 31 | [exercise89](../../RealAnalysis/IntegralApplications/Areas.lean#L977) |
+| 90 | 31 | [exercise90](../../RealAnalysis/IntegralApplications/Areas.lean#L808) |
+| 91 | 31 | [exercise91](../../RealAnalysis/IntegralApplications/Areas.lean#L812) |
+| 92 | 31 | [exercise92](../../RealAnalysis/IntegralApplications/Areas.lean#L989) |
+| 93 | 31 | [exercise93](../../RealAnalysis/IntegralApplications/Areas.lean#L816) |
+| 94 | 31 | [exercise94](../../RealAnalysis/IntegralApplications/Areas.lean#L993) |
+| 95 | 31 | [exercise95](../../RealAnalysis/IntegralApplications/Areas.lean#L820) |
+| 96 | 31 | [exercise96](../../RealAnalysis/IntegralApplications/Areas.lean#L1006) |
+| 97 | 31 | [exercise97](../../RealAnalysis/IntegralApplications/Areas.lean#L1014) |
+| 98 | 31 | [exercise98](../../RealAnalysis/IntegralApplications/Areas.lean#L824) |
+| 99 | 31 | [exercise99](../../RealAnalysis/IntegralApplications/Areas.lean#L1020) |
+| 100 | 31 | [exercise100](../../RealAnalysis/IntegralApplications/Areas.lean#L1028) |
+| 101 | 31 | [exercise101](../../RealAnalysis/IntegralApplications/Areas.lean#L1032) |
+| 102 | 31 | [exercise102](../../RealAnalysis/IntegralApplications/Areas.lean#L1060), [exercise102Crossing](../../RealAnalysis/IntegralApplications/Areas.lean#L1067) |
+| 103 | 32 | [exercise103](../../RealAnalysis/IntegralApplications/Areas.lean#L828) |
+| 104 | 32 | [exercise104](../../RealAnalysis/IntegralApplications/Areas.lean#L832) |
+| 105 | 32 | [exercise105](../../RealAnalysis/IntegralApplications/Areas.lean#L836) |
+| 106 | 32 | [exercise106](../../RealAnalysis/IntegralApplications/Areas.lean#L1079) |
+| 107 | 32 | [exercise107](../../RealAnalysis/IntegralApplications/Areas.lean#L1084) |
+| 108 | 33 | [exercise108](../../RealAnalysis/IntegralApplications/Areas.lean#L1094) |
+| 109 | 33 | [exercise109](../../RealAnalysis/IntegralApplications/Areas.lean#L840) |
+| 110 | 33 | [exercise110](../../RealAnalysis/IntegralApplications/Areas.lean#L845) |
+| 111 | 33 | [exercise111](../../RealAnalysis/IntegralApplications/Areas.lean#L849) |
+| 112 | 33 | [exercise112](../../RealAnalysis/IntegralApplications/Areas.lean#L854) |
+| 113 | 33 | [exercise113](../../RealAnalysis/IntegralApplications/Areas.lean#L858) |
 | 114 | 46 | [exercise114Primitive](../../RealAnalysis/IntegralApplications/Solids.lean#L251), [exercise114](../../RealAnalysis/IntegralApplications/Solids.lean#L256), [exercise114WashersPrimitive](../../RealAnalysis/IntegralApplications/Solids.lean#L261), [exercise114Washers](../../RealAnalysis/IntegralApplications/Solids.lean#L266) |
 | 115 | 46 | [exercise115Primitive](../../RealAnalysis/IntegralApplications/Solids.lean#L271), [exercise115](../../RealAnalysis/IntegralApplications/Solids.lean#L276), [exercise115WashersPrimitive](../../RealAnalysis/IntegralApplications/Solids.lean#L281), [exercise115Washers](../../RealAnalysis/IntegralApplications/Solids.lean#L286) |
 | 116 | 46 | [exercise116Primitive](../../RealAnalysis/IntegralApplications/Solids.lean#L291), [exercise116](../../RealAnalysis/IntegralApplications/Solids.lean#L296), [exercise116WashersPrimitive](../../RealAnalysis/IntegralApplications/Solids.lean#L301), [exercise116Washers](../../RealAnalysis/IntegralApplications/Solids.lean#L306) |
@@ -379,7 +387,7 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 210 | 61 | [exercise210Derivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1627), [exercise210](../../RealAnalysis/IntegralApplications/Solids.lean#L1632), [exercise210Depth](../../RealAnalysis/IntegralApplications/Solids.lean#L2197) |
 | 211 | 62 | [exercise211](../../RealAnalysis/IntegralApplications/Solids.lean#L2204), [exercise211Period](../../RealAnalysis/IntegralApplications/Solids.lean#L2214) |
 | 212 | 62 | [exercise212](../../RealAnalysis/IntegralApplications/Solids.lean#L2223) |
-| 213 | 62 | [exercise213SquareDerivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1639), [exercise213Square](../../RealAnalysis/IntegralApplications/Solids.lean#L1644), [exercise213SixthDerivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1651), [exercise213Sixth](../../RealAnalysis/IntegralApplications/Solids.lean#L1656), [exercise213Derivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1663), [exercise213](../../RealAnalysis/IntegralApplications/Solids.lean#L1668) |
+| 213 | 62 | [exercise213SquareDerivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1639), [exercise213Square](../../RealAnalysis/IntegralApplications/Solids.lean#L1644), [exercise213SixthDerivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1651), [exercise213Sixth](../../RealAnalysis/IntegralApplications/Solids.lean#L1656), [exercise213Derivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1663), [exercise213](../../RealAnalysis/IntegralApplications/Solids.lean#L1668), [exercise213Ordering](../../RealAnalysis/IntegralApplications/Solids.lean#L2433) |
 | 214 | 62 | [exercise214](../../RealAnalysis/IntegralApplications/Solids.lean#L2297) |
 | 215 | 62 | [exercise215HalfDerivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1675), [exercise215Half](../../RealAnalysis/IntegralApplications/Solids.lean#L1680), [exercise215](../../RealAnalysis/IntegralApplications/Solids.lean#L1993) |
 | 216 | 62 | [exercise216HyperbolaDerivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1687), [exercise216Hyperbola](../../RealAnalysis/IntegralApplications/Solids.lean#L1692), [exercise216LineDerivative](../../RealAnalysis/IntegralApplications/Solids.lean#L1699), [exercise216Line](../../RealAnalysis/IntegralApplications/Solids.lean#L1704), [exercise216](../../RealAnalysis/IntegralApplications/Solids.lean#L2318) |
@@ -413,107 +421,107 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 244 | 80 | [exercise244](../../RealAnalysis/IntegralApplications/Mechanics.lean#L449) |
 | 245 | 80 | [exercise245](../../RealAnalysis/IntegralApplications/Mechanics.lean#L460) |
 | 246 | 80 | [exercise246](../../RealAnalysis/IntegralApplications/Mechanics.lean#L465) |
-| 247 | 80 | [exercise247](../../RealAnalysis/IntegralApplications/Mechanics.lean#L476) |
-| 248 | 80 | [exercise248](../../RealAnalysis/IntegralApplications/Mechanics.lean#L481) |
-| 249 | 80 | [exercise249](../../RealAnalysis/IntegralApplications/Mechanics.lean#L484) |
-| 250 | 80 | [exercise250](../../RealAnalysis/IntegralApplications/Mechanics.lean#L487) |
-| 251 | 80 | [exercise251](../../RealAnalysis/IntegralApplications/Mechanics.lean#L490) |
-| 252 | 80 | [exercise252](../../RealAnalysis/IntegralApplications/Mechanics.lean#L493) |
-| 253 | 80 | [exercise253](../../RealAnalysis/IntegralApplications/Mechanics.lean#L497), [exercise253Printed](../../RealAnalysis/IntegralApplications/Mechanics.lean#L509) |
-| 254 | 97 | [exercise254](../../RealAnalysis/IntegralApplications/Mechanics.lean#L576) |
-| 255 | 97 | [exercise255](../../RealAnalysis/IntegralApplications/Mechanics.lean#L579) |
-| 256 | 97 | [exercise256](../../RealAnalysis/IntegralApplications/Mechanics.lean#L582) |
-| 257 | 97 | [exercise257](../../RealAnalysis/IntegralApplications/Mechanics.lean#L585) |
-| 258 | 97 | [exercise258](../../RealAnalysis/IntegralApplications/Mechanics.lean#L588) |
-| 259 | 97 | [exercise259](../../RealAnalysis/IntegralApplications/Mechanics.lean#L591) |
-| 260 | 97 | [exercise260](../../RealAnalysis/IntegralApplications/Mechanics.lean#L869) |
-| 261 | 97 | [exercise261](../../RealAnalysis/IntegralApplications/Mechanics.lean#L874) |
-| 262 | 97 | [exercise262](../../RealAnalysis/IntegralApplications/Mechanics.lean#L882) |
-| 263 | 97 | [exercise263](../../RealAnalysis/IntegralApplications/Mechanics.lean#L901) |
-| 264 | 97 | [exercise264](../../RealAnalysis/IntegralApplications/Mechanics.lean#L906) |
-| 265 | 97 | [exercise265](../../RealAnalysis/IntegralApplications/Mechanics.lean#L911) |
-| 266 | 97 | [exercise266](../../RealAnalysis/IntegralApplications/Mechanics.lean#L920) |
-| 267 | 97 | [exercise267](../../RealAnalysis/IntegralApplications/Mechanics.lean#L940) |
-| 268 | 97 | [exercise268](../../RealAnalysis/IntegralApplications/Mechanics.lean#L955) |
-| 269 | 97 | [exercise269](../../RealAnalysis/IntegralApplications/Mechanics.lean#L979) |
-| 270 | 97 | [exercise270PlateArea](../../RealAnalysis/IntegralApplications/Mechanics.lean#L986), [exercise270PlateFirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L995), [exercise270PlateFirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1004), [exercise270Plate](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1013), [exercise270](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1021) |
-| 271 | 97 | [exercise271](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1084) |
-| 272 | 97 | [exercise272](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1098) |
-| 273 | 97 | [exercise273](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1114) |
-| 274 | 97 | [exercise274Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1130), [exercise274FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1139), [exercise274FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1148), [exercise274](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1157) |
-| 275 | 97 | [exercise275Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1165), [exercise275FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1174), [exercise275FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1183), [exercise275](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1192) |
-| 276 | 97 | [exercise276](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1219) |
-| 277 | 97 | [exercise277](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1313), [exercise277Boundary](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1721) |
-| 278 | 97 | [exercise278](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1322) |
-| 279 | 97 | [exercise279Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1331), [exercise279FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1340), [exercise279FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1349), [exercise279](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1358), [exercise279Boundary](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1730) |
-| 280 | 97 | [exercise280](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1536) |
-| 281 | 97 | [exercise281](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1541) |
-| 282 | 97 | [exercise282](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1546) |
-| 283 | 97 | [exercise283](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1553) |
-| 284 | 97 | [exercise284](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1565) |
-| 285 | 98 | [exercise285](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1366) |
-| 286 | 98 | [exercise286LeftArea](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1374), [exercise286LeftFirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1383), [exercise286LeftFirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1392), [exercise286Left](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1401), [exercise286RightArea](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1409), [exercise286RightFirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1418), [exercise286RightFirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1427), [exercise286Right](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1436), [exercise286](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1444) |
-| 287 | 98 | [exercise287Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1451), [exercise287FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1460), [exercise287FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1469), [exercise287](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1478), [exercise287Boundary](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1756) |
-| 288 | 98 | [exercise288](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1500) |
-| 289 | 98 | [exercise289](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1507) |
-| 290 | 98 | [exercise290](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1599), [exercise290Order](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1763) |
-| 291 | 98 | [exercise291UnitArea](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1636), [exercise291UnitFirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1645), [exercise291UnitFirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1654), [exercise291Unit](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1663), [exercise291](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1671) |
-| 292 | 98 | [exercise292](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1684) |
-| 293 | 98 | [exercise293](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1701), [exercise293Radii](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1778) |
-| 294 | 98 | [exercise294](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1706) |
-| 295 | 110 | [exercise295](../../RealAnalysis/IntegralApplications/Logarithms.lean#L208) |
-| 296 | 110 | [exercise296](../../RealAnalysis/IntegralApplications/Logarithms.lean#L215) |
-| 297 | 110 | [exercise297](../../RealAnalysis/IntegralApplications/Logarithms.lean#L221) |
-| 298 | 110 | [exercise298](../../RealAnalysis/IntegralApplications/Logarithms.lean#L227) |
-| 299 | 110 | [exercise299](../../RealAnalysis/IntegralApplications/Logarithms.lean#L233) |
-| 300 | 110 | [exercise300](../../RealAnalysis/IntegralApplications/Logarithms.lean#L239) |
-| 301 | 110 | [exercise301](../../RealAnalysis/IntegralApplications/Logarithms.lean#L245) |
-| 302 | 110 | [exercise302](../../RealAnalysis/IntegralApplications/Logarithms.lean#L251) |
-| 303 | 110 | [exercise303](../../RealAnalysis/IntegralApplications/Logarithms.lean#L257) |
-| 304 | 110 | [exercise304](../../RealAnalysis/IntegralApplications/Logarithms.lean#L263) |
-| 305 | 110 | [exercise305](../../RealAnalysis/IntegralApplications/Logarithms.lean#L269) |
-| 306 | 110 | [exercise306](../../RealAnalysis/IntegralApplications/Logarithms.lean#L276) |
-| 307 | 110 | [exercise307](../../RealAnalysis/IntegralApplications/Logarithms.lean#L283) |
-| 308 | 110 | [exercise308](../../RealAnalysis/IntegralApplications/Logarithms.lean#L289) |
-| 309 | 110 | [exercise309](../../RealAnalysis/IntegralApplications/Logarithms.lean#L295) |
-| 310 | 110 | [exercise310Primitive](../../RealAnalysis/IntegralApplications/Logarithms.lean#L356), [exercise310](../../RealAnalysis/IntegralApplications/Logarithms.lean#L362) |
-| 311 | 110 | [exercise311Primitive](../../RealAnalysis/IntegralApplications/Logarithms.lean#L379), [exercise311](../../RealAnalysis/IntegralApplications/Logarithms.lean#L385) |
-| 312 | 110 | [exercise312Primitive](../../RealAnalysis/IntegralApplications/Logarithms.lean#L402), [exercise312](../../RealAnalysis/IntegralApplications/Logarithms.lean#L408) |
-| 313 | 110 | [exercise313Primitive](../../RealAnalysis/IntegralApplications/Logarithms.lean#L425), [exercise313](../../RealAnalysis/IntegralApplications/Logarithms.lean#L431) |
-| 314 | 110 | [exercise314](../../RealAnalysis/IntegralApplications/Logarithms.lean#L448) |
-| 315 | 110 | [exercise315](../../RealAnalysis/IntegralApplications/Logarithms.lean#L453) |
-| 316 | 110 | [exercise316](../../RealAnalysis/IntegralApplications/Logarithms.lean#L302) |
-| 317 | 110 | [exercise317](../../RealAnalysis/IntegralApplications/Logarithms.lean#L458) |
-| 318 | 110 | [exercise318](../../RealAnalysis/IntegralApplications/Logarithms.lean#L308) |
-| 319 | 110 | [exercise319](../../RealAnalysis/IntegralApplications/Logarithms.lean#L314) |
-| 320 | 110 | [exercise320](../../RealAnalysis/IntegralApplications/Logarithms.lean#L320) |
-| 321 | 110 | [exercise321](../../RealAnalysis/IntegralApplications/Logarithms.lean#L326) |
-| 322 | 110 | [exercise322](../../RealAnalysis/IntegralApplications/Logarithms.lean#L332) |
-| 323 | 110 | [exercise323](../../RealAnalysis/IntegralApplications/Logarithms.lean#L484) |
-| 324 | 110 | [exercise324](../../RealAnalysis/IntegralApplications/Logarithms.lean#L338) |
-| 325 | 110 | [exercise325](../../RealAnalysis/IntegralApplications/Logarithms.lean#L490) |
-| 326 | 110 | [exercise326](../../RealAnalysis/IntegralApplications/Logarithms.lean#L494) |
-| 327 | 110 | [exercise327](../../RealAnalysis/IntegralApplications/Logarithms.lean#L499) |
-| 328 | 110 | [exercise328](../../RealAnalysis/IntegralApplications/Logarithms.lean#L506) |
-| 329 | 110 | [exercise329](../../RealAnalysis/IntegralApplications/Logarithms.lean#L344) |
-| 330 | 111 | [exercise330](../../RealAnalysis/IntegralApplications/Logarithms.lean#L512) |
-| 331 | 111 | [exercise331](../../RealAnalysis/IntegralApplications/Logarithms.lean#L521) |
-| 332 | 111 | [exercise332](../../RealAnalysis/IntegralApplications/Logarithms.lean#L526) |
-| 333 | 111 | [exercise333](../../RealAnalysis/IntegralApplications/Logarithms.lean#L535) |
-| 334 | 111 | [exercise334](../../RealAnalysis/IntegralApplications/Logarithms.lean#L541) |
-| 335 | 111 | [exercise335](../../RealAnalysis/IntegralApplications/Logarithms.lean#L549) |
-| 336 | 111 | [exercise336](../../RealAnalysis/IntegralApplications/Logarithms.lean#L617) |
-| 337 | 111 | [exercise337](../../RealAnalysis/IntegralApplications/Logarithms.lean#L557) |
-| 338 | 111 | [exercise338](../../RealAnalysis/IntegralApplications/Logarithms.lean#L561) |
-| 339 | 111 | [exercise339](../../RealAnalysis/IntegralApplications/Logarithms.lean#L622) |
-| 340 | 111 | [exercise340](../../RealAnalysis/IntegralApplications/Logarithms.lean#L577) |
-| 341 | 111 | [exercise341](../../RealAnalysis/IntegralApplications/Logarithms.lean#L629) |
-| 342 | 111 | [exercise342](../../RealAnalysis/IntegralApplications/Logarithms.lean#L585) |
-| 343 | 111 | [exercise343](../../RealAnalysis/IntegralApplications/Logarithms.lean#L588) |
-| 344 | 111 | [exercise344](../../RealAnalysis/IntegralApplications/Logarithms.lean#L591) |
-| 345 | 111 | [exercise345](../../RealAnalysis/IntegralApplications/Logarithms.lean#L604) |
-| 346 | 111 | [exercise346](../../RealAnalysis/IntegralApplications/Logarithms.lean#L598) |
-| 347 | 111 | [exercise347](../../RealAnalysis/IntegralApplications/Logarithms.lean#L350) |
+| 247 | 80 | [exercise247](../../RealAnalysis/IntegralApplications/Mechanics.lean#L477) |
+| 248 | 80 | [exercise248](../../RealAnalysis/IntegralApplications/Mechanics.lean#L482) |
+| 249 | 80 | [exercise249](../../RealAnalysis/IntegralApplications/Mechanics.lean#L485) |
+| 250 | 80 | [exercise250](../../RealAnalysis/IntegralApplications/Mechanics.lean#L488) |
+| 251 | 80 | [exercise251](../../RealAnalysis/IntegralApplications/Mechanics.lean#L491) |
+| 252 | 80 | [exercise252](../../RealAnalysis/IntegralApplications/Mechanics.lean#L494) |
+| 253 | 80 | [exercise253](../../RealAnalysis/IntegralApplications/Mechanics.lean#L498), [exercise253Printed](../../RealAnalysis/IntegralApplications/Mechanics.lean#L510) |
+| 254 | 97 | [exercise254](../../RealAnalysis/IntegralApplications/Mechanics.lean#L577) |
+| 255 | 97 | [exercise255](../../RealAnalysis/IntegralApplications/Mechanics.lean#L580) |
+| 256 | 97 | [exercise256](../../RealAnalysis/IntegralApplications/Mechanics.lean#L583) |
+| 257 | 97 | [exercise257](../../RealAnalysis/IntegralApplications/Mechanics.lean#L586) |
+| 258 | 97 | [exercise258](../../RealAnalysis/IntegralApplications/Mechanics.lean#L589) |
+| 259 | 97 | [exercise259](../../RealAnalysis/IntegralApplications/Mechanics.lean#L592) |
+| 260 | 97 | [exercise260](../../RealAnalysis/IntegralApplications/Mechanics.lean#L870) |
+| 261 | 97 | [exercise261](../../RealAnalysis/IntegralApplications/Mechanics.lean#L875) |
+| 262 | 97 | [exercise262](../../RealAnalysis/IntegralApplications/Mechanics.lean#L883) |
+| 263 | 97 | [exercise263](../../RealAnalysis/IntegralApplications/Mechanics.lean#L902) |
+| 264 | 97 | [exercise264](../../RealAnalysis/IntegralApplications/Mechanics.lean#L907) |
+| 265 | 97 | [exercise265](../../RealAnalysis/IntegralApplications/Mechanics.lean#L912) |
+| 266 | 97 | [exercise266](../../RealAnalysis/IntegralApplications/Mechanics.lean#L921) |
+| 267 | 97 | [exercise267](../../RealAnalysis/IntegralApplications/Mechanics.lean#L941) |
+| 268 | 97 | [exercise268](../../RealAnalysis/IntegralApplications/Mechanics.lean#L956) |
+| 269 | 97 | [exercise269](../../RealAnalysis/IntegralApplications/Mechanics.lean#L980) |
+| 270 | 97 | [exercise270PlateArea](../../RealAnalysis/IntegralApplications/Mechanics.lean#L987), [exercise270PlateFirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L996), [exercise270PlateFirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1005), [exercise270Plate](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1014), [exercise270](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1022) |
+| 271 | 97 | [exercise271](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1085) |
+| 272 | 97 | [exercise272](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1099) |
+| 273 | 97 | [exercise273](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1115) |
+| 274 | 97 | [exercise274Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1131), [exercise274FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1140), [exercise274FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1149), [exercise274](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1158) |
+| 275 | 97 | [exercise275Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1166), [exercise275FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1175), [exercise275FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1184), [exercise275](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1193) |
+| 276 | 97 | [exercise276](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1220) |
+| 277 | 97 | [exercise277](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1316), [exercise277Boundary](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1726) |
+| 278 | 97 | [exercise278](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1325) |
+| 279 | 97 | [exercise279Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1334), [exercise279FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1343), [exercise279FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1352), [exercise279](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1361), [exercise279Boundary](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1735) |
+| 280 | 97 | [exercise280](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1539) |
+| 281 | 97 | [exercise281](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1544) |
+| 282 | 97 | [exercise282](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1549) |
+| 283 | 97 | [exercise283](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1556) |
+| 284 | 97 | [exercise284](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1568) |
+| 285 | 98 | [exercise285](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1369) |
+| 286 | 98 | [exercise286LeftArea](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1377), [exercise286LeftFirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1386), [exercise286LeftFirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1395), [exercise286Left](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1404), [exercise286RightArea](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1412), [exercise286RightFirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1421), [exercise286RightFirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1430), [exercise286Right](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1439), [exercise286](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1447) |
+| 287 | 98 | [exercise287Area](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1454), [exercise287FirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1463), [exercise287FirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1472), [exercise287](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1481), [exercise287Boundary](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1761) |
+| 288 | 98 | [exercise288](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1503) |
+| 289 | 98 | [exercise289](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1510) |
+| 290 | 98 | [exercise290](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1602), [exercise290Order](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1768) |
+| 291 | 98 | [exercise291UnitArea](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1641), [exercise291UnitFirstX](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1650), [exercise291UnitFirstY](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1659), [exercise291Unit](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1668), [exercise291](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1676) |
+| 292 | 98 | [exercise292](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1689) |
+| 293 | 98 | [exercise293](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1706), [exercise293Radii](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1783) |
+| 294 | 98 | [exercise294](../../RealAnalysis/IntegralApplications/Mechanics.lean#L1711) |
+| 295 | 110 | [exercise295](../../RealAnalysis/IntegralApplications/Logarithms.lean#L209) |
+| 296 | 110 | [exercise296](../../RealAnalysis/IntegralApplications/Logarithms.lean#L216) |
+| 297 | 110 | [exercise297](../../RealAnalysis/IntegralApplications/Logarithms.lean#L222) |
+| 298 | 110 | [exercise298](../../RealAnalysis/IntegralApplications/Logarithms.lean#L228) |
+| 299 | 110 | [exercise299](../../RealAnalysis/IntegralApplications/Logarithms.lean#L234) |
+| 300 | 110 | [exercise300](../../RealAnalysis/IntegralApplications/Logarithms.lean#L240) |
+| 301 | 110 | [exercise301](../../RealAnalysis/IntegralApplications/Logarithms.lean#L246) |
+| 302 | 110 | [exercise302](../../RealAnalysis/IntegralApplications/Logarithms.lean#L252) |
+| 303 | 110 | [exercise303](../../RealAnalysis/IntegralApplications/Logarithms.lean#L258) |
+| 304 | 110 | [exercise304](../../RealAnalysis/IntegralApplications/Logarithms.lean#L264) |
+| 305 | 110 | [exercise305](../../RealAnalysis/IntegralApplications/Logarithms.lean#L270) |
+| 306 | 110 | [exercise306](../../RealAnalysis/IntegralApplications/Logarithms.lean#L277) |
+| 307 | 110 | [exercise307](../../RealAnalysis/IntegralApplications/Logarithms.lean#L284) |
+| 308 | 110 | [exercise308](../../RealAnalysis/IntegralApplications/Logarithms.lean#L290) |
+| 309 | 110 | [exercise309](../../RealAnalysis/IntegralApplications/Logarithms.lean#L296) |
+| 310 | 110 | [exercise310Primitive](../../RealAnalysis/IntegralApplications/Logarithms.lean#L357), [exercise310](../../RealAnalysis/IntegralApplications/Logarithms.lean#L363) |
+| 311 | 110 | [exercise311Primitive](../../RealAnalysis/IntegralApplications/Logarithms.lean#L380), [exercise311](../../RealAnalysis/IntegralApplications/Logarithms.lean#L386) |
+| 312 | 110 | [exercise312Primitive](../../RealAnalysis/IntegralApplications/Logarithms.lean#L403), [exercise312](../../RealAnalysis/IntegralApplications/Logarithms.lean#L409) |
+| 313 | 110 | [exercise313Primitive](../../RealAnalysis/IntegralApplications/Logarithms.lean#L426), [exercise313](../../RealAnalysis/IntegralApplications/Logarithms.lean#L432) |
+| 314 | 110 | [exercise314](../../RealAnalysis/IntegralApplications/Logarithms.lean#L449) |
+| 315 | 110 | [exercise315](../../RealAnalysis/IntegralApplications/Logarithms.lean#L454) |
+| 316 | 110 | [exercise316](../../RealAnalysis/IntegralApplications/Logarithms.lean#L303) |
+| 317 | 110 | [exercise317](../../RealAnalysis/IntegralApplications/Logarithms.lean#L459) |
+| 318 | 110 | [exercise318](../../RealAnalysis/IntegralApplications/Logarithms.lean#L309) |
+| 319 | 110 | [exercise319](../../RealAnalysis/IntegralApplications/Logarithms.lean#L315) |
+| 320 | 110 | [exercise320](../../RealAnalysis/IntegralApplications/Logarithms.lean#L321) |
+| 321 | 110 | [exercise321](../../RealAnalysis/IntegralApplications/Logarithms.lean#L327) |
+| 322 | 110 | [exercise322](../../RealAnalysis/IntegralApplications/Logarithms.lean#L333) |
+| 323 | 110 | [exercise323](../../RealAnalysis/IntegralApplications/Logarithms.lean#L485) |
+| 324 | 110 | [exercise324](../../RealAnalysis/IntegralApplications/Logarithms.lean#L339) |
+| 325 | 110 | [exercise325](../../RealAnalysis/IntegralApplications/Logarithms.lean#L491) |
+| 326 | 110 | [exercise326](../../RealAnalysis/IntegralApplications/Logarithms.lean#L495) |
+| 327 | 110 | [exercise327](../../RealAnalysis/IntegralApplications/Logarithms.lean#L500) |
+| 328 | 110 | [exercise328](../../RealAnalysis/IntegralApplications/Logarithms.lean#L507) |
+| 329 | 110 | [exercise329](../../RealAnalysis/IntegralApplications/Logarithms.lean#L345) |
+| 330 | 111 | [exercise330](../../RealAnalysis/IntegralApplications/Logarithms.lean#L513) |
+| 331 | 111 | [exercise331](../../RealAnalysis/IntegralApplications/Logarithms.lean#L522) |
+| 332 | 111 | [exercise332](../../RealAnalysis/IntegralApplications/Logarithms.lean#L527) |
+| 333 | 111 | [exercise333](../../RealAnalysis/IntegralApplications/Logarithms.lean#L536) |
+| 334 | 111 | [exercise334](../../RealAnalysis/IntegralApplications/Logarithms.lean#L542) |
+| 335 | 111 | [exercise335](../../RealAnalysis/IntegralApplications/Logarithms.lean#L551) |
+| 336 | 111 | [exercise336](../../RealAnalysis/IntegralApplications/Logarithms.lean#L621) |
+| 337 | 111 | [exercise337](../../RealAnalysis/IntegralApplications/Logarithms.lean#L559) |
+| 338 | 111 | [exercise338](../../RealAnalysis/IntegralApplications/Logarithms.lean#L563) |
+| 339 | 111 | [exercise339](../../RealAnalysis/IntegralApplications/Logarithms.lean#L626) |
+| 340 | 111 | [exercise340](../../RealAnalysis/IntegralApplications/Logarithms.lean#L579) |
+| 341 | 111 | [exercise341](../../RealAnalysis/IntegralApplications/Logarithms.lean#L634) |
+| 342 | 111 | [exercise342](../../RealAnalysis/IntegralApplications/Logarithms.lean#L587) |
+| 343 | 111 | [exercise343](../../RealAnalysis/IntegralApplications/Logarithms.lean#L590) |
+| 344 | 111 | [exercise344](../../RealAnalysis/IntegralApplications/Logarithms.lean#L594) |
+| 345 | 111 | [exercise345](../../RealAnalysis/IntegralApplications/Logarithms.lean#L608) |
+| 346 | 111 | [exercise346](../../RealAnalysis/IntegralApplications/Logarithms.lean#L602) |
+| 347 | 111 | [exercise347](../../RealAnalysis/IntegralApplications/Logarithms.lean#L351) |
 | 348 | 121 | [exercise348](../../RealAnalysis/IntegralApplications/Growth.lean#L100), [exercise348Counterexample](../../RealAnalysis/IntegralApplications/Growth.lean#L104) |
 | 349 | 121 | [exercise349](../../RealAnalysis/IntegralApplications/Growth.lean#L106) |
 | 350 | 121 | [exercise350](../../RealAnalysis/IntegralApplications/Growth.lean#L112), [exercise350Room](../../RealAnalysis/IntegralApplications/Growth.lean#L251), [exercise350Cold](../../RealAnalysis/IntegralApplications/Growth.lean#L256) |
@@ -551,56 +559,56 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 382 | 132 | [exercise382](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L71) |
 | 383 | 132 | [exercise383](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L75) |
 | 384 | 132 | [exercise384](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L79) |
-| 385 | 132 | [exercise385](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L132) |
-| 386 | 132 | [exercise386](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L138) |
-| 387 | 132 | [exercise387](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L144) |
-| 388 | 132 | [exercise388](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L150) |
-| 389 | 132 | [exercise389](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L156) |
-| 390 | 132 | [exercise390](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L162) |
-| 391 | 132 | [exercise391](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L168) |
-| 392 | 132 | [exercise392](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L174) |
-| 393 | 132 | [exercise393](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L180) |
-| 394 | 132 | [exercise394](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L186) |
-| 395 | 132 | [exercise395](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L192) |
-| 396 | 132 | [exercise396](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L198) |
-| 397 | 132 | [exercise397](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L205) |
-| 398 | 132 | [exercise398](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L211) |
-| 399 | 132 | [exercise399](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L218) |
-| 400 | 132 | [exercise400](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L224) |
-| 401 | 132 | [exercise401](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L230) |
-| 402 | 132 | [exercise402](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L236) |
-| 403 | 132 | [exercise403](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L242) |
-| 404 | 132 | [exercise404](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L258) |
-| 405 | 132 | [exercise405](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L355) |
-| 406 | 132 | [exercise406](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L361) |
-| 407 | 132 | [exercise407](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L367) |
-| 408 | 132 | [exercise408](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L373) |
-| 409 | 132 | [exercise409](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L379) |
-| 410 | 132 | [exercise410](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L385) |
-| 411 | 132 | [exercise411](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L389) |
-| 412 | 132 | [exercise412](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L401) |
-| 413 | 132 | [exercise413](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L394) |
-| 414 | 133 | [exercise414](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L405) |
-| 415 | 133 | [exercise415](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L248) |
-| 416 | 133 | [exercise416](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L409) |
-| 417 | 133 | [exercise417](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L412) |
-| 418 | 133 | [exercise418](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L419) |
-| 419 | 133 | [exercise419](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L426) |
-| 420 | 133 | [exercise420](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L435) |
-| 421 | 133 | [exercise421](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L448) |
-| 422 | 133 | [exercise422](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L464) |
-| 423 | 133 | [exercise423](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L470) |
-| 424 | 133 | [exercise424](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L476) |
-| 425 | 133 | [exercise425](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L501) |
-| 426 | 133 | [exercise426](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L505) |
-| 427 | 133 | [exercise427](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L520) |
-| 428 | 133 | [exercise428](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L509) |
-| 429 | 133 | [exercise429](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L265) |
-| 430 | 133 | [exercise430](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L269) |
-| 431 | 133 | [exercise431](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L273) |
-| 432 | 133 | [exercise432](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L254) |
-| 433 | 133 | [exercise433](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L283) |
-| 434 | 133 | [exercise434](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L284) |
+| 385 | 132 | [exercise385](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L133) |
+| 386 | 132 | [exercise386](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L139) |
+| 387 | 132 | [exercise387](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L145) |
+| 388 | 132 | [exercise388](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L151) |
+| 389 | 132 | [exercise389](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L157) |
+| 390 | 132 | [exercise390](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L163) |
+| 391 | 132 | [exercise391](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L169) |
+| 392 | 132 | [exercise392](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L176) |
+| 393 | 132 | [exercise393](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L184) |
+| 394 | 132 | [exercise394](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L190) |
+| 395 | 132 | [exercise395](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L196) |
+| 396 | 132 | [exercise396](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L202) |
+| 397 | 132 | [exercise397](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L209) |
+| 398 | 132 | [exercise398](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L215) |
+| 399 | 132 | [exercise399](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L222) |
+| 400 | 132 | [exercise400](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L228) |
+| 401 | 132 | [exercise401](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L234) |
+| 402 | 132 | [exercise402](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L240) |
+| 403 | 132 | [exercise403](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L246) |
+| 404 | 132 | [exercise404](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L262) |
+| 405 | 132 | [exercise405](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L360) |
+| 406 | 132 | [exercise406](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L366) |
+| 407 | 132 | [exercise407](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L372) |
+| 408 | 132 | [exercise408](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L378) |
+| 409 | 132 | [exercise409](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L384) |
+| 410 | 132 | [exercise410](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L390) |
+| 411 | 132 | [exercise411](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L394) |
+| 412 | 132 | [exercise412](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L407) |
+| 413 | 132 | [exercise413](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L399) |
+| 414 | 133 | [exercise414](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L413) |
+| 415 | 133 | [exercise415](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L252) |
+| 416 | 133 | [exercise416](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L417) |
+| 417 | 133 | [exercise417](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L420) |
+| 418 | 133 | [exercise418](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L427) |
+| 419 | 133 | [exercise419](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L435) |
+| 420 | 133 | [exercise420](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L444) |
+| 421 | 133 | [exercise421](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L457) |
+| 422 | 133 | [exercise422](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L473) |
+| 423 | 133 | [exercise423](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L479) |
+| 424 | 133 | [exercise424](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L485) |
+| 425 | 133 | [exercise425](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L510) |
+| 426 | 133 | [exercise426](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L514) |
+| 427 | 133 | [exercise427](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L529) |
+| 428 | 133 | [exercise428](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L518) |
+| 429 | 133 | [exercise429](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L269) |
+| 430 | 133 | [exercise430](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L273) |
+| 431 | 133 | [exercise431](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L277) |
+| 432 | 133 | [exercise432](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L258) |
+| 433 | 133 | [exercise433](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L287) |
+| 434 | 133 | [exercise434](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L288) |
 | 435 | 138 | [exercise435](../../RealAnalysis/IntegralApplications/Review.lean#L48) |
 | 436 | 138 | [exercise436](../../RealAnalysis/IntegralApplications/Review.lean#L56) |
 | 437 | 138 | [exercise437](../../RealAnalysis/IntegralApplications/Review.lean#L59) |
@@ -618,12 +626,12 @@ The source index checks for a declaration for each item. The Lean audit checks t
 | 449 | 139 | [exercise449RadialPrimitive](../../RealAnalysis/IntegralApplications/Review.lean#L416), [exercise449Radial](../../RealAnalysis/IntegralApplications/Review.lean#L422) |
 | 450 | 139 | [exercise450](../../RealAnalysis/IntegralApplications/Review.lean#L620) |
 | 451 | 139 | [exercise451MomentPrimitive](../../RealAnalysis/IntegralApplications/Review.lean#L439), [exercise451Moment](../../RealAnalysis/IntegralApplications/Review.lean#L445), [exercise451](../../RealAnalysis/IntegralApplications/Review.lean#L625) |
-| 452 | 139 | [exercise452](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L524) |
+| 452 | 139 | [exercise452](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L533) |
 | 453 | 139 | [exercise453Primitive](../../RealAnalysis/IntegralApplications/Review.lean#L632), [exercise453](../../RealAnalysis/IntegralApplications/Review.lean#L642) |
 | 454 | 139 | [exercise454ShellsPrimitive](../../RealAnalysis/IntegralApplications/Review.lean#L462), [exercise454Shells](../../RealAnalysis/IntegralApplications/Review.lean#L468), [exercise454Surface](../../RealAnalysis/IntegralApplications/Review.lean#L648) |
 | 455 | 139 | [exercise455VolumePrimitive](../../RealAnalysis/IntegralApplications/Review.lean#L485), [exercise455Volume](../../RealAnalysis/IntegralApplications/Review.lean#L491), [exercise455Surface](../../RealAnalysis/IntegralApplications/Review.lean#L653) |
 | 456 | 139 | [exercise456Primitive](../../RealAnalysis/IntegralApplications/Review.lean#L508), [exercise456](../../RealAnalysis/IntegralApplications/Review.lean#L514) |
 | 457 | 139 | [exercise457](../../RealAnalysis/IntegralApplications/Growth.lean#L261) |
 | 458 | 139 | [exercise458](../../RealAnalysis/IntegralApplications/Growth.lean#L401) |
-| 459 | 139 | [exercise459](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L538) |
-| 460 | 139 | [exercise460](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L541) |
+| 459 | 139 | [exercise459](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L547) |
+| 460 | 139 | [exercise460](../../RealAnalysis/IntegralApplications/Hyperbolic.lean#L550) |

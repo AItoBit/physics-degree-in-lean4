@@ -986,3 +986,6 @@ import IntegralApplications
 #print axioms PhysicsDegree.IntegralApplications.Solids.exercise217Volume
 #print axioms PhysicsDegree.IntegralApplications.Solids.exercise217Area
 #print axioms PhysicsDegree.IntegralApplications.Solids.exercise217
+#print axioms PhysicsDegree.IntegralApplications.Solids.normalizedSlope
+#print axioms PhysicsDegree.IntegralApplications.Solids.convexArc
+#print axioms PhysicsDegree.IntegralApplications.Solids.exercise213Ordering
