@@ -1,0 +1,681 @@
+Kind,Number,PDF page,Module,Related declarations
+example,1,2,Rates,example1
+example,2,4,Rates,example2
+example,3,5,Rates,example3
+example,4,8,Rates,example4
+example,5,15,Rates,example5
+example,6,16,Rates,example6
+example,7,17,Rates,example7 example7Estimate
+example,8,19,Rates,example8 example8Values
+example,9,20,Rates,example9
+example,10,21,Rates,example10
+example,11,22,Rates,example11
+example,12,30,Rates,example12 example12b example12c
+example,13,33,Rates,example13 example13b
+example,14,40,Shape,example14 example14B example14Roots
+example,15,43,Shape,example15
+example,16,44,Shape,example16 example16Time
+example,17,52,Shape,example17 example17Second
+example,18,54,Shape,example18 example18Second
+example,19,57,Shape,example19 example19Second example19Inflection
+example,20,60,Shape,example20 example20Second example20Critical
+example,21,69,Shape,example21 example21B example21C
+example,22,74,Shape,example22
+example,23,75,Shape,example23
+example,24,77,Shape,example24 example24Left example24B example24BLeft
+example,25,78,Shape,example25 example25B example25CResidual example25C
+example,26,82,Shape,example26 example26Left
+example,27,85,Shape,example27 example27Left
+example,28,86,Shape,example28 example28Second
+example,29,88,Shape,example29Limit example29 example29Second
+example,30,91,Shape,example30Asymptote example30 example30Second
+example,31,93,Shape,example31
+example,32,99,Optimization,example32
+example,33,101,Optimization,example33
+example,34,103,Optimization,example34 example34Attained
+example,35,105,Optimization,example35
+example,36,106,Optimization,example36
+example,37,109,Optimization,example37 example37Attained
+example,38,116,Optimization,example38 example38b example38c example38d
+example,39,118,Optimization,example39 example39b
+example,40,119,Optimization,example40
+example,41,120,Optimization,example41
+example,42,121,Optimization,example42
+example,43,123,Optimization,example43
+example,44,123,Optimization,example44
+example,45,126,Optimization,example45 example45b
+example,46,134,Newton,example46 example46Bracket
+example,47,135,Newton,example47 example47Bracket
+example,48,137,Newton,example48
+example,49,138,Newton,example49
+example,50,146,Antiderivatives,example50A example50B example50C example50D
+example,51,150,Antiderivatives,example51A example51B
+example,52,151,Antiderivatives,example52A example52C example52D example52B
+example,53,154,Antiderivatives,example53
+example,54,155,Antiderivatives,example54
+checkpoint,1,3,Rates,checkpoint1
+checkpoint,2,5,Rates,checkpoint2
+checkpoint,3,8,Rates,checkpoint3
+checkpoint,4,9,Rates,checkpoint4
+checkpoint,5,16,Rates,checkpoint5
+checkpoint,6,17,Rates,checkpoint6
+checkpoint,7,18,Rates,checkpoint7
+checkpoint,8,19,Rates,checkpoint8
+checkpoint,9,20,Rates,checkpoint9
+checkpoint,10,22,Rates,checkpoint10
+checkpoint,11,23,Rates,checkpoint11
+checkpoint,12,32,Rates,checkpoint12
+checkpoint,13,35,Rates,checkpoint13
+checkpoint,14,41,Shape,checkpoint14
+checkpoint,15,45,Shape,checkpoint15 checkpoint15Time
+checkpoint,16,54,Shape,checkpoint16 checkpoint16Second
+checkpoint,17,55,Shape,checkpoint17
+checkpoint,18,58,Shape,checkpoint18
+checkpoint,19,62,Shape,checkpoint19 checkpoint19Second checkpoint19Test
+checkpoint,20,72,Shape,checkpoint20
+checkpoint,21,74,Shape,checkpoint21
+checkpoint,22,75,Shape,checkpoint22
+checkpoint,23,77,Shape,checkpoint23
+checkpoint,24,81,Shape,checkpoint24
+checkpoint,25,83,Shape,checkpoint25
+checkpoint,26,85,Shape,checkpoint26 checkpoint26Left
+checkpoint,27,88,Shape,checkpoint27 checkpoint27Second
+checkpoint,28,91,Shape,checkpoint28Limit checkpoint28 checkpoint28Second
+checkpoint,29,93,Shape,checkpoint29Residual checkpoint29
+checkpoint,30,95,Shape,checkpoint30
+checkpoint,31,101,Optimization,checkpoint31
+checkpoint,32,103,Optimization,checkpoint32
+checkpoint,33,105,Optimization,checkpoint33
+checkpoint,34,106,Optimization,checkpoint34
+checkpoint,35,108,Optimization,checkpoint35
+checkpoint,36,110,Optimization,checkpoint36
+checkpoint,37,117,Optimization,checkpoint37
+checkpoint,38,119,Optimization,checkpoint38
+checkpoint,39,119,Optimization,checkpoint39
+checkpoint,40,121,Optimization,checkpoint40
+checkpoint,41,122,Optimization,checkpoint41
+checkpoint,42,123,Optimization,checkpoint42
+checkpoint,43,124,Optimization,checkpoint43
+checkpoint,44,128,Optimization,checkpoint44
+checkpoint,45,135,Newton,checkpoint45
+checkpoint,46,136,Newton,checkpoint46
+checkpoint,47,138,Newton,checkpoint47
+checkpoint,48,140,Newton,checkpoint48
+checkpoint,49,147,Antiderivatives,checkpoint49
+checkpoint,50,151,Antiderivatives,checkpoint50
+checkpoint,51,153,Antiderivatives,checkpoint51
+checkpoint,52,154,Antiderivatives,checkpoint52
+checkpoint,53,156,Antiderivatives,checkpoint53
+law,1,27,Rates,law1
+law,2,29,Rates,law2
+law,3,32,Rates,law3
+law,4,39,Shape,law4
+law,5,42,Shape,law5
+law,6,46,Shape,law6
+law,7,46,Shape,law7
+law,8,47,Shape,law8
+law,9,52,Shape,law9 law9Min
+law,10,56,Shape,law10
+law,11,60,Shape,law11
+law,12,115,Optimization,law12
+law,13,117,Optimization,law13
+law,14,146,Antiderivatives,law14 law14Add
+law,15,148,Antiderivatives,law15
+law,16,151,Antiderivatives,law16
+project,1,142,Newton,project1
+project,2,142,Newton,project2
+project,3,142,Newton,project3
+project,4,142,Newton,project4
+project,5,142,Newton,project5
+exercise,1,10,Rates,exercise1
+exercise,2,10,Rates,exercise2
+exercise,3,10,Rates,exercise3
+exercise,4,10,Rates,exercise4
+exercise,5,10,Rates,exercise5
+exercise,6,10,Rates,exercise6
+exercise,7,10,Rates,exercise7
+exercise,8,10,Rates,exercise8
+exercise,9,10,Rates,exercise9
+exercise,10,10,Rates,exercise10
+exercise,11,10,Rates,exercise11
+exercise,12,11,Rates,exercise12
+exercise,13,11,Rates,exercise13
+exercise,14,11,Rates,exercise14
+exercise,15,11,Rates,exercise15
+exercise,16,11,Rates,exercise16
+exercise,17,11,Rates,exercise17
+exercise,18,11,Rates,exercise18
+exercise,19,11,Rates,exercise19
+exercise,20,11,Rates,exercise20
+exercise,21,11,Rates,exercise21
+exercise,22,11,Rates,exercise22
+exercise,23,11,Rates,exercise23
+exercise,24,11,Rates,exercise24
+exercise,25,11,Rates,exercise25
+exercise,26,11,Rates,exercise26
+exercise,27,11,Rates,exercise27
+exercise,28,11,Rates,exercise28
+exercise,29,11,Rates,exercise29
+exercise,30,11,Rates,exercise30
+exercise,31,12,Rates,exercise31
+exercise,32,12,Rates,exercise32
+exercise,33,12,Rates,exercise33
+exercise,34,12,Rates,exercise34
+exercise,35,12,Rates,exercise35
+exercise,36,12,Rates,exercise36
+exercise,37,12,Rates,exercise37
+exercise,38,12,Rates,exercise38
+exercise,39,12,Rates,exercise39
+exercise,40,12,Rates,exercise40
+exercise,41,12,Rates,exercise41
+exercise,42,13,Rates,exercise42
+exercise,43,13,Rates,exercise43
+exercise,44,13,Rates,exercise44
+exercise,45,13,Rates,exercise45
+exercise,46,24,Rates,exercise46
+exercise,47,24,Rates,exercise47
+exercise,48,24,Rates,exercise48
+exercise,49,24,Rates,exercise49
+exercise,50,24,Rates,exercise50
+exercise,51,24,Rates,exercise51
+exercise,52,24,Rates,exercise52
+exercise,53,24,Rates,exercise53
+exercise,54,24,Rates,exercise54
+exercise,55,24,Rates,exercise55
+exercise,56,24,Rates,exercise56
+exercise,57,24,Rates,exercise57
+exercise,58,24,Rates,exercise58
+exercise,59,24,Rates,exercise59
+exercise,60,24,Rates,exercise60
+exercise,61,24,Rates,exercise61
+exercise,62,24,Rates,exercise62
+exercise,63,24,Rates,exercise63
+exercise,64,24,Rates,exercise64
+exercise,65,24,Rates,exercise65
+exercise,66,24,Rates,exercise66
+exercise,67,24,Rates,exercise67
+exercise,68,24,Rates,exercise68
+exercise,69,24,Rates,exercise69
+exercise,70,24,Rates,exercise70
+exercise,71,24,Rates,exercise71
+exercise,72,24,Rates,exercise72 exercise72Value
+exercise,73,24,Rates,exercise73 exercise73Value
+exercise,74,24,Rates,exercise74 exercise74Value
+exercise,75,24,Rates,exercise75 exercise75Value
+exercise,76,24,Rates,exercise76 exercise76Value
+exercise,77,24,Rates,exercise77 exercise77Value
+exercise,78,24,Rates,exercise78
+exercise,79,24,Rates,exercise79
+exercise,80,24,Rates,exercise80
+exercise,81,25,Rates,exercise81
+exercise,82,25,Rates,exercise82
+exercise,83,25,Rates,exercise83
+exercise,84,25,Rates,exercise84
+exercise,85,25,Rates,exercise85
+exercise,86,25,Rates,exercise86
+exercise,87,25,Rates,exercise87
+exercise,88,25,Rates,exercise88
+exercise,89,25,Rates,exercise89
+exercise,90,36,Rates,exercise90
+exercise,91,36,Rates,exercise91
+exercise,92,36,Rates,exercise92
+exercise,93,36,Rates,exercise93
+exercise,94,36,Rates,exercise94
+exercise,95,36,Rates,exercise95
+exercise,96,36,Rates,exercise96
+exercise,97,36,Rates,exercise97
+exercise,98,36,Rates,exercise98
+exercise,99,36,Rates,exercise99
+exercise,100,36,Rates,exercise100
+exercise,101,36,Rates,exercise101
+exercise,102,36,Rates,exercise102
+exercise,103,36,Rates,exercise103
+exercise,104,37,Rates,exercise104
+exercise,105,37,Rates,exercise105
+exercise,106,37,Rates,exercise106 exercise106Stationary
+exercise,107,37,Rates,exercise107
+exercise,108,37,Rates,exercise108
+exercise,109,37,Rates,exercise109
+exercise,110,37,Rates,exercise110
+exercise,111,37,Rates,exercise111
+exercise,112,37,Rates,exercise112
+exercise,113,37,Rates,exercise113
+exercise,114,37,Rates,exercise114
+exercise,115,37,Rates,exercise115
+exercise,116,37,Rates,exercise116
+exercise,117,37,Rates,exercise117
+exercise,118,37,Rates,exercise118
+exercise,119,37,Rates,exercise119
+exercise,120,37,Rates,exercise120
+exercise,121,37,Rates,exercise121
+exercise,122,37,Rates,exercise122
+exercise,123,37,Rates,exercise123
+exercise,124,37,Rates,exercise124
+exercise,125,37,Rates,exercise125
+exercise,126,37,Rates,exercise126
+exercise,127,37,Rates,exercise127
+exercise,128,37,Rates,exercise128
+exercise,129,37,Rates,exercise129
+exercise,130,37,Rates,exercise130
+exercise,131,37,Rates,exercise131
+exercise,132,37,Rates,exercise132
+exercise,133,37,Rates,exercise133
+exercise,134,37,Rates,exercise134
+exercise,135,37,Rates,exercise135
+exercise,136,37,Rates,exercise136
+exercise,137,37,Rates,exercise137
+exercise,138,37,Rates,exercise138
+exercise,139,37,Rates,exercise139
+exercise,140,37,Rates,exercise140
+exercise,141,38,Rates,exercise141
+exercise,142,38,Rates,exercise142
+exercise,143,38,Rates,exercise143
+exercise,144,38,Rates,exercise144
+exercise,145,38,Rates,exercise145
+exercise,146,38,Rates,exercise146
+exercise,147,38,Rates,exercise147
+exercise,148,48,Shape,exercise148
+exercise,149,48,Shape,exercise149
+exercise,150,48,Shape,exercise150
+exercise,151,48,Shape,exercise151
+exercise,152,48,Shape,exercise152
+exercise,153,48,Shape,exercise153
+exercise,154,48,Shape,exercise154
+exercise,155,48,Shape,exercise155
+exercise,156,48,Shape,exercise156
+exercise,157,48,Shape,exercise157 exercise157Slope
+exercise,158,48,Shape,exercise158
+exercise,159,48,Shape,exercise159
+exercise,160,48,Shape,exercise160
+exercise,161,48,Shape,exercise161 exercise161Slope
+exercise,162,48,Shape,exercise162 exercise162Roots
+exercise,163,48,Shape,exercise163
+exercise,164,48,Shape,exercise164 exercise164Slope
+exercise,165,48,Shape,exercise165 exercise165Slope
+exercise,166,48,Shape,exercise166 exercise166Slope
+exercise,167,48,Shape,exercise167
+exercise,168,48,Shape,exercise168 exercise168Slope
+exercise,169,48,Shape,exercise169
+exercise,170,48,Shape,exercise170
+exercise,171,48,Shape,exercise171
+exercise,172,48,Shape,exercise172
+exercise,173,48,Shape,exercise173
+exercise,174,48,Shape,exercise174
+exercise,175,48,Shape,exercise175
+exercise,176,48,Shape,exercise176
+exercise,177,48,Shape,exercise177
+exercise,178,48,Shape,exercise178
+exercise,179,48,Shape,exercise179
+exercise,180,48,Shape,exercise180
+exercise,181,49,Shape,exercise181
+exercise,182,49,Shape,exercise182
+exercise,183,49,Shape,exercise183
+exercise,184,49,Shape,exercise184
+exercise,185,49,Shape,exercise185
+exercise,186,49,Shape,exercise186
+exercise,187,49,Shape,exercise187
+exercise,188,49,Shape,exercise188 exercise188Slope
+exercise,189,49,Shape,exercise189
+exercise,190,49,Shape,exercise190
+exercise,191,49,Shape,exercise191
+exercise,192,49,Shape,exercise192
+exercise,193,49,Shape,exercise193
+exercise,194,63,Shape,exercise194
+exercise,195,63,Shape,exercise195
+exercise,196,63,Shape,exercise196
+exercise,197,63,Shape,exercise197
+exercise,198,63,Shape,exercise198
+exercise,199,63,Shape,exercise199
+exercise,200,63,Shape,exercise200 exercise200Second
+exercise,201,63,Shape,exercise201
+exercise,202,63,Shape,exercise202
+exercise,203,63,Shape,exercise203
+exercise,204,63,Shape,exercise204
+exercise,205,64,Shape,exercise205
+exercise,206,64,Shape,exercise206
+exercise,207,64,Shape,exercise207
+exercise,208,64,Shape,exercise208
+exercise,209,64,Shape,exercise209
+exercise,210,64,Shape,exercise210
+exercise,211,64,Shape,exercise211
+exercise,212,65,Shape,exercise212
+exercise,213,65,Shape,exercise213
+exercise,214,65,Shape,exercise214
+exercise,215,65,Shape,exercise215
+exercise,216,65,Shape,exercise216
+exercise,217,65,Shape,exercise217
+exercise,218,65,Shape,exercise218
+exercise,219,65,Shape,exercise219
+exercise,220,65,Shape,exercise220
+exercise,221,65,Shape,exercise221 exercise221Second
+exercise,222,65,Shape,exercise222 exercise222Second
+exercise,223,65,Shape,exercise223 exercise223Second
+exercise,224,66,Shape,exercise224 exercise224Second
+exercise,225,66,Shape,exercise225 exercise225Second
+exercise,226,66,Shape,exercise226 exercise226Second
+exercise,227,66,Shape,exercise227 exercise227Second
+exercise,228,66,Shape,exercise228 exercise228Second
+exercise,229,66,Shape,exercise229 exercise229Second
+exercise,230,66,Shape,exercise230 exercise230Second
+exercise,231,66,Shape,exercise231 exercise231Second
+exercise,232,66,Shape,exercise232 exercise232Second
+exercise,233,66,Shape,exercise233 exercise233Second
+exercise,234,66,Shape,exercise234 exercise234Second
+exercise,235,66,Shape,exercise235 exercise235Second
+exercise,236,66,Shape,exercise236 exercise236Second
+exercise,237,66,Shape,exercise237 exercise237Second
+exercise,238,66,Shape,exercise238 exercise238Second
+exercise,239,66,Shape,exercise239 exercise239Second
+exercise,240,66,Shape,exercise240 exercise240Second
+exercise,241,66,Shape,exercise241
+exercise,242,66,Shape,exercise242
+exercise,243,66,Shape,exercise243
+exercise,244,66,Shape,exercise244
+exercise,245,66,Shape,exercise245
+exercise,246,66,Shape,exercise246 exercise246Cubic exercise246CubicSecond
+exercise,247,66,Shape,exercise247
+exercise,248,66,Shape,exercise248
+exercise,249,66,Shape,exercise249
+exercise,250,66,Shape,exercise250
+exercise,251,96,Shape,exercise251
+exercise,252,96,Shape,exercise252
+exercise,253,96,Shape,exercise253
+exercise,254,96,Shape,exercise254
+exercise,255,96,Shape,exercise255
+exercise,256,96,Shape,exercise256
+exercise,257,96,Shape,exercise257
+exercise,258,96,Shape,exercise258
+exercise,259,96,Shape,exercise259
+exercise,260,96,Shape,exercise260
+exercise,261,96,Shape,exercise261
+exercise,262,97,Shape,exercise262
+exercise,263,97,Shape,exercise263
+exercise,264,97,Shape,exercise264
+exercise,265,97,Shape,exercise265
+exercise,266,97,Shape,exercise266
+exercise,267,97,Shape,exercise267
+exercise,268,97,Shape,exercise268
+exercise,269,97,Shape,exercise269
+exercise,270,97,Shape,exercise270
+exercise,271,97,Shape,exercise271Pole exercise271
+exercise,272,97,Shape,exercise272 exercise272Poles
+exercise,273,97,Shape,exercise273 exercise273Oblique
+exercise,274,97,Shape,exercise274
+exercise,275,97,Shape,exercise275
+exercise,276,97,Shape,exercise276
+exercise,277,97,Shape,exercise277
+exercise,278,97,Shape,exercise278
+exercise,279,97,Shape,exercise279 exercise279Poles
+exercise,280,97,Shape,exercise280Pole exercise280
+exercise,281,97,Shape,exercise281 exercise281Pole
+exercise,282,97,Shape,exercise282
+exercise,283,97,Shape,exercise283
+exercise,284,97,Shape,exercise284
+exercise,285,97,Shape,exercise285
+exercise,286,97,Shape,exercise286
+exercise,287,97,Shape,exercise287
+exercise,288,97,Shape,exercise288
+exercise,289,97,Shape,exercise289
+exercise,290,97,Shape,exercise290
+exercise,291,97,Shape,exercise291
+exercise,292,97,Shape,exercise292
+exercise,293,97,Shape,exercise293
+exercise,294,97,Shape,exercise294 exercise294Second
+exercise,295,97,Shape,exercise295 exercise295Second
+exercise,296,97,Shape,exercise296Limit exercise296Poles exercise296 exercise296Second
+exercise,297,97,Shape,exercise297Reduced exercise297ReducedSecond exercise297
+exercise,298,98,Shape,exercise298Limit exercise298Poles exercise298 exercise298Second
+exercise,299,98,Shape,exercise299Domain exercise299
+exercise,300,98,Shape,exercise300
+exercise,301,98,Shape,exercise301 exercise301Second
+exercise,302,98,Shape,exercise302 exercise302Second
+exercise,303,98,Shape,exercise303 exercise303Second
+exercise,304,98,Shape,exercise304 exercise304Second
+exercise,305,98,Shape,exercise305 exercise305Second
+exercise,306,98,Shape,exercise306
+exercise,307,98,Shape,exercise307
+exercise,308,98,Shape,exercise308
+exercise,309,98,Shape,exercise309
+exercise,310,98,Shape,exercise310
+exercise,311,111,Optimization,exercise311
+exercise,312,111,Optimization,exercise312
+exercise,313,111,Optimization,exercise313
+exercise,314,111,Optimization,exercise314
+exercise,315,111,Optimization,exercise315
+exercise,316,111,Optimization,exercise316
+exercise,317,111,Optimization,exercise317
+exercise,318,111,Optimization,exercise318
+exercise,319,111,Optimization,exercise319
+exercise,320,111,Optimization,exercise320
+exercise,321,111,Optimization,exercise321
+exercise,322,111,Optimization,exercise322
+exercise,323,111,Optimization,exercise323 exercise323Attained
+exercise,324,111,Optimization,exercise324
+exercise,325,112,Optimization,exercise325
+exercise,326,112,Optimization,exercise326 exercise326Attained
+exercise,327,112,Optimization,exercise327
+exercise,328,112,Optimization,exercise328
+exercise,329,112,Optimization,exercise329
+exercise,330,112,Optimization,exercise330
+exercise,331,112,Optimization,exercise331 exercise331Speed
+exercise,332,112,Optimization,exercise332
+exercise,333,112,Optimization,exercise333
+exercise,334,112,Optimization,exercise334
+exercise,335,112,Optimization,exercise335
+exercise,336,112,Optimization,exercise336
+exercise,337,112,Optimization,exercise337
+exercise,338,112,Optimization,exercise338
+exercise,339,112,Optimization,exercise339 exercise339NoMinimum
+exercise,340,112,Optimization,exercise340
+exercise,341,112,Optimization,exercise341
+exercise,342,112,Optimization,exercise342
+exercise,343,112,Optimization,exercise343
+exercise,344,112,Optimization,exercise344
+exercise,345,112,Optimization,exercise345
+exercise,346,112,Optimization,exercise346
+exercise,347,113,Optimization,exercise347
+exercise,348,113,Optimization,exercise348
+exercise,349,113,Optimization,exercise349 exercise349Attained
+exercise,350,113,Optimization,exercise350 exercise350BothMinima
+exercise,351,113,Optimization,exercise351
+exercise,352,113,Optimization,exercise352
+exercise,353,113,Optimization,exercise353
+exercise,354,113,Optimization,exercise354
+exercise,355,113,Optimization,exercise355
+exercise,356,130,Optimization,exercise356
+exercise,357,130,Optimization,exercise357
+exercise,358,130,Optimization,exercise358
+exercise,359,130,Optimization,exercise359
+exercise,360,130,Optimization,exercise360
+exercise,361,130,Optimization,exercise361
+exercise,362,130,Optimization,exercise362
+exercise,363,130,Optimization,exercise363
+exercise,364,130,Optimization,exercise364
+exercise,365,130,Optimization,exercise365
+exercise,366,130,Optimization,exercise366
+exercise,367,130,Optimization,exercise367
+exercise,368,130,Optimization,exercise368
+exercise,369,130,Optimization,exercise369
+exercise,370,130,Optimization,exercise370
+exercise,371,130,Optimization,exercise371
+exercise,372,130,Optimization,exercise372
+exercise,373,130,Optimization,exercise373
+exercise,374,130,Optimization,exercise374
+exercise,375,130,Optimization,exercise375
+exercise,376,130,Optimization,exercise376
+exercise,377,130,Optimization,exercise377
+exercise,378,130,Optimization,exercise378
+exercise,379,130,Optimization,exercise379
+exercise,380,130,Optimization,exercise380
+exercise,381,130,Optimization,exercise381
+exercise,382,130,Optimization,exercise382
+exercise,383,130,Optimization,exercise383
+exercise,384,130,Optimization,exercise384
+exercise,385,130,Optimization,exercise385
+exercise,386,130,Optimization,exercise386
+exercise,387,130,Optimization,exercise387
+exercise,388,130,Optimization,exercise388
+exercise,389,130,Optimization,exercise389
+exercise,390,130,Optimization,exercise390
+exercise,391,131,Optimization,exercise391
+exercise,392,131,Optimization,exercise392
+exercise,393,131,Optimization,exercise393
+exercise,394,131,Optimization,exercise394
+exercise,395,131,Optimization,exercise395
+exercise,396,131,Optimization,exercise396
+exercise,397,131,Optimization,exercise397
+exercise,398,131,Optimization,exercise398
+exercise,399,131,Optimization,exercise399
+exercise,400,131,Optimization,exercise400
+exercise,401,131,Optimization,exercise401
+exercise,402,131,Optimization,exercise402
+exercise,403,131,Optimization,exercise403
+exercise,404,131,Optimization,exercise404
+exercise,405,131,Optimization,exercise405
+exercise,406,143,Newton,exercise406Slope exercise406
+exercise,407,143,Newton,exercise407Slope exercise407
+exercise,408,143,Newton,exercise408Slope exercise408
+exercise,409,143,Newton,exercise409Slope exercise409
+exercise,410,143,Newton,exercise410Slope exercise410
+exercise,411,143,Newton,exercise411
+exercise,412,143,Newton,exercise412
+exercise,413,143,Newton,exercise413
+exercise,414,143,Newton,exercise414
+exercise,415,143,Newton,exercise415
+exercise,416,143,Newton,exercise416
+exercise,417,143,Newton,exercise417
+exercise,418,143,Newton,exercise418
+exercise,419,143,Newton,exercise419
+exercise,420,143,Newton,exercise420
+exercise,421,143,Newton,exercise421
+exercise,422,143,Newton,exercise422
+exercise,423,143,Newton,exercise423
+exercise,424,143,Newton,exercise424
+exercise,425,143,Newton,exercise425
+exercise,426,143,Newton,exercise426
+exercise,427,143,Newton,exercise427
+exercise,428,143,Newton,exercise428
+exercise,429,143,Newton,exercise429
+exercise,430,143,Newton,exercise430
+exercise,431,143,Newton,exercise431
+exercise,432,143,Newton,exercise432
+exercise,433,143,Newton,exercise433
+exercise,434,143,Newton,exercise434
+exercise,435,143,Newton,exercise435
+exercise,436,143,Newton,exercise436
+exercise,437,143,Newton,exercise437
+exercise,438,144,Newton,exercise438
+exercise,439,144,Newton,exercise439
+exercise,440,144,Newton,exercise440
+exercise,441,144,Newton,exercise441
+exercise,442,144,Newton,exercise442
+exercise,443,144,Newton,exercise443
+exercise,444,144,Newton,exercise444
+exercise,445,144,Newton,exercise445
+exercise,446,144,Newton,exercise446
+exercise,447,144,Newton,exercise447
+exercise,448,144,Newton,exercise448
+exercise,449,144,Newton,exercise449
+exercise,450,144,Newton,exercise450
+exercise,451,144,Newton,exercise451
+exercise,452,144,Newton,exercise452
+exercise,453,144,Newton,exercise453
+exercise,454,144,Newton,exercise454
+exercise,455,144,Newton,exercise455
+exercise,456,144,Newton,exercise456
+exercise,457,144,Newton,exercise457
+exercise,458,144,Newton,exercise458
+exercise,459,144,Newton,exercise459 exercise459First
+exercise,460,144,Newton,exercise460
+exercise,461,144,Newton,exercise461
+exercise,462,144,Newton,exercise462
+exercise,463,144,Newton,exercise463
+exercise,464,144,Newton,exercise464 exercise464Books
+exercise,465,157,Antiderivatives,exercise465
+exercise,466,157,Antiderivatives,exercise466
+exercise,467,157,Antiderivatives,exercise467
+exercise,468,157,Antiderivatives,exercise468
+exercise,469,157,Antiderivatives,exercise469
+exercise,470,157,Antiderivatives,exercise470
+exercise,471,157,Antiderivatives,exercise471
+exercise,472,157,Antiderivatives,exercise472
+exercise,473,157,Antiderivatives,exercise473
+exercise,474,157,Antiderivatives,exercise474
+exercise,475,157,Antiderivatives,exercise475
+exercise,476,157,Antiderivatives,exercise476
+exercise,477,157,Antiderivatives,exercise477
+exercise,478,157,Antiderivatives,exercise478
+exercise,479,157,Antiderivatives,exercise479
+exercise,480,157,Antiderivatives,exercise480
+exercise,481,157,Antiderivatives,exercise481
+exercise,482,157,Antiderivatives,exercise482
+exercise,483,157,Antiderivatives,exercise483
+exercise,484,157,Antiderivatives,exercise484
+exercise,485,157,Antiderivatives,exercise485
+exercise,486,157,Antiderivatives,exercise486
+exercise,487,157,Antiderivatives,exercise487
+exercise,488,157,Antiderivatives,exercise488
+exercise,489,157,Antiderivatives,exercise489
+exercise,490,157,Antiderivatives,exercise490
+exercise,491,157,Antiderivatives,exercise491
+exercise,492,157,Antiderivatives,exercise492
+exercise,493,157,Antiderivatives,exercise493
+exercise,494,157,Antiderivatives,exercise494
+exercise,495,157,Antiderivatives,exercise495
+exercise,496,157,Antiderivatives,exercise496
+exercise,497,157,Antiderivatives,exercise497
+exercise,498,157,Antiderivatives,exercise498
+exercise,499,157,Antiderivatives,exercise499
+exercise,500,157,Antiderivatives,exercise500
+exercise,501,157,Antiderivatives,exercise501
+exercise,502,157,Antiderivatives,exercise502
+exercise,503,158,Antiderivatives,exercise503
+exercise,504,158,Antiderivatives,exercise504First exercise504Second exercise504Alternative
+exercise,505,158,Antiderivatives,exercise505First exercise505Second exercise505Alternative
+exercise,506,158,Antiderivatives,exercise506First exercise506Second exercise506Alternative
+exercise,507,158,Antiderivatives,exercise507First exercise507Second exercise507Third exercise507Alternative
+exercise,508,158,Antiderivatives,exercise508First exercise508Second exercise508Third exercise508Alternative
+exercise,509,158,Antiderivatives,exercise509
+exercise,510,158,Antiderivatives,exercise510
+exercise,511,158,Antiderivatives,exercise511
+exercise,512,158,Antiderivatives,exercise512
+exercise,513,158,Antiderivatives,exercise513
+exercise,514,158,Antiderivatives,exercise514
+exercise,515,158,Antiderivatives,exercise515
+exercise,516,158,Antiderivatives,exercise516
+exercise,517,158,Antiderivatives,exercise517
+exercise,518,158,Antiderivatives,exercise518
+exercise,519,158,Antiderivatives,exercise519
+exercise,520,158,Antiderivatives,exercise520
+exercise,521,158,Antiderivatives,exercise521
+exercise,522,158,Antiderivatives,exercise522
+exercise,523,158,Antiderivatives,exercise523
+exercise,524,158,Antiderivatives,exercise524
+exercise,525,163,Review,exercise525
+exercise,526,163,Review,exercise526
+exercise,527,163,Review,exercise527
+exercise,528,163,Review,exercise528
+exercise,529,164,Review,exercise529
+exercise,530,164,Review,exercise530
+exercise,531,164,Review,exercise531 exercise531Line
+exercise,532,164,Review,exercise532 exercise532Differential
+exercise,533,164,Review,exercise533 exercise533Extrema exercise533Critical
+exercise,534,164,Review,exercise534 exercise534Global exercise534Local
+exercise,535,164,Review,exercise535 exercise535Second
+exercise,536,164,Review,exercise536 exercise536Second
+exercise,537,164,Review,exercise537 exercise537Minimum
+exercise,538,164,Review,exercise538 exercise538Second
+exercise,539,164,Review,exercise539
+exercise,540,164,Review,exercise540
+exercise,541,164,Review,exercise541
+exercise,542,164,Review,exercise542
+exercise,543,164,Review,exercise543
+exercise,544,164,Review,exercise544
+exercise,545,164,Review,exercise545
+exercise,546,164,Review,exercise546 exercise546Initial
+exercise,547,164,Review,exercise547 exercise547Second exercise547Features
+exercise,548,164,Review,exercise548 exercise548Features
+exercise,549,164,Review,exercise549
+exercise,550,165,Review,exercise550
+exercise,551,165,Review,exercise551
+exercise,552,165,Review,exercise552

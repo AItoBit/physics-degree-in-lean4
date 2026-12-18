@@ -1,6 +1,10 @@
 import Std
 
-/-! # Applications of Derivatives -/
+/-! # Applications of Derivatives
+
+The [Mathlib library](../../../RealAnalysis/Applications.lean) develops the real calculus results.
+The [chapter index](../../../docs/coverage/Applications.md) links the source to proofs.
+-/
 
 namespace PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter04
 
