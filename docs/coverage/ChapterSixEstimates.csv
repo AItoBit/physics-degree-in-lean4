@@ -1,0 +1,112 @@
+Source,Quantity,Value
+38,Left intersection x,0.1585943396
+38,Right intersection x,3.146193221
+38,Area,1.949090927
+445,Left intersection x,0.1585943396
+445,Right intersection x,3.146193221
+445,Area,1.949090927
+445,Volume about x,21.95211405
+445,Volume about y,17.09930676
+39,Positive intersection x (other is its negative),0.7861513778
+39,Area,1.066512985
+40,Area,5.92468984
+41,Intersection x,1.224744871
+41,Positive intersection y (other is its negative),1.58113883
+42,Area,24.3
+43,Intersection x,1.232141542
+43,Area,7.52345492
+44,Upper central area,0.7853981634
+45,Area,0.4520648301
+46,Area,7.898773639
+47,Interior intersection x,-1.292695719
+47,Area,1.429002765
+51,First equal speed after one hour,3.445824151
+51,Integrated absolute speed difference,3.262963375
+52,Integrated absolute speed difference,0.3225666576
+94,Positive intersection x,1.292695719
+94,Washer volume,0.9928127206
+175,Arc length,2.003497112
+180,Arc length,3.820197789
+184,Arc length,1.478942858
+185,Arc length,1.478942858
+186,Arc length,19.33333333
+187,Arc length,1.200955601
+188,Arc length,3.820197789
+189,Arc length,15.23407195
+190,Arc length,3.196198514
+210,Arc length,24.56791776
+211,Arc length,23.04892661
+213,Arc length n=2,1.478942858
+213,Arc length n=6,1.672548894
+213,Arc length n=10,1.754409376
+216,Arc length,1.132090393
+336,Arc length,1.222016177
+341,Arc length,3.150183837
+453,Arc length,4.646783762
+192,Curved surface area,3.563121852
+194,Curved surface area,5.516936511
+198,Curved surface area,7.678154089
+202,Curved surface area,5.016420116
+204,Curved surface area,15.82642287
+205,Curved surface area,25.64501117
+206,Curved surface area,10.07446712
+209,Curved surface area,10.50171337
+339,Curved surface area,2.865628895
+455,Curved surface area,9.417237485
+449,Mass if x is Cartesian,245.2821122
+449,Mass if x is radial,5.707782541
+52,Tortoise lead in kilometers,0.1666666667
+149,Positive intersection y,0.7364844482
+149,Washer volume,0.9876358302
+Example 42,Quantity after stated time,80685.7587
+Example 42,Time to target,310.7304049
+Checkpoint 42,Quantity after stated time,81377395.71
+Checkpoint 42,Time to target,244.1214529
+Example 46,Quantity after stated time,99.39698501
+Example 46,Time to target,19034.64798
+Checkpoint 46,Quantity after stated time,94.13087854
+Checkpoint 46,Time to target,13304.64798
+Example 43,Present value at 5%,135335.2832
+Example 43,Present value at 6%,90717.95329
+Checkpoint 43,Present value at 5%,223130.1601
+Checkpoint 43,Present value at 6%,165298.8882
+Example 44,Months to 10000 fish,25.93156857
+Checkpoint 44,Months to 10000 fish,38.89735285
+Example 45,Minutes to 175 F,2.556945563
+Example 45,Rounded to half minute for 175 F,2.5
+Example 45,Minutes to 155 F,5.086774081
+Example 45,Rounded to half minute for 155 F,5
+Checkpoint 45,Minutes to 175 F,3.491162733
+Checkpoint 45,Rounded to half minute for 175 F,3.5
+Checkpoint 45,Minutes to 155 F,6.982325466
+Checkpoint 45,Rounded to half minute for 155 F,7
+Example 51,Cable length,42.5855891
+Checkpoint 51,Cable length,52.95106135
+350,Minutes saved,6.566800103
+352,Hours,9.965784285
+353,Hours,20
+354,Years,13304.64798
+355,Years,870.9777254
+356,Years,13.5614381
+357,Years,71.92051811
+358,Years continuous decline,276.0730459
+359,Days,5.269412392
+360,Initial value,37.03703704
+361,Time,12
+362,Effective annual yield,0.07519280609
+363,Continuous rate,0.08617769624
+364,Full withdrawals,20
+365,Initial deposit,6766.764162
+366,Fahrenheit,146.0526316
+367,Hours,9.228223138
+368,Model age in years,152277.1839
+369,Years,239178.8228
+373,Predicted year,2031.953366
+421,Meters using g = 9.8,36.87279484
+425,Slope,-0.5210953055
+426,Length,4.168762444
+456,Newtons,1.802894049e+10
+457,Elapsed minutes,57.49810098
+458,Model in 2014,178424041.8
+102,Intersection y,2.999586504
+102,Washer volume,54.98176827

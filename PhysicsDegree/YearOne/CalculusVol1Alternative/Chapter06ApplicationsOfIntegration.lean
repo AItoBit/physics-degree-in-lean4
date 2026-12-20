@@ -1,6 +1,10 @@
 import Std
 
-/-! # Applications of Integration -/
+/-! # Applications of Integration
+
+This file contains rational identities. The real-variable proofs are in
+RealAnalysis/IntegralApplications. See docs/coverage/IntegralApplications.md.
+-/
 
 namespace PhysicsDegree.YearOne.CalculusVol1Alternative.Chapter06
 
