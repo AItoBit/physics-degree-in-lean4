@@ -362,3 +362,6 @@ import RealAnalysis
 #print axioms PhysicsDegree.RealAnalysis.suspensionUnderdampedSigns
 #print axioms PhysicsDegree.RealAnalysis.suspensionCriticalSigns
 #print axioms PhysicsDegree.RealAnalysis.suspensionOverdampedSigns
+#print axioms PhysicsDegree.RealAnalysis.springEnergyConserved
+#print axioms PhysicsDegree.RealAnalysis.springPhaseEnergy
+#print axioms PhysicsDegree.RealAnalysis.springSpeedFromEnergy

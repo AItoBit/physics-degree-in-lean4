@@ -327,6 +327,21 @@ theorem conservedEnergy (w : ℝ) (x v : ℝ → ℝ) (h : Oscillator w x v)
   rw [show (1*(-(w^2)*x u)+w^2*x u)*v u=0 by ring] at hp
   exact hp
 
+/-- The continuous spring oscillator conserves its physical energy for any
+positive mass and stiffness, not just for unit mass. -/
+theorem springEnergyConserved {m k : ℝ} (hm : 0 < m) (hk : 0 < k)
+    (x v : ℝ → ℝ) (h : Oscillator (angularFrequency m k) x v)
+    (s t : ℝ) : mechanicalEnergy m k x v s = mechanicalEnergy m k x v t := by
+  apply zeroPowerConservation
+  intro u
+  have hp := mechanicalPower m k x v u _ (h u).1 (h u).2
+  have force : m * (-(angularFrequency m k)^2 * x u) + k*x u = 0 := by
+    calc
+      _ = (k - m*(angularFrequency m k)^2)*x u := by ring
+      _ = 0 := by rw [springFrequencyLaw hm hk, sub_self, zero_mul]
+  rw [force, zero_mul] at hp
+  exact hp
+
 theorem differenceSolution (w : ℝ) (x v y u : ℝ → ℝ)
     (h : Oscillator w x v) (g : Oscillator w y u) :
     Oscillator w (fun t => x t-y t) (fun t => v t-u t) := by
@@ -590,6 +605,31 @@ theorem speedAttained (A w φ : ℝ) (hw : 0 < w) :
   refine ⟨(Real.pi/2-φ)/w, ?_⟩
   simp only [displacement, speedComponent, phaseAtTime w φ (Real.pi/2) hw]
   simp
+
+/-- §15.2, equation 15.12: the continuous sinusoidal spring trajectory
+has total energy equal to its potential energy at a turning point. -/
+theorem springPhaseEnergy {m k : ℝ} (hm : 0 < m) (hk : 0 < k)
+    (A φ t : ℝ) :
+    mechanicalEnergy m k (displacement A (angularFrequency m k) φ)
+      (speedComponent A (angularFrequency m k) φ) t = k*A^2/2 := by
+  obtain ⟨s, hsx, hsv⟩ := amplitudeAttained A (angularFrequency m k) φ
+    (angularFrequencyPos hm hk)
+  rw [springEnergyConserved hm hk _ _ (phaseSolution A (angularFrequency m k) φ) t s]
+  simp [mechanicalEnergy, hsx, hsv]
+
+/-- §15.2, equation 15.13: speed expressed in terms of displacement. -/
+theorem springSpeedFromEnergy {m k : ℝ} (hm : 0 < m) (hk : 0 < k)
+    (A φ t : ℝ) :
+    |speedComponent A (angularFrequency m k) φ t| =
+      Real.sqrt (k/m * (A^2 - (displacement A (angularFrequency m k) φ t)^2)) := by
+  have h := springPhaseEnergy hm hk A φ t
+  unfold mechanicalEnergy at h
+  have hsq : (speedComponent A (angularFrequency m k) φ t)^2 =
+      k/m * (A^2 - (displacement A (angularFrequency m k) φ t)^2) := by
+    rw [div_mul_eq_mul_div₀]
+    apply (eq_div_iff hm.ne').2
+    nlinarith only [h]
+  rw [← hsq, Real.sqrt_sq_eq_abs]
 
 theorem leastPositivePeriod {A w φ T : ℝ} (hA : A ≠ 0) (hw : 0 < w)
     (ht : 0 < T) (h : Function.Periodic (displacement A w φ) T) : period w ≤ T := by
